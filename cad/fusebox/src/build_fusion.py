@@ -17,6 +17,8 @@ if SRC not in sys.path:
     sys.path.insert(0, SRC)
 import spec as S
 importlib.reload(S)
+import sr_hardware as SRH
+importlib.reload(SRH)
 
 app = adsk.core.Application.get()
 tb = adsk.fusion.TemporaryBRepManager.get()
@@ -826,6 +828,16 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
            'ss': mlib.materials.itemByName('Stainless Steel AISI 304'), 'abs': mlib.materials.itemByName('ABS Plastic')}
     BM = S.METAL[S.BAR_METAL]
     occs = {}
+    SRQ = []                       # rev 8+: SR Fasteners queue (sr_hardware.place_all, before the checks)
+    SRF = rev >= 8                 # handbuilt-cad rule 22 / F9: every rev 8 fastener is an SR Fasteners part, none drawn by hand
+    ZX, ZZ = (1, 0, 0), (0, 0, 1)
+
+    def sr(group, host, main, pts, axis, rows=(), shift=(0.0, 0.0)):
+        """Queue SR part(s) on the hole of occurrence `host`* centred on each point (mm, box coordinates before `shift`).
+        main = (code, size, finish, length) or None; rows = [(side, code, size, finish, length)] (sr_hardware)."""
+        for p_ in pts:
+            SRQ.append(dict(group=group, host=host, main=main, rows=list(rows), axis=axis,
+                            p=(p_[0] + shift[0], p_[1] + shift[1], p_[2])))
 
     def comp(cname, bodies, appearance=None, material=None, shift=(0.0, 0.0)):
         bl = bodies if isinstance(bodies, list) else [bodies]
@@ -1938,9 +1950,14 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         if R7:
             comp(pre + 'Strap_Out_%s_15x3_C' % BM['name'], [strap_body(a) for a in ami], AP['tin'], MAT['cu'], sh)   # edge breaks: a drawing note (R138)
             SD = S.STRAP_STUD                 # N37 C4: flush head in the bottom leg's inside face (in the copper, not drawn), shank down
-            comp(pre + 'Stud_PEM_%s' % SD['pn'], [cylz(a['x_lug'], a['y'], ST['z_bl'] + ST['t'] - SD['L'], ST['z_bl'], SD['d']) for a in ami],
+            if SRF:       # F9 map: Stud_PEM FHS-M5-12 -> SR press-in FHS; Nut_DIN934 -> NHX-M (bottom face of the strap's top leg)
+                assert SD['pn'] == 'FHS-M5-12', SD['pn']
+                sr(pre + 'Stud_PEM', pre + 'Strap_Out_', ('FHS', 'M5', 'PEM-SS', 12), [(a['x_lug'], a['y'], ST['z_bl'] + ST['t']) for a in ami], ZZ, shift=sh)
+                sr(pre + 'Nut_DIN934', pre + 'Strap_Out_', ('NHX-M', 'M5', 'SS', None), [(a['x_out'], a['y'], btop - ST['t']) for a in ami], ZZ, shift=sh)
+            else:
+              comp(pre + 'Stud_PEM_%s' % SD['pn'], [cylz(a['x_lug'], a['y'], ST['z_bl'] + ST['t'] - SD['L'], ST['z_bl'], SD['d']) for a in ami],
                  AP['al'], MAT['ss'], sh)
-            comp(pre + 'Nut_DIN934_M5_top', [bo(hexz(a['x_out'], a['y'], btop - ST['t'] - S.STRAP_TOP_NUT['m'], btop - ST['t'], S.STRAP_TOP_NUT['s'], 90),
+              comp(pre + 'Nut_DIN934_M5_top', [bo(hexz(a['x_out'], a['y'], btop - ST['t'] - S.STRAP_TOP_NUT['m'], btop - ST['t'], S.STRAP_TOP_NUT['s'], 90),
                                                 cylz(a['x_out'], a['y'], btop - ST['t'] - S.STRAP_TOP_NUT['m'] - 1, btop - ST['t'] + 1, 5.0), 's')
                                              for a in ami], AP['al'], MAT['ss'], sh)
             hl_ = [nut_holder(a) for a in ami]          # one printed file (the first station's holder); the other 13 are copies of it in the assembly
@@ -1960,15 +1977,24 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                                                                       for a in ami], AP['brass'], MAT['brass'], sh)       # rev 6 (B5): one 40 mm standoff, both rows
             comp(pre + 'SetScrew_ISO4026_A2', [cylz(a['x_out'], a['y'], pz0 - S.SETSCREW['in_so'], pz0 - S.SETSCREW['in_so'] + S.SETSCREW['l'], 5.0) for a in ami],
                  AP['al'], MAT['ss'], sh)
+        elif SRF:         # F9 / G7: ear screw M5 x 10 hex head -> HHB-M on the AMI ear hole (Nord-Lock pair: TASK step 2)
+            sr(pre + 'EarBolt', pre + 'Fuse_AMI_', ('HHB-M', 'M5', 'SS', 10), [(a['x_out'], a['y'], z_ear) for a in ami if a['amps']], ZZ, shift=sh)
         else:             # R155 / N37: M5 x 10 down through the AMI ear and the strap into the DIN 934 nut in its holder (fused positions)
             comp(pre + 'EarBolt_ISO4017_A2', [union_all([hexz(a['x_out'], a['y'], z_ear, z_ear + HD[5]['k'], HD[5]['af']),
                                                          cylz(a['x_out'], a['y'], z_ear - 10.0, z_ear, 5.0)]) for a in ami if a['amps']], AP['al'], MAT['ss'], sh)
-        comp(pre + 'BarBolt_ISO4017_A2', [union_all([hexz(bx_, by_, bz0 - HD[m]['k'], bz0, HD[m]['af']), cylz(bx_, by_, bz0, bz0 + S.BOLT_L[m], float(m))])
+        if SRF:           # bar bolts up through the bar from the printed hex pocket -> HHB-M on the bar's bottom hole edge
+            for (bx_, by_, m) in bar_bolts:
+                hb_ = pre + ('BarNeg_' if (bx_, by_, m) in m8_neg else 'Bar_Power_')
+                sr(pre + 'BarBolt', hb_, ('HHB-M', 'M%d' % m, 'SS', int(S.BOLT_L[m])), [(bx_, by_, bz0)], ZZ, shift=sh)
+        else:
+            comp(pre + 'BarBolt_ISO4017_A2', [union_all([hexz(bx_, by_, bz0 - HD[m]['k'], bz0, HD[m]['af']), cylz(bx_, by_, bz0, bz0 + S.BOLT_L[m], float(m))])
                                           for (bx_, by_, m) in bar_bolts], AP['al'], MAT['ss'], sh)
         if not R7:
             comp(pre + 'LugBolt_ISO4017_A2', [union_all([hexz(a['x_lug'], a['y'], a['lz'] - HD[5]['k'], a['lz'], HD[5]['af']),
                                                          cylz(a['x_lug'], a['y'], a['lz'], a['lz'] + 10.0, 5.0)])
                                               for a in ami if a['amps']], AP['al'], MAT['ss'], sh)
+        elif SRF:         # N37 C4: DIN 6923 flange nut under the lug palm -> NSF-M on the lug's bottom hole edge
+            sr(pre + 'LugNut', pre + 'Lug_', ('NSF-M', 'M5', 'SS', None), [(a['x_lug'], a['y'], a['lz']) for a in ami if a['amps']], ZZ, shift=sh)
         else:             # N37 C4: the lug goes on the FHS stud from below, DIN 6923 flange nut under the palm (the flange is the washer)
             comp(pre + 'LugNut_DIN6923_M5', [bo(union_all([hexz(a['x_lug'], a['y'], a['lz'] - S.M5_NUT['h'], a['lz'] - 1.2, S.M5_NUT['af']),
                                                            cylz(a['x_lug'], a['y'], a['lz'] - 1.2, a['lz'], S.M5_FLANGE_D)]),
@@ -1979,7 +2005,11 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             nuts += [hexz(a['x_out'], a['y'], z_ear, z_ear + S.M5_NUT['h'], S.M5_NUT['af']) for a in ami]
         for (bx_, by_, m) in ((m8_pos + m8_neg) if R7 else [(xb, S.IN_STUD_Y, 8)]):
             nuts.append(hexz(bx_, by_, btop + M8['t'], btop + M8['t'] + S.M8_NUT['h'], S.M8_NUT['af']))
-        comp(pre + 'Nut_Keps_M5_M8_A2', nuts, AP['al'], MAT['ss'], sh)
+        if SRF:           # Keps M5 on the AMI ear (bar-bolt side), M8 on the stud lugs -> NSF-M
+            sr(pre + 'Nut_Keps', pre + 'Fuse_AMI_', ('NSF-M', 'M5', 'SS', None), [(a['x_in'], a['y'], z_ear) for a in ami if a['amps']], ZZ, shift=sh)
+            sr(pre + 'Nut_Keps', pre + 'Lug_', ('NSF-M', 'M8', 'SS', None), [(bx_, by_, btop + M8['t']) for (bx_, by_, m) in (m8_pos + m8_neg)], ZZ, shift=sh)
+        else:
+            comp(pre + 'Nut_Keps_M5_M8_A2', nuts, AP['al'], MAT['ss'], sh)
 
         # ---- fuses + relays
         by_col = {}
@@ -2425,7 +2455,15 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 pem[m_].append(nut)
             sbodies.append(st)
         edge_break(comp(pre + 'Strip_Logic_%s_25p4x3p2_on_edge' % BM['name'], sbodies, AP['tin'], MAT['cu'], sh))
-        for m_, nl in pem.items():
+        if SRF:           # F9 map: PEM S-M4-2ZI / SS-M5-2ZI -> SR press-in S / SS, seated on the strip's far face
+            PEM_SR = {4: ('S', 'M4', 'PEM-ZI', '2'), 5: ('SS', 'M5', 'PEM-ZI', '2')}
+            for col, v in strips.items():
+                far = v['face'] + v['sd'] * ST['t']
+                for (y_, z_, m_) in [(s_['y'], s_['z'], JB['m']) for s_ in studs if s_['col'] == col] + [(S.FEED[col]['y'], S.FEED[col]['z'], 5)]:
+                    assert S.PEM[m_]['pn'] == '%s-%s-2ZI' % (PEM_SR[m_][0], PEM_SR[m_][1]), S.PEM[m_]['pn']
+                    sr(pre + 'Nut_PEM', pre + 'Strip_Logic_', PEM_SR[m_], [(far, y_, z_)], ZX, shift=sh)
+        else:
+          for m_, nl in pem.items():
             comp(pre + 'Nut_PEM_%s' % S.PEM[m_]['pn'], nl, AP['al'], MAT['ss'], sh)
         report['pem_nuts'] = {S.PEM[m_]['pn']: len(nl) for m_, nl in pem.items()}
 
@@ -2464,8 +2502,15 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         comp(pre + 'Lug_TE_PIDG_53941-1_320554', jl, AP['cu'], None, sh)
         report['logic_jumpers']['ring_lugs'] = jl_pn
         report['logic_jumpers']['gauges'] = {s_['fuse']: S.jumper(s_['amps'])[0] for s_ in studs if s_['fuse']}
-        comp(pre + 'LugBolt_M4x8_A2', jb, AP['al'], MAT['ss'], sh)
-        comp(pre + 'Washer_DIN127B_M4', jw, AP['al'], MAT['ss'], sh)
+        if SRF:           # M4 x 8 hex + DIN 127B spring washer -> HHB-M on WSL-M, on the PIDG palm's outer hole edge
+            for s_ in studs:
+                if s_['fuse']:
+                    v = strips[s_['col']]
+                    sr(pre + 'LugBolt', pre + 'Lug_TE_PIDG_', ('HHB-M', 'M%d' % JB['m'], 'SS', int(JB['l'])),
+                       [(v['xpm'] - v['sd'] * JL['t'] / 2, s_['y'], s_['z'])], ZX, rows=[('near', 'WSL-M', 'M%d' % JB['m'], 'SS', None)], shift=sh)
+        else:
+            comp(pre + 'LugBolt_M4x8_A2', jb, AP['al'], MAT['ss'], sh)
+            comp(pre + 'Washer_DIN127B_M4', jw, AP['al'], MAT['ss'], sh)
         comp(pre + 'Wire_jumper_14AWG', jwire, AP['wire'], None, sh)
 
         # ---- feeds: Klauke 2R5 on the strip's lug face, M5 x 10 into the PEM nut in the strip (R129); wire straight out (BUS1 front, BUS2 rear)
@@ -2495,7 +2540,11 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             bend_row('LOGIC %s feed (from %s)' % (col, S.FEEDS[col][0]), awg, 'straight out the %s end, lug axis, under the skirt' % ('front' if dy < 0 else 'rear'),
                      None, False, 'no bend in the box; first bend in the harness: >= %.0f supported or >= %.0f free' % (3 * od, 10 * od))
         comp(pre + 'Lug_Klauke', flugs, AP['cu'], None, sh)
-        comp(pre + 'LugBolt_M5x10_A2', fbolts, AP['al'], MAT['ss'], sh)
+        if SRF:           # feed M5 x 10 into the SS-M5 PEM nut -> HHB-M on the Klauke lug's outer hole edge
+            sr(pre + 'FeedBolt', pre + 'Lug_Klauke', ('HHB-M', 'M5', 'SS', 10),
+               [(strips[col]['face'] - strips[col]['sd'] * LUG['t'], f['y'], f['z']) for col, f in S.FEED.items()], ZX, shift=sh)
+        else:
+            comp(pre + 'LugBolt_M5x10_A2', fbolts, AP['al'], MAT['ss'], sh)
         comp(pre + 'Wire_feed', fwires, AP['wire'], None, sh)
 
         by_amp = {}
@@ -2769,13 +2818,22 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         comp(pre + 'Fuse_AMI_ltgreen', fb, AP['ltgreen'], MAT['abs'], sh)
         lug_z = btop + S.AMI['ear_t']                    # = tz1
         bl_ = lambda px, m: 16.0 if m == 6 else (RP['bolt_out'] if (R7b and abs(px - a_out) < 0.01) else S.BOLT_L[5])   # 22-59: FP 40A out M5 x 12
-        comp(pre + 'BarBolt_M5_M6_ISO4017_A2', [union_all([hexz(px, tsy, zu - HD[m]['k'], zu, HD[m]['af']), cylz(px, tsy, zu, zu + bl_(px, m), float(m))]) for (px, m, zu) in rb_bolts],
+        if SRF:           # bar / pad bolts from below -> HHB-M; flange M6 x 16 -> HHB-M; nuts -> NHX-M
+            for (px, m, zu) in rb_bolts:
+                sr(pre + 'BarBolt', pre + ('Pad_Out_' if abs(px - a_out) < 0.01 else 'Bar_Power_'), ('HHB-M', 'M%d' % m, 'SS', int(bl_(px, m))), [(px, tsy, zu)], ZZ, shift=sh)
+            sr(pre + 'FlangeBolt', pre + 'Relay_TE_HCR150', ('HHB-M', 'M6', 'SS', 16), [(x, fy, zf + H_['flange_t']) for x in hxs], ZZ, shift=sh)
+            sr(pre + 'Nut', pre + 'Fuse_AMI_', ('NHX-M', 'M5', 'SS', None), [(a_in, tsy, lug_z)], ZZ, shift=sh)
+            sr(pre + 'Nut', pre + 'Lug_Klauke', ('NHX-M', 'M5', 'SS', None), [(a_out, tsy, lug_z + 2.0)], ZZ, shift=sh)
+            sr(pre + 'Nut', pre + 'Lug_Klauke', ('NHX-M', 'M6', 'SS', None), [(xst, tsy, btop + 2.0)], ZZ, shift=sh)
+            sr(pre + 'Nut', pre + 'Limiter_', ('NHX-M', 'M6', 'SS', None), [(x, fy, zl0) for x in hxs], ZZ, shift=sh)
+        if not SRF:
+          comp(pre + 'BarBolt_M5_M6_ISO4017_A2', [union_all([hexz(px, tsy, zu - HD[m]['k'], zu, HD[m]['af']), cylz(px, tsy, zu, zu + bl_(px, m), float(m))]) for (px, m, zu) in rb_bolts],
              AP['al'], MAT['ss'], sh)
-        comp(pre + 'FlangeBolt_M6_ISO4017_A2', [union_all([hexz(x, fy, zf + H_['flange_t'], zf + H_['flange_t'] + 4.0, 10.0), cylz(x, fy, 0.5, zf + H_['flange_t'], 6.0)]) for x in hxs],
+          comp(pre + 'FlangeBolt_M6_ISO4017_A2', [union_all([hexz(x, fy, zf + H_['flange_t'], zf + H_['flange_t'] + 4.0, 10.0), cylz(x, fy, 0.5, zf + H_['flange_t'], 6.0)]) for x in hxs],
              AP['al'], MAT['ss'], sh)
-        nuts = [hexz(a_in, tsy, lug_z, lug_z + S.M5_NUT['h'], S.M5_NUT['af']), hexz(a_out, tsy, lug_z + 2.0, lug_z + 2.0 + S.M5_NUT['h'], S.M5_NUT['af']),
-                hexz(xst, tsy, btop + 2.0, btop + 2.0 + 5.2, 10.0)] + [hexz(x, fy, zl0 - 5.4, zl0 - 0.2, 10.0) for x in hxs]
-        comp(pre + 'Nut_M5_M6_A2', nuts, AP['al'], MAT['ss'], sh)
+          nuts = [hexz(a_in, tsy, lug_z, lug_z + S.M5_NUT['h'], S.M5_NUT['af']), hexz(a_out, tsy, lug_z + 2.0, lug_z + 2.0 + S.M5_NUT['h'], S.M5_NUT['af']),
+                  hexz(xst, tsy, btop + 2.0, btop + 2.0 + 5.2, 10.0)] + [hexz(x, fy, zl0 - 5.4, zl0 - 0.2, 10.0) for x in hxs]
+          comp(pre + 'Nut_M5_M6_A2', nuts, AP['al'], MAT['ss'], sh)
         # ---- lugs + cables, all on the power line y = tsy, all straight
         lugs, wires = [], []
         odf, odp, odc = S.OD[R['awg_feed']], S.OD[R['awg_pump']], S.OD[R['awg_coil']]
@@ -2962,6 +3020,12 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         rep_['count'] = len(rep_['placed'])
         rep_['source'] = {pn: dict(file='cad/vendor/%s/%s/%s' % (v[0], pn, v[1]), url=S.TE_DOC % (v[3], pn)) for pn, v in S.VENDOR_TERM.items()}
     place_terminals()
+
+    # ------------------------------------------------------------------ SR Fasteners (rev 8+, rule 22): every queued fastener into its hole
+    if SRF:
+        SRH.place_all(app, design, occs, SRQ, report)
+        if report['sr']['missing']:
+            print('SR Fasteners: %d position(s) not placed - see report["sr"]["missing"]' % len(report['sr']['missing']))
 
     # ------------------------------------------------------------------ checks
     mm = app.measureManager
