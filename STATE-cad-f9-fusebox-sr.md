@@ -2,7 +2,7 @@
 Repo: st185-link-ecu-config
 Branch: cad/f9-fusebox-sr
 Last_Verified_SHA: a0490839
-Updated: 2026-11-27 -- chat session_014aA8s4 (closeout at ~80% context; decisions F9-H3 recorded)
+Updated: 2026-12-01 -- chat session_014aA8s4 (step 1 code done ec2ef1e2; F1 a met; SR Fasteners clone at 9dc316d)
 
 ## Current Goal
 - Objective: G1 fuse box closeout, finalize models: rev 8 rebuild with SR Fasteners for every fastener, bought parts as linked part files, Nord-Lock under the AMI ear screws, parts lists from the model BOM.
@@ -13,7 +13,7 @@ Updated: 2026-11-27 -- chat session_014aA8s4 (closeout at ~80% context; decision
 - Detail: none
 
 ## Next Single Step
-- [NEXT] TASK.md step 1: rewrite the rev 8 fastener code in cad/fusebox/src/build_fusion.py to place SR Fasteners parts (map in TASK.md; handbuilt-cad rules 21, 22, 27, 28, 30 first).
+- [NEXT] TASK.md step 2: Nord-Lock NL5ss-254 pair under each AMI ear screw (own linked part; check M5 x 10 engagement). Step 1 is untested until the step 5 rebuild (report["sr"]).
 
 ## Pointers
 - Branch_States: generated
