@@ -1340,7 +1340,7 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Supersedes: none.
   - Reopen if: a stud spins or a strap will not seat in its pocket.
 - **F1 a, temporary (Dan, 2026-11-23)**
-  - Status: current
+  - Status: met 2026-12-01 (Dan: desktop Fusion is now signed in to the work account; the personal-trial deadline is gone). F1 a (work account) is now the only path: every rebuild runs in desktop Fusion on the work account, SparkleBots > Dan > Personal.
   - Context: Dan cannot sign desktop Fusion in to the work account yet.
   - Decision: until then, build_fusion.py runs in desktop Fusion on the personal account (trial ends 2026-12-01); the result is moved to the work hub (SparkleBots > Dan > Personal) and exported to the models folder as before.
   - Rejected: none.
