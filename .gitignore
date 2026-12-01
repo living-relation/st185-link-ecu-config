@@ -56,3 +56,6 @@ _scratch/
 
 # Branch checklist (workstation-core state-init, A93 a): TASK.md at the worktree root, never committed
 TASK.md
+
+# local Claude settings (machine-only, may hold secrets; Dan H6 -> Claude 2026-12-01)
+.claude/settings.local.json
