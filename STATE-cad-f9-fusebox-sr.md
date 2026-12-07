@@ -18,4 +18,4 @@ Updated: 2026-12-01 -- chat session_014aA8s4 (step 1 code done ec2ef1e2; F1 a me
 ## Pointers
 - Branch_States: generated
 - Backlog: BACKLOG.md
-- Latest_ADR: G8 a (2026-11-26); also G1 b, G3 a, G7, H1 b, H2, H3 b, G9 a (handbuilt-cad #89)
+- Latest_ADR: G8 a (2026-11-26); also G1 b, G3 a, G7, H4 b, H5, H6 b, G9 a (handbuilt-cad #89)
