@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "stores": [
+    "code",
+    "cad",
+    "docs",
+    "harness"
+  ]
+}

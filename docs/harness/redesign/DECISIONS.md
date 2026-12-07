@@ -1381,3 +1381,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: keeping the MRBF block on the stud (exposed contacts); 880014175 (same holder, fuse included, about 3x the price); the Blue Sea MEGA/AMG and ANL blocks (covered, not sealed).
   - Supersedes: N61 a; the alternator-fuse part of N12 a / N26 a and of Gauge cases "Big cable lugs" (the 175 A rating stays).
   - Reopen if: the battery's short-circuit current exceeds the 5104's 2000 A interrupt rating at 32 V DC (check when the battery is chosen), or the holder does not fit beside the bar.
+- **H4 a: repo profile stores code, CAD, docs and harness (Dan, 2026-12-07)**
+  - Status: current
+  - Context: the workstation-core template refresh (workstation d914efb, PR 731) adds a committed `repo-profile.json`. `repo_profile.py scan` found code and docs but could not tell CAD (folders `cad/`, `drawings/` have files and no model: models live in OneDrive, Dan 2026-10-31) or harness (`docs/harness/` has no `.harness` file: harness.design files are in the cloud).
+  - Decision: `repo-profile.json` lists `code`, `cad`, `docs`, `harness`: the repo holds the CAD drawings, the fuse box spec (`cad/fusebox/src/spec.py`), the master wire list and the harness layout, even though the model and harness.design files live elsewhere.
+  - Rejected: H4 b (harness only), H4 c (CAD only), H4 d (code and docs only).
+  - Supersedes: none.
+  - Reopen if: the repo stops holding CAD drawings or harness data.

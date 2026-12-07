@@ -13,9 +13,9 @@ Updated: 2026-12-07 -- cloud thread (workstation-core template refresh)
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Save repo-profile.json from Dan's answer on the CAD / harness profile question, then archive this file as the PR's last commit
+- [NEXT] Dan reviews and squash-merges PR 731
 
 ## Pointers
 - Branch_States: none
 - Backlog: BACKLOG.md
-- Latest_ADR: none
+- Latest_ADR: H4 a
