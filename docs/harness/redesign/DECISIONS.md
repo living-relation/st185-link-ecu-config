@@ -1340,7 +1340,7 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Supersedes: none.
   - Reopen if: a stud spins or a strap will not seat in its pocket.
 - **F1 a, temporary (Dan, 2026-11-23)**
-  - Status: current
+  - Status: met 2026-12-01 (Dan: desktop Fusion is now signed in to the work account; the personal-trial deadline is gone). F1 a (work account) is now the only path: every rebuild runs in desktop Fusion on the work account, SparkleBots > Dan > Personal.
   - Context: Dan cannot sign desktop Fusion in to the work account yet.
   - Decision: until then, build_fusion.py runs in desktop Fusion on the personal account (trial ends 2026-12-01); the result is moved to the work hub (SparkleBots > Dan > Personal) and exported to the models folder as before.
   - Rejected: none.
@@ -1381,3 +1381,80 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: keeping the MRBF block on the stud (exposed contacts); 880014175 (same holder, fuse included, about 3x the price); the Blue Sea MEGA/AMG and ANL blocks (covered, not sealed).
   - Supersedes: N61 a; the alternator-fuse part of N12 a / N26 a and of Gauge cases "Big cable lugs" (the 175 A rating stays).
   - Reopen if: the battery's short-circuit current exceeds the 5104's 2000 A interrupt rating at 32 V DC (check when the battery is chosen), or the holder does not fit beside the bar.
+- **Bought parts are their own files; data-sheet stand-ins allowed (Dan, 2026-11-25)**
+  - Status: current
+  - Context: the EFC compression limiters 10S00056 / 10S00052 are not in SR Fasteners and EFC publishes no CAD, so `build_fusion.py` builds them as bodies inside the fuse box document. EFC's comparison table (efc-intl.com, checked 2026-11-25) gives M6, ID 6.80, OD 9.8, wall 1.5, L 6 / 4, low-carbon steel, zinc: it matches `spec.LIMITER_M6` / `LIMITER_M6_SHORT`.
+  - Decision: (1) a modeled stand-in for a bought part with no maker CAD is fine as long as the maker's published specs verify its size (F4). (2) Always save every external (bought) part as its own file: its own model file in the models folder `st185_vendor-parts_1101\<maker>\<part number>\` (STEP; .f3d when modeled in Fusion), indexed in `cad/vendor/INDEX.md`, and used in an assembly from that file, never as bodies built inside the assembly document. Exception: SR Fasteners parts stay as the add-in places them (G3 a).
+  - Rejected: building bought-part bodies inside the assembly script.
+  - Supersedes: none (adds to F4 and A84).
+  - Reopen if: Dan changes it.
+- **G1 b, G2 a b c, G4 a: SR Fasteners in the build, cleanup leftovers, question format (Dan, 2026-11-25)**
+  - Status: current
+  - Context: `build_fusion.py` draws all 16 fastener kinds as its own bodies; F2 a / F9 want SR Fasteners for every fastener. Drift cleanup since 2026-11-15 left three small items. Question IDs F10-F13 were issued past F9 (wrong: IDs are A1-Z9), and options were asked in upper case and also numbered.
+  - Decision: G1 b: one stage. The fastener code calls SR Fasteners: it is a Fusion add-in, so its parts are swapped in through the desktop Fusion MCP the next time the model is open. A part SR Fasteners lacks is downloaded from an online source (maker first), or modeled from the maker's specs, as before (F4, "Bought parts are their own files"). G2 a, b, c: draft `automation.yml` for review; move the two old `_research/TASK-*.md` cards to the store `_archive`; drop the stale 2026-11-22 work-hub sentence from the store INDEX. G4 a: answer options are one lower-case letter (`a) ...`), written that way in `.claude/rules/questions.md` and parsed by `docs/needs_dan.py`; questions that carry an ID are never also numbered.
+  - Rejected: G1 a (two stages), G1 c (next rev); G4 b (lower case in chat only).
+  - Supersedes: the upper-case option format in `docs/NEEDS-DAN.md` (R119 / A96 a text).
+  - Reopen if: Dan changes it.
+- **G3 a: bought-part files are linked into assemblies (Dan, 2026-11-25)**
+  - Status: current
+  - Context: "Bought parts are their own files" left open whether an assembly links the part file or imports a copy.
+  - Decision: linked. Each bought part is its own Fusion design in the SparkleBots work hub next to the assembly that uses it (STEP copy in the models folder `st185_vendor-parts_1101`), inserted as a linked (external) component, so a part change flows to every assembly. The only exception: SR Fasteners parts, which the add-in creates and places itself (Dan 2026-11-25, "because of how it works"); they are neither saved as separate files nor linked.
+  - Rejected: G3 b, imported copies.
+  - Supersedes: none.
+  - Reopen if: linked parts break exports or the hub move.
+- **G6 a: old fuse box branch deleted (Dan, 2026-11-25)**
+  - Status: current
+  - Context: `cad/f9-fusebox-rebuild` conflicted with `main` after #727 (both appended to DECISIONS); its 9 commits were copied onto `cad/f9-fusebox-sr` off the new `main` instead of merging `main` in.
+  - Decision: delete `cad/f9-fusebox-rebuild` locally and on GitHub (last commit 96db0736). A branch that conflicts with `main` is moved by copying its commits onto a fresh branch, never by merging `main` into it.
+  - Rejected: G6 b (local only), G6 c (keep).
+  - Supersedes: none.
+  - Reopen if: none.
+- **Socket head cap screws by default (Dan, 2026-11-25)**
+  - Status: current
+  - Context: the G1 b fastener map put every rev 8 screw on SR Fasteners' HHB-M because the parts lists name DIN 933 hex head screws.
+  - Decision: screws are socket head cap screws (SR Fasteners SSH-M, ISO 4762) by default; the right head still depends on where it is mounted. Naming (Dan 2026-11-25): a "hex bolt" is only a bolt with a large hex head; anything with a hex-shaped socket drive is a machine screw / socket head screw, never a hex bolt. PCBs usually take socket heads too, unless the screw must stay isolated from a metal base: then a nylon screw, which SR Fasteners does not carry, so it is downloaded from the maker or modeled from the maker's specs as its own linked part file ("Bought parts are their own files", G3 a). Which rev 8 bolts change: G7.
+  - Rejected: hex head bolts as the default.
+  - Supersedes: the DIN 933 default in the fuse box parts lists, per G7.
+  - Reopen if: Dan changes it.
+- **The model's BOM is the parts list (Dan, 2026-11-25)**
+  - Status: current
+  - Context: `cad/fusebox/src/parts_lists.py` writes the fuse box parts lists by hand; `build_fusion.py` sets no part number or description on any component (0 uses of `partNumber`, 2026-11-25), so the model's own bill of materials cannot be read for them today.
+  - Decision: every model has a bill of materials. Built properly (correct parts, with their part number, description and material properties populated), the model's BOM is generated and its data extracted for the parts lists, and it is correct by construction. Fasteners are referred to by the description in their file. How `parts_lists.py` changes: G8.
+  - Rejected: hand-written part descriptions that the model does not carry.
+  - Supersedes: none (applies "CAD model-first" to the parts lists).
+  - Reopen if: Dan changes it.
+- **G9 a, H5 b: handbuilt-cad rules load every session; SR Fasteners gaps (Dan, 2026-11-25)**
+  - Status: current
+  - Context: handbuilt-cad AGENTS.md (CAD rules 1-30) is the primary source of CAD rules and workflow for every CAD project, but nothing loaded it: the plugin shipped no hooks, this router did not name it, and session-start did not read it, so this chat did CAD work without it. Its rule 22 said a fastener or spacer SR Fasteners lacks is a question for Dan, never modeled; 2026-11-25 here said model it from maker specs. Asked as H1; re-IDed 2026-12-07 because main used H1 for another question at the same time (rule: an ID is unique while open, questions.md).
+  - Decision: G9 a: handbuilt-cad #89 (merged f22714b) adds a SessionStart hook to the plugin that points every Claude Code session at the CAD rules, in full when the folder shows CAD work and as one line otherwise; a project need not know yet that it is a CAD project. H5 b: a fastener, press-in part or spacer SR Fasteners lacks is the maker's CAD, or modeled once from the maker's published specs (sizes checked, sources cited in MADE-WITH.md), as its own linked part; handbuilt-cad rule 22 and drawing rule 36 now say so. The EFC limiters 10S00056 / 10S00052 are the first case.
+  - Rejected: G9 b unconditionally (session-start reading handbuilt-cad only fits when conditional on CAD work: models, drawings and the like); G9 c alone (a project may not know it is a CAD project yet); H5 a (add EFC to the SR Fasteners catalog).
+  - Supersedes: none here; handbuilt-cad's own 2026-11-17 "no hooks" and 2026-11-23 rule 22 "stop and ask" lines.
+  - Reopen if: the hook does not show in a session.
+- **G7: hex head screws where the design needs them (Dan, 2026-11-26)**
+  - Status: current
+  - Context: "Socket head cap screws by default" raised which rev 8 DIN 933 hex head screws change.
+  - Decision: a screw whose head is trapped in a printed hex pocket (POWER and BATTRELAY input and bus studs, the BATTRELAY M6 x 16 feed stud) stays a hex head screw: a socket head would spin in the pocket. The AMI ear screws through the copper straps (turned from the top) also stay hex head screws: the large head gives the bearing area (Dan 2026-11-26), and they get a Nord-Lock wedge-lock washer pair under the head (H6). LOGIC feed screws and HCR150 flange screws: not decided yet.
+  - Rejected: socket heads in the hex pockets.
+  - Supersedes: none.
+  - Reopen if: Dan changes it.
+- **H6: Nord-Lock wedge-lock washer under the AMI ear screws (Dan, 2026-11-26)**
+  - Status: current
+  - Context: Dan wants a locking washer under each M5 AMI ear screw (hex head kept for bearing area, G7). Two parts were looked at: a Nord-Lock wedge-lock pair and a Teckentrup NSK-K contact washer; Dan picked the Nord-Lock ("your first find was better"). Asked as H2; re-IDed 2026-12-07 because main used H2 for another question at the same time (rule: an ID is unique while open, questions.md).
+  - Decision: Nord-Lock NL5ss-254 wedge-lock washer pair (stainless 254 SMO, EN 1.4547; ID 5.4, OD 9.0, T 2.2 mm; Nord-Lock article 1565), sold by BelMetric (NL-SS-254 series). Cam faces inside, radial teeth outside. SR Fasteners does not carry wedge-lock washers, so the part is Nord-Lock's own CAD (else modeled from the Nord-Lock dimension sheet) as its own linked part (H5 b, G3 a). The 2.2 mm under the head is checked against the M5 x 10 thread engagement in the rebuild.
+  - Rejected: Teckentrup NSK-K M5 zinc flake contact washer; Nord-Lock NL5spss-254 enlarged OD 10.8.
+  - Supersedes: the NSK-K pick earlier on 2026-11-26.
+  - Reopen if: the M5 x 10 no longer engages its nut fully with the washer pair.
+- **H7 b: project BOM scope stays as it is (Dan, 2026-11-26)**
+  - Status: current
+  - Context: `docs/sourcing/PROJECT-BOM` (349 lines: Wire harness from the master wire list, Mechanical assemblies from the fuse box, enclosure and other parts lists) has no PCB lines and lists the main devices (ECU, CSB3, cluster, sensors) only in part. Asked as H3; re-IDed 2026-12-07 because main used H3 for another question at the same time (rule: an ID is unique while open, questions.md).
+  - Decision: keep the project BOM to what is bought for the harnesses, boxes and enclosures; PCBs and the main devices are not added.
+  - Rejected: H7 a (add PCBs and every main device).
+  - Supersedes: none.
+  - Reopen if: Dan asks for a full device list.
+- **G8 a: fuse box parts lists are the model BOM only (Dan, 2026-11-26)**
+  - Status: current
+  - Context: "The model's BOM is the parts list" left open what happens to the buying columns typed by hand in `cad/fusebox/src/parts_lists.py` (maker, spares, own, buy, unit / line price, price basis, source URL, checked against). Dan usually needs only the BOM; most fuse box parts he makes, and the screws are easy to buy from their BOM lines.
+  - Decision: after the rebuild the fuse box parts lists carry only what the model's BOM gives (group, item, part number, description, material, qty) plus the notes column (fit and torque notes); the hand-typed buying columns go. Buying help is given only when Dan asks about a part. The fuse box rows in `PROJECT-BOM` then have no price or link; the harness rows keep theirs. Done with the rebuild, not before it (model first).
+  - Rejected: G8 b (keep the buying columns).
+  - Supersedes: the buying columns of the fuse box lists.
+  - Reopen if: Dan wants prices or links back.
