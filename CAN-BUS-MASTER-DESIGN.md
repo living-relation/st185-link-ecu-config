@@ -214,7 +214,7 @@ Left and right side displays are not CAN nodes. They receive data from the cente
 
 ## 11. PCLink setup checks (ECU TX to the frozen cluster)
 
-Folded in 2026-10-31 from the CAN scale / units audit (2026-10-03) and the ECU CAN setup checklist (2026-10-13); both pages deleted, git history keeps them. Cluster decode = `center-cluster-esp32-p4` `main/canbus.c` (frozen). Encode rule: wire = round(value x Mult / Div) + Offset; never copy a decode number into PCLink. Prove each channel with the PCLink test calculator (Link mod advice). Open bench rows: store BACKLOG 2, 102, 103.
+Folded in 2026-10-31 from the CAN scale / units audit (2026-10-03) and the ECU CAN setup checklist (2026-10-13); both pages deleted, git history keeps them. Cluster decode = `center-cluster-esp32-p4` `main/canbus.c` (frozen). Encode rule: wire = round(value x Mult / Div) + Offset; never copy a decode number into PCLink. Prove each channel with the PCLink test calculator (Link mod advice). Open bench rows: `BACKLOG.md` rows 2, 102, 103.
 
 **Must set**
 - **F1 boost reference (0x3E8 b2-3).** The cluster computes boost as (value - 100 kPa) x 0.145 (`canbus.c:59-64`), so plain MAP reads about 0.9 psi low at ~2,100 ft. Send a math channel **MAP - Baro + 100** (kPa, u16, mult 1 / div 1 / off 0). Check: key on, engine off, cluster reads 0.0 psi. Baro parameter name still to confirm (XtremeX has on-board baro).

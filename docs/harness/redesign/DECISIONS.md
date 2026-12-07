@@ -1,7 +1,7 @@
 # ST185 Harness Redesign - Decision Record
 
 **Repo:** `st185-link-ecu-config`  
-**Status:** The one rules and decisions file (`AGENTS.md` points here). Open work: the store `BACKLOG.md`; open questions for Dan: `docs/NEEDS-DAN.md`; done criteria: `docs/harness/redesign/SPEC.md` (A92 a, 2026-11-19).
+**Status:** The one rules and decisions file (`AGENTS.md` points here). Open work: `BACKLOG.md` at the repo root; open questions for Dan: `docs/NEEDS-DAN.md`; done criteria: `docs/harness/redesign/SPEC.md` (A92 a, 2026-11-19).
 
 **Append only (Dan A92 a, 2026-11-19).** A change is a new entry that names the one it supersedes. The old entry stays
 and gets `Status: superseded by <ID>` (or `partly superseded`, `withdrawn`); nothing is deleted. New entries go at the

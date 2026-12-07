@@ -162,7 +162,7 @@ Opto IN3 / OUT3: headlights-on from dimmer R10 pin 1 (green TAIL +12 V) to the c
 **Mapped 2026-10-14 (DECISIONS R80; wires in the master, Dash harness):** brake (S7, bit 6) and reverse (S8, bit 7) arrive through the
 8-channel opto board (`OPTO-8`, Dash; DECISIONS S17 / R56); clutch (S6, bit 5) is a ground-active contact. All three
 are in the CAN contract and the `.lcs` receive channel now. Left for the bench: confirm a set bit means pressed /
-engaged (opto board check, store BACKLOG row 101) and that the receive channels import (row 2).
+engaged (opto board check, `BACKLOG.md` row 101) and that the receive channels import (row 2).
 
 **Note:** SET/COAST, RES/ACC and CANCEL do not arrive on SW_MASK or AS_MASK: they are decoded in PCLink from the A2 raw mV (Step 4.1). SW_MASK bit 2 carries only MAIN.
 
