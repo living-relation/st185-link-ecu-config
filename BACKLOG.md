@@ -119,3 +119,9 @@ goal 1-4 (then it gets its `[Gn]` tag and moves back up).
 
 - [DONE #718] [WATCH state-gone-claude-state-drift-1123] STATE-claude-state-drift-1123.md: its branch is merged or gone (archive-branch)
 - [WATCH t5-3420c3c4] T5: 42 doc(s) changed since Last_Cleanup 3420c3c4; run iterative-cleaning / repo-cleanup
+
+## 2026-12-07 -- state drift watch (workstation d914efb; from thread session happy-hypatia, template check)
+
+- [closed 2026-12-07] [WATCH t5-3420c3c4] superseded: the 2026-11-25 cleanup moved Last_Cleanup to e7c444c4.
+- [WATCH t5-e7c444c4] T5: 15 doc(s) changed since Last_Cleanup e7c444c4; run iterative-cleaning / repo-cleanup (offered to Dan 2026-12-07).
+- [DONE 2026-12-07] [WATCH ws-template-d914efb] template hooks changed 90c51fb..d914efb: this clone now runs the current pack (local git config and Cursor dispatcher on DANSPC; no repo change; store INDEX note).
