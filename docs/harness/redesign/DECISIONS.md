@@ -1458,3 +1458,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: G8 b (keep the buying columns).
   - Supersedes: the buying columns of the fuse box lists.
   - Reopen if: Dan wants prices or links back.
+- **H8 a: repo profile stores code, CAD, docs and harness (Dan, 2026-12-07; asked as H4 on the card, re-IDed H8 because PR 732 moved the counter to H7)**
+  - Status: current
+  - Context: the workstation-core template refresh (workstation d914efb, PR 731) adds a committed `repo-profile.json`. `repo_profile.py scan` found code and docs but could not tell CAD (folders `cad/`, `drawings/` have files and no model: models live in OneDrive, Dan 2026-10-31) or harness (`docs/harness/` has no `.harness` file: harness.design files are in the cloud).
+  - Decision: `repo-profile.json` lists `code`, `cad`, `docs`, `harness`: the repo holds the CAD drawings, the fuse box spec (`cad/fusebox/src/spec.py`), the master wire list and the harness layout, even though the model and harness.design files live elsewhere.
+  - Rejected: H8 b (harness only), H8 c (CAD only), H8 d (code and docs only).
+  - Supersedes: none.
+  - Reopen if: the repo stops holding CAD drawings or harness data.

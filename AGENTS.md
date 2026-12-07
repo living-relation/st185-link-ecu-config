@@ -7,18 +7,20 @@ Store unreachable (PC offline, cloud session): live state is still in the repo; 
 
 Project memory: <Projects>\_claude\Claude Projects\Working Memory\memory\st185-link-ecu-config\INDEX.md
 
-## Where things live (workstation-core template, profile Full; Dan A92 a / A93 a, 2026-11-19)
-| Role | Location |
-|---|---|
-| Router | `AGENTS.md` |
-| Decisions (why) | `docs/harness/redesign/DECISIONS.md` (append only) |
-| Rules (how) | `.claude/rules/` (Cursor copies generated) |
-| SPEC (done criteria) | `docs/harness/redesign/SPEC.md` |
-| Data (values) | `docs/harness/MASTER-wirelist.csv`, `sot/channels.csv`, `sot/fuse-relay-map.csv`, `docs/harness/tools/ST185-harness.layout.json` + `placement_editor/seeds/`, `docs/harness/tools/corridors.json`, `cad/fusebox/src/spec.py`; registry `.claude/sot.json` |
-| Open questions for Dan | `docs/NEEDS-DAN.md` (CI reads it; A96 a) |
-| Live state | `STATE.md`, `STATE-<slug>.md` (repo root; a branch's file is archived by the PR's last commit) |
-| Backlog | `BACKLOG.md` (repo root; open rows keep their old tracker IDs); history in `archives/` |
-| Branch checklist | `TASK.md` at the worktree root, git-ignored |
+## Where things live (workstation-core template, profile Full; Dan A92 a / A93 a, 2026-11-19; Read when column per workstation D-2026-11-23-read-when-code-index)
+| Role | Location | Read when |
+|---|---|---|
+| Router | `AGENTS.md` | every session, first |
+| Decisions (why) | `docs/harness/redesign/DECISIONS.md` (append only) | every session (session-start), and before changing behavior |
+| Rules (how) | `.claude/rules/` (Cursor copies generated) | before any edit or commit |
+| SPEC (done criteria) | `docs/harness/redesign/SPEC.md` | before calling a feature done |
+| Data (values) | `docs/harness/MASTER-wirelist.csv`, `sot/channels.csv`, `sot/fuse-relay-map.csv`, `docs/harness/tools/ST185-harness.layout.json` + `placement_editor/seeds/`, `docs/harness/tools/corridors.json`, `cad/fusebox/src/spec.py`; registry `.claude/sot.json` | before using or changing a value |
+| Open questions for Dan | `docs/NEEDS-DAN.md` (CI reads it; A96 a) | every session, before asking Dan anything |
+| Live state | `STATE.md`, `STATE-<slug>.md` (repo root; a branch's file is archived by the PR's last commit) | every session; `archives/` only for history |
+| Backlog | `BACKLOG.md` (repo root; open rows keep their old tracker IDs); history in `archives/` | picking the next task, or recording an after-merge step |
+| Notes | store `st185-link-ecu-config/INDEX.md` (preferences, machine facts, gotchas; no status) | before asking Dan anything |
+| Branch checklist | `TASK.md` at the worktree root, git-ignored | while working the branch |
+| Repo profile | `repo-profile.json` (code / CAD / docs / harness; committed; a rerun uses it) | when rerunning state-init |
 
 The store is `<Projects>\_claude\Claude Projects\Working Memory\memory\st185-link-ecu-config\` (`python <workstation>/scripts/state/state_paths.py` prints it); it holds notes only. Live progress lives in the repo root STATE / BACKLOG / archives (workstation decision D-2026-11-22, DECISIONS "Live state in the repo"; was the store, A92 a); personal preferences stay in the store notes listed in its `INDEX.md`; Cursor edits Claude's notes directly; there is no sync step. Handoffs: the `state-closeout` skill (handoff mode) and the branch's STATE-<slug>; never a handoff file in the repo or `.claude/handoff/`. Run state-closeout at 80% context, on a pivot, a blocker, a milestone and a PR (`.claude/rules/00-state-protocol.md`). Scratch folders hold disposable work only (in the repo: `_scratch/`, gitignored, nothing vital ever there): anything vital goes to its home by type, tools and scripts into the repo; clean scratch only by deleting your own files by name (DECISIONS "Where data lives (B3)", Dan 2026-11-03).
 

@@ -24,4 +24,4 @@ Updated: 2026-12-07 -- thread session_014aA8s2 (cad/f9-fusebox-sr copied onto ma
 - Latest_ADR: G8 a, H6, H7 b, H3 a, H1 a; F1 a met (2026-12-01)
 - Last_Cleanup: 2026-11-25 @ e7c444c4
 - Kept_Branches: none
-- Question_Counter: H7
+- Question_Counter: H8
