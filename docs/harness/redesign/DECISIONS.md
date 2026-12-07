@@ -1423,32 +1423,32 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: hand-written part descriptions that the model does not carry.
   - Supersedes: none (applies "CAD model-first" to the parts lists).
   - Reopen if: Dan changes it.
-- **G9 a, H4 b: handbuilt-cad rules load every session; SR Fasteners gaps (Dan, 2026-11-25)**
+- **G9 a, H5 b: handbuilt-cad rules load every session; SR Fasteners gaps (Dan, 2026-11-25)**
   - Status: current
   - Context: handbuilt-cad AGENTS.md (CAD rules 1-30) is the primary source of CAD rules and workflow for every CAD project, but nothing loaded it: the plugin shipped no hooks, this router did not name it, and session-start did not read it, so this chat did CAD work without it. Its rule 22 said a fastener or spacer SR Fasteners lacks is a question for Dan, never modeled; 2026-11-25 here said model it from maker specs. Asked as H1; re-IDed 2026-12-07 because main used H1 for another question at the same time (rule: an ID is unique while open, questions.md).
-  - Decision: G9 a: handbuilt-cad #89 (merged f22714b) adds a SessionStart hook to the plugin that points every Claude Code session at the CAD rules, in full when the folder shows CAD work and as one line otherwise; a project need not know yet that it is a CAD project. H4 b: a fastener, press-in part or spacer SR Fasteners lacks is the maker's CAD, or modeled once from the maker's published specs (sizes checked, sources cited in MADE-WITH.md), as its own linked part; handbuilt-cad rule 22 and drawing rule 36 now say so. The EFC limiters 10S00056 / 10S00052 are the first case.
-  - Rejected: G9 b unconditionally (session-start reading handbuilt-cad only fits when conditional on CAD work: models, drawings and the like); G9 c alone (a project may not know it is a CAD project yet); H4 a (add EFC to the SR Fasteners catalog).
+  - Decision: G9 a: handbuilt-cad #89 (merged f22714b) adds a SessionStart hook to the plugin that points every Claude Code session at the CAD rules, in full when the folder shows CAD work and as one line otherwise; a project need not know yet that it is a CAD project. H5 b: a fastener, press-in part or spacer SR Fasteners lacks is the maker's CAD, or modeled once from the maker's published specs (sizes checked, sources cited in MADE-WITH.md), as its own linked part; handbuilt-cad rule 22 and drawing rule 36 now say so. The EFC limiters 10S00056 / 10S00052 are the first case.
+  - Rejected: G9 b unconditionally (session-start reading handbuilt-cad only fits when conditional on CAD work: models, drawings and the like); G9 c alone (a project may not know it is a CAD project yet); H5 a (add EFC to the SR Fasteners catalog).
   - Supersedes: none here; handbuilt-cad's own 2026-11-17 "no hooks" and 2026-11-23 rule 22 "stop and ask" lines.
   - Reopen if: the hook does not show in a session.
 - **G7: hex head screws where the design needs them (Dan, 2026-11-26)**
   - Status: current
   - Context: "Socket head cap screws by default" raised which rev 8 DIN 933 hex head screws change.
-  - Decision: a screw whose head is trapped in a printed hex pocket (POWER and BATTRELAY input and bus studs, the BATTRELAY M6 x 16 feed stud) stays a hex head screw: a socket head would spin in the pocket. The AMI ear screws through the copper straps (turned from the top) also stay hex head screws: the large head gives the bearing area (Dan 2026-11-26), and they get a Nord-Lock wedge-lock washer pair under the head (H5). LOGIC feed screws and HCR150 flange screws: not decided yet.
+  - Decision: a screw whose head is trapped in a printed hex pocket (POWER and BATTRELAY input and bus studs, the BATTRELAY M6 x 16 feed stud) stays a hex head screw: a socket head would spin in the pocket. The AMI ear screws through the copper straps (turned from the top) also stay hex head screws: the large head gives the bearing area (Dan 2026-11-26), and they get a Nord-Lock wedge-lock washer pair under the head (H6). LOGIC feed screws and HCR150 flange screws: not decided yet.
   - Rejected: socket heads in the hex pockets.
   - Supersedes: none.
   - Reopen if: Dan changes it.
-- **H5: Nord-Lock wedge-lock washer under the AMI ear screws (Dan, 2026-11-26)**
+- **H6: Nord-Lock wedge-lock washer under the AMI ear screws (Dan, 2026-11-26)**
   - Status: current
   - Context: Dan wants a locking washer under each M5 AMI ear screw (hex head kept for bearing area, G7). Two parts were looked at: a Nord-Lock wedge-lock pair and a Teckentrup NSK-K contact washer; Dan picked the Nord-Lock ("your first find was better"). Asked as H2; re-IDed 2026-12-07 because main used H2 for another question at the same time (rule: an ID is unique while open, questions.md).
-  - Decision: Nord-Lock NL5ss-254 wedge-lock washer pair (stainless 254 SMO, EN 1.4547; ID 5.4, OD 9.0, T 2.2 mm; Nord-Lock article 1565), sold by BelMetric (NL-SS-254 series). Cam faces inside, radial teeth outside. SR Fasteners does not carry wedge-lock washers, so the part is Nord-Lock's own CAD (else modeled from the Nord-Lock dimension sheet) as its own linked part (H4 b, G3 a). The 2.2 mm under the head is checked against the M5 x 10 thread engagement in the rebuild.
+  - Decision: Nord-Lock NL5ss-254 wedge-lock washer pair (stainless 254 SMO, EN 1.4547; ID 5.4, OD 9.0, T 2.2 mm; Nord-Lock article 1565), sold by BelMetric (NL-SS-254 series). Cam faces inside, radial teeth outside. SR Fasteners does not carry wedge-lock washers, so the part is Nord-Lock's own CAD (else modeled from the Nord-Lock dimension sheet) as its own linked part (H5 b, G3 a). The 2.2 mm under the head is checked against the M5 x 10 thread engagement in the rebuild.
   - Rejected: Teckentrup NSK-K M5 zinc flake contact washer; Nord-Lock NL5spss-254 enlarged OD 10.8.
   - Supersedes: the NSK-K pick earlier on 2026-11-26.
   - Reopen if: the M5 x 10 no longer engages its nut fully with the washer pair.
-- **H6 b: project BOM scope stays as it is (Dan, 2026-11-26)**
+- **H7 b: project BOM scope stays as it is (Dan, 2026-11-26)**
   - Status: current
   - Context: `docs/sourcing/PROJECT-BOM` (349 lines: Wire harness from the master wire list, Mechanical assemblies from the fuse box, enclosure and other parts lists) has no PCB lines and lists the main devices (ECU, CSB3, cluster, sensors) only in part. Asked as H3; re-IDed 2026-12-07 because main used H3 for another question at the same time (rule: an ID is unique while open, questions.md).
   - Decision: keep the project BOM to what is bought for the harnesses, boxes and enclosures; PCBs and the main devices are not added.
-  - Rejected: H6 a (add PCBs and every main device).
+  - Rejected: H7 a (add PCBs and every main device).
   - Supersedes: none.
   - Reopen if: Dan asks for a full device list.
 - **G8 a: fuse box parts lists are the model BOM only (Dan, 2026-11-26)**
