@@ -350,7 +350,7 @@ ohmmeter from each landing above to its named load.
 - Always 1993 (Dan 2026-11-05, N14 a): every OEM connector code, pin number and wire colour in the repo is the 1993 ST185 EWD's; a 1990 / 1992 code is renamed to the 1993 one, and a part with no 1993 page yet gets a plain name until one is found. Where the 1993 TIS book in the repo has no page, the 1993 Mitchell manual is the 1993 source (for the cruise switch the 1993 overall EWD grid 59 that Mitchell reprints beats Mitchell's own test table, 2026-11-05; its pins are in the master); a page label never beats the drawn circuit (A32 pin 15 is the sensor common although p.211 prints TW over it; Dan N19 a).
 - Pin authority for OEM ends: the 1993 ST185 EWD (Dan 2026-10-20, DECISIONS R16): the 1993 TIS EWD pages in the
   `st185-celica-repair-manual` repo. The 1990 ST185 All-Trac book and the 1992 Celica EWD132U are reading aids only; an
-  end still sourced from them is re-checked against 1993 (store BACKLOG row 156). The public PDF labelled EWD160U
+  end still sourced from them is re-checked against 1993 (`BACKLOG.md` row 156). The public PDF labelled EWD160U
   is the FWD AT180 / ST184 book: never use its pin numbers. Factory snips: `docs/electrical/ewd-snips/`.
 - Before first power-up, with the battery isolated: ohmmeter from each cabin landing (J/B1, IE1, the old R/B2 / R/B4
   leads, blower, ignition switch) to its named load.

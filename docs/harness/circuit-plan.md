@@ -4,7 +4,7 @@ Dan reviews the rewire by whole circuits, not single wires (2026-10-21). The 21-
 changes to #2, #9, #11 and #18, then written into `docs/harness/MASTER-wirelist.csv` on 2026-10-25 (row 164). Pins are
 1993 EWD; ECU pins are Link G4X XtremeX. This is a plan file, not a wiring source: the master owns every wire, and each
 action below names the master wire id that carries it. If this file and the master disagree, the master wins and the
-difference goes into the store `BACKLOG.md`. Factory keep / gone list: `README.md` "What stays and what goes"; new box
+difference goes into `BACKLOG.md` at the repo root. Factory keep / gone list: `README.md` "What stays and what goes"; new box
 seat to OEM landing: `README.md` "Power injection". Routes change only per DECISIONS B8.
 
 | # | Circuit | Plan (in the master) |
