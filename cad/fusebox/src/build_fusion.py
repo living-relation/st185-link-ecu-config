@@ -2011,9 +2011,10 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             nuts.append(hexz(bx_, by_, btop + M8['t'], btop + M8['t'] + S.M8_NUT['h'], S.M8_NUT['af']))
         if SRF:           # Keps M5 on the AMI ear (bar-bolt side), M8 on the stud lugs -> NSF-M
             sr(pre + 'Nut_Keps', pre + 'Fuse_AMI_', ('NSF-M', 'M5', 'SS', None), [(a['x_in'], a['y'], z_ear) for a in ami if a['amps']], ZZ, shift=sh)
-            # M8: on the TOP of each stud's lug stack, read from the model (z None): the GND stud carries a 1.0 PIDG ring, not a 3.0 Klauke
-            # palm, so btop + M8 t left its nut 2.0 off the ring (Fusion work-hub v1 check 2026-12-08)
-            sr(pre + 'Nut_Keps', pre + 'Lug_', ('NSF-M', 'M8', 'SS', None), [(bx_, by_, None) for (bx_, by_, m) in (m8_pos + m8_neg)], ZZ, shift=sh)
+            # M8: on the TOP of each stud's stack, read from the model (z None): the GND stud carries a 1.0 PIDG ring, not a 3.0 Klauke
+            # palm, so btop + M8 t left its nut 2.0 off the ring; the SPARE POS stud (y 226) has no lug, so its nut sits on the bar
+            # (hosts: the lugs and the bars; Fusion work-hub v1 check 2026-12-08)
+            sr(pre + 'Nut_Keps', (pre + 'Lug_', pre + 'Bar_Power_', pre + 'BarNeg_'), ('NSF-M', 'M8', 'SS', None), [(bx_, by_, None) for (bx_, by_, m) in (m8_pos + m8_neg)], ZZ, shift=sh)
         else:
             comp(pre + 'Nut_Keps_M5_M8_A2', nuts, AP['al'], MAT['ss'], sh)
 

@@ -8,7 +8,7 @@ SR Fasteners skips, is listed in the report ('missing' / 'notes') and the build 
 
 Queue entry (all lengths mm, world coordinates after the box shift):
     group  - fuse box name for the position, e.g. 'Power_EarBolt' (tagged on every placed occurrence)
-    host   - prefix of the occurrence name(s) that own the hole, e.g. 'Power_Fuse_AMI_'
+    host   - prefix of the occurrence name(s) that own the hole, e.g. 'Power_Fuse_AMI_' (or a tuple of prefixes)
     main   - (code, size, finish, length) of the SR part seated on the edge, or None (rows only)
     rows   - [(side, code, size, finish, length)] stacked near / far, from the part outward
     p      - point on the hole axis in the seat plane (the edge's circle centre); p[2] None = the TOP edge of the stack:
