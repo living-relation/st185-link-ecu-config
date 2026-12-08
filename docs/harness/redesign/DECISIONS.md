@@ -1444,6 +1444,7 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: Teckentrup NSK-K M5 zinc flake contact washer; Nord-Lock NL5spss-254 enlarged OD 10.8.
   - Supersedes: the NSK-K pick earlier on 2026-11-26.
   - Reopen if: the M5 x 10 no longer engages its nut fully with the washer pair.
+  - Status update 2026-12-08: the reopen fired (washer pair 2.2 + ear 0.8 + strap 3.0 = 6.0 grip leaves the M5 x 10 flush with the nut); the screw length is settled by J3 a. **Status: partly superseded by J3 a (screw length).**
 - **H7 b: project BOM scope stays as it is (Dan, 2026-11-26)**
   - Status: current
   - Context: `docs/sourcing/PROJECT-BOM` (349 lines: Wire harness from the master wire list, Mechanical assemblies from the fuse box, enclosure and other parts lists) has no PCB lines and lists the main devices (ECU, CSB3, cluster, sensors) only in part. Asked as H3; re-IDed 2026-12-07 because main used H3 for another question at the same time (rule: an ID is unique while open, questions.md).
@@ -1472,3 +1473,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: sizing battery-cable-only runs with DR-25; leaving battery cables out of the bundle size.
   - Supersedes: none (adds to B13).
   - Reopen if: Dan picks expandable sleeving over DR-25 for the mixed bundles, or the cable maker changes. Open: 6 AWG TXL (`w_pdb_jb1`) has no maker OD yet (TXL sheets stop at 8 AWG), BACKLOG.
+- **J3 a: AMI ear screw M5 x 12 with the Nord-Lock pair (Dan, 2026-12-07)**
+  - Status: current
+  - Context: H6 puts a Nord-Lock NL5ss-254 pair (ID 5.4, OD 9.0, T 2.2 mm; Nord-Lock user manual "Nord-Lock Original washers" 00095 NLO 2026 v01 p.7, 254 SMO table) under each M5 AMI ear screw. Grip = pair 2.2 + AMI ear 0.8 + strap top leg 3.0 = 6.0, so the M5 x 10 ended flush with the bottom of its DIN 934 nut (m 4.0): H6's reopen condition. Checked without Fusion in the "Rebuild fuse box rev 8 with SR Fasteners" thread; asked there as J3 (J1-J3 used in that thread). Answered on a decision card 2026-12-07 23:15 ET.
+  - Decision: the AMI ear screws are M5 x 12 hex head (SR Fasteners HHB-M, 12 in its catalog), Nord-Lock pair under the head. 2.0 past the nut (about 2.5 pitches); the tip sits 0.8 above the `NUT_HOLDER` bore floor (z 45.48 vs 44.68 in the rev 8 frame), so the printed nut holder does not change. In the build the screw seats on the top of the washer pair (TASK step 2: the pair is its own linked part, H5 b / G3 a).
+  - Rejected: J3 b M5 x 14 (the nut holder bore about 1.5 deeper, a printed part change); J3 c M5 x 10 and no Nord-Lock (drops H6).
+  - Supersedes: the M5 x 10 ear screw length in H6 / G7.
+  - Reopen if: Nord-Lock's own drawing or CAD gives a pair thickness other than 2.2, or check_clearance finds the head (2.2 higher) against the cover.
