@@ -1487,3 +1487,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: J4 b Dan downloads it himself (waits on Dan); J4 c model it from the data sheet (rule 22 wants the maker's CAD when there is one).
   - Supersedes: none.
   - Reopen if: Nord-Lock changes the part (new article number or T), or Dan wants vendor forms filled with another address.
+- **J5 a: the agent fetches the makers' CAD for the EFC limiters and the M3 insert (Dan, 2026-12-08)**
+  - Status: current
+  - Context: G3 a links every bought part from its own design; the models folder had no file for EFC 10S00056 / 10S00052 (M6 compression limiters) or McMaster 94459A140 (M3 heat-set insert). Asked on a decision card in the "Rebuild fuse box rev 8 with SR Fasteners" thread.
+  - Decision: the agent downloads the makers' own STEP files and builds from the maker's data only where the maker has none. Done 2026-12-08: EFC's item pages have no CAD, so both limiters are built from EFC's published values (ID 6.80, OD 9.8, L 6 / 4, low carbon steel, trivalent zinc; `cad/vendor/INDEX.md`). McMaster shows the product detail and CAD only after a login; the agent does not sign in, so the STEP is on the INDEX "Dan to download" list (row 9). Seat check against McMaster's page: hole 4.0 = its maximum 4 mm, depth 6.0 over its installed length 5.7; its minimum material thickness 6.5 is checked when the insert is linked.
+  - Rejected: J5 b Dan downloads both; J5 c both built from data sheets.
+  - Supersedes: none.
+  - Reopen if: EFC publishes CAD for these items, or Dan wants the agent to use a McMaster login.

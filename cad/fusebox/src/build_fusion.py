@@ -884,6 +884,17 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         report.setdefault('linked', {})[cname] = '%s (%d)' % (LP.file_name(maker, pn), len(ms))
         return occ
 
+    def limiters(pre_, lims_, sh_):
+        """The EFC M6 compression limiters (pn, x, y, z bottom, envelope body). Rev 8 (G3 a, J5 a): each EFC part number is a linked
+        design built from EFC's item page (efc/<pn>, tube on axis z, bottom face z 0); older revs keep the envelopes."""
+        if not SRF:
+            comp(pre_ + 'Limiter_steel_M6', [l_[4] for l_ in lims_], AP['al'], MAT['ss'], sh_)
+            return
+        for pn_ in sorted({l_[0] for l_ in lims_}):
+            mine = [l_ for l_ in lims_ if l_[0] == pn_]
+            linked(pre_ + 'Limiter_steel_M6_EFC_%s' % pn_, 'efc', pn_, [TM(x_, y_, z_) for (_, x_, y_, z_, _b) in mine], shift=sh_,
+                   fallback=lambda mine=mine, pn_=pn_: comp(pre_ + 'Limiter_steel_M6_EFC_%s' % pn_, [l_[4] for l_ in mine], AP['al'], MAT['ss'], sh_))
+
     def edge_break(occ, d=None):
         """F10 / D6 (SteveCAD v3, Dan 2026-10-16: copper is machined): a d x 45 deg chamfer on every edge of every body of a copper
         part, hole rims included - one chamfer feature per body. A body Fusion cannot chamfer whole is counted in the report as failed."""
@@ -1096,7 +1107,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         bo(leg, cylz(hx, hy, -1, LG['ear_t'] + 1, LG['hole']), 's')
         bo(leg, cylz(hx, hy, LG['ear_t'], z_top + 1, LG['socket']), 's')    # socket clearance above the foot (M6 head)
         parts.append(leg)
-        lims.append(bo(cylz(hx, hy, 0, l6['l'], l6['od']), cylz(hx, hy, -1, l6['l'] + 1, l6['id']), 's'))
+        lims.append(('10S00056', hx, hy, 0.0, bo(cylz(hx, hy, 0, l6['l'], l6['od']), cylz(hx, hy, -1, l6['l'] + 1, l6['id']), 's')))
         return (hx, hy)
 
     def snap_xs(L):
@@ -1912,7 +1923,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         for b_ in strap_arms + tabs_add:
             bo(deck, b_, 'u')
         comp(pre + 'Base_PA12_printed', deck, AP['pa12_lt'], MAT['pa'], sh)
-        comp(pre + 'Limiter_steel_M6', lims, AP['al'], MAT['ss'], sh)
+        limiters(pre, lims, sh)
 
         # ---- copper, standoffs, bolts
         bar = box(xb - B_['w'] / 2, B_['y0'], bz0, xb + B_['w'] / 2, B_['y1'], btop)
@@ -2485,7 +2496,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             cuts.append(cyl((sx_lo - 1.0, f['y'], f['z']), (sx_hi + 1.0, f['y'], f['z']), 5.0 + 1.6))
         sub_all(deck, cuts)
         comp(pre + 'Base_PA12_printed', deck, AP['pa12_lt'], MAT['pa'], sh)
-        comp(pre + 'Limiter_steel_M6', lims, AP['al'], MAT['ss'], sh)
+        limiters(pre, lims, sh)
 
         # ---- copper strips: N2 (Dan 2026-10-16, OPEN-3 = A) a PEM self-clinching nut at every stud (M4) and feed (M5), pressed into its
         # mounting hole from the lug face so the head stands on the far face, in the gap between the strips (spec.PEM)
@@ -2753,14 +2764,14 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             bo(tab, cylz(hx, hy, -1, LG['ear_t'] + 1, LG['hole']), 's')
             parts.append(tab)
             tabs.append((hx, hy))
-            lims.append(bo(cylz(hx, hy, 0, l6['l'], l6['od']), cylz(hx, hy, -1, l6['l'] + 1, l6['id']), 's'))
+            lims.append(('10S00056', hx, hy, 0.0, bo(cylz(hx, hy, 0, l6['l'], l6['od']), cylz(hx, hy, -1, l6['l'] + 1, l6['id']), 's')))
         base = union_all([base] + parts)
         cuts = []
         zl0 = zf - LM['l']
         for x in hxs:                                   # flange bolt: limiter (EFC 10S00052, L 4) under the flange, M6 nut captured from below
             cuts.append(cylz(x, fy, zl0, zf + 1, LM['od'] + 2 * S.CLR))
             cuts.append(hexz(x, fy, -1, zl0, 10.0 + 2 * S.CLR))
-            lims.append(bo(cylz(x, fy, zl0, zf, LM['od']), cylz(x, fy, zl0 - 0.1, zf + 1, LM['id']), 's'))
+            lims.append(('10S00052', x, fy, zl0, bo(cylz(x, fy, zl0, zf, LM['od']), cylz(x, fy, zl0 - 0.1, zf + 1, LM['id']), 's')))
         for (px, m, zu) in rb_bolts:                    # bolt heads captured in hex pockets under the copper (dropped in from the top)
             cuts.append(hexz(px, tsy, zu - HD[m]['k'] - 0.3, zu + 0.01, HD[m]['af'] + 2 * S.CLR))
         for x in snap_xs(Lr):
@@ -2817,7 +2828,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         comp(pre + 'Base_PA12_printed', base, AP['pa12_lt'], MAT['pa'], sh)
         report.setdefault('markup_1017', {})['battrelay'] = dict(pad=dict(x=[round(v, 2) for v in pad_x], w=pad_w, t=pad_t, stock=RP['stock']),
                                                                 out_bolt=RP['bolt_out'], cradles=rb_cradle_rep)
-        comp(pre + 'Limiter_steel_M6', lims, AP['al'], MAT['ss'], sh)
+        limiters(pre, lims, sh)
         # ---- HCR150 envelope from the TE drawing
         rel = box(px0, yb, zf, px1, yb + H_['body_y'], zf + H_['depth'])
         flg = box(hxs[0] - 8.0, fy - 9.0, zf, hxs[1] + 8.0, fy + 9.0, zf + H_['flange_t'])
