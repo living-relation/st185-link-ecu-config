@@ -1981,7 +1981,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                                                                       for a in ami], AP['brass'], MAT['brass'], sh)       # rev 6 (B5): one 40 mm standoff, both rows
             comp(pre + 'SetScrew_ISO4026_A2', [cylz(a['x_out'], a['y'], pz0 - S.SETSCREW['in_so'], pz0 - S.SETSCREW['in_so'] + S.SETSCREW['l'], 5.0) for a in ami],
                  AP['al'], MAT['ss'], sh)
-        elif SRF:         # F9 / G7: ear screw M5 x 10 hex head -> HHB-M on the AMI ear hole (Nord-Lock pair: TASK step 2)
+        elif SRF:         # F9 / G7: ear screw hex head -> HHB-M on the AMI ear hole. J3 a (2026-12-07): M5 x 12 seated on the Nord-Lock pair
+                          # (H6), not 10 on the ear: changes together with the pair's linked part in TASK step 2 (12 on the bare ear would hit the holder)
             sr(pre + 'EarBolt', pre + 'Fuse_AMI_', ('HHB-M', 'M5', 'SS', 10), [(a['x_out'], a['y'], z_ear) for a in ami if a['amps']], ZZ, shift=sh)
         else:             # R155 / N37: M5 x 10 down through the AMI ear and the strap into the DIN 934 nut in its holder (fused positions)
             comp(pre + 'EarBolt_ISO4017_A2', [union_all([hexz(a['x_out'], a['y'], z_ear, z_ear + HD[5]['k'], HD[5]['af']),
