@@ -595,7 +595,7 @@ The cabin-side stubs these land on stay: J/B1 1H-2 / 4 / 5 / 6 / 7 / 8 and 1I-1,
 
 plugs at J/B1 (1993 p.63), so they are 6 in stubs of a removed wire; they are not yet on B9's kept-pigtail list (fault C6,
 
-carried in OPEN-ITEMS row 183: this list is the one to add). Open from the draft: walk the car for anything else taped into the ER Main trunk near J/B2.
+carried in `BACKLOG.md` row 183: this list is the one to add). Open from the draft: walk the car for anything else taped into the ER Main trunk near J/B2.
 
 | Branch | Colour | Old job | EWD | Draft said | Action |
 |---|---|---|---|---|---|
@@ -668,7 +668,7 @@ New wire goes to the device's own mating plug, or to the new LED headlamp's own 
 <a id="flags"></a>
 ## Flags found while building this
 
-- J/B No.1 1H / 1I stubs are still not on B9's kept-pigtail list (fault C6, OPEN-ITEMS row 183).
+- J/B No.1 1H / 1I stubs are still not on B9's kept-pigtail list (fault C6, `BACKLOG.md` row 183).
 - R/B No.4 HTR-1: past the tap the W lead only reaches dead splice I9 (1993 p.62); row 183 still lists "splice I9" for you.
 - 11 dead leftover pieces past a tap (A15 pins 2, 8, 9, 11, 13, 18; A32 pin 6; C16 pins 5, 15; C17 pin 2; R/B No.4 ST-4, HTR-1) have no removal row in the master (B5 "no row, no cut").
 - Proposed, not decided: splice at the old joint plugs IH1 (A15 pins 2, 9, 18), IJ1 (A15 pins 8, 11, 13) and IQ2 (A32 pin 6) on 6 in pigtails, like IE1 / IG2. That would remove 7 of those 11 leftovers.

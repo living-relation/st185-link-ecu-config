@@ -22,6 +22,6 @@ Updated: 2026-12-07 -- thread session_014aA8s2 (cad/f9-fusebox-sr copied onto ma
 - Branch_States: generated
 - Backlog: BACKLOG.md; every CAD model: rebuild only with its original method, see repo cad/README.md "Where created" (handbuilt-cad rule 28)
 - Latest_ADR: G8 a, H6, H7 b, H3 a, H1 a; F1 a met (2026-12-01)
-- Last_Cleanup: 2026-11-25 @ e7c444c4
+- Last_Cleanup: 2026-12-08 @ 9df79fa (docs cleanup pass, Dan B4 a)
 - Kept_Branches: none
 - Question_Counter: H9
