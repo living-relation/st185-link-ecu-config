@@ -1480,3 +1480,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: J3 b M5 x 14 (the nut holder bore about 1.5 deeper, a printed part change); J3 c M5 x 10 and no Nord-Lock (drops H6).
   - Supersedes: the M5 x 10 ear screw length in H6 / G7.
   - Reopen if: Nord-Lock's own drawing or CAD gives a pair thickness other than 2.2, or check_clearance finds the head (2.2 higher) against the cover.
+- **J4 a: Nord-Lock NL5ss-254 CAD fetched with Dan's name and email (Dan, 2026-12-08)**
+  - Status: current
+  - Context: H6 / J3 a need Nord-Lock's own model of the NL5ss-254 pair as its own linked part (handbuilt-cad rule 22, G3 a). Nord-Lock's CAD downloads page gives the STEP only after a name and email form. Asked on a decision card in the "Rebuild fuse box rev 8 with SR Fasteners" thread 2026-12-08.
+  - Decision: the agent fills the form with Dan's name and personal email and downloads the STEP (optional fields left blank, necessary cookies only). Done 2026-12-08: the 254 SMO table lists NL5ss-254 as d 5.4 / D 9.0 / T 2.2 (article 1158), and the STEP's own geometry is 2.2 thick and 9.06 across, so J3 a's "Reopen if" (a thickness other than 2.2) does not fire. File and hashes: `cad/vendor/INDEX.md`.
+  - Rejected: J4 b Dan downloads it himself (waits on Dan); J4 c model it from the data sheet (rule 22 wants the maker's CAD when there is one).
+  - Supersedes: none.
+  - Reopen if: Nord-Lock changes the part (new article number or T), or Dan wants vendor forms filled with another address.

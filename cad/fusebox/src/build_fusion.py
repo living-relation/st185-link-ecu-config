@@ -19,6 +19,10 @@ import spec as S
 importlib.reload(S)
 import sr_hardware as SRH
 importlib.reload(SRH)
+# The maker STEP folders, first found wins: the checkout's cad/vendor, spec.VENDOR_DIR_MAIN (DANSPC's models folder), then the work PC's
+# models folder (OneDrive\Desktop\models there; fuse box build on the work PC, Dan 2026-12-08). spec.py stays as it is (SOT).
+VENDOR_DIRS = [os.path.join(os.path.dirname(os.path.dirname(SRC)), 'vendor'), S.VENDOR_DIR_MAIN,
+               os.path.join(os.path.expanduser('~'), 'OneDrive', 'Desktop', 'models', 'st185_vendor-parts_1101')]
 
 app = adsk.core.Application.get()
 tb = adsk.fusion.TemporaryBRepManager.get()
@@ -409,7 +413,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         cad/vendor first, then spec.VENDOR_DIR_MAIN (the models folder vendor-parts, B26)."""
         if pn in _vendor_cache:
             return _vendor_cache[pn]
-        d = next((os.path.join(d_, maker, pn) for d_ in (os.path.join(os.path.dirname(os.path.dirname(SRC)), 'vendor'), S.VENDOR_DIR_MAIN)
+        d = next((os.path.join(d_, maker, pn) for d_ in VENDOR_DIRS
                   if os.path.isdir(os.path.join(d_, maker, pn))), None)
         stp = sorted(f_ for f_ in os.listdir(d) if f_.lower().endswith(('.stp', '.step'))) if d else []
         if not stp:
@@ -1981,9 +1985,27 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                                                                       for a in ami], AP['brass'], MAT['brass'], sh)       # rev 6 (B5): one 40 mm standoff, both rows
             comp(pre + 'SetScrew_ISO4026_A2', [cylz(a['x_out'], a['y'], pz0 - S.SETSCREW['in_so'], pz0 - S.SETSCREW['in_so'] + S.SETSCREW['l'], 5.0) for a in ami],
                  AP['al'], MAT['ss'], sh)
-        elif SRF:         # F9 / G7: ear screw hex head -> HHB-M on the AMI ear hole. J3 a (2026-12-07): M5 x 12 seated on the Nord-Lock pair
-                          # (H6), not 10 on the ear: changes together with the pair's linked part in TASK step 2 (12 on the bare ear would hit the holder)
-            sr(pre + 'EarBolt', pre + 'Fuse_AMI_', ('HHB-M', 'M5', 'SS', 10), [(a['x_out'], a['y'], z_ear) for a in ami if a['amps']], ZZ, shift=sh)
+        elif SRF:         # H6: a Nord-Lock NL5ss-254 pair on each fused AMI ear, Nord-Lock's own STEP (cad/vendor INDEX; J4 a, 2026-12-08). Its frame:
+                          # centre at the origin, axis Y, Y -1.1 / +1.1 (T 2.2), so it is turned Y -> +z and lifted T / 2 onto the ear top
+            fused_ = [a for a in ami if a['amps']]
+            nl_ = vendor_bodies('nord-lock', 'NL5ss-254')
+            if nl_:
+                bl_ = []
+                for a in fused_:
+                    m_ = adsk.core.Matrix3D.create()
+                    m_.setWithCoordinateSystem(P(a['x_out'], a['y'], z_ear + 1.1), V(1, 0, 0), V(0, 0, 1), V(0, -1, 0))
+                    for b_ in nl_:
+                        c_ = tb.copy(b_)
+                        tb.transform(c_, m_)
+                        bl_.append(c_)
+                report.setdefault('power', {})['nordlock_model'] = 'nord-lock/NL5ss-254 (%d)' % len(fused_)
+            else:         # envelope only if the STEP is missing (d 5.4, D 9.0, T 2.2: Nord-Lock 254 SMO table)
+                bl_ = [bo(cylz(a['x_out'], a['y'], z_ear, z_ear + 2.2, 9.0), cylz(a['x_out'], a['y'], z_ear - 1, z_ear + 3.2, 5.4), 's') for a in fused_]
+                report.setdefault('power', {})['nordlock_model_missing'] = 'nord-lock/NL5ss-254'
+            comp(pre + 'Washer_NordLock_NL5ss-254', bl_, AP['al'], MAT['ss'], sh)
+            # F9 / G7: ear screw hex head -> HHB-M. J3 a (2026-12-07): M5 x 12 seated on the top of the Nord-Lock pair (z None: its top bore edge,
+            # read from the model; the tip ends 0.8 over the NUT_HOLDER bore floor)
+            sr(pre + 'EarBolt', pre + 'Washer_NordLock_', ('HHB-M', 'M5', 'SS', 12), [(a['x_out'], a['y'], None) for a in fused_], ZZ, shift=sh)
         else:             # R155 / N37: M5 x 10 down through the AMI ear and the strap into the DIN 934 nut in its holder (fused positions)
             comp(pre + 'EarBolt_ISO4017_A2', [union_all([hexz(a['x_out'], a['y'], z_ear, z_ear + HD[5]['k'], HD[5]['af']),
                                                          cylz(a['x_out'], a['y'], z_ear - 10.0, z_ear, 5.0)]) for a in ami if a['amps']], AP['al'], MAT['ss'], sh)
@@ -2785,7 +2807,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         # fit audit 2026-10-18 (R163): the relay in the assembly is TE's own STEP (cad/vendor/te/1416010-1), seated on its flange face at zf with its
         # flange holes on the bosses; the box envelope above stays only as the fallback when the vendor file is missing
         real_hcr = None
-        hdir = next((os.path.join(d_, 'te', '1416010-1') for d_ in (os.path.join(os.path.dirname(os.path.dirname(SRC)), 'vendor'), S.VENDOR_DIR_MAIN)
+        hdir = next((os.path.join(d_, 'te', '1416010-1') for d_ in VENDOR_DIRS
                      if os.path.isdir(os.path.join(d_, 'te', '1416010-1'))), None)
         if hdir:
             stp = [f_ for f_ in os.listdir(hdir) if f_.lower().endswith('.stp')]
@@ -2904,7 +2926,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         locking lance toward the side its R121 window opens (W lances: both sides, either way round). One component per box and part."""
         if not PLAN7:
             return
-        cands = [os.path.join(os.path.dirname(os.path.dirname(SRC)), 'vendor'), S.VENDOR_DIR_MAIN]
+        cands = VENDOR_DIRS
         vdir = next((d for d in cands if os.path.isdir(os.path.join(d, 'te'))), None)    # a worktree's cad/vendor holds only INDEX.md
         rep_ = report.setdefault('terminals', {'placed': {}, 'missing': []})
         if vdir is None:
@@ -3087,7 +3109,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     if so:
         report['live_clearance']['standoff_to_standoff_min_mm'] = min(dist(s1, s2) for i_, s1 in enumerate(so) for s2 in so[i_ + 1:])
     else:   # R155: every live part of one strap station (strap, PEM nuts, ear / lug bolts, lug) against the next station's (Dan's 3 mm)
-        st_live = bodies('Power_Strap_') + bodies('Power_Stud_PEM_') + bodies('Power_Nut_DIN934') + bodies('Power_EarBolt_') + bodies('Power_LugNut_') + lug_bs
+        st_live = bodies('Power_Strap_') + bodies('Power_Stud_PEM_') + bodies('Power_Nut_DIN934') + bodies('Power_EarBolt_') + bodies('Power_Washer_NordLock_') + bodies('Power_LugNut_') + lug_bs
         yc_ = lambda b_: (b_.boundingBox.minPoint.y + b_.boundingBox.maxPoint.y) * 5
         xs_ = lambda b_: (b_.boundingBox.minPoint.x + b_.boundingBox.maxPoint.x) * 5 > (S.PLACE['POWER'][0] + S.POWER['x_bar'])
         stn = lambda b_: (xs_(b_), int(round((yc_(b_) - S.PLACE['POWER'][1] - S.AMI_Y0) / S.AMI_PITCH)))
@@ -3305,6 +3327,7 @@ def render_all(out_dir, root, report, sizes):
     shot('fusebox_render_under_open.png', eye=(-260, -420, -260), target=(170.0, 90.0, 20.0))
     WIRING = lambda n: kind(n).startswith(('Wire', 'Harness', 'Lug', 'Bar', 'Pad', 'Strip', 'Standoff', 'Strap', 'Nut_PEM', 'Relay', 'Fuse', 'SPARE', 'LugBolt', 'EarBolt', 'Washer'))
     ST7 = REV[0] >= 7     # R155: copper straps instead of pads + standoffs
+    EAR = 'M5 x 12 ear screws on Nord-Lock pairs' if REV[0] >= 8 else 'M5 x 10 ear bolts'   # J3 a / H6 (rev 8)
     PX = S.PLACE['POWER'][0]
     show(lambda n: n.startswith('Power_') and WIRING(n))
     shot('fusebox_render_routing_power.png', eye=(-200, -330, -200), target=(PX + 90.0, 90.0, 25.0), callouts=[
@@ -3327,7 +3350,7 @@ def render_all(out_dir, root, report, sizes):
     ex_p = {}
     for n in names(pw):
         kd = kind(n)
-        dz = {'Cover': 270, 'Relay': 185, 'SPARE': 185, 'Fuse_ATM': 185, 'Fuse_AMI': 125, 'Nut_PEM': 55, 'Nut': 150, 'SetScrew': 95, 'EarBolt': 175,
+        dz = {'Cover': 270, 'Relay': 185, 'SPARE': 185, 'Fuse_ATM': 185, 'Fuse_AMI': 125, 'Nut_PEM': 55, 'Nut': 150, 'SetScrew': 95, 'EarBolt': 175, 'Washer': 150,
               'BarBolt': -40, 'Bar': 55, 'Pad': 55, 'Strap': 55, 'Standoff': -85, 'LugBolt': -150, 'Lug_Bus': 100, 'Lug': -120, 'Pan': -200}
         for kk, v in dz.items():
             if kd.startswith(kk):
@@ -3347,7 +3370,7 @@ def render_all(out_dir, root, report, sizes):
     shot('fusebox_power_explode.png', callouts=[
         (1, c_of('Cover', top=True), 'cover (snaps on, 4 tongues)'), (2, c_of('Relay_TE_F7'), 'relays plug in from the top'),
         (3, c_of('Fuse_AMI_ltgreen'), 'AMI fuses on the studs'), (4, c_of('Nut_Keps'), 'Keps nuts, 4 Nm max'),
-        (5, c_of('EarBolt') if ST7 else c_of('SetScrew'), 'M5 x 10 ear bolts into the strap PEM nuts' if ST7 else 'M5 set screws (studs)'),
+        (5, c_of('EarBolt') if ST7 else c_of('SetScrew'), EAR + ' into the strap nuts' if ST7 else 'M5 set screws (studs)'),
         (6, c_of('Bar'), 'copper bar 25 x 6.35'),
         (7, c_of('Strap') if ST7 else c_of('Pad'), 'copper C-straps 15 x 3 (14), PEM nuts pressed in' if ST7 else 'output pads 15 x 3'),
         (8, c_of('Base'), 'base (deck on 4 angular legs)'), (9, c_of('BarBolt'), 'bar bolts up from below')]
@@ -3375,11 +3398,11 @@ def render_all(out_dir, root, report, sizes):
         (4, (pxp + 164.75, 115.0, 11.0 - 40.0), 'OUT lug palm-up under its strap (M5 x 10)' if ST7 else 'OUT lug on its standoff (M5 x 10)'),
         (5, (pxp - 20.0, 88.0, 8.0 - 40.0), 'tie the bundles; they leave the inboard end')],
         eye=(-260, -420, -300), target=(pxp + 90.0, 90.0, 10.0))
-    place({n: (0, 0, 45) for n in names(pw, 'Relay', 'SPARE', 'Fuse', 'Nut_Keps', 'EarBolt')})
+    place({n: (0, 0, 45) for n in names(pw, 'Relay', 'SPARE', 'Fuse', 'Nut_Keps', 'EarBolt', 'Washer')})
     show(lambda n: n.startswith(pw) and not kind(n).startswith(('Cover', 'Pan')))
     shot('fusebox_power_step3.png', callouts=[
         (1, c_of('Fuse_AMI_ltgreen'), 'AMI fuses on the studs'),
-        (2, c_of('Nut_Keps'), 'Keps nuts on the bar studs, M5 x 10 ear bolts into the straps: 4 Nm max' if ST7 else 'Keps nuts, 4 Nm max'),
+        (2, c_of('Nut_Keps'), 'Keps nuts on the bar studs, ' + EAR + ' into the straps: 4 Nm max' if ST7 else 'Keps nuts, 4 Nm max'),
         (3, c_of('Relay_TE_F7'), 'relays plug in'), (4, c_of('Fuse_ATM'), 'ACPS mini fuse'),
         (5, (pxp + S.POWER['x_bar'] + 30.0, sizes['POWER']['in_y'], S.POWER['bar_top'] + 6.0), '1/0 lug on the M8 stud')], **eye_ex)
     place({n: (0, 0, 70) for n in names(pw, 'Cover')} | {n: (0, 0, -70) for n in names(pw, 'Pan')})
