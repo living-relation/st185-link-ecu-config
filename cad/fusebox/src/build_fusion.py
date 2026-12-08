@@ -48,6 +48,13 @@ def V(x, y, z):
     return adsk.core.Vector3D.create(x, y, z)
 
 
+def TM(x, y, z):
+    """A pure translation to (x, y, z) mm (a linked part in its own frame, G3 a)."""
+    m = adsk.core.Matrix3D.create()
+    m.translation = adsk.core.Vector3D.create(x / 10.0, y / 10.0, z / 10.0)
+    return m
+
+
 def bo(target, tool, op):
     if not tb.booleanOperation(target, tool, OPS[op]):
         raise RuntimeError('boolean %s failed' % op)
@@ -846,7 +853,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         occs[cname] = occ
         return occ
 
-    def linked(cname, maker, pn, mats, fallback=None, shift=(0.0, 0.0)):
+    def linked(cname, maker, pn, mats, fallback=None, shift=(0.0, 0.0), appearance=None):
         """G3 a: the bought part maker / pn as linked occurrences (one per matrix, in the STEP's own frame, cm) under one
         component cname. The Parts design is made from the maker's STEP the first time (linked_parts.py). With no design and
         no STEP: fallback() (an envelope built here), listed in report['linked_missing']."""
@@ -867,7 +874,12 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             t_.x, t_.y = t_.x + shift[0] / 10.0, t_.y + shift[1] / 10.0
             m2.translation = t_
             ms.append(m2)
-        LP.insert(occ.component, df, ms)
+        for o_ in LP.insert(occ.component, df, ms):
+            if appearance is not None:      # e.g. the AMI / ATM rating colours: one Parts design, coloured per use
+                try:
+                    o_.appearance = appearance
+                except Exception:
+                    pass
         occs[cname] = occ
         report.setdefault('linked', {})[cname] = '%s (%d)' % (LP.file_name(maker, pn), len(ms))
         return occ
@@ -2058,7 +2070,13 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             bo(body, ear, 'u')
             by_col.setdefault(S.AMI_COLOUR[a['amps']], []).append(body)
         for colr, bodies in by_col.items():
-            comp(pre + 'Fuse_AMI_%s' % colr, bodies, AP[colr], MAT['abs'], sh)
+            if SRF:       # G3 a: the AMI design (built from the Bussmann sheet, eaton/AMI; frame: centred, ears in z -0.4 .. 0.4 along x,
+                          # holes at x +-15) linked once per fuse, coloured by rating
+                fus_ = [a for a in ami if a['amps'] is not None and S.AMI_COLOUR[a['amps']] == colr]
+                linked(pre + 'Fuse_AMI_%s' % colr, 'eaton', 'AMI', [TM((a['x_in'] + a['x_out']) / 2, a['y'], btop + S.AMI['ear_t'] / 2) for a in fus_],
+                       fallback=lambda bodies=bodies, colr=colr: comp(pre + 'Fuse_AMI_%s' % colr, bodies, AP[colr], MAT['abs'], sh), shift=sh, appearance=AP[colr])
+            else:
+                comp(pre + 'Fuse_AMI_%s' % colr, bodies, AP[colr], MAT['abs'], sh)
         if S.ACPS[1]:                          # rev 8: the ACPS seat is vacant (A16 a)
             comp(pre + 'Fuse_ATM_10A', cbox(acps[0], acps[1], z_t, z_t + S.MINI['h_above'], S.MINI['l'], S.MINI['w']), MINI_AP[10], MAT['abs'], sh)
         RBd = S.RELAY_B
@@ -2583,7 +2601,13 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             if amps is not None:
                 by_amp.setdefault(amps, []).append(cbox(cx, y, z_t, z_t + S.MINI['h_above'], S.MINI['l'], S.MINI['w']))
         for amps, bodies in by_amp.items():
-            comp(pre + 'Fuse_ATM_%sA' % str(amps).replace('.', 'p'), bodies, MINI_AP[amps], MAT['abs'], sh)
+            nm_ = pre + 'Fuse_ATM_%sA' % str(amps).replace('.', 'p')
+            if SRF:       # G3 a: the mini fuse design (built from the Littelfuse 297 sheet, eaton/ATM; frame: body x +-5.45 / y +-1.9,
+                          # body bottom at z 0, blades down) linked per fuse, body on the deck top, coloured by rating
+                linked(nm_, 'eaton', 'ATM', [TM(cx, y, z_t) for (col, nm, a_, cx, y, n_, i) in mini if a_ == amps], shift=sh, appearance=MINI_AP[amps],
+                       fallback=lambda nm_=nm_, bodies=bodies, amps=amps: comp(nm_, bodies, MINI_AP[amps], MAT['abs'], sh))
+            else:
+                comp(nm_, bodies, MINI_AP[amps], MAT['abs'], sh)
         comp(pre + 'Relay_TE_MicroA_V23074', [cbox(cx, cy, z_t, z_t + S.MICRO['h'], S.MICRO['x'], S.MICRO['y']) for (nm, pn, own, cx, cy, k_) in micro if pn],
              AP['black'], MAT['abs'], sh)
         if REV[0] < 7:   # markup 2026-10-17 (23-29): the same CAD-only spare markers (not parts) are gone here too
@@ -2807,24 +2831,15 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         gcx = px0 + 8.0
         # fit audit 2026-10-18 (R163): the relay in the assembly is TE's own STEP (cad/vendor/te/1416010-1), seated on its flange face at zf with its
         # flange holes on the bosses; the box envelope above stays only as the fallback when the vendor file is missing
-        real_hcr = None
-        hdir = next((os.path.join(d_, 'te', '1416010-1') for d_ in VENDOR_DIRS
-                     if os.path.isdir(os.path.join(d_, 'te', '1416010-1'))), None)
-        if hdir:
-            stp = [f_ for f_ in os.listdir(hdir) if f_.lower().endswith('.stp')]
-            if stp:
-                tocc = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
-                app.importManager.importToTarget(app.importManager.createSTEPImportOptions(os.path.join(hdir, stp[0])), tocc.component)
-                hb_ = [tb.copy(b_) for b_ in tocc.component.bRepBodies] + [tb.copy(b_) for o_ in tocc.component.allOccurrences for b_ in o_.component.bRepBodies]
-                tocc.deleteMe()
-                m_ = adsk.core.Matrix3D.create()     # model: flange face -Y at y -5.98, holes x +-42 / z -39.5, studs x 1.95 / 18.95 (spec.HCR term_x0)
-                m_.setWithCoordinateSystem(P(rx, yb - 26.0, zf + 5.98), adsk.core.Vector3D.create(1, 0, 0), adsk.core.Vector3D.create(0, 0, 1),
-                                           adsk.core.Vector3D.create(0, -1, 0))
-                for b_ in hb_:
-                    tb.transform(b_, m_)
-                real_hcr = hb_
-                report.setdefault('battrelay', {})['hcr150_model'] = 'cad/vendor/te/1416010-1/' + stp[0]
-        comp(pre + 'Relay_TE_HCR150_1416010-1', real_hcr if real_hcr else rel, AP['black'], MAT['abs'], sh)
+        # G3 a: TE's STEP as a linked part. Model: flange face -Y at y -5.98, holes x +-42 / z -39.5, studs x 1.95 / 18.95 (spec.HCR term_x0)
+        m_ = adsk.core.Matrix3D.create()
+        m_.setWithCoordinateSystem(P(rx, yb - 26.0, zf + 5.98), V(1, 0, 0), V(0, 0, 1), V(0, -1, 0))
+        hcr_missing = []
+        linked(pre + 'Relay_TE_HCR150_1416010-1', 'te', '1416010-1', [m_], shift=sh,
+               fallback=lambda: (hcr_missing.append(1), comp(pre + 'Relay_TE_HCR150_1416010-1', rel, AP['black'], MAT['abs'], sh))[1])
+        real_hcr = not hcr_missing
+        if real_hcr:
+            report.setdefault('battrelay', {})['hcr150_model'] = 'linked: ' + LP.file_name('te', '1416010-1')
         if real_hcr:   # fit audit 2026-10-18: TE's STEP has the coil connector at x -30.5 .. -11.3 / z 20.1 .. 40.1 (box frame), its tip 20.2 out of the
             # body face; the mated plug (TE 282080-1, its housing drawing not on disk) runs from that tip to y_b - plug_to as before (5.8 long, UNVERIFIED)
             gcx, gcz = rx - 20.9, zf + 5.98 + 14.1
@@ -2846,7 +2861,11 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         ze = btop + S.AMI['ear_t'] / 2
         fb = cbox((a_in + a_out) / 2, tsy, ze - S.AMI['body_h'] / 2, ze + S.AMI['body_h'] / 2, S.AMI['body_l'], S.AMI['body_w'])
         bo(fb, fe, 'u')
-        comp(pre + 'Fuse_AMI_ltgreen', fb, AP['ltgreen'], MAT['abs'], sh)
+        if SRF:           # G3 a: linked AMI design (see the POWER box)
+            linked(pre + 'Fuse_AMI_ltgreen', 'eaton', 'AMI', [TM((a_in + a_out) / 2, tsy, ze)], shift=sh, appearance=AP['ltgreen'],
+                   fallback=lambda: comp(pre + 'Fuse_AMI_ltgreen', fb, AP['ltgreen'], MAT['abs'], sh))
+        else:
+            comp(pre + 'Fuse_AMI_ltgreen', fb, AP['ltgreen'], MAT['abs'], sh)
         lug_z = btop + S.AMI['ear_t']                    # = tz1
         bl_ = lambda px, m: 16.0 if m == 6 else (RP['bolt_out'] if (R7b and abs(px - a_out) < 0.01) else S.BOLT_L[5])   # 22-59: FP 40A out M5 x 12
         if SRF:           # bar / pad bolts from below -> HHB-M; flange M6 x 16 -> HHB-M; nuts -> NHX-M
