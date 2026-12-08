@@ -56,10 +56,12 @@ def _circle(e):
 
 def find_edge(occs, host, p, axis):
     """The circular edge (assembly context) centred on p (mm) whose normal is parallel to axis, on any body of the
-    occurrences named host*. None if there is none."""
+    occurrences named host*; of several (a washer's bore and its rim share a centre), the smallest radius, the hole.
+    None if there is none."""
     ax = adsk.core.Vector3D.create(*axis)
     ax.normalize()
     pc = adsk.core.Point3D.create(p[0] / 10.0, p[1] / 10.0, p[2] / 10.0)
+    best, best_r = None, None
     for name, occ in occs.items():
         if not name.startswith(host) or occ is None:
             continue
@@ -70,9 +72,9 @@ def find_edge(occs, host, p, axis):
                     continue
                 n = g.normal.copy()
                 n.normalize()
-                if abs(abs(n.dotProduct(ax)) - 1.0) < 1e-4:
-                    return e
-    return None
+                if abs(abs(n.dotProduct(ax)) - 1.0) < 1e-4 and (best_r is None or g.radius < best_r - 1e-6):
+                    best, best_r = e, g.radius
+    return best
 
 
 def _along(pt, ax):
@@ -81,10 +83,10 @@ def _along(pt, ax):
 
 def find_top_edge(occs, host, xy, axis):
     """The circular edge on host* centred on the axis through xy (the two coordinates across `axis`, mm), normal parallel
-    to axis, furthest along +axis. None if there is none."""
+    to axis, furthest along +axis; on a tie (a washer's bore and rim) the smallest radius. None if there is none."""
     ax = adsk.core.Vector3D.create(*axis)
     ax.normalize()
-    best, best_t = None, None
+    best, best_t, best_r = None, None, None
     for name, occ in occs.items():
         if not name.startswith(host) or occ is None:
             continue
@@ -105,8 +107,8 @@ def find_top_edge(occs, host, xy, axis):
                 woff = [want[k] - want_t * (ax.x, ax.y, ax.z)[k] for k in range(3)]
                 if math.dist(off, woff) > TOL_MM:
                     continue
-                if best_t is None or t > best_t:
-                    best, best_t = e, t
+                if best_t is None or t > best_t + 1e-6 or (abs(t - best_t) <= 1e-6 and g.radius < best_r):
+                    best, best_t, best_r = e, t, g.radius
     return best
 
 
