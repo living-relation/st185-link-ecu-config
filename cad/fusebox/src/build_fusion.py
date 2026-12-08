@@ -829,6 +829,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     BM = S.METAL[S.BAR_METAL]
     occs = {}
     SRQ = []                       # rev 8+: SR Fasteners queue (sr_hardware.place_all, before the checks)
+    CSCREW = {}                    # R122 cover backup screws per box: {'Logic_': {'x': n, 'y': n}} (counted where the cover holes are cut)
     SRF = rev >= 8                 # handbuilt-cad rule 22 / F9: every rev 8 fastener is an SR Fasteners part, none drawn by hand
     ZX, ZZ = (1, 0, 0), (0, 0, 1)
 
@@ -1397,6 +1398,9 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         for (xs, yface, sg) in screw_points(L, screw_faces if screw_faces is not None else cover_catches(L), screw_out):    # R122: clearance hole for the optional backup screw
             yf = y0 - g if yface == 0.0 else y0 + D + g
             bo(out, cyl((x0 + xs, yf - sg * (t + bo_ + 1), zs_), (x0 + xs, yf + sg * 1.0, zs_), S.SCREW['d_clear']), 's')
+        CSCREW[pre] = dict(x=sum(1 for (_f, _y, sc_) in DIM.get('xcatch', ()) if sc_),
+                           y=len(screw_points(L, screw_faces if screw_faces is not None else cover_catches(L), screw_out)),
+                           L=t + bo_)     # hole length = cover wall + bumper band (the v1 model reads 4.0)
         for (axis, pos, u, zn, wd) in notches:
             lo_, hi_ = (y0, y0 + D) if axis == 'x' else (x0, x0 + L)
             if u - wd / 2 < lo_ - g - t + R or u + wd / 2 > hi_ + g + t - R:      # R127 sweep: a notch that runs into a rounded corner
@@ -2007,7 +2011,9 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             nuts.append(hexz(bx_, by_, btop + M8['t'], btop + M8['t'] + S.M8_NUT['h'], S.M8_NUT['af']))
         if SRF:           # Keps M5 on the AMI ear (bar-bolt side), M8 on the stud lugs -> NSF-M
             sr(pre + 'Nut_Keps', pre + 'Fuse_AMI_', ('NSF-M', 'M5', 'SS', None), [(a['x_in'], a['y'], z_ear) for a in ami if a['amps']], ZZ, shift=sh)
-            sr(pre + 'Nut_Keps', pre + 'Lug_', ('NSF-M', 'M8', 'SS', None), [(bx_, by_, btop + M8['t']) for (bx_, by_, m) in (m8_pos + m8_neg)], ZZ, shift=sh)
+            # M8: on the TOP of each stud's lug stack, read from the model (z None): the GND stud carries a 1.0 PIDG ring, not a 3.0 Klauke
+            # palm, so btop + M8 t left its nut 2.0 off the ring (Fusion work-hub v1 check 2026-12-08)
+            sr(pre + 'Nut_Keps', pre + 'Lug_', ('NSF-M', 'M8', 'SS', None), [(bx_, by_, None) for (bx_, by_, m) in (m8_pos + m8_neg)], ZZ, shift=sh)
         else:
             comp(pre + 'Nut_Keps_M5_M8_A2', nuts, AP['al'], MAT['ss'], sh)
 
@@ -3023,6 +3029,20 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
 
     # ------------------------------------------------------------------ SR Fasteners (rev 8+, rule 22): every queued fastener into its hole
     if SRF:
+        # R122 cover backup screws: M3 x 10 socket head (G7: SSH-M by default) on the OUTER edge of each cover's 3.4 clearance hole,
+        # into the M3 brass heat-set insert in the base boss (threads in metal, never printed; spec line 35 / R73). The insert is not an
+        # SR Fasteners part (catalog checked 2026-12-08): its seats are listed for the linked maker part (TASK step 3, H5 b).
+        for pre_, nn in CSCREW.items():
+            for k_, ax_ in (('x', ZX), ('y', (0, 1, 0))):
+                if nn[k_]:
+                    SRQ.append(dict(group=pre_ + 'CoverScrew', host=pre_ + 'Cover_PA12_printed', main=('SSH-M', 'M3', 'SS', 10), rows=[],
+                                    axis=ax_, p=None, auto=dict(d=S.SCREW['d_clear'], L=nn['L'], n=nn[k_])))
+        report['inserts_pending'] = [dict(host=h_, p=p_, axis=a_, pn='McMaster 94459A140 (M3 brass heat-set, R122)')
+                                     for (h_, p_, a_) in SRH.insert_seats(occs, [p_ + 'Base_PA12_printed' for p_ in CSCREW], S.SCREW['d_ins'],
+                                                                          S.SCREW['ins_depth'], (ZX, (0, 1, 0)))]
+        if len(report['inserts_pending']) != sum(v['x'] + v['y'] for v in CSCREW.values()):
+            report.setdefault('sr', {}).setdefault('missing', []).append('heat-set insert holes: model has %d, covers have %d screw holes'
+                                                                         % (len(report['inserts_pending']), sum(v['x'] + v['y'] for v in CSCREW.values())))
         SRH.place_all(app, design, occs, SRQ, report)
         if report['sr']['missing']:
             print('SR Fasteners: %d position(s) not placed - see report["sr"]["missing"]' % len(report['sr']['missing']))
