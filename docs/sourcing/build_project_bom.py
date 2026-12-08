@@ -175,6 +175,7 @@ TUBE_MM = collections.Counter()
 for s in BD.own_harnesses():
     H = BD.Harness(s)
     seg = collections.Counter()
+    small = collections.Counter()   # wires on the segment that are not battery cables
     sq = collections.Counter()
     for r in H.wires:
         if BD.is_integral(r):
@@ -183,10 +184,11 @@ for s in BD.own_harnesses():
         for a, b in zip(p or [], (p or [])[1:]):
             k = tuple(sorted((a, b)))
             seg[k] += 1
+            small[k] += not BD.is_battery_cable(r)
             sq[k] += BD.od(r) ** 2
     for a, b, mm in H.layout["segments"]:
         k = tuple(sorted((a, b)))
-        if seg[k]:
+        if seg[k] and small[k]:   # battery cables alone are not covered; in a bundle they size it (Dan H9 a, 2026-12-08)
             TUBE_MM[BD.dr25_for(1.2 * math.sqrt(sq[k])) + "-SP"] += mm
 for q in PARTS:
     if q["fixed_qty"]:

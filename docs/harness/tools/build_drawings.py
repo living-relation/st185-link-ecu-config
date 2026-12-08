@@ -52,6 +52,9 @@ STYLE = "own-drawings v5 (one colour per wire, approved routes)"   # part of the
 # M22759/16 nominal finished OD (mm) by AWG, for the bundle size (est); a cable core counts as its cable
 OD = {24: 1.17, 22: 1.32, 20: 1.57, 18: 1.85, 16: 2.11, 14: 2.41, 12: 2.97, 10: 3.81, 8: 5.08}
 CABLE_OD = 4.5
+# SAE J1127 SGX battery cable (`BC-*`) nominal OD (mm) by gauge: Southwire SPEC 50050 "General Purpose Automotive Battery Cable (SGX)"
+# Table 1 (4 AWG 0.374 in, 2 AWG 0.428 in, 1/0 0.523 in; cabletechsupport.southwire.com/tile/53/spec/50050, read 2026-12-08)
+BC_OD = {"4": 9.50, "2": 10.87, "1/0": 13.28}
 # DR-25 heat-shrink sizes in the part library: (part number, expanded ID, recovered ID) in mm
 DR25 = [("DR-25-3/16-0", 4.8, 2.4), ("DR-25-1/4-0", 6.4, 3.2), ("DR-25-3/8-0", 9.53, 4.8), ("DR-25-1/2-0", 12.7, 6.4),
         ("DR-25-3/4-0", 19.0, 9.5), ("DR-25-1-0", 25.4, 12.8), ("DR-25-1-1/2-0", 38.1, 19.0), ("DR-25-2-0", 51.0, 25.4)]
@@ -868,10 +871,20 @@ class Harness:
 
 
 def od(r):
+    """nominal finished OD of one master row (mm), for the DR-25 size of a segment. 6 AWG TXL has no maker OD yet (TXL sheets
+    stop at 8 AWG): it falls back to 1.6, TBD (BACKLOG)."""
     if r["cable"]:
         return CABLE_OD
     g = r["gauge_awg"]
+    if is_battery_cable(r):
+        return BC_OD[g]
     return OD.get(int(g), 1.6) if g.isdigit() else 1.6
+
+
+def is_battery_cable(r):
+    """a battery cable `BC-*` (SAE J1127 SGX). Dan H9 a (2026-12-08): a battery cable run on its own is not covered (its jacket is
+    the cover); where it runs in a bundle with other wires, that bundle's DR-25 (or expandable sleeving) is sized with it."""
+    return (r.get("wire_pn") or "").startswith("BC-")
 
 
 def dr25_for(bundle_mm):
