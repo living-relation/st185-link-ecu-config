@@ -1,4 +1,4 @@
-"""harness.design copy of ST185-HeavyDC (battery cables), file "ST185-HeavyDC Rev G" (Rev G 2026-11-13: Dan A35 - every box seat wire reaches its rev 8 seat or stud: glove-box breakouts GB_LOGIC / GB_POWER / GB_PBAR / GB_KEPS / GB_DRL in the layout tree (box_breakouts), the master lengths from --write-lengths; each box seat end carries its real crimp contact (master terminal PN, library 5LO8); formboard labels kept clear (label gate); Rev F 2026-11-12: HeavyDC's editor-turn lengths of 2026-11-11 / 11-12 (jump post on Dan's driver-side spot; battery, kill switch and trunk relay block on Dan's Z4 b save; kill switch 100 mm forward of the relay block, A1 b), the alternator B+ stud on the alternator (A4 b / A6 b) and the 300 mm alternator / starter drops (A9 a), the trunk relay block on its own part ST185-FB-BATT rev 7 (A11, #665), library sync (#664); Rev E 2026-11-09: labels #569, POWER box ends #594; viewer only; the master is the source).
+"""harness.design copy of ST185-HeavyDC (battery cables), file "ST185-HeavyDC Rev H" (Rev H 2026-12-08: Dan H3 a - the alternator inline fuse ALT-FUSE (Littelfuse 880014 MEGA-SN holder, library part added here, its 5104 fuse named in the pin text) replaces the MRBF block on bar stud 3, lead w_alt_fuse_in from stud 3; Rev G 2026-11-13: Dan A35 - every box seat wire reaches its rev 8 seat or stud: glove-box breakouts GB_LOGIC / GB_POWER / GB_PBAR / GB_KEPS / GB_DRL in the layout tree (box_breakouts), the master lengths from --write-lengths; each box seat end carries its real crimp contact (master terminal PN, library 5LO8); formboard labels kept clear (label gate); Rev F 2026-11-12: HeavyDC's editor-turn lengths of 2026-11-11 / 11-12 (jump post on Dan's driver-side spot; battery, kill switch and trunk relay block on Dan's Z4 b save; kill switch 100 mm forward of the relay block, A1 b), the alternator B+ stud on the alternator (A4 b / A6 b) and the 300 mm alternator / starter drops (A9 a), the trunk relay block on its own part ST185-FB-BATT rev 7 (A11, #665), library sync (#664); Rev E 2026-11-09: labels #569, POWER box ends #594; viewer only; the master is the source).
 Usage: python gen_heavydc.py <repo> <out_dir>   (needs <out>/lib_hdc.json = a dump of part library 5LO8, get_part_library)
 Writes <out>/hdc.json (whole document, wires routed with genroute.py) and <out>/hdc_lib_ops.json (part-library add ops).
 Built on the gen_engc.py pattern (README "harness.design"): connectors 240 wide, each pin its own master end text, bundle
@@ -19,7 +19,7 @@ REPO, OUT = sys.argv[1], sys.argv[2]
 sys.path.insert(0, os.path.join(REPO, 'docs/harness/tools'))
 import build_drawings as B
 H = B.Harness('ST185-harness')
-NAME, TITLE, REV, DATE = 'HeavyDC', 'ST185-HeavyDC', 'G', '2026-11-13'
+NAME, TITLE, REV, DATE = 'HeavyDC', 'ST185-HeavyDC', 'H', '2026-12-08'
 ALL = H.rows
 ROWS = [r for r in ALL if r['harness'] == NAME]
 # the RADLOK pass-through (Dan D2 2026-11-04): a blank-length row joining the two halves of one firewall connector is the
@@ -55,6 +55,11 @@ NEW = {   # library 5LO8 parts this generator added (manufacturer / description 
     # Blue Sea PowerBar 600A jump bus bar (Dan N15 a 2026-11-05): 4 studs 1-4 like the master pins, a lug per stud
     '2104': {"id": "cp_bluesea_2104", "url": "https://www.bluesea.com/products/2104", "hasShell": False, "numberOfCavities": 4,
              "configurations": [{"id": "cfg", "accessories": [{"id": "cfg-1", "type": "ContactPart", "partId": "ct_lug_stud"}]}]},
+    # Littelfuse MEGA-SN sealed bolt-down holder (Dan H3 a 2026-11-27): 2 M8 studs IN / OUT like the master pins, a lug per stud;
+    # its Blue Sea 5104 175 A fuse is counted from the master (housing_extra) in PROJECT-BOM, not a library accessory
+    '880014': {"id": "cp_littelfuse_880014", "hasShell": False, "numberOfCavities": 2,
+               "url": "https://www.littelfuse.com/products/fuse-blocks-fuseholders-and-fuse-accessories/automotive-and-commercial-vehicle-fuse-holders/mega-sn.aspx",
+               "configurations": [{"id": "cfg", "accessories": [{"id": "cfg-1", "type": "ContactPart", "partId": "ct_lug_stud"}]}]},
 }
 def part_id(kind, pn):
     """library part id for this part number (a NEW part is added from harness-parts.csv); None for TBD / factory / unknown."""
@@ -216,7 +221,7 @@ LEFT = [['KILL-SW', 'BATT-RELAY-BLOCK', 'K-FP'] + BOX_T,
         ['BATT-POS', 'T-TRUNK-NEG', 'GND-IG', 'GND-ID']]
 MID = [(r['from_id'], r['to_id']) for r in PT]          # (cabin plug, engine plug), POS before NEG
 MID.sort(key=lambda m: ('NEG' in m[0], m[0]))
-RIGHT = [['T-STARTER-B', 'T-ALT-B', 'JUMP-POST'],
+RIGHT = [['T-STARTER-B', 'T-ALT-B', 'ALT-FUSE', 'JUMP-POST'],
          ['T-ENG-BLOCK']]
 LEFT = [[n for n in g if node_of(n)] for g in LEFT]
 RIGHT = [[n for n in g if node_of(n)] for g in RIGHT]
@@ -381,7 +386,7 @@ notes.append({"id": "n_title", "width": 360, "schematicPosition": {"x": XO - 390
                       "piece right of the firewall plugs), front of car RIGHT, rear LEFT, driver side UP; the battery, "
                       "kill switch and trunk relay block each on its own spot along the trunk RH side (Dan's Z4 b save, A1 b), the alternator and "
                       "starter studs on 300 mm drops (A9 a); straight orthogonal bundles, formboard mode off, ordered like the layout-editor maps (each branch leaves its node the way it runs on the map); drawn length is not to scale; each part on a 100 mm end-allowance stub (the jump bar "
-                      "and fuse block studs too: ring-terminal ends, DECISIONS B8 End allowance); bundle lengths = the master est_length_mm."})
+                      "and inline fuse studs too: ring-terminal ends, DECISIONS B8 End allowance); bundle lengths = the master est_length_mm."})
 used_st = sorted({r['circuit_id'] for r in W if r['colour'] == 'Red'}, key=list(STRIPE).index)
 notes.append({"id": "n_stripes", "width": 360, "schematicPosition": {"x": XO - 810, "y": -390},
               "text": "DISPLAY STRIPES ON +12 V WIRES ARE FOR TRACING ONLY (Dan 2026-11-01). Every +12 V wire is plain RED insulation, as in "

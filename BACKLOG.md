@@ -125,3 +125,9 @@ goal 1-4 (then it gets its `[Gn]` tag and moves back up).
 - [closed 2026-12-07] [WATCH t5-3420c3c4] superseded: the 2026-11-25 cleanup moved Last_Cleanup to e7c444c4.
 - [WATCH t5-e7c444c4] T5: 15 doc(s) changed since Last_Cleanup e7c444c4; run iterative-cleaning / repo-cleanup (offered to Dan 2026-12-07).
 - [DONE 2026-12-07] [WATCH ws-template-d914efb] template hooks changed 90c51fb..d914efb: this clone now runs the current pack (local git config and Cursor dispatcher on DANSPC; no repo change; store INDEX note).
+
+## 2026-12-08 -- HeavyDC Rev H and battery cable sizing (thread "Validate HeavyDC drift and sleeve sizing", H9 a)
+
+- 2026-12-08 [BKLG] H9 a: 6 AWG TXL `w_pdb_jb1` has no maker OD (TXL data sheets stop at 8 AWG, e.g. Prestolite TXL PD362474), so `build_drawings.od()` still counts it as 1.6 mm; find a maker sheet for the bought 6 AWG wire (or confirm the part is GXL / SGX) and add it.
+- 2026-12-08 [BKLG] H9 a: the glove-box bundle GB -> GB_T (54 wires + 6 x 1/0, about 44.7 mm est.) is at the top of the DR-25 range (DR-25-2, 51 mm expanded, under the 15 % margin); Dan named expandable sleeving as the other option for big bundles.
+- 2026-12-08 [BKLG] Delete "ST185-HeavyDC Rev G" (Zv38) in the harness.design desktop app under the lock, now that Rev H (m069) passed its checks.
