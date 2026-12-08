@@ -54,6 +54,15 @@ def _circle(e):
     return g
 
 
+def occ_bodies(occ):
+    """Bodies (assembly context) of an occurrence and of every occurrence under it: a linked bought part (G3 a,
+    linked_parts.py) keeps its bodies in child occurrences."""
+    out = [occ.bRepBodies.item(i) for i in range(occ.bRepBodies.count)]
+    for i in range(occ.childOccurrences.count):
+        out += occ_bodies(occ.childOccurrences.item(i))
+    return out
+
+
 def find_edge(occs, host, p, axis):
     """The circular edge (assembly context) centred on p (mm) whose normal is parallel to axis, on any body of the
     occurrences named host*; of several (a washer's bore and its rim share a centre), the smallest radius, the hole.
@@ -65,8 +74,8 @@ def find_edge(occs, host, p, axis):
     for name, occ in occs.items():
         if not name.startswith(host) or occ is None:
             continue
-        for bi in range(occ.bRepBodies.count):
-            for e in occ.bRepBodies.item(bi).edges:
+        for b_ in occ_bodies(occ):
+            for e in b_.edges:
                 g = _circle(e)
                 if g is None or g.center.distanceTo(pc) * 10.0 > TOL_MM:
                     continue
@@ -90,8 +99,8 @@ def find_top_edge(occs, host, xy, axis):
     for name, occ in occs.items():
         if not name.startswith(host) or occ is None:
             continue
-        for bi in range(occ.bRepBodies.count):
-            for e in occ.bRepBodies.item(bi).edges:
+        for b_ in occ_bodies(occ):
+            for e in b_.edges:
                 g = _circle(e)
                 if g is None:
                     continue
@@ -121,8 +130,7 @@ def hole_edges(occs, host, d, L, axis, tol=0.05):
     for name, occ in occs.items():
         if not name.startswith(host) or occ is None:
             continue
-        for bi in range(occ.bRepBodies.count):
-            b = occ.bRepBodies.item(bi)
+        for b in occ_bodies(occ):
             bb = b.boundingBox
             mid = adsk.core.Point3D.create((bb.minPoint.x + bb.maxPoint.x) / 2, (bb.minPoint.y + bb.maxPoint.y) / 2,
                                            (bb.minPoint.z + bb.maxPoint.z) / 2)
@@ -224,5 +232,5 @@ def bodies_of(design, group_prefix):
     for a in design.findAttributes(ATTR_GROUP, 'group'):
         occ = adsk.fusion.Occurrence.cast(a.parent)
         if occ is not None and a.value.startswith(group_prefix):
-            out += [occ.bRepBodies.item(i) for i in range(occ.bRepBodies.count)]
+            out += occ_bodies(occ)
     return out

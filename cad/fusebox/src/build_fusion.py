@@ -19,6 +19,8 @@ import spec as S
 importlib.reload(S)
 import sr_hardware as SRH
 importlib.reload(SRH)
+import linked_parts as LP
+importlib.reload(LP)
 # The maker STEP folders, first found wins: the checkout's cad/vendor, spec.VENDOR_DIR_MAIN (DANSPC's models folder), then the work PC's
 # models folder (OneDrive\Desktop\models there; fuse box build on the work PC, Dan 2026-12-08). spec.py stays as it is (SOT).
 VENDOR_DIRS = [os.path.join(os.path.dirname(os.path.dirname(SRC)), 'vendor'), S.VENDOR_DIR_MAIN,
@@ -44,6 +46,13 @@ def P(x, y, z):
 
 def V(x, y, z):
     return adsk.core.Vector3D.create(x, y, z)
+
+
+def TM(x, y, z):
+    """A pure translation to (x, y, z) mm (a linked part in its own frame, G3 a)."""
+    m = adsk.core.Matrix3D.create()
+    m.translation = adsk.core.Vector3D.create(x / 10.0, y / 10.0, z / 10.0)
+    return m
 
 
 def bo(target, tool, op):
@@ -402,29 +411,10 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     for i in range(root.occurrences.count - 1, -1, -1):
         root.occurrences.item(i).deleteMe()
     report = {'bends': [], 'labels': {}, 'lanes': {}, 'callouts': {}, 'standoffs': {}, 'terminal_holes': {}, 'terminal_slots': {}, 'guide_walls': {}, 'feature_support': {}}
+    LP.reset()                     # G3 a: the Parts folder and its designs are looked up again each build
     PLAN7 = None
     if rev >= 7:   # J2 = B (R94): the wire plan (wiring_sim.py) names the terminal and wire in every cavity
         PLAN7 = json.load(open(os.path.join(os.path.dirname(SRC), 'rev%d' % rev, 'wiring_plan.json'), encoding='utf-8'))
-
-    _vendor_cache = {}
-
-    def vendor_bodies(maker, pn):
-        """The maker's own STEP of a bought part (R163 / R184) as temporary bodies in the maker's frame (cm), or None. Looks in the repo's
-        cad/vendor first, then spec.VENDOR_DIR_MAIN (the models folder vendor-parts, B26)."""
-        if pn in _vendor_cache:
-            return _vendor_cache[pn]
-        d = next((os.path.join(d_, maker, pn) for d_ in VENDOR_DIRS
-                  if os.path.isdir(os.path.join(d_, maker, pn))), None)
-        stp = sorted(f_ for f_ in os.listdir(d) if f_.lower().endswith(('.stp', '.step'))) if d else []
-        if not stp:
-            _vendor_cache[pn] = None
-            return None
-        occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
-        app.importManager.importToTarget(app.importManager.createSTEPImportOptions(os.path.join(d, stp[0])), occ.component)
-        bl = [tb.copy(b_) for b_ in occ.component.bRepBodies] + [tb.copy(b_) for o_ in occ.component.allOccurrences for b_ in o_.component.bRepBodies]
-        occ.deleteMe()
-        _vendor_cache[pn] = bl
-        return bl
 
     def plan_tails(box_name):
         """Rev 8: the CAD harness tails = the wire plan's (every wire end that leaves through a lane, its real gauge), so the exit notches are
@@ -861,6 +851,37 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         if material is not None:
             c.material = material
         occs[cname] = occ
+        return occ
+
+    def linked(cname, maker, pn, mats, fallback=None, shift=(0.0, 0.0), appearance=None):
+        """G3 a: the bought part maker / pn as linked occurrences (one per matrix, in the STEP's own frame, cm) under one
+        component cname. The Parts design is made from the maker's STEP the first time (linked_parts.py). With no design and
+        no STEP: fallback() (an envelope built here), listed in report['linked_missing']."""
+        df = None
+        try:
+            df = LP.part_file(LP.parts_folder(app, app.activeDocument), LP.file_name(maker, pn), LP.find_step(VENDOR_DIRS, maker, pn))
+        except Exception as e_:
+            report.setdefault('linked_errors', []).append('%s/%s: %s' % (maker, pn, e_))
+        if df is None:
+            report.setdefault('linked_missing', []).append('%s/%s' % (maker, pn))
+            return fallback() if fallback else None
+        occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+        occ.component.name = cname
+        ms = []
+        for m in mats:
+            m2 = m.copy()
+            t_ = m2.translation
+            t_.x, t_.y = t_.x + shift[0] / 10.0, t_.y + shift[1] / 10.0
+            m2.translation = t_
+            ms.append(m2)
+        for o_ in LP.insert(occ.component, df, ms):
+            if appearance is not None:      # e.g. the AMI / ATM rating colours: one Parts design, coloured per use
+                try:
+                    o_.appearance = appearance
+                except Exception:
+                    pass
+        occs[cname] = occ
+        report.setdefault('linked', {})[cname] = '%s (%d)' % (LP.file_name(maker, pn), len(ms))
         return occ
 
     def edge_break(occ, d=None):
@@ -1988,21 +2009,15 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         elif SRF:         # H6: a Nord-Lock NL5ss-254 pair on each fused AMI ear, Nord-Lock's own STEP (cad/vendor INDEX; J4 a, 2026-12-08). Its frame:
                           # centre at the origin, axis Y, Y -1.1 / +1.1 (T 2.2), so it is turned Y -> +z and lifted T / 2 onto the ear top
             fused_ = [a for a in ami if a['amps']]
-            nl_ = vendor_bodies('nord-lock', 'NL5ss-254')
-            if nl_:
-                bl_ = []
-                for a in fused_:
-                    m_ = adsk.core.Matrix3D.create()
-                    m_.setWithCoordinateSystem(P(a['x_out'], a['y'], z_ear + 1.1), V(1, 0, 0), V(0, 0, 1), V(0, -1, 0))
-                    for b_ in nl_:
-                        c_ = tb.copy(b_)
-                        tb.transform(c_, m_)
-                        bl_.append(c_)
-                report.setdefault('power', {})['nordlock_model'] = 'nord-lock/NL5ss-254 (%d)' % len(fused_)
-            else:         # envelope only if the STEP is missing (d 5.4, D 9.0, T 2.2: Nord-Lock 254 SMO table)
-                bl_ = [bo(cylz(a['x_out'], a['y'], z_ear, z_ear + 2.2, 9.0), cylz(a['x_out'], a['y'], z_ear - 1, z_ear + 3.2, 5.4), 's') for a in fused_]
-                report.setdefault('power', {})['nordlock_model_missing'] = 'nord-lock/NL5ss-254'
-            comp(pre + 'Washer_NordLock_NL5ss-254', bl_, AP['al'], MAT['ss'], sh)
+            mats_ = []
+            for a in fused_:
+                m_ = adsk.core.Matrix3D.create()
+                m_.setWithCoordinateSystem(P(a['x_out'], a['y'], z_ear + 1.1), V(1, 0, 0), V(0, 0, 1), V(0, -1, 0))
+                mats_.append(m_)
+            linked(pre + 'Washer_NordLock_NL5ss-254', 'nord-lock', 'NL5ss-254', mats_, shift=sh,   # G3 a: linked; envelope only with no file
+                   fallback=lambda: comp(pre + 'Washer_NordLock_NL5ss-254', [bo(cylz(a['x_out'], a['y'], z_ear, z_ear + 2.2, 9.0),
+                                                                              cylz(a['x_out'], a['y'], z_ear - 1, z_ear + 3.2, 5.4), 's') for a in fused_],
+                                         AP['al'], MAT['ss'], sh))   # d 5.4, D 9.0, T 2.2: Nord-Lock 254 SMO table
             # F9 / G7: ear screw hex head -> HHB-M. J3 a (2026-12-07): M5 x 12 seated on the top of the Nord-Lock pair (z None: its top bore edge,
             # read from the model; the tip ends 0.8 over the NUT_HOLDER bore floor)
             sr(pre + 'EarBolt', pre + 'Washer_NordLock_', ('HHB-M', 'M5', 'SS', 12), [(a['x_out'], a['y'], None) for a in fused_], ZZ, shift=sh)
@@ -2055,7 +2070,13 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             bo(body, ear, 'u')
             by_col.setdefault(S.AMI_COLOUR[a['amps']], []).append(body)
         for colr, bodies in by_col.items():
-            comp(pre + 'Fuse_AMI_%s' % colr, bodies, AP[colr], MAT['abs'], sh)
+            if SRF:       # G3 a: the AMI design (built from the Bussmann sheet, eaton/AMI; frame: centred, ears in z -0.4 .. 0.4 along x,
+                          # holes at x +-15) linked once per fuse, coloured by rating
+                fus_ = [a for a in ami if a['amps'] is not None and S.AMI_COLOUR[a['amps']] == colr]
+                linked(pre + 'Fuse_AMI_%s' % colr, 'eaton', 'AMI', [TM((a['x_in'] + a['x_out']) / 2, a['y'], btop + S.AMI['ear_t'] / 2) for a in fus_],
+                       fallback=lambda bodies=bodies, colr=colr: comp(pre + 'Fuse_AMI_%s' % colr, bodies, AP[colr], MAT['abs'], sh), shift=sh, appearance=AP[colr])
+            else:
+                comp(pre + 'Fuse_AMI_%s' % colr, bodies, AP[colr], MAT['abs'], sh)
         if S.ACPS[1]:                          # rev 8: the ACPS seat is vacant (A16 a)
             comp(pre + 'Fuse_ATM_10A', cbox(acps[0], acps[1], z_t, z_t + S.MINI['h_above'], S.MINI['l'], S.MINI['w']), MINI_AP[10], MAT['abs'], sh)
         RBd = S.RELAY_B
@@ -2068,22 +2089,20 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             if r['pn'] and not r['B']:
                 f7_by_pn.setdefault(r['pn'], []).append(r)
         for pn_, rs_ in sorted(f7_by_pn.items()):
-            src_ = vendor_bodies('te', pn_)
-            if src_:
-                bl_ = []
-                fx_, fy_, fz_ = S.F7_STEP_FRAME.get(pn_, (0.0, 0.0, 0.0))   # A65: a maker STEP in another frame (spec.F7_STEP_FRAME)
-                for r in rs_:
-                    m_ = adsk.core.Matrix3D.create()
-                    m_.setWithCoordinateSystem(P(r['cx'] - 0.05 - fx_, r['cy'] + fy_, z_t - 17.0 + fz_), V(1, 0, 0), V(0, -1, 0), V(0, 0, -1))
-                    for b_ in src_:
-                        c_ = tb.copy(b_)
-                        tb.transform(c_, m_)
-                        bl_.append(c_)
+            fx_, fy_, fz_ = S.F7_STEP_FRAME.get(pn_, (0.0, 0.0, 0.0))   # A65: a maker STEP in another frame (spec.F7_STEP_FRAME)
+            mats_ = []
+            for r in rs_:
+                m_ = adsk.core.Matrix3D.create()
+                m_.setWithCoordinateSystem(P(r['cx'] - 0.05 - fx_, r['cy'] + fy_, z_t - 17.0 + fz_), V(1, 0, 0), V(0, -1, 0), V(0, 0, -1))
+                mats_.append(m_)
+            # G3 a: TE's STEP as a linked part (one occurrence per relay); the envelope only when there is no file
+            if linked(pre + 'Relay_TE_F7_%s' % pn_, 'te', pn_, mats_, shift=sh,
+                      fallback=lambda rs_=rs_, pn_=pn_: comp(pre + 'Relay_TE_F7_%s' % pn_, [cbox(r['cx'], r['cy'], z_t, z_t + S.F7['h'], S.F7['body'], S.F7['body'])
+                                                                                        for r in rs_], AP['black'], MAT['abs'], sh)) is not None \
+                    and 'te/%s' % pn_ not in report.get('linked_missing', []):
                 report.setdefault('power', {}).setdefault('relay_models', {})[pn_] = 'te/%s (%d)' % (pn_, len(rs_))
             else:
-                bl_ = [cbox(r['cx'], r['cy'], z_t, z_t + S.F7['h'], S.F7['body'], S.F7['body']) for r in rs_]
                 report.setdefault('power', {}).setdefault('relay_models_missing', []).append(pn_)
-            comp(pre + 'Relay_TE_F7_%s' % pn_, bl_, AP['black'], MAT['abs'], sh)
         comp(pre + 'Relay_TE_PowerB_V23234_CO', [cbox(r['cx'], r['cy'], z_t, z_t + RBd['h'], RBd['body'], RBd['body']) for r in relays if r['B'] and r['pn']],
              AP['black'], MAT['abs'], sh)
         if not R7:   # markup 2026-10-17 (Dan 23-29 "what is this?"): the grey 1 mm square was a CAD marker for the empty relay spot, not a part - gone
@@ -2582,7 +2601,13 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             if amps is not None:
                 by_amp.setdefault(amps, []).append(cbox(cx, y, z_t, z_t + S.MINI['h_above'], S.MINI['l'], S.MINI['w']))
         for amps, bodies in by_amp.items():
-            comp(pre + 'Fuse_ATM_%sA' % str(amps).replace('.', 'p'), bodies, MINI_AP[amps], MAT['abs'], sh)
+            nm_ = pre + 'Fuse_ATM_%sA' % str(amps).replace('.', 'p')
+            if SRF:       # G3 a: the mini fuse design (built from the Littelfuse 297 sheet, eaton/ATM; frame: body x +-5.45 / y +-1.9,
+                          # body bottom at z 0, blades down) linked per fuse, body on the deck top, coloured by rating
+                linked(nm_, 'eaton', 'ATM', [TM(cx, y, z_t) for (col, nm, a_, cx, y, n_, i) in mini if a_ == amps], shift=sh, appearance=MINI_AP[amps],
+                       fallback=lambda nm_=nm_, bodies=bodies, amps=amps: comp(nm_, bodies, MINI_AP[amps], MAT['abs'], sh))
+            else:
+                comp(nm_, bodies, MINI_AP[amps], MAT['abs'], sh)
         comp(pre + 'Relay_TE_MicroA_V23074', [cbox(cx, cy, z_t, z_t + S.MICRO['h'], S.MICRO['x'], S.MICRO['y']) for (nm, pn, own, cx, cy, k_) in micro if pn],
              AP['black'], MAT['abs'], sh)
         if REV[0] < 7:   # markup 2026-10-17 (23-29): the same CAD-only spare markers (not parts) are gone here too
@@ -2806,24 +2831,15 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         gcx = px0 + 8.0
         # fit audit 2026-10-18 (R163): the relay in the assembly is TE's own STEP (cad/vendor/te/1416010-1), seated on its flange face at zf with its
         # flange holes on the bosses; the box envelope above stays only as the fallback when the vendor file is missing
-        real_hcr = None
-        hdir = next((os.path.join(d_, 'te', '1416010-1') for d_ in VENDOR_DIRS
-                     if os.path.isdir(os.path.join(d_, 'te', '1416010-1'))), None)
-        if hdir:
-            stp = [f_ for f_ in os.listdir(hdir) if f_.lower().endswith('.stp')]
-            if stp:
-                tocc = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
-                app.importManager.importToTarget(app.importManager.createSTEPImportOptions(os.path.join(hdir, stp[0])), tocc.component)
-                hb_ = [tb.copy(b_) for b_ in tocc.component.bRepBodies] + [tb.copy(b_) for o_ in tocc.component.allOccurrences for b_ in o_.component.bRepBodies]
-                tocc.deleteMe()
-                m_ = adsk.core.Matrix3D.create()     # model: flange face -Y at y -5.98, holes x +-42 / z -39.5, studs x 1.95 / 18.95 (spec.HCR term_x0)
-                m_.setWithCoordinateSystem(P(rx, yb - 26.0, zf + 5.98), adsk.core.Vector3D.create(1, 0, 0), adsk.core.Vector3D.create(0, 0, 1),
-                                           adsk.core.Vector3D.create(0, -1, 0))
-                for b_ in hb_:
-                    tb.transform(b_, m_)
-                real_hcr = hb_
-                report.setdefault('battrelay', {})['hcr150_model'] = 'cad/vendor/te/1416010-1/' + stp[0]
-        comp(pre + 'Relay_TE_HCR150_1416010-1', real_hcr if real_hcr else rel, AP['black'], MAT['abs'], sh)
+        # G3 a: TE's STEP as a linked part. Model: flange face -Y at y -5.98, holes x +-42 / z -39.5, studs x 1.95 / 18.95 (spec.HCR term_x0)
+        m_ = adsk.core.Matrix3D.create()
+        m_.setWithCoordinateSystem(P(rx, yb - 26.0, zf + 5.98), V(1, 0, 0), V(0, 0, 1), V(0, -1, 0))
+        hcr_missing = []
+        linked(pre + 'Relay_TE_HCR150_1416010-1', 'te', '1416010-1', [m_], shift=sh,
+               fallback=lambda: (hcr_missing.append(1), comp(pre + 'Relay_TE_HCR150_1416010-1', rel, AP['black'], MAT['abs'], sh))[1])
+        real_hcr = not hcr_missing
+        if real_hcr:
+            report.setdefault('battrelay', {})['hcr150_model'] = 'linked: ' + LP.file_name('te', '1416010-1')
         if real_hcr:   # fit audit 2026-10-18: TE's STEP has the coil connector at x -30.5 .. -11.3 / z 20.1 .. 40.1 (box frame), its tip 20.2 out of the
             # body face; the mated plug (TE 282080-1, its housing drawing not on disk) runs from that tip to y_b - plug_to as before (5.8 long, UNVERIFIED)
             gcx, gcz = rx - 20.9, zf + 5.98 + 14.1
@@ -2845,7 +2861,11 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         ze = btop + S.AMI['ear_t'] / 2
         fb = cbox((a_in + a_out) / 2, tsy, ze - S.AMI['body_h'] / 2, ze + S.AMI['body_h'] / 2, S.AMI['body_l'], S.AMI['body_w'])
         bo(fb, fe, 'u')
-        comp(pre + 'Fuse_AMI_ltgreen', fb, AP['ltgreen'], MAT['abs'], sh)
+        if SRF:           # G3 a: linked AMI design (see the POWER box)
+            linked(pre + 'Fuse_AMI_ltgreen', 'eaton', 'AMI', [TM((a_in + a_out) / 2, tsy, ze)], shift=sh, appearance=AP['ltgreen'],
+                   fallback=lambda: comp(pre + 'Fuse_AMI_ltgreen', fb, AP['ltgreen'], MAT['abs'], sh))
+        else:
+            comp(pre + 'Fuse_AMI_ltgreen', fb, AP['ltgreen'], MAT['abs'], sh)
         lug_z = btop + S.AMI['ear_t']                    # = tz1
         bl_ = lambda px, m: 16.0 if m == 6 else (RP['bolt_out'] if (R7b and abs(px - a_out) < 0.01) else S.BOLT_L[5])   # 22-59: FP 40A out M5 x 12
         if SRF:           # bar / pad bolts from below -> HHB-M; flange M6 x 16 -> HHB-M; nuts -> NHX-M
@@ -3078,7 +3098,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         return round(mm.measureMinimumDistance(b1, b2).value * 10, 2)
 
     def bodies(name):
-        return [b for o in root.occurrences if o.component.name.startswith(name) for b in o.bRepBodies]
+        return [b for o in root.occurrences if o.component.name.startswith(name) for b in SRH.occ_bodies(o)]   # linked parts: child bodies too
 
     pad_bs = bodies('Power_Pad_') or bodies('Power_Strap_')      # R155 (rev 7): the copper strap is the output conductor
     keys = sorted(pad_bs, key=lambda b: (round(b.boundingBox.minPoint.x), b.boundingBox.minPoint.y))
