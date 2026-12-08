@@ -5,7 +5,7 @@ Last_Verified_SHA: none
 Updated: 2026-12-08 -- cloud thread (docs cleanup pass, Dan B4 a)
 
 ## Current Goal
-- Objective: docs cleanup pass since e7c444c4 (plan D1, D2, K1-K6; Dan B4 a)
+- Objective: docs cleanup pass since e7c444c4 (plan D1, D2, K1-K6 minus K5; Dan B4 a)
 - Spec_Ref: none
 
 ## Active Blocker

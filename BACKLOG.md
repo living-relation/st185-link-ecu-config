@@ -137,5 +137,4 @@ goal 1-4 (then it gets its `[Gn]` tag and moves back up).
 - [closed 2026-12-08] 2026-11-19 Tooling line (state-check warns more often because live state is in the store): premise gone, live state is back in the repo (workstation D-2026-11-22).
 - [closed 2026-12-08] 2026-11-19 line (claude.ai project instructions still name OPEN-ITEMS and HANDOFFS): done, the project instructions now point at the repo STATE and forbid HANDOFF files.
 - [closed 2026-12-08] 2026-11-19 line (OneDrive revC .f3d is still the v53 export): overtaken, models folder revE = Fusion v60 (cad/README.md line 5; 2026-11-21 DONE line), and the model now lives in the work hub.
-- [closed 2026-12-08] "fusebox-rev8-next task list" block (2026-11-19 [TASK] lines 0-6 and notes): superseded by the fuse box step list in TASK.md of the DANSPC cad/f9-fusebox-sr worktree (STATE.md); it also cited the retired docs/OPEN-ITEMS.md and Fusion v58 / revC.
 - [closed 2026-12-08] 2026-11-19 line (row 117 text is stale): row 117 refreshed to "Built".
