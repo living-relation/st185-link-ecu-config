@@ -2691,8 +2691,26 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                        fallback=lambda nm_=nm_, bodies=bodies, amps=amps: comp(nm_, bodies, MINI_AP[amps], MAT['abs'], sh))
             else:
                 comp(nm_, bodies, MINI_AP[amps], MAT['abs'], sh)
-        comp(pre + 'Relay_TE_MicroA_V23074', [cbox(cx, cy, z_t, z_t + S.MICRO['h'], S.MICRO['x'], S.MICRO['y']) for (nm, pn, own, cx, cy, k_) in micro if pn],
-             AP['black'], MAT['abs'], sh)
+        if SRF:           # G3 a: each micro relay is TE's own STEP of its part number, linked (one component per pn). TE's frame (all four
+                          # STEPs, measured in Fusion 2026-12-15): body base z 0, body top z -25.2 / -25.4, blade tips z +11.2; 87 at x 0,
+                          # 30 at x -8, the coil row 85 / 87a / 86 at x +6, y -4.5 / 0 / +4.5 = spec.MICRO_PINS with STEP x = v, STEP y = u.
+                          # Turned so the blades point down into the deck: box x = cx + y, y = cy + x, z = z_t - z.
+            micro_by_pn = {}
+            for (nm, pn, own, cx, cy, k_) in micro:
+                if pn:
+                    micro_by_pn.setdefault(pn, []).append((cx, cy))
+            for pn_, xy_ in sorted(micro_by_pn.items()):
+                mats_ = []
+                for (cx, cy) in xy_:
+                    m_ = adsk.core.Matrix3D.create()
+                    m_.setWithCoordinateSystem(P(cx, cy, z_t), V(0, 1, 0), V(1, 0, 0), V(0, 0, -1))
+                    mats_.append(m_)
+                linked(pre + 'Relay_TE_Micro_%s' % pn_, 'te', pn_, mats_, shift=sh,
+                       fallback=lambda xy_=xy_, pn_=pn_: comp(pre + 'Relay_TE_Micro_%s' % pn_, [cbox(cx, cy, z_t, z_t + S.MICRO['h'], S.MICRO['x'], S.MICRO['y'])
+                                                                                          for (cx, cy) in xy_], AP['black'], MAT['abs'], sh))
+        else:
+            comp(pre + 'Relay_TE_MicroA_V23074', [cbox(cx, cy, z_t, z_t + S.MICRO['h'], S.MICRO['x'], S.MICRO['y']) for (nm, pn, own, cx, cy, k_) in micro if pn],
+                 AP['black'], MAT['abs'], sh)
         if REV[0] < 7:   # markup 2026-10-17 (23-29): the same CAD-only spare markers (not parts) are gone here too
             comp(pre + 'SPARE_positions', [cbox(cx, cy, z_t, z_t + 1.0, S.MICRO['x'], S.MICRO['y']) for (nm, pn, own, cx, cy, k_) in micro if not pn], AP['spare'], None, sh)
 
