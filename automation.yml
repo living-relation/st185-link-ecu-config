@@ -40,6 +40,15 @@ automations:
     auto_commit: false
     enabled: true
     owner: dan
+  - id: wf-pr-base-watch
+    script: .github/workflows/pr-base-watch.yml
+    trigger: push-main
+    reads: []
+    writes: []
+    committed: no
+    auto_commit: false
+    enabled: true
+    owner: dan
   - id: check-all
     script: tools/check_all.py
     trigger: pr-check
