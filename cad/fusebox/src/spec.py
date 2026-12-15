@@ -426,7 +426,7 @@ PAD = dict(inner=6.5, outer=11.0, w=15.0, t=3.0)   # output pad: 17.5 cut from 3
 LUG_M5 = dict(b=12.0, l=28.5, tip=6.5, t=1.8, d4=7.0, zc=4.5)       # Klauke 2R5 (10 mm2, M5): data sheet l 22, c1 6.5
 LUG_M8 = dict(b=20.0, l=47.0, tip=10.0, t=3.8, d4=14.0, zc=8.0)     # Klauke 6R8 (50 mm2, M8): data sheet l 37, c1 10 (t was 3.0)
 LUG_M6 = dict(b=12.0, l=27.5, tip=6.5, t=1.8, d4=6.5, zc=4.25)      # Klauke 1R6 (6 mm2, M6; battery relay block): data sheet l 21, c1 6.5
-LUG_2R8 = dict(b=15.0, l=35.0, tip=10.0, t=1.8, d4=7.0, zc=4.5, a=10.0)   # Klauke 2R8 (10 mm2, M8; NEG bar GND stud, K7 a): data sheet l 25, c1 10, a 10 (barrel)
+LUG_2R8 = dict(b=15.0, l=35.0, tip=10.0, t=1.3, d4=7.0, zc=4.5, a=10.0)   # Klauke 2R8 (10 mm2, M8; NEG bar GND stud, K7 a): data sheet l 25, c1 10, a 10; t from the STEP
 # TE PIDG 36161 (12-10 AWG, #10 / 5 mm stud; POWER STR 12 AWG output): read from TE's STEP in Fusion 2026-12-15 - ring 9.53, hole 5.0 (TE: stud
 # dia 5 mm), tongue 0.98, tip to sleeve end 27.51 (hole to end 22.75), sleeve OD 7.44, barrel axis 2.71 off the flat tongue face.
 RING_36161 = dict(b=9.53, l=27.51, tip=4.76, t=0.98, d4=7.44, zc=2.71, hole=5.0)
