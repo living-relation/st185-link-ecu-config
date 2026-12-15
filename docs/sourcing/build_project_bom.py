@@ -108,7 +108,7 @@ BOX = re.compile(r"^(LOGIC|POWER|BATT-RELAY-BLOCK|K-)$|^K-")   # the box's own p
 # terminal (T-PWR-* / T-LOG-*, Dan N64 a) is the harness's lug and is counted here, one per wire (N65 a)
 NOT_PN = re.compile(r"^(TBD|INTEGRAL|none|solder|screw terminal|flying lead|crimp splice|factory|cut-and-cap|heat-shrink)", re.I)
 # the lugs the frozen fuse-box parts lists already buy for the harness wires at the box studs (their "Lugs" group: Klauke 2R5 /
-# 3R5MS / 6R8, TE 36161, Klauke 1R6): a box ring terminal with one of these is counted once, in the Mechanical section, as
+# 3R5 / 6R8, TE 36161, Klauke 1R6): a box ring terminal with one of these is counted once, in the Mechanical section, as
 # before the ring terminals existed; a box ring with any other lug (the small GND stud rings) is counted here
 BOX_LUGS = {re.sub(r"^Klauke |MS$", "", r["part_number"]) for f in glob.glob(P("cad", "fusebox", "rev8", "fusebox-parts-*.csv"))
             for r in rd(f) if r["group"] == "Lugs"}

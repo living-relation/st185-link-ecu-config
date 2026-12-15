@@ -184,7 +184,7 @@ def fallback_part(box, end, gauge, unit):
     if box == 'LOGIC' and i == 'fb_logic':
         return '1-968849-1' if unit == 'AWG' and gauge >= 18 else '1-968851-1'      # N21
     if i == 'fb_power' and des.startswith('AMI'):
-        return 'Klauke 3R5MS' if gauge == 6 else ('TE 36161' if gauge == 12 else 'Klauke 2R5')
+        return 'Klauke 3R5' if gauge == 6 else ('TE 36161' if gauge == 12 else 'Klauke 2R5')
     if i == 'pdb':
         return 'Klauke 6R8'
     if i in ('k_fp', 'fb_batt'):

@@ -67,7 +67,7 @@ AMI_URL = {30: 'https://www.waytekwire.com/product/eaton-s-bussmann-series-ami-3
            50: 'https://waytekwire.com/product/eaton-s-bussmann-series-ami-50-bolt-down-fuse',
            60: 'https://www.waytekwire.com/product/eaton-s-bussmann-series-ami-60-bolt-down-fuse'}
 KLAUKE = {'2R5': ('Klauke 2R5', 'https://www.buerklin.com/en/p/klauke/cable-lugs/2r5/07F2065/'),
-          '3R5': ('Klauke 3R5MS', 'https://buerklin.com/en/p/klauke/cable-lugs/3r5ms/07F9752'),
+          '3R5': ('Klauke 3R5', 'https://www.rapidonline.com/klauke-3r5-crimp-cable-lug-180-m5-16mm-1pc-04-6165'),     # K5 a: plain 3R5, not 3R5MS
           '6R8': ('Klauke 6R8', 'https://www.buerklin.com/en/p/klauke/cable-lugs/6r8/07F2081/'),
           '1R6': ('Klauke 1R6', 'https://www.voltus.com/en/klauke-1r6-tube-cable-lug-m6-without-viewing-hole-6-mm.html')}
 TE =  lambda pn: 'https://www.te.com/en/product-%s.html' % pn
@@ -474,10 +474,10 @@ def build(rev=6):
     n2r5 = sum(1 for nm, g in all_lugs if lug_of(nm, g) == '2R5')
     n3r5 = sum(1 for nm, g in all_lugs if lug_of(nm, g) == '3R5')
     n36161 = sum(1 for nm, g in all_lugs if lug_of(nm, g) == '36161')
-    lug(L, P, '2R5', 'Tubular lug 10 mm2, M5 hole (8-10 AWG)', n2r5, spare(n2r5), 0.70, 'Tinned copper tubular ring lug, 10 mm2, M5, hole 5.3; b 12, l 22',
-        note='AMI outputs and relay feeds on 8-10 AWG: ' + ', '.join(nm for nm, g in all_lugs if lug_of(nm, g) == '2R5') + '.', checked='Buerklin listing 07F2065 (hole 5.3, M5) + Klauke table b 12 l 22')
-    lug(L, P, '3R5', 'Tubular lug 16 mm2, M5 hole (6 AWG)', n3r5, 1, 1.10, 'Tinned copper tubular ring lug with inspection hole, 16 mm2, M5, hole 5.5; b 12, l 26',
-        note='JB1 60 A output, 6 AWG. The 3R5MS is the 3R5 with an inspection hole: same barrel.', checked='Buerklin listing 07F9752 (16 mm2, M5, hole 5.5) + Klauke R-series data sheet b 12 l 26 (F9)')
+    lug(L, P, '2R5', 'Tubular lug 10 mm2, M5 hole (8-10 AWG)', n2r5, spare(n2r5), 0.70, 'Tinned copper tubular ring lug, 10 mm2, M5, hole 5.3; b 12, 28.5 long (data sheet l 22 + c1 6.5)',
+        note='AMI outputs and relay feeds on 8-10 AWG: ' + ', '.join(nm for nm, g in all_lugs if lug_of(nm, g) == '2R5') + '.', checked='Buerklin listing 07F2065 (hole 5.3, M5) + Klauke data sheet b 12, l 22, c1 6.5 (K4 a) + Klauke STEP')
+    lug(L, P, '3R5', 'Tubular lug 16 mm2, M5 hole (6 AWG)', n3r5, 1, 1.10, 'Tinned copper tubular ring lug, 16 mm2, M5, hole 5.5; b 12, 31.5 long (data sheet l 26 + c1 5.5)',
+        note='JB1 60 A output, 6 AWG. K5 a: the plain 3R5 (the model links Klauke\'s 3R5 STEP; 3R5MS has no 3D model).', checked='Klauke data sheet 3R5 b 12, l 26, c1 5.5 (K4 a) + Klauke STEP + Rapid listing 04-6165')
     L.add(P, 'Lugs', 'Ring lug 12-10 AWG, M5 / #10 hole', '36161', 'TE Connectivity', 'PIDG closed ring tongue, 12-10 AWG, #10 (5 mm) stud, tin, partially insulated', n36161, spare(n36161), unit=0.25, basis='est',
           url=TE('36161'), checked='TE page (12-10 AWG, #10 / 5 mm stud, PIDG, Active); RS listings call the same family "M5 stud size"',
           note=('EFI feed (10 AWG, Dan C8 a 2026-11-21).' if R8 else 'EFI and STR feeds (12 AWG).') + ' Hole 5.1 mm over the 5 mm M5 bolt - snug, check a sample.')

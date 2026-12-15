@@ -36,6 +36,13 @@ KLAUKE = {'1R6': dict(l=21.0, c1=6.5, yb=4.25, t=1.8, d4=6.5),
           '3R5': dict(l=26.0, c1=5.5, yb=5.25, t=2.8, d4=8.5),
           '6R8': dict(l=37.0, c1=10.0, yb=8.0, t=3.8, d4=14.0)}
 
+# TE PIDG ring tongues: TE's STEP frame (measured in Fusion 2026-12-15, models folder te/<pn>/). Flat tongue face on y 0, tongue to y +t,
+# hole on axis y at (0, 0, zh), wire barrel toward -z, its axis at y ax (on the tongue's +y side). Units mm.
+TE_RING = {'53941-1': dict(zh=-3.96, t=0.77, ax=2.03, ring=7.92, hole=4.34, L=20.65),   # 16-14 AWG, #8 / M4; 2 bodies (tongue + sleeve)
+           '320554': dict(zh=-3.57, t=0.77, ax=1.73, ring=7.14, hole=4.34, L=20.24),    # 22-16 AWG, #8 / M4
+           '320572': dict(zh=0.0, t=0.77, ax=1.73, ring=11.91, hole=8.33, L=27.39),     # 22-16 AWG, 5/16 / M8
+           '36161': dict(zh=0.0, t=0.98, ax=2.71, ring=9.53, hole=5.0, L=27.51)}        # 12-10 AWG, #10 / 5 mm stud
+
 
 def find_step(dirs, maker, pn):
     """The maker STEP of pn: <dir>/<maker>/<pn>/*.stp|*.step in the first dir that has one (not a *_fusion.step re-export).
