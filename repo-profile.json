@@ -5,5 +5,24 @@
     "cad",
     "docs",
     "harness"
-  ]
+  ],
+  "branch_mode": "short-lived",
+  "base_branch": "main",
+  "autopilot": {
+    "tracker": "github",
+    "spec_home": "github-issues",
+    "labels": [
+      "needs-info",
+      "ready-for-agent",
+      "in-progress",
+      "needs-human",
+      "wontfix"
+    ],
+    "glossary": "GLOSSARY.md",
+    "trust_rung": 2,
+    "test": "python tools/check_all.py",
+    "typecheck": null,
+    "ui": null
+  },
+  "template_id": "da07757c9623"
 }

@@ -1,4 +1,4 @@
-# git-checker PR hook (Dan 2026-11-01, COMMENT mode). Script: .github/state-check.sh.
+# Copy to .github/workflows/state-check.yml, the script to .github/state-check.sh (and registry-check.py beside it if the repo has automation.yml).
 # Mode comes from .state-check-mode (comment = never fails; block = check fails).
 # The no-state-change label skips the check in both modes. Never pushes or edits.
 name: state-check
@@ -11,8 +11,10 @@ jobs:
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-state-change') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: run check
         id: check
         env: { BODY: "${{ github.event.pull_request.body }}" }
@@ -22,7 +24,7 @@ jobs:
           cat /tmp/out.txt; echo "rc=$rc" >> "$GITHUB_OUTPUT"
       - name: comment
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: '[ -s /tmp/out.txt ] && gh pr comment ${{ github.event.number }} -F /tmp/out.txt || true'
+        run: '[ -s /tmp/out.txt ] && gh pr comment ${{ github.event.number }} -R ${{ github.repository }} -F /tmp/out.txt || true'
       - name: fail in block mode
         if: steps.check.outputs.rc != '0'
         run: exit 1
