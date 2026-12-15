@@ -1501,3 +1501,17 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: the workstation repo's own `no-claude-md` check (it guards only the workstation repo, and this repo keeps its one-line `CLAUDE.md` per B2 a); the workstation repo's own gitleaks scripts (the hook pack does not call them); the optional `GLOSSARY.md` and `CODE-INDEX.md` (not needed now); integration-branch mode (needs merge commits, B28 says squash).
   - Supersedes: the earlier `00-state-protocol.md` wording (A92 a), with every rule kept.
   - Reopen if: Dan wants autopilot at rung 1 (owner merges), the optional PR base watch, or the template ships a new copy.
+- **J6 a, J7 a: PR base watch added; squash merges back on (Dan, 2026-12-14)**
+  - Status: current
+  - Context: the template refresh (PR 742) left the optional PR base watch for Dan (J6). PR 742 could not squash-merge because squash merges were off in the repo settings, against B28 (J7). Answered in the project chat 2026-12-14 19:53 ET.
+  - Decision: J6 a: `.github/workflows/pr-base-watch.yml` from the workstation-core template, `HEAD_PATTERN` `^(claude|living-relation)/`, listed in `automation.yml`. J7 a: squash merges turned back on in the GitHub repo settings (agent, `gh api`, 2026-12-14); B28 squash-merge stands.
+  - Rejected: J6 b leave it out; J7 b change B28 to merge commits.
+  - Supersedes: none.
+  - Reopen if: the watch comments on PRs it should not, or squash merges are turned off again.
+- **K1 a, K2 a, K3 a: whole-car pilot in the Twisted Builds Harness Designer fork (Dan, 2026-12-15)**
+  - Status: current (pilot)
+  - Context: harness.design caps a document at 100 connections (plan limit), so the 10 harnesses sit in 11 documents (B6; README "harness.design"). Dan's fork github.com/living-relation/Twisted_Builds_Harness_Designer (Qt desktop app, `.tbh` files) was checked for limits at its `main` a375889: the only hard cap is 999 pins per connector (`src/core/model/Harness.h` `kMaxPins`); no limit on wires, connectors, splices, nets or wires per pin. A stress test at 3x the whole car stayed under 0.2 s a step. It has no importer for harness.design or the master, no mate link and no inline part type (report: Claude Doc "Harness designer fork: connection limits and consolidation plan").
+  - Decision: K1 a, pilot first: fork files are generated beside the harness.design documents, which stay as they are (B6 unchanged until Dan decides after the pilot). K2 a, one whole-car `.tbh` file with one schematic sheet per harness. K3 a, workarounds for the pilot: mated pairs stay two connectors with no link; an inline resistor or diode is a 2-pin connector carrying its part. Generator `docs/harness/tools/gen_tbh.py` (master to `ST185-whole-car.tbh`, then read back against the master); its output is not committed. Picked, not asked: the converter lives in this repo (Rule 1: every wiring surface comes from the master), not as an import feature in the fork.
+  - Rejected: K1 b switch now; K1 c stay on harness.design; K2 b one file per harness; K2 c both; K3 b a mate feature in the fork first.
+  - Supersedes: none (B6 stands while the pilot is reviewed).
+  - Reopen if: Dan reviews the pilot file (switch or drop), or the fork gains mates, inline parts or a layout import.
