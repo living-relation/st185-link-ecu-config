@@ -1,0 +1,65 @@
+# PR base watch (optional template, D-2026-12-08-pr-ci-guard). Template: skills/git-checker/hooks/pr-base-watch.yml,
+# copied as-is to .github/workflows/pr-base-watch.yml by state-init (on the owner's yes).
+# When the trunk moves (a PR merged into it), checks every open PR into it. A PR with a merge conflict, or one
+# whose checks ran on an older trunk (behind_by > 0), gets one comment per head commit and problem. The comment
+# is a PR event, so the agent subscribed to that PR wakes up, and its pr-ci-guard Stop hook keeps it on the fix.
+# Never pushes, re-runs, labels or edits code. HEAD_PATTERN (a grep -E pattern, empty = all) limits it to some
+# head branches, for example '^claude/' in a shared repo where other people's PRs should not get comments.
+name: pr-base-watch
+on:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: pr-base-watch-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: comment on open PRs this push left conflicted or untested
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ github.ref_name }}
+          NEW_SHA: ${{ github.sha }}
+          HEAD_PATTERN: '^(claude|living-relation)/'
+        run: |
+          set -euo pipefail
+          sleep 20  # GitHub recomputes mergeability after a push
+          gh api "repos/$REPO/pulls?state=open&base=$BASE&per_page=100" \
+            --jq '.[] | "\(.number) \(.head.ref)"' > prs.txt || true
+          while read -r n ref; do
+            [ -n "$n" ] || continue
+            if [ -n "$HEAD_PATTERN" ] && ! printf '%s\n' "$ref" | grep -Eq "$HEAD_PATTERN"; then continue; fi
+            pr=$(gh api "repos/$REPO/pulls/$n")
+            mergeable=$(jq -r '.mergeable' <<<"$pr")
+            if [ "$mergeable" = null ]; then
+              sleep 10
+              pr=$(gh api "repos/$REPO/pulls/$n")
+              mergeable=$(jq -r '.mergeable' <<<"$pr")
+            fi
+            head=$(jq -r '.head.sha' <<<"$pr")
+            behind=$(gh api "repos/$REPO/compare/$BASE...$head" --jq '.behind_by' || echo 0)
+            kind=''
+            if [ "$mergeable" = false ]; then
+              kind=conflict
+              text="**Merge conflict with \`$BASE\`** after ${NEW_SHA:0:7} landed. PR owner: merge \`$BASE\` into this branch, resolve, run the tests and push."
+            elif [ "${behind:-0}" -gt 0 ]; then
+              kind=behind
+              text="**\`$BASE\` moved** (${NEW_SHA:0:7}), so this PR's checks ran on an older base and could hide a failure. PR owner: update the branch (\`gh api -X PUT repos/$REPO/pulls/$n/update-branch\`, or merge \`$BASE\` in), let CI re-run, and fix anything it finds before merging."
+            fi
+            [ -n "$kind" ] || continue
+            marker="<!-- pr-base-watch:$kind:$head -->"
+            if gh api "repos/$REPO/issues/$n/comments?per_page=100" --jq '.[].body' | grep -qF "$marker"; then
+              continue
+            fi
+            body=$(printf '%s\n\n%s\n\n_Posted by the pr-base-watch workflow (workstation-core)._' "$marker" "$text")
+            gh api -X POST "repos/$REPO/issues/$n/comments" -f body="$body" >/dev/null
+            echo "PR #$n: $kind comment posted"
+          done < prs.txt

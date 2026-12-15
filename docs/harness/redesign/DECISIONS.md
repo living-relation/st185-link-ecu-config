@@ -1501,3 +1501,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: the workstation repo's own `no-claude-md` check (it guards only the workstation repo, and this repo keeps its one-line `CLAUDE.md` per B2 a); the workstation repo's own gitleaks scripts (the hook pack does not call them); the optional `GLOSSARY.md` and `CODE-INDEX.md` (not needed now); integration-branch mode (needs merge commits, B28 says squash).
   - Supersedes: the earlier `00-state-protocol.md` wording (A92 a), with every rule kept.
   - Reopen if: Dan wants autopilot at rung 1 (owner merges), the optional PR base watch, or the template ships a new copy.
+- **J6 a, J7 a: PR base watch added; squash merges back on (Dan, 2026-12-14)**
+  - Status: current
+  - Context: the template refresh (PR 742) left the optional PR base watch for Dan (J6). PR 742 could not squash-merge because squash merges were off in the repo settings, against B28 (J7). Answered in the project chat 2026-12-14 19:53 ET.
+  - Decision: J6 a: `.github/workflows/pr-base-watch.yml` from the workstation-core template, `HEAD_PATTERN` `^(claude|living-relation)/`, listed in `automation.yml`. J7 a: squash merges turned back on in the GitHub repo settings (agent, `gh api`, 2026-12-14); B28 squash-merge stands.
+  - Rejected: J6 b leave it out; J7 b change B28 to merge commits.
+  - Supersedes: none.
+  - Reopen if: the watch comments on PRs it should not, or squash merges are turned off again.
