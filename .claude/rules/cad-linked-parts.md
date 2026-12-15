@@ -16,5 +16,7 @@ paths:
 - The STEP comes from `<VENDOR_DIRS>/<maker>/<pn>/`: the checkout's `cad/vendor`, then `spec.VENDOR_DIR_MAIN`, then the work PC's `OneDrive\Desktop\models\st185_vendor-parts_1101`. The first `*.stp` / `*.step` found is used (not a `*_fusion.step` re-export). Every file is indexed in `cad/vendor/INDEX.md`.
 - Placement uses the STEP's own frame. Each use gets a matrix: one linked occurrence per instance, under one component named like the old part, e.g. `Power_Relay_TE_F7_<pn>`. Write the STEP frame in a comment where the matrix is built.
 - An envelope built in the script is only the fallback when there is neither a design nor a STEP. It shows up in `report['linked_missing']`, and upload errors in `report['linked_errors']`. Both must be empty in a finished rebuild.
+- A derived design saved during the build cannot be inserted until the script ends (Fusion: "InternalValidationError : group"); the build uses its bodies that time and links it on the next build, so a finished rebuild is the second run after a new derived design (2026-12-15).
+- SR Fasteners misplaces parts in a direct-mode design: the build turns the design parametric just before `SRH.place_all` (2026-12-15). SR parts sit at the root under their SR part number; checks find them by their `sr()` group (`bodies()`), never by name prefix.
 - Code that reads part bodies uses `sr_hardware.occ_bodies()` (child occurrences included), never `occ.bRepBodies` alone.
 - Enforcer: the build report (`linked_missing`, `linked_errors`); no gate.

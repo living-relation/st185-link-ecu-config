@@ -2156,7 +2156,11 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             # M8: on the TOP of each stud's stack, read from the model (z None): the GND stud carries a 1.0 PIDG ring, not a 3.0 Klauke
             # palm, so btop + M8 t left its nut 2.0 off the ring; the SPARE POS stud (y 226) has no lug, so its nut sits on the bar
             # (hosts: the lugs and the bars; Fusion work-hub v1 check 2026-12-08)
-            sr(pre + 'Nut_Keps', (pre + 'Lug_', pre + 'Bar_Power_', pre + 'BarNeg_'), ('NSF-M', 'M8', 'SS', None), [(bx_, by_, None) for (bx_, by_, m) in (m8_pos + m8_neg)], ZZ, shift=sh)
+            sr(pre + 'Nut_Keps', (pre + 'Lug_', pre + 'Bar_Power_'), ('NSF-M', 'M8', 'SS', None), [(bx_, by_, None) for (bx_, by_, m) in m8_pos], ZZ, shift=sh)
+            # K8 a (Dan 2026-12-15): the NEG bar studs take a plain hex nut on a split lock washer - the 17.9 mm SR flange nut left 1.3 mm nut to
+            # nut (under neg_lug_gap) and touched the barrier
+            sr(pre + 'Nut_Hex_NEG', (pre + 'Lug_', pre + 'BarNeg_'), ('NHX-M', 'M8', 'SS', None), [(bx_, by_, None) for (bx_, by_, m) in m8_neg], ZZ,
+               rows=[('near', 'WSL-M', 'M8', 'SS', None)], shift=sh)
         else:
             comp(pre + 'Nut_Keps_M5_M8_A2', nuts, AP['al'], MAT['ss'], sh)
 
@@ -3350,7 +3354,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             'bus_pos_lug_to_lug_min_mm': min(dist(l1, l2) for i_, l1 in enumerate(bp_) for l2 in bp_[i_ + 1:]),
             'bus_neg_lug_to_lug_min_mm': min(dist(l1, l2) for i_, l1 in enumerate(bn_big) for l2 in bn_big[i_ + 1:]),
             # N3 (Dan 2026-10-16): the NEG M8 nuts too - nut to nut on the NEG bar, and the end nut to the printed barrier wall
-            'bus_neg_nut_to_nut_min_mm': min(dist(n1, n2) for i_, n1 in enumerate(neg_nuts_) for n2 in neg_nuts_[i_ + 1:]),
+            'bus_neg_nut_to_nut_min_mm': min(dist(n1, n2) for i_, n1 in enumerate(neg_nuts_) for n2 in neg_nuts_[i_ + 1:]
+                                             if abs(x_of(n1) - x_of(n2)) > 1.0),   # K8 a: a nut and its own washer share a stud
             'bus_neg_nut_to_barrier_mm': min(dist(n_, bodies('Power_Base_')[0]) for n_ in neg_nuts_),
             'bus_neg_to_pos_min_mm': min(dist(a_, b_) for a_ in neg_live for b_ in pos_live),
             'bus_pos_lug_to_out_%s_min_mm' % sk: min(dist(l1, pb) for l1 in bp_ for pb in pad_bs),
