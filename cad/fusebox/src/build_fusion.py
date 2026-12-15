@@ -67,6 +67,19 @@ def lug_mat(pn, h, nrm, d):
     return m
 
 
+def ring_mat(pn, h, nrm, d):
+    """The matrix that places TE PIDG ring pn (STEP frame: linked_parts.TE_RING) with its flat tongue face on a contact face.
+    h = the hole centre on that face (mm); nrm = unit normal out of the contact face into the tongue; d = unit direction hole -> wire.
+    STEP y -> nrm, STEP -z -> d; the STEP point (0, 0, zh) lands on h."""
+    k = LP.TE_RING[pn]
+    zw = (-d[0], -d[1], -d[2])
+    xw = (nrm[1] * zw[2] - nrm[2] * zw[1], nrm[2] * zw[0] - nrm[0] * zw[2], nrm[0] * zw[1] - nrm[1] * zw[0])
+    o = [h[i] + k['zh'] * d[i] for i in range(3)]
+    m = adsk.core.Matrix3D.create()
+    m.setWithCoordinateSystem(P(*o), V(*xw), V(*nrm), V(*zw))
+    return m
+
+
 def klauke_pn(hole):
     """The Klauke lug on a ring_lug envelope, by its hole: M6 (6.5) -> 1R6, M8 (8.4) -> 6R8, M5 -> 2R5 (3R5 is chosen by gauge)."""
     return '1R6' if abs(hole - 6.5) < 0.3 else ('6R8' if hole > 8.0 else '2R5')
@@ -213,12 +226,14 @@ def half_cut(body, p, n):
     return bo(body, tb.createBox(obb), 's')
 
 
-def ring_lug(x, y, z, b, hole, t, d4, along, length, barrel=9.0, up=False):
+def ring_lug(x, y, z, b, hole, t, d4, along, length, barrel=9.0, up=False, zc=None):
     """Tubular lug lying flat, palm underside at z, round palm at (x, y), barrel (d4) along +-x or +-y.
     up=True: palm UP against a face above it (R155 strap: the lug bolted under the strap's bottom leg) - the barrel hangs below the
-    palm, its top level with the palm top. Returns (body, barrel end point at the barrel centre line)."""
+    palm. zc = the barrel axis off the flat palm face (the face on the stud / strap; K4 a: from the maker STEP, spec LUG_*['zc']);
+    None = d4 / 2 (barrel flush with that face, as before). Returns (body, barrel end point at the barrel centre line)."""
     sgn, ax = along
-    zc = (z + t - d4 / 2) if up else (z + d4 / 2)
+    zc_ = d4 / 2 if zc is None else zc
+    zc = (z + t - zc_) if up else (z + zc_)
     if ax == 'x':
         x1 = x + sgn * (length - barrel)
         lug = box(min(x, x1), y - b / 2, z, max(x, x1), y + b / 2, z + t)
@@ -924,9 +939,14 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             linked(cname + '_' + pn_, 'klauke', pn_, [i_[2] for i_ in mine], shift=sh_, appearance=AP['cu'],
                    fallback=lambda mine=mine, pn_=pn_: comp(cname + '_' + pn_, [i_[1] for i_ in mine], AP['cu'], None, sh_))
 
-    def lug_t(pn, t_model):
-        """Palm thickness of the lug as placed: the Klauke STEP's on rev 8, the envelope's before."""
-        return LP.KLAUKE[pn]['t'] if SRF else t_model
+    def ami_lug(awg):
+        """(maker, pn, dims) of an AMI output ring by its wire gauge (POWER parts list; K5 a): 6 AWG Klauke 3R5, 12 AWG TE PIDG 36161
+        (rev 8), else Klauke 2R5."""
+        if awg == 6:
+            return 'klauke', '3R5', S.LUG_6AWG
+        if awg == 12 and SRF:
+            return 'te', '36161', S.RING_36161
+        return 'klauke', '2R5', S.LUG_M5
 
     def edge_break(occ, d=None):
         """F10 / D6 (SteveCAD v3, Dan 2026-10-16: copper is machined): a d x 45 deg chamfer on every edge of every body of a copper
@@ -1691,10 +1711,10 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             for a in ami:
                 s_, xo_ = a['sgn'], a['x_out']
                 a['x_lug'] = xo_ + s_ * ST['lug']
-                a['lz'] = ST['z_bl'] - LUG['t']                  # palm underside (LUG_M5 / LUG_6AWG palms are both 2.0)
+                a['lz'] = ST['z_bl'] - ami_lug(S.AMI_AWG[a['name']])[2]['t']      # palm underside: the flat face on the strap leg (K4 a: t per lug)
                 a['g'] = dict(x_tl0=xo_ - s_ * ST['top_in'], x_wi=xo_ + s_ * ST['web'][0], x_wo=xo_ + s_ * ST['web'][1],
                               x_lip=xo_ + s_ * (ST['web'][1] + ST['lip']), x_bl0=a['x_lug'] - s_ * S.STRAP_STUD['edge'], ro=ST['ri'] + ST['t'])
-            report['straps'] = dict(z_bl=ST['z_bl'], lug_palm_underside=ST['z_bl'] - LUG['t'], top=(btop - ST['t'], btop), z_d=z_d, z_t=z_t,
+            report['straps'] = dict(z_bl=ST['z_bl'], lug_palm_underside={a['name']: a['lz'] for a in ami}, top=(btop - ST['t'], btop), z_d=z_d, z_t=z_t,
                                     numbers=S.strap_numbers({a['name']: (a['amps'], S.AMI_AWG[a['name']]) for a in ami if a['amps']}),
                                     stud=S.STRAP_STUD['pn'], top_nut=S.STRAP_TOP_NUT['pn'], positions=len(ami))
         else:
@@ -1702,7 +1722,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 a['x_lug'] = a['x_out']
             report['standoffs']['POWER'] = dict(IN=SO['long'], OUT=SO['long'], in_lug_z=S.LUG_Z, out_lug_z=PW['out_lug_z'], z_d=z_d, z_t=z_t,
                                                 plate_bottom=plate_b, pad_bottom=pz0)
-        lug_c = (ST['z_bl'] - LUG['d4'] / 2) if R7 else S.LUG_C      # IN-row barrel centre (every relay feed lug is a Klauke 2R5 in the CAD)
+        lug_c = (ST['z_bl'] - LUG['zc']) if R7 else S.LUG_C      # IN-row barrel centre (every relay feed lug is a Klauke 2R5 in the CAD; K4 a: zc)
         PD = S.PAD
 
         def pad_box(a, z0, z1, grow=0.0):
@@ -2080,10 +2100,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                                                          cylz(a['x_lug'], a['y'], a['lz'], a['lz'] + 10.0, 5.0)])
                                               for a in ami if a['amps']], AP['al'], MAT['ss'], sh)
         elif SRF:         # N37 C4: DIN 6923 flange nut under the lug palm -> NSF-M on the lug's bottom hole edge
-            # the Klauke palm's lower face: its flat face is on the strap (lz + model t), so it is lz + model t - Klauke t (3R5 2.8 / 2R5 1.8)
-            sr(pre + 'LugNut', pre + 'Lug_', ('NSF-M', 'M5', 'SS', None),
-               [(a['x_lug'], a['y'], a['lz'] + (S.LUG_6AWG if S.AMI_AWG[a['name']] == 6 else LUG)['t'] - LP.KLAUKE['3R5' if S.AMI_AWG[a['name']] == 6 else '2R5']['t'])
-                for a in ami if a['amps']], ZZ, shift=sh)
+            sr(pre + 'LugNut', pre + 'Lug_', ('NSF-M', 'M5', 'SS', None), [(a['x_lug'], a['y'], a['lz']) for a in ami if a['amps']], ZZ, shift=sh)
         else:             # N37 C4: the lug goes on the FHS stud from below, DIN 6923 flange nut under the palm (the flange is the washer)
             comp(pre + 'LugNut_DIN6923_M5', [bo(union_all([hexz(a['x_lug'], a['y'], a['lz'] - S.M5_NUT['h'], a['lz'] - 1.2, S.M5_NUT['af']),
                                                            cylz(a['x_lug'], a['y'], a['lz'] - 1.2, a['lz'], S.M5_FLANGE_D)]),
@@ -2156,16 +2173,20 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             comp(pre + 'SPARE_positions', [cbox(r['cx'], r['cy'], z_t, z_t + 1.0, S.F7['body'], S.F7['body']) for r in relays if not r['pn']], AP['spare'], None, sh)
 
         # ---- lugs + cables: OUT row straight out +x under the deck plate; IN row straight -x, one bend up round its saddle
-        lugs, wires, in_out = [], [], []
+        lugs, wires, in_out, te_r = [], [], [], []
         for a in ami:
             if a['amps'] is None:
                 continue
             awg = S.AMI_AWG[a['name']]
             od = S.OD[awg]
-            lg = S.LUG_6AWG if awg == 6 else LUG
-            t, e = ring_lug(a['x_lug'], a['y'], a['lz'], lg['b'], 5.5, lg['t'], lg['d4'], (a['sgn'], 'x'), lg['l'] - lg['tip'], up=bool(R7))
-            pn_k = '3R5' if awg == 6 else '2R5'      # rev 7+: palm UP under the strap leg -> the flat face on the strap (z lz + t), barrel below
-            lugs.append((pn_k, t, lug_mat(pn_k, (a['x_lug'], a['y'], a['lz'] + (lg['t'] if R7 else 0.0)), (0, 0, -1 if R7 else 1), (a['sgn'], 0, 0))))
+            mk_, pn_k, lg = ami_lug(awg)
+            t, e = ring_lug(a['x_lug'], a['y'], a['lz'], lg['b'], lg.get('hole', 5.5), lg['t'], lg['d4'], (a['sgn'], 'x'), lg['l'] - lg['tip'], up=bool(R7), zc=lg['zc'])
+            # rev 7+: palm UP under the strap leg -> the flat face on the strap (z lz + t), barrel below
+            hf_, nf_ = (a['x_lug'], a['y'], a['lz'] + (lg['t'] if R7 else 0.0)), (0, 0, -1 if R7 else 1)
+            if mk_ == 'te':
+                te_r.append((t, ring_mat(pn_k, hf_, nf_, (a['sgn'], 0, 0))))
+            else:
+                lugs.append((pn_k, t, lug_mat(pn_k, hf_, nf_, (a['sgn'], 0, 0))))
             if a['row'] == 'OUT':
                 wires.append(cyl(e, (L + 30.0, a['y'], e[2]), od))
                 bend_row('POWER AMI %s %s (%dA) -> harness' % (a['row'], a['name'], a['amps']), awg, 'straight out through the outboard end, under the skirt (belly pan exit), lug axis',
@@ -2198,7 +2219,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                          'straight %.0f mm, then 90 deg up round the printed saddle into the cavity' % (e[0] - r['x30'] - rcw),
                          S.R_SADDLE, True, 'saddle R%.0f under the deck sets and supports the bend' % S.R_SADDLE)
         if not R7:
-            t, e = ring_lug(xb, S.IN_STUD_Y, btop, M8['b'], 8.4, M8['t'], M8['d4'], (1, 'x'), M8['l'] - M8['tip'], barrel=19.0)
+            t, e = ring_lug(xb, S.IN_STUD_Y, btop, M8['b'], 8.4, M8['t'], M8['d4'], (1, 'x'), M8['l'] - M8['tip'], barrel=19.0, zc=M8['zc'])
             lugs.append(('6R8', t, lug_mat('6R8', (xb, S.IN_STUD_Y, btop), (0, 0, 1), (1, 0, 0))))
             wires.append(cyl(e, (L + 30.0, S.IN_STUD_Y, e[2]), S.OD['1/0']))
             bend_row('POWER 1/0 input (M8 on the bar)', '1/0', 'straight in through the cover end notch, lug axis', None, False,
@@ -2208,14 +2229,14 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             for (y_, nm, h_) in R7['pos_studs']:
                 if nm == 'SPARE':
                     continue
-                t, e = ring_lug(xb, y_, btop, M8['b'], 8.4, M8['t'], M8['d4'], (1, 'x'), M8['l'] - M8['tip'], barrel=19.0)
+                t, e = ring_lug(xb, y_, btop, M8['b'], 8.4, M8['t'], M8['d4'], (1, 'x'), M8['l'] - M8['tip'], barrel=19.0, zc=M8['zc'])
                 bus_pos.append(('6R8', t, lug_mat('6R8', (xb, y_, btop), (0, 0, 1), (1, 0, 0))))
                 wires.append(cyl(e, (L + 30.0, y_, e[2]), S.OD['1/0']))
                 bend_row('BUS POS %s (%s, 1/0, M8 on the POS bar)' % (nm, h_), '1/0', 'straight out through the cover end notch, lug axis', None, False,
                          'no bend in the box; first bend outside >= %.0f supported / >= %.0f free' % (3 * S.OD['1/0'], 10 * S.OD['1/0']))
             for (x_, nm, h_, g_) in R7['neg_studs']:
                 if g_ == '1/0':
-                    t, e = ring_lug(x_, NB['yc'], btop, M8['b'], 8.4, M8['t'], M8['d4'], (1, 'y'), M8['l'] - M8['tip'], barrel=19.0)
+                    t, e = ring_lug(x_, NB['yc'], btop, M8['b'], 8.4, M8['t'], M8['d4'], (1, 'y'), M8['l'] - M8['tip'], barrel=19.0, zc=M8['zc'])
                     od, awg_s = S.OD['1/0'], '1/0'
                 else:     # up to 3 small M8 rings stacked on one stud (CabinPower t_pdb_gnd_htr / _pwr / _rev); drawn as one ring + their bundle
                     t, e = ring_lug(x_, NB['yc'], btop, R7['small_ring_b'], 8.4, 1.0, 5.3, (1, 'y'), 28.0, barrel=12.0)
@@ -2232,6 +2253,9 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 comp(pre + 'Lug_BusNeg_Klauke6R8_PIDG', [i_[1] for i_ in bus_neg], AP['cu'], None, sh)
             comp(pre + 'Wire_neg', neg_w, AP['black'], None, sh)
         klauke(pre + 'Lug_Klauke', lugs, sh)
+        if te_r:          # rev 8: the 12 AWG output ring is a TE PIDG 36161 (POWER parts list), linked from TE's STEP (G3 a)
+            linked(pre + 'Lug_TE_PIDG_36161', 'te', '36161', [m_ for _, m_ in te_r], shift=sh,
+                   fallback=lambda: comp(pre + 'Lug_TE_PIDG_36161', [b_ for b_, _ in te_r], AP['cu'], None, sh))
         comp(pre + 'Wire_feed', wires, AP['wire'], None, sh)
 
         # ---- harness wires out of every relay / ACPS terminal, to the inboard edge (rev 5, point 5)
@@ -2258,9 +2282,9 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         for a in ami:            # rev 6: OUT-row lugs / cables leave under the skirt, through the belly pan's outboard wall
             if a['row'] == 'OUT' and a['amps']:
                 awg = S.AMI_AWG[a['name']]
-                lg = S.LUG_6AWG if awg == 6 else LUG
+                lg = ami_lug(awg)[2]
                 wall_in = L - S.SKIRT - W_CL - PN['t'] - 0.5
-                zc_ = (a['lz'] + lg['t'] - lg['d4'] / 2) if R7 else (a['lz'] + lg['d4'] / 2)     # barrel centre (R155: palm-up lug)
+                zc_ = (a['lz'] + lg['t'] - lg['zc']) if R7 else (a['lz'] + lg['zc'])     # barrel centre (R155: palm-up lug; K4 a: zc)
                 if a['x_lug'] + (lg['l'] - lg['tip'] - 9.0) > wall_in:      # the flat tongue reaches the pan wall (JB1 3R5): notch round the tongue
                     wd = 2 * max(math.hypot(lg['b'] / 2 + 0.6, 1.0), lg['d4'] / 2 + 0.6, S.OD[awg] / 2 + 0.6)
                     zb_ = (min(a['lz'] + 1.0, zc_) if R7 else a['lz'] + 1.0) - wd / 2
@@ -2570,7 +2594,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
 
         # ---- jumper lugs, bolts, washers, jumpers (straight down from the input cavity into the lug barrel)
         jl, jb, jw, jwire = [], [], [], []
-        jl_pn = {}
+        jl_pn, jl_m = {}, {}
         for s_ in studs:
             v = strips[s_['col']]
             sd, y, z = v['sd'], s_['y'], s_['z']
@@ -2587,6 +2611,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 zb1 = z + JL['L'] - JL['ring'] / 2
                 bo(ring, cylz(v['xin'], y, zb0, zb1, JL['sleeve']), 'u')
                 jl.append(ring)
+                jl_m.setdefault(pn_j, []).append((ring, ring_mat(pn_j, (v['face'], y, z), (-sd, 0, 0), (0, 0, 1))))   # flat face on the strip, wire up
                 jwire.append(cylz(v['xin'], y, zb1 - 0.5, z_d - 0.2, od_j))
                 wx0 = v['xpm'] - sd * JL['t'] / 2                          # palm outer face (washer side)
                 jw.append(bo(cyl((wx0, y, z), (wx0 - sd * JB['washer_t'], y, z), JB['washer_od']), cyl((wx0 + sd, y, z), (wx0 - sd * 2, y, z), JB['m'] + 0.2), 's'))
@@ -2600,7 +2625,12 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 bend_row('LOGIC %s %s input jumper (%d AWG)' % (s_['col'], s_['fuse'], awg_j), awg_j,
                          'straight down from the input receptacle into its PIDG lug barrel (%.1f mm of wire between them)' % (z_d - zb1),
                          None, True, 'no bend: the lug barrel is right under the input blade')
-        comp(pre + 'Lug_TE_PIDG_53941-1_320554', jl, AP['cu'], None, sh)
+        if SRF:           # G3 a: TE's STEPs as linked parts, one component per part number; the envelopes only as the fallback
+            for pn_j, its in sorted(jl_m.items()):
+                linked(pre + 'Lug_TE_PIDG_%s' % pn_j, 'te', pn_j, [m_ for _, m_ in its], shift=sh,
+                       fallback=lambda its=its, pn_j=pn_j: comp(pre + 'Lug_TE_PIDG_%s' % pn_j, [b_ for b_, _ in its], AP['cu'], None, sh))
+        else:
+            comp(pre + 'Lug_TE_PIDG_53941-1_320554', jl, AP['cu'], None, sh)
         report['logic_jumpers']['ring_lugs'] = jl_pn
         report['logic_jumpers']['gauges'] = {s_['fuse']: S.jumper(s_['amps'])[0] for s_ in studs if s_['fuse']}
         if SRF:           # M4 x 8 hex + DIN 127B spring washer -> HHB-M on WSL-M, on the PIDG palm's outer hole edge
@@ -2628,7 +2658,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             lg = cyl((pa, y, z), (pb, y, z), LUG['b'])
             bo(lg, box(min(pa, pb), min(y, y + dy * (LUG['l'] - LUG['tip'] - 9.0)), z - LUG['b'] / 2, max(pa, pb), max(y, y + dy * (LUG['l'] - LUG['tip'] - 9.0)), z + LUG['b'] / 2), 'u')
             bo(lg, cyl((pa - 1, y, z), (pb + 1, y, z), 5.5), 's')
-            xbar = xpc - sd * (LUG['d4'] / 2 - LUG['t'] / 2)
+            xbar = v['face'] - sd * LUG['zc']                    # barrel axis off the flat palm face on the strip (K4 a)
             yb0, yb1 = y + dy * (LUG['l'] - LUG['tip'] - 9.0), y + dy * (LUG['l'] - LUG['tip'])
             bo(lg, cyl((xbar, yb0, z), (xbar, yb1, z), LUG['d4']), 'u')
             flugs.append(('2R5', lg, lug_mat('2R5', (v['face'], y, z), (-sd, 0, 0), (0, dy, 0))))     # flat palm face on the strip's lug face
@@ -2643,7 +2673,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         klauke(pre + 'Lug_Klauke', flugs, sh)
         if SRF:           # feed M5 x 10 into the SS-M5 PEM nut -> HHB-M on the Klauke lug's outer hole edge
             sr(pre + 'FeedBolt', pre + 'Lug_Klauke', ('HHB-M', 'M5', 'SS', 10),
-               [(strips[col]['face'] - strips[col]['sd'] * lug_t('2R5', LUG['t']), f['y'], f['z']) for col, f in S.FEED.items()], ZX, shift=sh)
+               [(strips[col]['face'] - strips[col]['sd'] * LUG['t'], f['y'], f['z']) for col, f in S.FEED.items()], ZX, shift=sh)
         else:
             comp(pre + 'LugBolt_M5x10_A2', fbolts, AP['al'], MAT['ss'], sh)
         comp(pre + 'Wire_feed', fwires, AP['wire'], None, sh)
@@ -2925,8 +2955,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 sr(pre + 'BarBolt', pre + ('Pad_Out_' if abs(px - a_out) < 0.01 else 'Bar_Power_'), ('HHB-M', 'M%d' % m, 'SS', int(bl_(px, m))), [(px, tsy, zu)], ZZ, shift=sh)
             sr(pre + 'FlangeBolt', pre + 'Relay_TE_HCR150', ('HHB-M', 'M6', 'SS', 16), [(x, fy, zf + H_['flange_t']) for x in hxs], ZZ, shift=sh)
             sr(pre + 'Nut', pre + 'Fuse_AMI_', ('NHX-M', 'M5', 'SS', None), [(a_in, tsy, lug_z)], ZZ, shift=sh)
-            sr(pre + 'Nut', pre + 'Lug_Klauke', ('NHX-M', 'M5', 'SS', None), [(a_out, tsy, lug_z + lug_t('2R5', 2.0))], ZZ, shift=sh)
-            sr(pre + 'Nut', pre + 'Lug_Klauke', ('NHX-M', 'M6', 'SS', None), [(xst, tsy, btop + lug_t('1R6', 2.0))], ZZ, shift=sh)
+            sr(pre + 'Nut', pre + 'Lug_Klauke', ('NHX-M', 'M5', 'SS', None), [(a_out, tsy, lug_z + LUG['t'])], ZZ, shift=sh)
+            sr(pre + 'Nut', pre + 'Lug_Klauke', ('NHX-M', 'M6', 'SS', None), [(xst, tsy, btop + S.LUG_M6['t'])], ZZ, shift=sh)
             sr(pre + 'Nut', pre + 'Limiter_', ('NHX-M', 'M6', 'SS', None), [(x, fy, zl0) for x in hxs], ZZ, shift=sh)
         if not SRF:
           comp(pre + 'BarBolt_M5_M6_ISO4017_A2', [union_all([hexz(px, tsy, zu - HD[m]['k'], zu, HD[m]['af']), cylz(px, tsy, zu, zu + bl_(px, m), float(m))]) for (px, m, zu) in rb_bolts],
@@ -2939,15 +2969,17 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         # ---- lugs + cables, all on the power line y = tsy, all straight
         lugs, wires = [], []
         odf, odp, odc = S.OD[R['awg_feed']], S.OD[R['awg_pump']], S.OD[R['awg_coil']]
-        t, e_in = ring_lug(xst, tsy, btop, 13.0, 6.5, 2.0, 7.0, (-1, 'x'), 16.0)
+        L6_ = S.LUG_M6       # K4 a: Klauke 1R6 / 2R5 per the data sheet (were b 13 / 12, t 2, d4 7, 16 hole to barrel end)
+        rl_ = lambda x_, z_, lg_, hole_, s_: ring_lug(x_, tsy, z_, lg_['b'], hole_, lg_['t'], lg_['d4'], (s_, 'x'), lg_['l'] - lg_['tip'], zc=lg_['zc'])
+        t, e_in = rl_(xst, btop, L6_, 6.5, -1)
         lugs.append(('1R6', t, lug_mat('1R6', (xst, tsy, btop), (0, 0, 1), (-1, 0, 0))))       # parts list: Klauke 1R6 on the M6 stud
         wires.append(cyl(e_in, (-30.0, tsy, e_in[2]), odf))
-        t, e1 = ring_lug(a_out, tsy, lug_z, 12.0, 5.5, 2.0, 7.0, (1, 'x'), 16.0)
+        t, e1 = rl_(a_out, lug_z, LUG, 5.5, 1)
         lugs.append(('2R5', t, lug_mat('2R5', (a_out, tsy, lug_z), (0, 0, 1), (1, 0, 0))))     # Klauke 2R5 on the AMI 40 ear (M5)
-        t, e2 = ring_lug(xs[0], tsy, tz1, 12.0, 6.5, 2.0, 7.0, (-1, 'x'), 16.0)
+        t, e2 = rl_(xs[0], tz1, L6_, 6.5, -1)
         lugs.append(('1R6', t, lug_mat('1R6', (xs[0], tsy, tz1), (0, 0, 1), (-1, 0, 0))))     # HCR150 terminal 3 (M6)
         wires.append(cyl(e1, e2, odf))
-        t, e3 = ring_lug(xs[1], tsy, tz1, 12.0, 6.5, 2.0, 7.0, (1, 'x'), 16.0)
+        t, e3 = rl_(xs[1], tz1, L6_, 6.5, 1)
         lugs.append(('1R6', t, lug_mat('1R6', (xs[1], tsy, tz1), (0, 0, 1), (1, 0, 0))))      # HCR150 terminal 5 (M6)
         wires.append(cyl(e3, (Lr + 30.0, tsy, e3[2]), odp))
         cy_ = yb - H_['plug_to']                         # coil leads: out of the plug toward -y, one turn to +x, along the front to the +x end
@@ -3156,7 +3188,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     keys = sorted(pad_bs, key=lambda b: (round(b.boundingBox.minPoint.x), b.boundingBox.minPoint.y))
     neigh = [dist(p1, p2) for i_, p1 in enumerate(keys) for p2 in keys[i_ + 1:]
              if abs(p1.boundingBox.minPoint.x - p2.boundingBox.minPoint.x) < 0.5 and abs(p1.boundingBox.minPoint.y - p2.boundingBox.minPoint.y) < 2.0]
-    lug_bs = bodies('Power_Lug_Klauke')
+    lug_bs = bodies('Power_Lug_Klauke') + bodies('Power_Lug_TE')   # rev 8: the 12 AWG output ring is a TE PIDG 36161
     bus_lugs = bodies('Power_Lug_Bus')
     if bus_lugs:          # rev 7: the 1/0 lugs are the bus terminals; every Lug_Klauke is under the deck
         in_lugs, out_lugs = bus_lugs, lug_bs

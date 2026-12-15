@@ -44,7 +44,8 @@ Maker drawings (no guessed dims; copies in the main checkout's untracked _resear
   F7     - TE Power Relay F7 (V23134) data sheet 2023-03: body 25.9 +/-0.3 square x 24.9; 30/87 blades 9.5 x 1.2.
   Micro  - TE Micro Relay A (V23074) catalog 1308028: 23 max x 15.5 max x 25.4 max.
   Mini   - Bussmann ATM: 10.92 x 3.81 x 16.3; 8.1 mm fuse centre lines (Eaton 15400 RFRM sheet).
-  Lugs   - Klauke 6R8 (50 mm2, M8): b 20, l 47. Klauke 2R5 (10 mm2, M5): b 12, l 22. Klauke 3R5 (16 mm2, M5): b 13, l 26.
+  Lugs   - Klauke data sheet (l = barrel end to hole centre, c1 = hole centre to palm end): 6R8 b 20, l 37, c1 10; 2R5 b 12, l 22, c1 6.5;
+           3R5 b 12, l 26, c1 5.5; 1R6 b 12, l 21, c1 6.5 (K4 a: LUG_* below hold the whole length).
   Wire   - M22759/16 max OD (Thermax sheet via ProWire USA, p.41): 12 AWG 2.97, 10 AWG 3.61, 8 AWG 5.13, 6 AWG 6.43,
            18 AWG 1.85, 20 AWG 1.57. 1/0 SGX battery cable OD 13.3 nominal (Southwire SPEC 50050, 0.523 in); 13.6 used
            (Prestolite SGX up to 0.537 in).
@@ -419,8 +420,15 @@ AMI_ROWS = {         # forward -> rear; amps None = spare position
 AMI_SLOTS = {'IN': 7, 'OUT': 7}   # rev 3.1: 14 positions (2 spare) - the 18 mm pitch leaves no room for an 8th
 AMI_COLOUR = {30: 'orange', 40: 'ltgreen', 50: 'red', 60: 'yellow'}
 PAD = dict(inner=6.5, outer=11.0, w=15.0, t=3.0)   # output pad: 17.5 cut from 3 x 15 tinned bar; stud = M5 bolt from below
-LUG_M5 = dict(b=12.0, l=22.0, tip=6.0, t=2.0, d4=7.0)
-LUG_M8 = dict(b=20.0, l=47.0, tip=10.0, t=3.0, d4=14.0)
+# Klauke tubular lugs (K4 a, Dan 2026-12-15): Klauke's data sheet "Tubular cable lugs, Cu, standard type" gives l = barrel end to hole centre and
+# c1 = hole centre to palm end; here l = the whole length (l + c1) and tip = c1, so l - tip is the data sheet's l. t (palm) and zc (barrel axis
+# off the flat palm face) are read from Klauke's own STEPs in Fusion 2026-12-15 (linked_parts.KLAUKE: the same frames). Was l 22 / tip 6 / t 2.
+LUG_M5 = dict(b=12.0, l=28.5, tip=6.5, t=1.8, d4=7.0, zc=4.5)       # Klauke 2R5 (10 mm2, M5): data sheet l 22, c1 6.5
+LUG_M8 = dict(b=20.0, l=47.0, tip=10.0, t=3.8, d4=14.0, zc=8.0)     # Klauke 6R8 (50 mm2, M8): data sheet l 37, c1 10 (t was 3.0)
+LUG_M6 = dict(b=12.0, l=27.5, tip=6.5, t=1.8, d4=6.5, zc=4.25)      # Klauke 1R6 (6 mm2, M6; battery relay block): data sheet l 21, c1 6.5
+# TE PIDG 36161 (12-10 AWG, #10 / 5 mm stud; POWER STR 12 AWG output): read from TE's STEP in Fusion 2026-12-15 - ring 9.53, hole 5.0 (TE: stud
+# dia 5 mm), tongue 0.98, tip to sleeve end 27.51 (hole to end 22.75), sleeve OD 7.44, barrel axis 2.71 off the flat tongue face.
+RING_36161 = dict(b=9.53, l=27.51, tip=4.76, t=0.98, d4=7.44, zc=2.71, hole=5.0)
 IN_STUD_Y = 22.0     # 1/0 input stud on the POWER bar
 M5_NUT = dict(af=8.0, h=5.0)    # DIN 6923 M5 flange nut, m = 5.0 (F06: was drawn 4.0)
 M5_FLANGE_D = 11.8             # DIN 6923 M5 flange diameter dc max (N37: the lug-end nut, its flange is the washer)
@@ -447,7 +455,7 @@ ACPS_Y = 35.0                                         # ACPS mini fuse at the fr
 IN_RELAY = ['heater', 'k_efi', 'k_str', 'k_fan', 'k_fan2', 'power', 'SPARE']
 RELAY_PN = {'heater': ('1-1414687-0', 'BUY'), 'k_efi': ('1-1414147-0', 'OWN'), 'k_str': ('1-1414147-0', 'OWN'),
             'k_fan': ('1-1414147-0', 'OWN'), 'k_fan2': ('1-1393304-0', 'OWN'), 'power': ('1-1393304-0', 'OWN'), 'SPARE': (None, None)}
-LUG_6AWG = dict(b=12.0, l=26.0, tip=6.0, t=2.0, d4=8.5)   # Klauke 3R5 / 3R5MS (JB1 HOT 60 A); b 12 / l 26 per the Klauke R-series data sheet (F9, Dan 2026-11-25; was 13)
+LUG_6AWG = dict(b=12.0, l=31.5, tip=5.5, t=2.8, d4=8.5, zc=5.25)   # Klauke 3R5 (JB1 HOT 60 A; K5 a: plain 3R5, not 3R5MS): data sheet l 26, c1 5.5 (K4 a; F9 read l 26 as the whole length)
 
 # ---------- LOGIC box (local frame). Rev 6 (C4): bus strips on edge between the fuse columns, one jumper per fuse input.
 # BUS1 inputs on the +x blade (output -x), BUS2 inputs on the -x blade (output +x): both input lines face the strips.
