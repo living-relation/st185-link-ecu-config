@@ -102,10 +102,11 @@ def part_file(folder, name, step, timeout=600.0):
     return fut.dataFile
 
 
-def derived_file(app, folder, name, bodies, material=None, appearance=None, note='', timeout=300.0):
+def derived_file(app, folder, name, bodies, material=None, appearance=None, note='', pn='', description='', timeout=300.0):
     """The Parts design called name, made the first time from bodies (temporary BReps, cm) that the build derived from a maker
     STEP (e.g. a TE terminal as crimped on one gauge, B4 a): a new direct design with the bodies, material and appearance (library
-    objects), saved into folder and closed; the active document is restored. None if it could not be saved."""
+    objects), saved into folder and closed; the active document is restored. None if it could not be saved. pn / description go
+    on the design's root component (rule 27: the parts list reads them)."""
     if name in _cache:
         return _cache[name]
     for i in range(folder.dataFiles.count):
@@ -126,6 +127,10 @@ def derived_file(app, folder, name, bodies, material=None, appearance=None, note
                 nb.appearance = appearance
         if material is not None:
             root.material = material
+        if pn:
+            root.partNumber = pn
+        if description:
+            root.description = description
         if not doc.saveAs(name, folder, note, ''):
             return None
         t0 = time.time()
