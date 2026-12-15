@@ -3262,6 +3262,11 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         if len(report['inserts_pending']) != sum(v['x'] + v['y'] for v in CSCREW.values()):
             report.setdefault('sr', {}).setdefault('missing', []).append('heat-set insert holes: model has %d, covers have %d screw holes'
                                                                          % (len(report['inserts_pending']), sum(v['x'] + v['y'] for v in CSCREW.values())))
+        # SR Fasteners misplaces parts in a direct-mode design: on 2026-12-15 an M8 nut for the NEG bar hole at (175, 205, 54.5) landed at
+        # (353, -83.5, 112.8), with SR's own note "moved off its hole after placing"; in a parametric design the same call seats it on the
+        # hole (and adds its joint). So the design turns parametric here; the occurrences are read again, since the switch can drop proxies.
+        design.designType = adsk.fusion.DesignTypes.ParametricDesignType
+        occs.update({o_.component.name: o_ for o_ in root.occurrences if o_.component.name in occs})
         SRH.place_all(app, design, occs, SRQ, report)
         if report['sr']['missing']:
             print('SR Fasteners: %d position(s) not placed - see report["sr"]["missing"]' % len(report['sr']['missing']))
