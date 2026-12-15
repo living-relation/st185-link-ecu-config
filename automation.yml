@@ -31,6 +31,15 @@ automations:
     auto_commit: false
     enabled: true
     owner: dan
+  - id: wf-state-fresh
+    script: .github/workflows/state-fresh.yml
+    trigger: pr-check
+    reads: []
+    writes: []
+    committed: no
+    auto_commit: false
+    enabled: true
+    owner: dan
   - id: check-all
     script: tools/check_all.py
     trigger: pr-check
@@ -96,6 +105,15 @@ automations:
     owner: dan
   - id: github-state-files-gate
     script: .github/state-files-gate.sh
+    trigger: manual
+    reads: []                  # inferred: fill on review
+    writes: []
+    committed: no
+    auto_commit: false
+    enabled: true
+    owner: dan
+  - id: github-state-fresh
+    script: .github/state-fresh.sh
     trigger: manual
     reads: []                  # inferred: fill on review
     writes: []
