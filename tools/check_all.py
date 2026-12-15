@@ -15,6 +15,7 @@ writes, so the tree is untouched and CI can trust it.
   cad/fusebox/src/check_clearance.py       Dan's 3 mm rule: no two live fuse box parts closer than 3 mm
   cad/fusebox/src/check_terminal_holes.py  Dan's J2 = B (R94): crimp-sized terminal holes, walls >= 2 mm
   cad/fusebox/src/check_printed_solid.py   R101: every printed part one solid
+  cad/fusebox/src/part_info.py             rule 27: every printed / copper part has its part number, description and material
   cad/check_drawings_current.py            R183: every drawing matches its model
   cad/check_drawing_rules.py               R184-R196: balloons, tangent edges, banned notes
   tools/check_doc_claims.py                R211: no stale documents
@@ -44,6 +45,7 @@ HARD = [["docs/harness/tools/check_wiring.py"],
         ["cad/fusebox/src/check_clearance.py"],
         ["cad/fusebox/src/check_terminal_holes.py"],
         ["cad/fusebox/src/check_printed_solid.py"],
+        ["cad/fusebox/src/part_info.py"],
         ["cad/check_drawings_current.py"],
         ["cad/check_drawing_rules.py"],
         ["tools/check_doc_claims.py"],

@@ -102,6 +102,49 @@ def part_file(folder, name, step, timeout=600.0):
     return fut.dataFile
 
 
+def derived_file(app, folder, name, bodies, material=None, appearance=None, note='', pn='', description='', timeout=300.0):
+    """The Parts design called name, made the first time from bodies (temporary BReps, cm) that the build derived from a maker
+    STEP (e.g. a TE terminal as crimped on one gauge, B4 a): a new direct design with the bodies, material and appearance (library
+    objects), saved into folder and closed; the active document is restored. None if it could not be saved. pn / description go
+    on the design's root component (rule 27: the parts list reads them)."""
+    if name in _cache:
+        return _cache[name]
+    for i in range(folder.dataFiles.count):
+        f = folder.dataFiles.item(i)
+        if f.name == name:
+            _cache[name] = f
+            return f
+    prev = app.activeDocument
+    doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
+    try:
+        des = adsk.fusion.Design.cast(doc.products.itemByProductType('DesignProductType'))
+        des.designType = adsk.fusion.DesignTypes.DirectDesignType
+        root = des.rootComponent
+        for b in bodies:
+            nb = root.bRepBodies.add(b)
+            nb.name = name
+            if appearance is not None:
+                nb.appearance = appearance
+        if material is not None:
+            root.material = material
+        if pn:
+            root.partNumber = pn
+        if description:
+            root.description = description
+        if not doc.saveAs(name, folder, note, ''):
+            return None
+        t0 = time.time()
+        while doc.dataFile is None and time.time() - t0 < timeout:
+            adsk.doEvents()
+            time.sleep(0.5)
+        _cache[name] = doc.dataFile
+        return doc.dataFile
+    finally:
+        doc.close(False)
+        if prev is not None:
+            prev.activate()
+
+
 def insert(parent_comp, data_file, mats, timeout=300.0):
     """One linked occurrence of data_file per matrix, under parent_comp. A design that was just uploaded can still be
     translating: retry until it inserts or the timeout runs out."""

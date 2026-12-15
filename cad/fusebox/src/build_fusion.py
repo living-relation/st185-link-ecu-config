@@ -21,6 +21,8 @@ import sr_hardware as SRH
 importlib.reload(SRH)
 import linked_parts as LP
 importlib.reload(LP)
+import part_info as PI
+importlib.reload(PI)
 # The maker STEP folders, first found wins: the checkout's cad/vendor, spec.VENDOR_DIR_MAIN (DANSPC's models folder), then the work PC's
 # models folder (OneDrive\Desktop\models there; fuse box build on the work PC, Dan 2026-12-08). spec.py stays as it is (SOT).
 VENDOR_DIRS = [os.path.join(os.path.dirname(os.path.dirname(SRC)), 'vendor'), S.VENDOR_DIR_MAIN,
@@ -415,6 +417,17 @@ def export_name():
 
 
 def open_doc():
+    if REV[0] >= 8:      # TASK step 4: the working model lives in the work hub, ST185 Fuse Box folder (STATE), found by its lineage id
+        for i in range(app.documents.count):
+            d_ = app.documents.item(i)
+            try:
+                if d_.isSaved and d_.dataFile and d_.dataFile.id == LP.FUSEBOX_LINEAGE:
+                    return d_
+            except Exception:
+                pass
+        df_ = app.data.findFileById(LP.FUSEBOX_LINEAGE)
+        if df_ is not None:
+            return app.documents.open(df_, True)
     names = ((DOC7,) if REV[0] >= 7 else ()) + (DOC,) + DOC_OLD
     open_ = {app.documents.item(i).name.split(' v')[0]: app.documents.item(i) for i in range(app.documents.count) if app.documents.item(i).isSaved}
     for n in names:
@@ -882,8 +895,25 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 bb.appearance = appearance
         if material is not None:
             c.material = material
+        part_info(c, cname)
         occs[cname] = occ
         return occ
+
+    def part_info(c, cname):
+        """Rule 27 (TASK step 4): part number, description (printed or machined) and the real material as a component
+        attribute (PI.ATTR_GROUP 'material' / 'kind'), which the parts lists and drawings read; the Fusion material stays the look."""
+        i_ = PI.info(cname)
+        try:
+            if i_['pn']:
+                c.partNumber = i_['pn']
+            c.description = i_['description']
+            c.attributes.add(PI.ATTR_GROUP, 'kind', i_['kind'])
+            if i_['material']:
+                c.attributes.add(PI.ATTR_GROUP, 'material', i_['material'])
+        except Exception as e_:
+            report.setdefault('part_info_errors', []).append('%s: %s' % (cname, e_))
+        if i_['kind'] == 'envelope' and SRF:
+            report.setdefault('part_info_envelopes', []).append(cname)
 
     def linked(cname, maker, pn, mats, fallback=None, shift=(0.0, 0.0), appearance=None):
         """G3 a: the bought part maker / pn as linked occurrences (one per matrix, in the STEP's own frame, cm) under one
@@ -3119,7 +3149,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 src[pn] = keep
         tmp_occ.deleteMe()
         zt = {'LOGIC': S.LOGIC['z_t'], 'POWER': S.POWER['z_t']}
-        by, stubs = {}, {}
+        by, stubs, lk_ = {}, {}, {}
         for c in PLAN7['cavities']:
             if c['box'] not in zt or not c.get('zones') or (c['kind'].endswith('87a') and c['source'] not in ('harness', 'spare (kept cut)')):
                 continue
@@ -3151,10 +3181,13 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             m = adsk.core.Matrix3D.create()
             m.setWithCoordinateSystem(P(*org), V(*eW), V(*eH), V(*eZ))
             bl_c, cr_ = crimped_src(pn, c.get('awg'), c['wire_od']) if REV[0] >= 8 else (src[pn], None)
-            for b_ in bl_c:
-                t_ = tb.copy(b_)
-                tb.transform(t_, m)
-                by.setdefault((c['box'], pn), []).append(t_)
+            if SRF and cr_:      # G3 a (TASK step 3): a crimped terminal is its own linked Parts design per part number, gauge and wire OD
+                lk_.setdefault((c['box'], pn, c.get('awg'), round(c['wire_od'], 2)), []).append(m)
+            else:
+                for b_ in bl_c:
+                    t_ = tb.copy(b_)
+                    tb.transform(t_, m)
+                    by.setdefault((c['box'], pn), []).append(t_)
             rep_['placed'][c['box'] + ' ' + c['cav']] = pn
             if REV[0] >= 8:
                 if cr_:
@@ -3171,6 +3204,32 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                     if z_a > z_b + 0.05:
                         stubs.setdefault(c['box'], []).append(cyl((wx_, wy_, z_b), (wx_, wy_, z_a), c['wire_od']))
                         rep_.setdefault('wire_stubs', {})[c['box'] + ' ' + c['cav']] = round(z_a - z_b, 2)
+        for (bx_, pn, awg_, od_), ms_ in sorted(lk_.items()):
+            # the derived design "te <pn> crimped <awg> AWG OD <od>": TE's STEP trimmed at the wire barrel + the crimped barrels (B4 a);
+            # its frame = the terminal frame above (contact end at z 0, wire toward -z), so the cavity matrices place it as before
+            nm_ = '%s crimped %s AWG OD %.2f' % (LP.file_name('te', pn), awg_, od_)
+            cname_ = ('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s_%sAWG' % (pn, awg_)
+            df_ = None
+            try:
+                df_ = LP.derived_file(app, LP.parts_folder(app, app.activeDocument), nm_, crimped[(pn, awg_, od_)][0],
+                                      material=MAT['brass'], appearance=AP['brass'],
+                                      note='TE %s as crimped on %s AWG (wire OD %.2f): TE STEP + spec.CRIMP (B4 a)' % (pn, awg_, od_),
+                                      pn=pn, description='TE terminal %s, shown crimped on %s AWG (wire OD %.2f mm)' % (pn, awg_, od_))
+            except Exception as e_:
+                report.setdefault('linked_errors', []).append('%s: %s' % (nm_, e_))
+            if df_ is None:
+                report.setdefault('linked_missing', []).append(nm_)
+                for m_ in ms_:
+                    for b_ in crimped[(pn, awg_, od_)][0]:
+                        t_ = tb.copy(b_)
+                        tb.transform(t_, m_)
+                        by.setdefault((bx_, pn), []).append(t_)
+                continue
+            occ_ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+            occ_.component.name = cname_
+            LP.insert(occ_.component, df_, ms_)
+            occs[cname_] = occ_
+            report.setdefault('linked', {})[cname_] = '%s (%d)' % (nm_, len(ms_))
         for (bx_, pn), bl in by.items():
             comp(('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s' % pn, bl, AP['brass'], MAT['brass'])
         for bx_, bl in stubs.items():
@@ -3198,6 +3257,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         SRH.place_all(app, design, occs, SRQ, report)
         if report['sr']['missing']:
             print('SR Fasteners: %d position(s) not placed - see report["sr"]["missing"]' % len(report['sr']['missing']))
+    if report.get('part_info_envelopes'):
+        print('Part info: %d stand-in envelope(s) for bought parts - see report["part_info_envelopes"]' % len(report['part_info_envelopes']))
 
     # ------------------------------------------------------------------ checks
     mm = app.measureManager
@@ -3206,7 +3267,15 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         return round(mm.measureMinimumDistance(b1, b2).value * 10, 2)
 
     def bodies(name):
-        return [b for o in root.occurrences if o.component.name.startswith(name) for b in SRH.occ_bodies(o)]   # linked parts: child bodies too
+        out_ = [b for o in root.occurrences if o.component.name.startswith(name) for b in SRH.occ_bodies(o)]   # linked parts: child bodies too
+        if SRF:   # rev 8 (TASK step 4): SR Fasteners parts sit at the root under their SR part number; the group sr() gave them
+                  # (e.g. 'Power_EarBolt', 'Power_Nut_DIN934') stands for the old hand-drawn component name, so the checks keep them
+            for a_ in design.findAttributes(SRH.ATTR_GROUP, 'group'):
+                if a_.value.startswith(name) or (a_.value + '_').startswith(name):
+                    o_ = adsk.fusion.Occurrence.cast(a_.parent)
+                    if o_ is not None:
+                        out_ += SRH.occ_bodies(o_)
+        return out_
 
     pad_bs = bodies('Power_Pad_') or bodies('Power_Strap_')      # R155 (rev 7): the copper strap is the output conductor
     keys = sorted(pad_bs, key=lambda b: (round(b.boundingBox.minPoint.x), b.boundingBox.minPoint.y))
