@@ -1536,3 +1536,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: K7 b two rings fanned apart (a U-turn back to the notch in a tight space); K7 c keep 3 rings fanned 0 / ~170 / ~140 deg (the only angles that cleared the model, Dan: not really room); moving a ground to a spare seat (none is a ground).
   - Supersedes: N60 a's 3 rings and N68 a's ring parts on this stud (the 16 mm eye limit beside the GND IG lug stands); the R1 a box-inside K-ON coil ground.
   - Reopen if: Klauke says the 2R8 does not take 2 x 10 AWG (then the 16 mm2 3R8, same b 15, with the right die), or the rebuild's clearance check fails at the stud.
+- K8 a (Dan 2026-12-15): POWER NEG bar M8 nuts are an SR plain hex nut on an SR split lock washer (NHX-M8 + WSL-M8) on all 5 NEG studs.
+  - Status: accepted (decision card, fuse box thread vu5lpi).
+  - Context: the first full rev 8 Fusion build (step 5 dry run, 2026-12-15) placed the SR serrated flange nut NSF-M8 (17.9 mm flange) on every M8 bus stud. On the NEG bar that left 1.30 mm between the GND stud nut and its neighbour (under `neg_lug_gap` 1.5, N3) and the GND stud nut touching the printed barrier (the old modelled nut: 2.99 mm and 0.99 mm). Picture: project file fusebox/step5-neg-bar-m8-flange-nuts.png.
+  - Decision: `build_fusion.py` queues the NEG studs as group `Power_Nut_Hex_NEG` (NHX-M8 on a near-side WSL-M8); the POS bar studs keep NSF-M8. The nut-to-nut check skips a nut and its own washer on the same stud.
+  - Rejected: K8 b the hex nut on the GND stud only (two kinds of M8 hardware on one bar); K8 c keep the flange nuts (under the 1.5 mm minimum, nut on the barrier).
+  - Supersedes: the F9 SR map's NSF-M8 on the NEG bar.
+  - Reopen if: the rebuild's NEG nut-to-nut gap is still under `neg_lug_gap`, or SR has no WSL-M8.
