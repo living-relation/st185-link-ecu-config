@@ -1,5 +1,5 @@
 """harness.design copy of ST185-AB-cabin = the ECU harness, cabin half, in two documents (100-connection plan limit):
-"ST185-AB-cabin 1 - sensor rails and screens Rev F" and "ST185-AB-cabin 2 - straight runs, power, taps and CAN Rev I".
+"ST185-AB-cabin 1 - sensor rails and screens Rev F" and "ST185-AB-cabin 2 - straight runs, power, taps and CAN Rev J".
 Split rule (README "harness.design", one device, one file; Dan 2026-11-04 V1 a): the ECU plugs A, B, C and the bulkhead
 DRB102-CABIN are drawn whole in both documents (each wires its own cavities; the others are N/C with a note); every other
 device has all its AB-cabin wires in one document. Document 1 holds every wire joined (through devices, splices and
@@ -8,7 +8,7 @@ SP-SHIELD-A / -B, so the pedal, the wheel speed conditioner output plugs, the fu
 those shielded cables. Document 2 holds the rest: the plain ECU-to-bulkhead wires, ECU power and grounds, the relays and
 new fuse boxes, the factory taps and CAN (ECU plug C joined AB-cabin, Dan 2026-11-04 V2 a). Viewer only; the master is
 the source.
-Usage: python gen_cabin.py <repo> <out_dir> <1|2>   (needs <out>/lib.json = a dump of part library 5LO8, get_part_library).
+Usage: python gen_cabin.py <repo> <out_dir> <1|2> [min_devx]   (needs <out>/lib.json = a dump of part library 5LO8, get_part_library).
 Writes <out>/abcab<doc>.json (whole document, wires not yet routed), abcab<doc>_lib_ops.json (part-library add ops) and
 abcab<doc>_expect.json (routed length per wire id); then route it: python genroute.py <out>/abcab<doc>.json <out>/abcab<doc>_final.json.
 Same rules and helpers' shape as gen_abeng.py (README "harness.design"): connectors and terminals 240 wide, each pin its own master
@@ -25,6 +25,7 @@ est_length_mm. gen_abeng.py runs on import, so its helpers are not imported."""
 import sys, os, json, re, collections, math, csv, copy
 import formboard as FB
 REPO, OUT, DOC = sys.argv[1], sys.argv[2], int(sys.argv[3])
+MIN_DEVX = int(sys.argv[4]) if len(sys.argv) > 4 else 0    # set by the final routing check below (re-run one grid step wider)
 assert DOC in (1, 2), 'doc is 1 (sensor rails and screens) or 2 (straight runs, power, taps and CAN)'
 sys.path.insert(0, os.path.join(REPO, 'docs/harness/tools'))
 import build_drawings as B
@@ -42,7 +43,9 @@ H = B.Harness('ST185-harness')
 # splices, the six CAN tap splices) are Loose ends with their R10 notes, no one-wire splice (DECISIONS T3; one_leg_splices)
 # Rev I of doc 2 (2026-11-13, Dan A35): its box seat wires reach their rev 8 seats (glove-box breakouts, box_breakouts in the
 # layout tree; 15 lengths up) and each box seat end carries its real crimp contact; formboard labels kept clear (label gate)
-REVS, DATES = {1: 'F', 2: 'I'}, {1: '2026-11-12', 2: '2026-11-13'}
+# Rev J of doc 2 (2026-12-15, Dan K7 a): w66 and w_cabin_gnd share one Klauke 2R8 lug on the POWER box NEG bar GND stud
+# (T-PWR-NEG-GND-1; were two PV10-56R rings, 1 and 3 of 3); the cabin ground splice note names CabinPower's new K-ON coil ground
+REVS, DATES = {1: 'F', 2: 'J'}, {1: '2026-11-12', 2: '2026-12-15'}
 NAME, REV, DATE = 'AB-cabin', REVS[DOC], DATES[DOC]
 TITLES = {1: 'ST185-AB-cabin 1 - sensor rails and screens', 2: 'ST185-AB-cabin 2 - straight runs, power, taps and CAN'}
 SHORT = {1: 'AB-cabin 1', 2: 'AB-cabin 2'}
@@ -599,6 +602,7 @@ def upload_ok(devx):     # the upload pass (genroute.py: its last-resort jogs, t
     B.relabel(d_, lib=LIB)
     R_, segs_, res_ = genroute.run(d_, loose=True)
     return not [s for s in segs_ if res_.get(s['k']) is None]
+hi = max(hi, MIN_DEVX)
 while ONE and not upload_ok(hi):     # widen a grid step at a time until it does (AB-cabin 2 Rev H, one-leg splice ends: 1560 -> 1650)
     hi += 30; print('  widen to', hi, flush=True); assert hi < 3000, 'no right column x routes the upload pass'
 DEVX = hi
@@ -880,6 +884,12 @@ FB.regular(doc)    # the compact tree redrawn with every text clear: formboard o
 _fbad = FB.check_regular(doc, square=True)
 assert not _fbad, 'layout: %r' % _fbad[:8]
 print('layout %d x %d units, formboard mode off; branches off their map direction: %r' % (FB.extent(doc) + (FB.MAP_OFF,)))
+_d = copy.deepcopy(doc); B.ungroup(_d); _R, _segs, _res = genroute.run(_d, loose=True)   # the upload pass on the finished document: the
+_unrouted = [s['k'] for s in _segs if _res.get(s['k']) is None]    # box seat terminals and ghost ends come after upload_ok, so a
+if _unrouted:                                                       # conductor can still miss its lane; re-run one grid step wider
+    print('final routing: unrouted', _unrouted, '-> re-run with the right column at', DEVX + 30, flush=True)   # (AB-cabin 2 Rev J)
+    assert DEVX + 30 < 3000, 'no right column x routes the finished document'
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), REPO, OUT, str(DOC), str(DEVX + 30)])
 json.dump(doc, open(os.path.join(OUT, 'abcab%d.json' % DOC), 'w'), indent=1)
 json.dump(lib_add, open(os.path.join(OUT, 'abcab%d_lib_ops.json' % DOC), 'w'), indent=1)
 json.dump(expect, open(os.path.join(OUT, 'abcab%d_expect.json' % DOC), 'w'), indent=1)
