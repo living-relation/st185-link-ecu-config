@@ -3119,7 +3119,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 src[pn] = keep
         tmp_occ.deleteMe()
         zt = {'LOGIC': S.LOGIC['z_t'], 'POWER': S.POWER['z_t']}
-        by, stubs = {}, {}
+        by, stubs, lk_ = {}, {}, {}
         for c in PLAN7['cavities']:
             if c['box'] not in zt or not c.get('zones') or (c['kind'].endswith('87a') and c['source'] not in ('harness', 'spare (kept cut)')):
                 continue
@@ -3151,10 +3151,13 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             m = adsk.core.Matrix3D.create()
             m.setWithCoordinateSystem(P(*org), V(*eW), V(*eH), V(*eZ))
             bl_c, cr_ = crimped_src(pn, c.get('awg'), c['wire_od']) if REV[0] >= 8 else (src[pn], None)
-            for b_ in bl_c:
-                t_ = tb.copy(b_)
-                tb.transform(t_, m)
-                by.setdefault((c['box'], pn), []).append(t_)
+            if SRF and cr_:      # G3 a (TASK step 3): a crimped terminal is its own linked Parts design per part number, gauge and wire OD
+                lk_.setdefault((c['box'], pn, c.get('awg'), round(c['wire_od'], 2)), []).append(m)
+            else:
+                for b_ in bl_c:
+                    t_ = tb.copy(b_)
+                    tb.transform(t_, m)
+                    by.setdefault((c['box'], pn), []).append(t_)
             rep_['placed'][c['box'] + ' ' + c['cav']] = pn
             if REV[0] >= 8:
                 if cr_:
@@ -3171,6 +3174,31 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                     if z_a > z_b + 0.05:
                         stubs.setdefault(c['box'], []).append(cyl((wx_, wy_, z_b), (wx_, wy_, z_a), c['wire_od']))
                         rep_.setdefault('wire_stubs', {})[c['box'] + ' ' + c['cav']] = round(z_a - z_b, 2)
+        for (bx_, pn, awg_, od_), ms_ in sorted(lk_.items()):
+            # the derived design "te <pn> crimped <awg> AWG OD <od>": TE's STEP trimmed at the wire barrel + the crimped barrels (B4 a);
+            # its frame = the terminal frame above (contact end at z 0, wire toward -z), so the cavity matrices place it as before
+            nm_ = '%s crimped %s AWG OD %.2f' % (LP.file_name('te', pn), awg_, od_)
+            cname_ = ('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s_%sAWG' % (pn, awg_)
+            df_ = None
+            try:
+                df_ = LP.derived_file(app, LP.parts_folder(app, app.activeDocument), nm_, crimped[(pn, awg_, od_)][0],
+                                      material=MAT['brass'], appearance=AP['brass'],
+                                      note='TE %s as crimped on %s AWG (wire OD %.2f): TE STEP + spec.CRIMP (B4 a)' % (pn, awg_, od_))
+            except Exception as e_:
+                report.setdefault('linked_errors', []).append('%s: %s' % (nm_, e_))
+            if df_ is None:
+                report.setdefault('linked_missing', []).append(nm_)
+                for m_ in ms_:
+                    for b_ in crimped[(pn, awg_, od_)][0]:
+                        t_ = tb.copy(b_)
+                        tb.transform(t_, m_)
+                        by.setdefault((bx_, pn), []).append(t_)
+                continue
+            occ_ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+            occ_.component.name = cname_
+            LP.insert(occ_.component, df_, ms_)
+            occs[cname_] = occ_
+            report.setdefault('linked', {})[cname_] = '%s (%d)' % (nm_, len(ms_))
         for (bx_, pn), bl in by.items():
             comp(('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s' % pn, bl, AP['brass'], MAT['brass'])
         for bx_, bl in stubs.items():
