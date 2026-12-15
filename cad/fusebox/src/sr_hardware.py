@@ -30,8 +30,11 @@ import sys
 import adsk.core
 import adsk.fusion
 
-# SR Fasteners clone: DANSPC C:\projects\active\sr-fastener, work PC (RESEARCH-SPARK-ENGR) C:\Users\Administrator\Projects\active\sr-fastener
-_SR_CANDIDATES = [r'C:\projects\active\sr-fastener\SRFastener',
+# SR Fasteners now lives in the sr-drawing-pack repo (Dan K6, 2026-12-15): DANSPC C:\projects\active\sr-drawing-pack,
+# work PC (RESEARCH-SPARK-ENGR) C:\Users\Administrator\Projects\active\sr-drawing-pack. The old sr-fastener clone paths stay last.
+_SR_CANDIDATES = [r'C:\projects\active\sr-drawing-pack\SRFastener',
+                  os.path.join(os.path.expanduser('~'), 'Projects', 'active', 'sr-drawing-pack', 'SRFastener'),
+                  r'C:\projects\active\sr-fastener\SRFastener',
                   os.path.join(os.path.expanduser('~'), 'Projects', 'active', 'sr-fastener', 'SRFastener')]
 SR_DIR = os.environ.get('SRFASTENER_DIR') or next((p for p in _SR_CANDIDATES if os.path.isdir(p)), _SR_CANDIDATES[0])
 ATTR_GROUP = 'fusebox_sr'

@@ -1522,3 +1522,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: K4 b keep the short sizes (the real lugs would show, but the wires and clearance checks would stay on the wrong lengths); K5 b keep 3R5MS with a note.
   - Supersedes: F9's lug sizes (its "+5 mm in the STEPs" was the misread l, not a disagreement).
   - Reopen if: the rebuild's clearance checks fail on the longer lugs, or a bought lug does not match the data sheet.
+- **K6: SR Fasteners from the sr-drawing-pack repo on the home PC (Dan, 2026-12-15)**
+  - Status: current
+  - Context: the rev 8 rebuild runs in Fusion on Dan's home PC (DansPC), which had no sr-fastener clone, so `sr_hardware.py` could not load SR Fasteners. Dan picked "Yes, clone it" on K6, then said "it's in sr-drawing pack now": SR Fasteners moved into the sr-drawing-pack repo (`SRFastener\` folder, same `fastener_core.item` / `load_catalog` and `fastener_place.place_stack`). Checked in Fusion on DansPC (sr-drawing-pack 5f93111): every SR part the fuse box build asks for resolves (FHS M5, HHB-M M4 / M5 / M6 / M8, NHX-M M5 / M6, NSF-M M5 / M8, PEM S-M4 / SS-M5, SSH-M M3, WSL-M M4). Its catalog still has no heat-set insert.
+  - Decision: `sr_hardware.py` looks for SR Fasteners in `sr-drawing-pack\SRFastener` first (DansPC and the work PC), then the old sr-fastener clone paths; `SRFASTENER_DIR` still wins. No separate sr-fastener clone.
+  - Rejected: clone the old living-relation/sr-fastener repo to C:\projects\active\sr-fastener (two copies that could drift).
+  - Supersedes: the sr-fastener clone paths as the first choice.
+  - Reopen if: SR Fasteners moves again or its API changes.
