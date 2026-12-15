@@ -189,7 +189,7 @@ def _tails_to_terminals(box, items, g):
         if d<4.0 and part in byp:
             it=byp[part]; it.setdefault('shapes',[]).append(b); it['desc']=it['desc'].replace(' (NOT SHOWN)',''); it['tails']=True
 # Maps follow the rev 8 parts lists (cad/fusebox/rev8/fusebox-parts-*.csv, Dan A15 b 2026-11-12; first written 2026-10-18 for rev 7, R155 C-straps).
-# Rev 8: no heater relay R1 or ACPS fuse (A16 a: empty spares); the box wires (R1 a, TXL), the TE 320572 ground ring and the ATUM sleeve are
+# Rev 8: no heater relay R1 or ACPS fuse (A16 a: empty spares); the box wires (R1 a, TXL) and the ATUM sleeve are (K7 a, 2026-12-15: the TE 320572 ground ring is gone)
 # parts-list rows without a model body (not shown). Keys are matched in order against "item|part number" - a longer key goes before a key it contains.
 MAP={
  'POWER':{'Power Base':(['Power_Base'],'ST185-FB-101',None),'Power Pan':(['Power_Pan'],'ST185-FB-102',None),'Power Cover':(['Power_Cover'],'ST185-FB-103',None),
@@ -204,7 +204,7 @@ MAP={
    'Klauke 2R5':(['Power_Lug_Klauke'],None,None),'Klauke 6R8':(['Power_Lug_BusPos','Power_Lug_BusNeg'],None,None),
    'RS 287-3921':(['Power_EarBolt'],None,'HEX BOLT M5 x 10, EAR (DOWN INTO THE TOP NUT)'),'RS 263-2205':(['Power_BarBolt'],None,'HEX BOLT M5 x 16 / M8 x 25, BAR STUDS'),
    'RS 190-276':('same',None,None),'RS 264-6432':(['Power_Nut_Keps','Power_LugNut'],None,'KEPS NUT M5 (BAR STUDS + LUG STUDS) / HEX NUT M8'),'RS 530-769':('same',None,None),
-   'EFC 10S00056':(['Power_Limiter'],None,None),'320572':(None,None,'RING TERMINAL, K-ON COIL GROUND ON THE NEG BAR GND STUD')},
+   'EFC 10S00056':(['Power_Limiter'],None,None)},
  'LOGIC':{'Logic Base':(['Logic_Base'],'ST185-FB-105',None),'Logic Pan':(['Logic_Pan'],'ST185-FB-106',None),'Logic Cover':(['Logic_Cover'],'ST185-FB-107',None),
    'Logic strips':(['Logic_Strip'],'ST185-FB-115/-116','LOGIC BUS STRIPS BUS1 + BUS2'),'S-M4-2ZI':(['Logic_Nut_PEM_S-M4'],None,None),'SS-M5-2ZI':(['Logic_Nut_PEM_SS-M5'],None,None),
    'ATM-20':(['Logic_Fuse_ATM_20A'],None,None),'ATM-2':(['Logic_Fuse_ATM_2A'],None,None),'ATM-5':(['Logic_Fuse_ATM_5A'],None,None),

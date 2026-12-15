@@ -52,11 +52,10 @@ TERMINAL = {
     '1-968851-1': ('TE MCP 2.8 receptacle, 16-14 AWG', ERGO),
     '282110-1': ('TE Superseal 1.5 receptacle contact', TBD_TE),
     '36161': ('TE PIDG ring, 12-10 AWG, M5', TBD_TE),
-    '320572': ('TE PIDG ring, 22-16 AWG, M8', TBD_TE),
     '320554': ('TE PIDG ring, 22-16 AWG, M4', TBD_TE),
     '53941-1': ('TE ring, 16-14 AWG, M4', TBD_TE),
-    'PV10-56R': ('Panduit ring, 12-10 AWG, M8', 'TBD (Panduit tool list not read)'),
     '1R6': ('Klauke tubular lug 6 mm2, M6', K05), '2R5': ('Klauke tubular lug 10 mm2, M5', K05),
+    '2R8': ('Klauke tubular lug 10 mm2, M8 (two 10 AWG wires, K7 a)', K05),
     '3R5': ('Klauke tubular lug 16 mm2, M5', K05), '6R8': ('Klauke tubular lug 50 mm2, M8', K05),
 }
 FAR_TOOL = [(r'^046[02]-\d{3}-(20|16|12)\d', 'DEUTSCH HDT-48-00 (as PROJECT-BOM)')]

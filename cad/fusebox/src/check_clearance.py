@@ -47,8 +47,8 @@ SAME_CIRCUIT = {'logic_jumper_lug_to_lug_min_mm': 'LOGIC: fuse input jumper lug 
                 # lug on the NEG bar is the one ground node, so J1 = A applies as on a LOGIC strip; spanner room there is OPEN-2 (Dan)
                 'bus_neg_lug_to_lug_min_mm': 'POWER bus zone: NEG bar lug to lug (one ground bar = one circuit, J1 = A)',
                 'bus_neg_nut_to_nut_min_mm': 'POWER bus zone: NEG bar M8 nut to nut (one ground node)',
-                # rev 8 (Dan N68 a, 2026-11-07): the small GND stud's rings (Panduit PV10-56R, 13.21 wide) to the next 1/0 lug: "ring eyes do
-                # not overlap" (one ground node), so its minimum is above 0, not neg_lug_gap
+                # rev 8 (Dan N68 a, 2026-11-07; K7 a 2026-12-15: one Klauke 2R8 lug, 15 wide): the small GND stud's lug to the next 1/0 lug: "ring
+                # eyes do not overlap" (one ground node), so its minimum is above 0, not neg_lug_gap
                 'bus_neg_gnd_ring_to_lug_min_mm': 'POWER bus zone: small GND stud ring to the GND IG 1/0 lug (one ground node, N68 a: no overlap)'}
 # N3 (Dan 2026-10-16, OPEN-2): the NEG stud pitch is accepted if the gap between the NEG lugs / nuts meets a stated spec. They are one
 # ground node, so no electrical clearance applies; the practical spec is spec.REV7 neg_lug_gap (1.5 mm: lugs that turn under torque never

@@ -272,11 +272,8 @@ def box_insides(L, box):
               max(1, int(math.ceil(mm / 304.8))), 0, unit=0.95 if g <= 10 else 0.50, basis='est', url=url,
               checked='Custom Connector Kits TXL listing 2026-11-12 (%s); B20 TXL in the cabin' % ('product page' if url != TXL_SEARCH else 'search page: gauge / colour not opened'),
               note='Box insides (Dan R1 a; spec.BOX_WIRES): %s. Lengths from the wire plan + 20 mm a end (est.); a box-to-box cable is cut at the fit.' % ', '.join(w_ for w_, _ in ws))
-    if box == 'POWER':
-        L.add(box, 'Box wiring', 'Ring terminal, K-ON coil 85 ground on the NEG bar GND stud (ring 2 of 3)', '320572', 'TE Connectivity',
-              'PIDG ring tongue, 5/16 in (M8) stud, 22-16 AWG, outer width 11.91 mm, tin, insulated', 1, 1, unit=0.30, basis='est', url=TE('320572'),
-              checked='docs/sourcing/harness-parts.csv 320572 (TE PIDG, M8, 22-16 AWG, 11.91 wide); DECISIONS N60 a',
-              note='Box inside w_k_on_85_cp (20 AWG, LOGIC M7 K-ON 85 -> POWER NEG bar GND stud); rings 1 and 3 (PV10-56R) are the harness\'s (w66, w_cabin_gnd).')
+    # rev 8 (Dan K7 a, 2026-12-15): no box ring on the NEG bar GND stud any more (the TE 320572 K-ON coil ground left for the cabin ground
+    # splice); the stud's one Klauke 2R8 lug is the harness's (master terminal_pn, w66 + w_cabin_gnd).
     if box == 'LOGIC':
         n = len(S.SPLICES8)
         L.add(box, 'Box wiring', 'Adhesive-lined heat shrink 6.0 / 2.0 mm, one 30 mm piece over each in-box solder splice (%d)' % n, 'ATUM-6/2-0-STK',

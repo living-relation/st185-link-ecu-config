@@ -83,6 +83,9 @@ def is_integral(r):
 
 # a fuse-box end (Dan N64 a, 2026-11-07): one ring terminal per wire on a POWER / LOGIC box stud, named "<bar or fuse>, <stud> stud"
 BOX_RING = re.compile(r"^T-(PWR|LOG)-")
+# Dan K7 a (2026-12-15): the NEG bar GND stud takes ONE Klauke 2R8 lug crimped on both 10 AWG wires (w66, w_cabin_gnd): the one
+# ring terminal that may carry two wires (N65 a "one ring per wire" holds everywhere else); id -> most wires. Bought once (BOM).
+SHARED_LUG = {"T-PWR-NEG-GND-1": 2}
 # a stud of a bought bar drawn as a splice (the engine-bay jump bar 2104 studs, Dan 2026-11-07; the MRBF fuse block's
 # output stud went with Dan H3 a, 2026-11-27): each wire end on it is its own lug (its terminal_pn), and its neighbours join through INTEGRAL links
 STUD_SPLICE = re.compile(r"^SP-JUMP-\d$")

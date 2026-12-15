@@ -37,7 +37,8 @@ its harness, both ends and the wire. sot/channels.csv holds the ECU channel sett
       LOGIC box ring terminal (T-PWR-* / T-LOG-*, "<bar or fuse>, <stud> stud", on a stud with several rings ending
       ", ring <n> of <m>", Dan N64 a, 2026-11-08) names a stud of the box design
       (cad/fusebox/src/spec.py REV7 neg_studs / pos_studs, AMI_ROWS, FEEDS): a 1/0 stud takes one 1/0 lug, the small GND stud
-      up to 3 small rings, the + bar spare stud none, and every other bar stud is used
+      one lug (Dan K7 a: a Klauke 2R8 shared by w66 and w_cabin_gnd, the one ring terminal with two wires), the + bar spare
+      stud none, and every other bar stud is used
   D1  From / To direction (S8 a, DECISIONS B8): From is the end nearer the power or signal source - hubs, then the
       bulkhead / RADLOK / cowl plugs, then bus plugs and splices, then resistors and diodes, then devices (the per-harness
       wire lists are held to the same rule by build_drawings.py --check, T8 b)
@@ -124,6 +125,7 @@ STUD_IDS = re.compile(r"^(KILL-SW|RADLOK-|JUMP-POST|BATT-RELAY-BLOCK)")   # stud
 sys.path.insert(0, HERE)
 from build_drawings import s8_rank          # noqa: E402  the From / To order (S8 a): one definition
 from build_drawings import is_integral      # noqa: E402  (Dan N55 a): part of a bought part, not a wire; one definition
+from build_drawings import SHARED_LUG       # noqa: E402  (Dan K7 a): the one ring terminal with two wires; one definition
 
 
 def box_studs():
@@ -533,14 +535,15 @@ def check(rows, channels, head=None, ch_head=None, tracked=None, plan=None, lib=
                 on[key].append((r, s))
         rid = collections.Counter(r[s + "_id"] for v in on.values() for r, s in v)
         for t, n in rid.items():
-            if n > 1:
-                fail("P1", "ring terminal %s takes %d wires: one ring per wire (Dan N65 a)" % (t, n))
+            if n > SHARED_LUG.get(t, 1):
+                fail("P1", "ring terminal %s takes %d wires: one ring per wire (Dan N65 a; shared lugs: K7 a)" % (t, n))
         for key, kind in sorted(studs.items()):
             got = on.get(key, [])
-            want = {"1/0": (1, 1), "small": (1, 3), "spare": (0, 0)}.get(kind, (0, 1))
-            if not want[0] <= len(got) <= want[1]:
-                fail("P1", "%s, %s stud carries %d ring(s); the box design takes %s (spec.py; Dan N60 a)" % (
-                    key[0], key[1], len(got), "%d-%d" % want if want[0] != want[1] else str(want[0])))
+            n_lugs = len({r[s + "_id"] for r, s in got})       # a shared lug (K7 a) is one lug on its stud
+            want = {"1/0": (1, 1), "small": (1, 1), "spare": (0, 0)}.get(kind, (0, 1))
+            if not want[0] <= n_lugs <= want[1]:
+                fail("P1", "%s, %s stud carries %d lug(s); the box design takes %s (spec.py; Dan N60 a, K7 a)" % (
+                    key[0], key[1], n_lugs, "%d-%d" % want if want[0] != want[1] else str(want[0])))
             for r, s in got:
                 if kind == "1/0" and r["gauge_awg"] != "1/0":
                     fail("P1", "%s: %s AWG on the 1/0 stud %s, %s" % (r["wire_id"], r["gauge_awg"], *key))
@@ -735,9 +738,10 @@ def self_test():
            to_id="BUS-5V", to_type="connector", to_pin="2")))
     mutate("a ring on a stud the box design does not have", "P1", lambda rs: at_end(rs, "T-PWR-NEG-BAT", name="POWER box NEG bar, BAT2 stud"))
     mutate("two lugs on one 1/0 stud", "P1", lambda rs: at_end(rs, "T-PWR-NEG-ID", name="POWER box NEG bar, GND IG stud", id="T-PWR-NEG-IG2"))
-    mutate("a fourth ring on the small GND stud", "P1", lambda rs: [first(rs, lambda r, w=w: r["wire_id"] == w)
-           .update(to_type="terminal", to_id="T-PWR-NEG-GND-%d" % n, to_name="POWER box NEG bar, GND stud", net="")
-           for n, w in ((4, "w_flex_ret_c"), (5, "w_lamg_ac"))])  # 2 + 2 rings since the K-ON ground left with the box insides (R1 a); w_can_gnd gone (T1 a)
+    mutate("a second lug on the small GND stud", "P1", lambda rs: first(rs, lambda r: r["wire_id"] == "w_flex_ret_c")
+           .update(to_type="terminal", to_id="T-PWR-NEG-GND-2", to_name="POWER box NEG bar, GND stud", net=""))   # K7 a: one lug on the stud
+    mutate("a third wire in the shared GND stud lug", "P1", lambda rs: first(rs, lambda r: r["wire_id"] == "w_lamg_ac")
+           .update(to_type="terminal", to_id="T-PWR-NEG-GND-1", to_name="POWER box NEG bar, GND stud", net=""))
     mutate("a relay coil driven on 86", "E4", lambda rs: at_end(rs, "K-FAN", "85", pin="86"))
     def screen_on_pin(rs):
         r = first(rs, lambda r: "cable screen" in (r["from_type"], r["to_type"]))

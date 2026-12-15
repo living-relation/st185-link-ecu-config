@@ -1,12 +1,12 @@
 {
  "per_box_wire_ends": {
   "LOGIC": 66,
-  "POWER": 31,
+  "POWER": 30,
   "BATT": 6
  },
  "kinds": {
-  "external": 65,
-  "cross-box": 4,
+  "external": 66,
+  "cross-box": 3,
   "internal": 15
  },
  "wires": [
@@ -104,11 +104,11 @@
      "id": "pdb",
      "cav": "NEG-GND-1",
      "box": "POWER",
-     "part": "PV10-56R",
+     "part": "2R8",
      "des": "GND",
      "sig": "ECU power ground",
-     "name": "POWER box NEG bar, GND stud, ring 1 of 3",
-     "stud": "POWER box NEG bar, GND stud, ring 1 of 3",
+     "name": "POWER box NEG bar, GND stud",
+     "stud": "POWER box NEG bar, GND stud",
      "at": null,
      "part_from": "harness"
     },
@@ -142,13 +142,13 @@
    "ends": [
     {
      "id": "pdb",
-     "cav": "NEG-GND-3",
+     "cav": "NEG-GND-1",
      "box": "POWER",
-     "part": "PV10-56R",
+     "part": "2R8",
      "des": "GND",
      "sig": "Ground",
-     "name": "POWER box NEG bar, GND stud, ring 3 of 3",
-     "stud": "POWER box NEG bar, GND stud, ring 3 of 3",
+     "name": "POWER box NEG bar, GND stud",
+     "stud": "POWER box NEG bar, GND stud",
      "at": null,
      "part_from": "harness"
     },
@@ -1299,6 +1299,87 @@
      ],
      "R": 8.75,
      "end": "k_on c3"
+    }
+   ]
+  },
+  {
+   "wire": "w_k_on_85_cp",
+   "file": "CabinPower",
+   "colour": "Black",
+   "bands": [],
+   "gauge": 20,
+   "unit": "AWG",
+   "od": 2.4,
+   "ends": [
+    {
+     "id": "k_on",
+     "cav": "c2",
+     "box": "LOGIC",
+     "part": "280919-2",
+     "des": "85",
+     "sig": "Coil (-)",
+     "name": "Ignition-on relay (CAN-Lambda feed)",
+     "at": {
+      "x": 73.55000000000001,
+      "y": 57.0,
+      "lane": [
+       "L",
+       78.05000000000001
+      ],
+      "kind": "micro 85",
+      "name": "k_on"
+     },
+     "part_from": "harness"
+    },
+    {
+     "id": "SP-CABIN-GND",
+     "cav": "",
+     "box": null,
+     "part": null,
+     "des": "",
+     "sig": "Ground",
+     "name": "Cabin ground splice (glove box, beside the POWER box)",
+     "at": null
+    }
+   ],
+   "source": "master",
+   "kind": "external",
+   "loop": false,
+   "direct": false,
+   "channel": false,
+   "spliced": false,
+   "box_paths": [
+    {
+     "box": "LOGIC",
+     "lane": 78.05000000000001,
+     "slot": [
+      -1.85,
+      9.8
+     ],
+     "pts": [
+      [
+       73.55000000000001,
+       57.0,
+       38.3
+      ],
+      [
+       73.55000000000001,
+       57.0,
+       9.8
+      ],
+      [
+       76.20000000000002,
+       31.800000000000004,
+       9.8
+      ],
+      [
+       76.20000000000002,
+       -30.0,
+       9.8
+      ]
+     ],
+     "R": 8.399999999999999,
+     "end": "k_on c2"
     }
    ]
   },
@@ -4899,86 +4980,6 @@
    ]
   },
   {
-   "wire": "w_k_on_85_cp",
-   "file": "box (spec.BOX_WIRES)",
-   "colour": "Black",
-   "bands": [],
-   "gauge": 20,
-   "unit": "AWG",
-   "od": 2.4,
-   "ends": [
-    {
-     "id": "k_on",
-     "cav": "c2",
-     "box": "LOGIC",
-     "part": "280919-2",
-     "des": "85",
-     "sig": "",
-     "at": {
-      "x": 73.55000000000001,
-      "y": 57.0,
-      "lane": [
-       "L",
-       78.05000000000001
-      ],
-      "kind": "micro 85",
-      "name": "k_on"
-     },
-     "part_from": "harness"
-    },
-    {
-     "id": "pdb",
-     "cav": "NEG-GND-2",
-     "box": "POWER",
-     "part": "TE 320572",
-     "des": "GND",
-     "sig": "",
-     "at": null,
-     "part_from": "harness"
-    }
-   ],
-   "source": "box",
-   "kind": "cross-box",
-   "loop": false,
-   "direct": false,
-   "channel": false,
-   "spliced": false,
-   "box_paths": [
-    {
-     "box": "LOGIC",
-     "lane": 78.05000000000001,
-     "slot": [
-      -1.85,
-      9.8
-     ],
-     "pts": [
-      [
-       73.55000000000001,
-       57.0,
-       38.3
-      ],
-      [
-       73.55000000000001,
-       57.0,
-       9.8
-      ],
-      [
-       76.20000000000002,
-       31.800000000000004,
-       9.8
-      ],
-      [
-       76.20000000000002,
-       -30.0,
-       9.8
-      ]
-     ],
-     "R": 8.399999999999999,
-     "end": "k_on c2"
-    }
-   ]
-  },
-  {
    "wire": "w_hr_cp",
    "file": "box (spec.BOX_WIRES)",
    "colour": "Red",
@@ -6026,7 +6027,23 @@
    "box_paths": []
   }
  ],
- "doubles": [],
+ "doubles": [
+  {
+   "box": "POWER",
+   "cavity": "pdb NEG-GND-1",
+   "wires": [
+    "w66",
+    "w_cabin_gnd"
+   ],
+   "mm2": 10.52,
+   "part": "2R8",
+   "range": [
+    10.0,
+    10.0
+   ],
+   "over": true
+  }
+ ],
  "loops": [],
  "direct": {
   "w_fb_k_eps_en_30_cp": 2

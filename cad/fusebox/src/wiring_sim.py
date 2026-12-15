@@ -31,7 +31,8 @@ OD[16] = OD.get(16, 2.06)
 METRIC_OD = {53.5: OD['1/0']}            # 1/0 SGX, 53.5 mm2
 MM2 = {20: 0.52, 18: 0.82, 16: 1.31, 14: 2.08, 12: 3.31, 10: 5.26, 8: 8.37, 6: 13.3}
 TERM_RANGE = {'1241388-2': (0.5, 1.0), '1241390-1': (1.5, 2.5), '1-968851-1': (1.0, 2.5), '1-968849-1': (0.5, 1.0), '880398-2': (1.0, 2.5), '42281-1': (0.8, 2.0), '2293255-1': (0.51, 1.65), '280919-2': (0.51, 1.65),
-              '280756-4': (3.31, 5.26), '280755-4': (6.0, 10.0), '63467-1': (2.08, 5.26)}     # mm2, from the parts list / harness part text (63467-1: TE page)
+              '280756-4': (3.31, 5.26), '280755-4': (6.0, 10.0), '63467-1': (2.08, 5.26),     # mm2, from the parts list / harness part text (63467-1: TE page)
+              '2R8': (10.0, 10.0)}   # Klauke nominal 10 mm2 (data sheet); K7 a puts 2 x 10 AWG = 10.52 mm2 in it: fit to confirm with Klauke
 RELAY_NAMES = {'HEAD LH': 'k_hl', 'HEAD RH': 'k_hr', 'horn': 'k_horn', 'k_etb': 'k_etb', 'k_acc': 'k_acc', 'k_eps_en': 'k_eps_en', 'k_rev': 'k_rev',
                'heater': 'k_htr', 'k_efi': 'k_efi', 'k_str': 'k_str', 'k_fan': 'k_fan', 'k_fan2': 'k_fan2', 'power': 'k_pwr'}
 PIN = {'30': 'c1', '85': 'c2', '86': 'c3', '87': 'c4', '87a': 'c5'}
