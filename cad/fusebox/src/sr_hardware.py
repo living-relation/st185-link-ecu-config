@@ -2,7 +2,8 @@
 
 build_fusion.py keeps every fastener's HOLE in its host part and queues one entry per fastener position instead of
 drawing the fastener by hand. place_all() then finds each hole's circular edge on the host and has SR Fasteners
-(SRFastener.fastener_place.place_stack, direct-mode design, no joints) insert the real part there, with its part
+(SRFastener.fastener_place.place_stack; the build turns the design parametric first, since SR misplaces parts in a
+direct-mode design, 2026-12-15) insert the real part there, with its part
 number, description and material for the BOM. Nothing is guessed: a position whose edge is not found, or that
 SR Fasteners skips, is listed in the report ('missing' / 'notes') and the build says so.
 

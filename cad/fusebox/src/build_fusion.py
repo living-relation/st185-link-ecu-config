@@ -416,6 +416,14 @@ def export_name():
     return 'ST185_fusebox_rev%d' % REV[0] if REV[0] >= 7 else DOC
 
 
+def kind_of(name):
+    """'Power_Strap_Out_...' -> 'Strap_Out_...'. An SR Fasteners part is named by its SR part number (no box prefix): returned whole."""
+    return name.split('_', 1)[1] if '_' in name else name
+
+
+BOXES = ('Power_', 'Logic_', 'BattRelay_')
+
+
 def open_doc():
     if REV[0] >= 8:      # TASK step 4: the working model lives in the work hub, ST185 Fuse Box folder (STATE), found by its lineage id
         for i in range(app.documents.count):
@@ -971,8 +979,9 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
 
     def ami_lug(name):
         """(maker, pn, dims) of the ring on AMI position `name`, as the POWER parts list buys it (parts_lists.lug_for; K5 a): 6 AWG
-        Klauke 3R5; rev 8: 12 AWG, and the EFI feed at 10 AWG (spec.AMI_LUG, C8 a), TE PIDG 36161; else Klauke 2R5."""
-        awg = S.AMI_AWG[name]
+        Klauke 3R5; rev 8: 12 AWG, and the EFI feed at 10 AWG (spec.AMI_LUG, C8 a), TE PIDG 36161; else Klauke 2R5. A spare
+        position ('SP', no wire, no lug) takes the 2R5 numbers, so its strap keeps the usual palm height."""
+        awg = S.AMI_AWG.get(name)
         if awg == 6:
             return 'klauke', '3R5', S.LUG_6AWG
         if SRF and (awg == 12 or S.AMI_LUG.get(name) == '36161'):
@@ -3217,19 +3226,26 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                                       pn=pn, description='TE terminal %s, shown crimped on %s AWG (wire OD %.2f mm)' % (pn, awg_, od_))
             except Exception as e_:
                 report.setdefault('linked_errors', []).append('%s: %s' % (nm_, e_))
-            if df_ is None:
-                report.setdefault('linked_missing', []).append(nm_)
-                for m_ in ms_:
-                    for b_ in crimped[(pn, awg_, od_)][0]:
-                        t_ = tb.copy(b_)
-                        tb.transform(t_, m_)
-                        by.setdefault((bx_, pn), []).append(t_)
-                continue
-            occ_ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
-            occ_.component.name = cname_
-            LP.insert(occ_.component, df_, ms_)
-            occs[cname_] = occ_
-            report.setdefault('linked', {})[cname_] = '%s (%d)' % (nm_, len(ms_))
+            if df_ is not None:
+                occ_ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+                occ_.component.name = cname_
+                try:
+                    # a design saved during this build cannot be inserted until the script ends (Fusion: "InternalValidationError :
+                    # group", 2026-12-15): try briefly, else the bodies this time and the link on the next build
+                    LP.insert(occ_.component, df_, ms_, timeout=20.0 if LP.created(nm_) else 300.0)
+                    occs[cname_] = occ_
+                    report.setdefault('linked', {})[cname_] = '%s (%d)' % (nm_, len(ms_))
+                    continue
+                except Exception as e_:
+                    occ_.deleteMe()
+                    report.setdefault('linked_errors', []).append('%s: %s%s' % (nm_, e_, ' (saved by this build: it links on the next build)'
+                                                                                   if LP.created(nm_) else ''))
+            report.setdefault('linked_missing', []).append(nm_)
+            for m_ in ms_:
+                for b_ in crimped[(pn, awg_, od_)][0]:
+                    t_ = tb.copy(b_)
+                    tb.transform(t_, m_)
+                    by.setdefault((bx_, pn), []).append(t_)
         for (bx_, pn), bl in by.items():
             comp(('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s' % pn, bl, AP['brass'], MAT['brass'])
         for bx_, bl in stubs.items():
@@ -3254,6 +3270,11 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         if len(report['inserts_pending']) != sum(v['x'] + v['y'] for v in CSCREW.values()):
             report.setdefault('sr', {}).setdefault('missing', []).append('heat-set insert holes: model has %d, covers have %d screw holes'
                                                                          % (len(report['inserts_pending']), sum(v['x'] + v['y'] for v in CSCREW.values())))
+        # SR Fasteners misplaces parts in a direct-mode design: on 2026-12-15 an M8 nut for the NEG bar hole at (175, 205, 54.5) landed at
+        # (353, -83.5, 112.8), with SR's own note "moved off its hole after placing"; in a parametric design the same call seats it on the
+        # hole (and adds its joint). So the design turns parametric here; the occurrences are read again, since the switch can drop proxies.
+        design.designType = adsk.fusion.DesignTypes.ParametricDesignType
+        occs.update({o_.component.name: o_ for o_ in root.occurrences if o_.component.name in occs})
         SRH.place_all(app, design, occs, SRQ, report)
         if report['sr']['missing']:
             print('SR Fasteners: %d position(s) not placed - see report["sr"]["missing"]' % len(report['sr']['missing']))
@@ -3384,7 +3405,9 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     report['bar_metal'] = S.BAR_METAL
     coll = adsk.core.ObjectCollection.create()
     for o in root.occurrences:
-        nm = o.component.name.split('_', 1)[1]
+        nm = kind_of(o.component.name)
+        if not o.component.name.startswith(BOXES):   # SR Fasteners parts: left out, as the hand-drawn fasteners were
+            continue
         if not nm.startswith(('Wire_', 'Harness_', 'BarBolt_', 'SetScrew_', 'LugBolt_', 'EarBolt_', 'StripBolt_', 'FlangeBolt_', 'Nut_', 'Lug_', 'Standoff_', 'Limiter_')):
             coll.add(o)
     try:
@@ -3395,14 +3418,14 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     except Exception as ex:   # report, do not hide
         report['interference_error'] = str(ex)
     report['mass_g'] = {o.component.name: round(o.component.physicalProperties.mass * 1000, 1) for o in root.occurrences
-                        if o.component.name.split('_', 1)[1].startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_'))}
+                        if kind_of(o.component.name).startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_'))}
 
     # ------------------------------------------------------------------ exports
     em = design.exportManager
     exported = []
     for o in root.occurrences:
         n = o.component.name
-        if n.endswith('_printed') or n.split('_', 1)[1].startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_')):
+        if n.endswith('_printed') or kind_of(n).startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_')):
             p = os.path.join(out_dir, '%s.step' % n)
             em.execute(em.createSTEPExportOptions(p, o.component))
             exported.append(os.path.basename(p))
@@ -3453,7 +3476,7 @@ def render_all(out_dir, root, report, sizes):
     report['image_size'] = [IMG_W, img_h]
 
     def kind(n):
-        return n.split('_', 1)[1]
+        return kind_of(n)
 
     def show(pred):
         for o in root.occurrences:
