@@ -463,11 +463,12 @@ def run(_context: str):
     cable('efi86', [s, (s[0], -60, s[2]), (s[0], -80, 30), (96, -80, 30), (96, e[1], 30), e], wcol['w_k_efi_86_cp'][1], 'Red', rf(1.85),
           'k_efi 86 (18 AWG red): LOGIC EFI86 5 A -> POWER k_efi', (40, -80, 30), v='FT')
     stub = (263.5, 273.0, 57.2)
-    k85 = 'w_k_on_85_cp' if REV >= 8 else 'w_rev_85_cp'
-    s = slot_end[(k85, 'LOGIC')]
-    cable('krev85', [s, (s[0], -75, s[2]), (s[0], -95, 40), (106, -95, 40), (106, 317, 40), (263.5, 317, 40), (263.5, 290, 58.4), (263.5, 273, 58.4)], 1.57, 'Black', rf(1.57),
-          '%s 85 (20 AWG black): LOGIC -> POWER NEG bar GND stud ring' % ('K-ON' if REV >= 8 else 'k_rev'), (106, 200, 40), v='RT')
-    BREAK = {('w77_cp', 'POWER'), ('w_k_efi_86_cp', 'LOGIC'), ('w_k_efi_86_cp', 'POWER'), (k85, 'LOGIC')}
+    BREAK = {('w77_cp', 'POWER'), ('w_k_efi_86_cp', 'LOGIC'), ('w_k_efi_86_cp', 'POWER')}
+    if REV < 8:      # rev 8 (Dan K7 a, 2026-12-15): the K-ON coil 85 ground is a CabinPower wire to the cabin ground splice, out with the harness
+        s = slot_end[('w_rev_85_cp', 'LOGIC')]
+        cable('krev85', [s, (s[0], -75, s[2]), (s[0], -95, 40), (106, -95, 40), (106, 317, 40), (263.5, 317, 40), (263.5, 290, 58.4), (263.5, 273, 58.4)], 1.57, 'Black', rf(1.57),
+              'k_rev 85 (20 AWG black): LOGIC -> POWER NEG bar GND stud ring', (106, 200, 40), v='RT')
+        BREAK.add(('w_rev_85_cp', 'LOGIC'))
     if REV < 8:
         s = slot_end[('w_htr_87a_cp', 'POWER')]
         cable('htr87a', [s, (118, s[1], s[2]), (118, s[1] + 12, 30), (118, 311, 30), (262.3, 311, 30), (262.3, 290, 56.6), (262.3, 273, 56.6)], 2.41, 'Black', rs(2.41),

@@ -2239,17 +2239,21 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 if g_ == '1/0':
                     t, e = ring_lug(x_, NB['yc'], btop, M8['b'], 8.4, M8['t'], M8['d4'], (1, 'y'), M8['l'] - M8['tip'], barrel=19.0, zc=M8['zc'])
                     od, awg_s = S.OD['1/0'], '1/0'
+                elif SRF:  # rev 8 (Dan K7 a, 2026-12-15): ONE Klauke 2R8 on the small GND stud, both 10 AWG wires in it, straight back
+                    L2 = S.LUG_2R8
+                    t, e = ring_lug(x_, NB['yc'], btop, L2['b'], 8.4, L2['t'], L2['d4'], (1, 'y'), L2['l'] - L2['tip'], barrel=L2['a'], zc=L2['zc'])
+                    od, awg_s = bundle_d([S.OD[a_] for a_ in R7['small_awg']]), R7['small_awg'][0]
                 else:     # up to 3 small M8 rings stacked on one stud (CabinPower t_pdb_gnd_htr / _pwr / _rev); drawn as one ring + their bundle
                     t, e = ring_lug(x_, NB['yc'], btop, R7['small_ring_b'], 8.4, 1.0, 5.3, (1, 'y'), 28.0, barrel=12.0)
                     od, awg_s = bundle_d([S.OD[a_] for a_ in R7['small_awg']]), R7['small_awg'][0]
-                bus_neg.append(('6R8' if g_ == '1/0' else None, t, lug_mat('6R8', (x_, NB['yc'], btop), (0, 0, 1), (0, 1, 0)) if g_ == '1/0' else None))
+                pn_ = '6R8' if g_ == '1/0' else ('2R8' if SRF else None)
+                bus_neg.append((pn_, t, lug_mat(pn_, (x_, NB['yc'], btop), (0, 0, 1), (0, 1, 0)) if pn_ else None))
                 neg_w.append(cyl(e, (x_, D7 + 30.0, e[2]), od))     # 119 (d): the NEG cables black, as the harness has them
                 bend_row('BUS NEG %s (%s, %s, M8 on the NEG bar)' % (nm, h_, awg_s), awg_s, 'straight out through the cover rear notch, lug axis', None, False,
                          'no bend in the box; first bend outside >= %.0f supported / >= %.0f free' % (3 * S.OD[awg_s], 10 * S.OD[awg_s]))
             klauke(pre + ('Lug_BusPos_Klauke' if SRF else 'Lug_BusPos_Klauke6R8'), bus_pos, sh)
-            if SRF:       # the 1/0 Klauke 6R8 lugs linked; the small M8 PIDG rings stay envelopes until their TE / Panduit parts link
-                klauke(pre + 'Lug_BusNeg_Klauke', [i_ for i_ in bus_neg if i_[0]], sh)
-                comp(pre + 'Lug_BusNeg_PIDG', [i_[1] for i_ in bus_neg if not i_[0]], AP['cu'], None, sh)
+            if SRF:       # the 1/0 Klauke 6R8 lugs and the GND stud's Klauke 2R8 (K7 a) linked from Klauke's STEPs
+                klauke(pre + 'Lug_BusNeg_Klauke', bus_neg, sh)
             else:
                 comp(pre + 'Lug_BusNeg_Klauke6R8_PIDG', [i_[1] for i_ in bus_neg], AP['cu'], None, sh)
             comp(pre + 'Wire_neg', neg_w, AP['black'], None, sh)
@@ -2324,7 +2328,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                     notches.append(('y', D7 + W_CL + CV['t'] / 2, x_, zn, S.OD['1/0'] + 2.0))
                 else:
                     sd = bundle_d([S.OD[a_] for a_ in R7['small_awg']])
-                    notches.append(('y', D7 + W_CL + CV['t'] / 2, x_, btop + 2.65 + sd / 2 + 1.5, max(sd + 2.0, 7.0)))
+                    zc_ = S.LUG_2R8['zc'] if SRF else 2.65        # the wire axis: the 2R8 barrel (K7 a) / the old small ring's
+                    notches.append(('y', D7 + W_CL + CV['t'] / 2, x_, btop + zc_ + sd / 2 + 1.5, max(sd + 2.0, 7.0)))
             for (y_, nm, h_) in R7['pos_studs']:
                 labels.append((nm if nm != 'SPARE' else 'SPARE M8', xb + 24.0, y_, S.LABEL['h_ami']))
             for (x_, nm, h_, g_) in R7['neg_studs']:

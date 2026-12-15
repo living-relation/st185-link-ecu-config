@@ -34,6 +34,7 @@ def file_name(maker, pn):
 KLAUKE = {'1R6': dict(l=21.0, c1=6.5, yb=4.25, t=1.8, d4=6.5),
           '2R5': dict(l=22.0, c1=6.5, yb=4.5, t=1.8, d4=7.0),
           '3R5': dict(l=26.0, c1=5.5, yb=5.25, t=2.8, d4=8.5),
+          '2R8': dict(l=25.0, c1=10.0, yb=4.5, t=1.8, d4=7.0),     # K7 a (NEG bar GND stud); STEP fetched 2026-12-15, yb / t TO CHECK in Fusion
           '6R8': dict(l=37.0, c1=10.0, yb=8.0, t=3.8, d4=14.0)}
 
 # TE PIDG ring tongues: TE's STEP frame (measured in Fusion 2026-12-15, models folder te/<pn>/). Flat tongue face on y 0, tongue to y +t,

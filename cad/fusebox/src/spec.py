@@ -426,6 +426,7 @@ PAD = dict(inner=6.5, outer=11.0, w=15.0, t=3.0)   # output pad: 17.5 cut from 3
 LUG_M5 = dict(b=12.0, l=28.5, tip=6.5, t=1.8, d4=7.0, zc=4.5)       # Klauke 2R5 (10 mm2, M5): data sheet l 22, c1 6.5
 LUG_M8 = dict(b=20.0, l=47.0, tip=10.0, t=3.8, d4=14.0, zc=8.0)     # Klauke 6R8 (50 mm2, M8): data sheet l 37, c1 10 (t was 3.0)
 LUG_M6 = dict(b=12.0, l=27.5, tip=6.5, t=1.8, d4=6.5, zc=4.25)      # Klauke 1R6 (6 mm2, M6; battery relay block): data sheet l 21, c1 6.5
+LUG_2R8 = dict(b=15.0, l=35.0, tip=10.0, t=1.8, d4=7.0, zc=4.5, a=10.0)   # Klauke 2R8 (10 mm2, M8; NEG bar GND stud, K7 a): data sheet l 25, c1 10, a 10 (barrel)
 # TE PIDG 36161 (12-10 AWG, #10 / 5 mm stud; POWER STR 12 AWG output): read from TE's STEP in Fusion 2026-12-15 - ring 9.53, hole 5.0 (TE: stud
 # dia 5 mm), tongue 0.98, tip to sleeve end 27.51 (hole to end 22.75), sleeve OD 7.44, barrel axis 2.71 off the flat tongue face.
 RING_36161 = dict(b=9.53, l=27.51, tip=4.76, t=0.98, d4=7.44, zc=2.71, hole=5.0)
@@ -1465,11 +1466,11 @@ REV8 = dict(
     # E3 a (Dan 2026-11-22): the relay code is K-FP (sot), and the vacant BUS2-12 seat reads SPARE like every other spare
     LID_TEXT=dict(k_fp='K-FP  FUEL PUMP', mini_spare='SPARE'),
 )
-# The small GND stud on the NEG bar (Dan N60 a / N68 a / N103): ring 1 w66 (10 AWG, Panduit PV10-56R), ring 2 the K-ON coil 85 ground (box
-# inside, 20 AWG, TE 320572), ring 3 w_cabin_gnd (10 AWG, PV10-56R). PV10-56R: W 13.21 mm (Panduit drawing A41187, the widest of the three;
-# TE 320572 is 11.91). N68 a: on this stud the rule is "ring eyes do not overlap" (one ground node); the 1/0 lugs keep neg_lug_gap.
-REV8_REV7 = dict(small_ring_b=13.21, small_awg=(10, 10, 20), small_rings=(('w66', 'PV10-56R', 10), ('w_k_on_85_cp', '320572', 20),
-                                                                         ('w_cabin_gnd', 'PV10-56R', 10)))
+# The small GND stud on the NEG bar (Dan K7 a, 2026-12-15; replaces the 3 rings of N60 a / N68 a / N103): ONE lug, a Klauke 2R8 (10 mm2, M8,
+# b 15) crimped on both 10 AWG wires, w66 (ECU power ground) and w_cabin_gnd (cabin ground splice), pointing straight back to the rear notch.
+# The K-ON coil 85 ground left the stud for the cabin ground splice SP-CABIN-GND (the same ground node). 2 x 10 AWG = 10.52 mm2 in a 10 mm2
+# lug: the two-wire crimp fit is still to be confirmed with Klauke. N68 a: a ring eye up to 16 mm wide fits beside the GND IG lug.
+REV8_REV7 = dict(small_ring_b=LUG_2R8['b'], small_awg=(10, 10), small_rings=(('2R8', ('w66', 'w_cabin_gnd'), 10),))
 CHANNEL8 = dict(z=dict(ETB=20.18, HR=24.16, ON=28.86), key={'w_fb_k_etb_30_cp': 'ETB', 'w_hr_cp': 'HR', 'w_fb_k_on_30_cp': 'ON'})
 # A20 (Dan 2026-11-12: "do what you think is best"; chose a, the rev 7 sp_hl precedent): one wire per fuse terminal; where one fuse feeds two or
 # more relay pins inside the LOGIC box its output wire (sized for the full fuse) runs to an in-box solder splice under the deck, in the corridor
@@ -1496,7 +1497,6 @@ BOX_WIRES = [
     ('w_fb_k_fan_87_cp', 10, 'Red', ('fb_power', 'in4', 'AMI IN-4', 'Klauke 2R5'), ('k_fan', 'c4', '87', '280756-4')),
     ('w_fb_k_fan2_87_ac', 10, 'Red', ('fb_power', 'in5', 'AMI IN-5', 'Klauke 2R5'), ('k_fan2', 'c4', '87', '280756-4')),
     ('w_k_efi_86_cp', 18, 'Red', ('fb_logic', 'efi86', 'BUS1-1', '1-968849-1'), ('k_efi', 'c3', '86', '42281-1')),
-    ('w_k_on_85_cp', 20, 'Black', ('k_on', 'c2', '85', '280919-2'), ('pdb', 'NEG-GND-2', 'GND', 'TE 320572')),   # ring 2 of 3 on the GND stud
     ('w_hr_cp', 14, 'Red', ('fb_logic', 'hr', 'BUS1-3', '1-968851-1'), ('k_hr', 'c1', '30', '42281-1')),
     ('w_fb_k_etb_30_cp', 16, 'Red', ('fb_logic', 'etb', 'BUS1-10', '1-968851-1'), ('k_etb', 'c1', '30', '42281-1')),
     ('w_fb_k_on_30_cp', 14, 'Red', ('fb_logic', 'lam', 'BUS1-6', '1-968851-1'), ('k_on', 'c1', '30', '42281-1')),

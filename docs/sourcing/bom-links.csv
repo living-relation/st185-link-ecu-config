@@ -89,7 +89,7 @@ EFC 10S00056,https://efc-intl.com/compare/metal-compression-limiters/standard-so
 HD36-24-33SE,,,,,404: te.com URL form is not a product page (checked 2026-10-19); find the real page,,,
 Klauke 1R6,https://www.voltus.com/en/klauke-1r6-tube-cable-lug-m6-without-viewing-hole-6-mm.html,,0.55,est,from cad/fusebox parts list (R82 checked),,,
 Klauke 2R5,https://www.buerklin.com/en/p/klauke/cable-lugs/2r5/07F2065/,,0.70,est,from cad/fusebox parts list (R82 checked),,,
-2R8,https://www.buerklin.com/en/p/klauke/cable-lugs/2r8/07F2067,,,,"page not price-checked (2026-11-07); maker table https://www.klauke.com/it/en/tubular-cable-lugs-cu-standard-type-4957",GND stud ring for w_cabin_gnd (Dan N68 a),,
+2R8,https://www.buerklin.com/en/p/klauke/cable-lugs/2r8/07F2067,,,,"page not price-checked (2026-11-07); maker table https://www.klauke.com/it/en/tubular-cable-lugs-cu-standard-type-4957",GND stud lug for w66 + w_cabin_gnd (Dan N68 a; shared since K7 a),,
 Klauke 3R5,https://www.rapidonline.com/klauke-3r5-crimp-cable-lug-180-m5-16mm-1pc-04-6165,,1.10,est,from cad/fusebox parts list (R82 checked),,,
 Klauke 6R8,https://www.buerklin.com/en/p/klauke/cable-lugs/6r8/07F2081/,,2.60,est,from cad/fusebox parts list (R82 checked),,,
 M22759/16-14-2,https://www.corsa-technic.com/item.php?item_id=432&category_id=62,https://www.awcwire.com/product/m22759_16-14,1.00,"est; Corsa base price not shown on its page (only %% breaks), old price kept",Corsa Technic category page read 2026-11-01 (colour picked on the page),preferred Tefzel supplier (Dan 2026-11-01),,

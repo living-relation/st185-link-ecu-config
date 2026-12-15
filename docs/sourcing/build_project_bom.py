@@ -157,6 +157,10 @@ for r in MASTER:
                         SENSOR_PN.add(pn)
         elif t == "terminal" and BD.BOX_RING.match(i) and (pn := r[s + "_terminal_pn"]) in BOX_LUGS:
             pass      # a box ring's lug the frozen box parts list already buys (Mechanical section): counted once, there
+        elif t == "terminal" and i in BD.SHARED_LUG:    # one lug on several wires (Dan K7 a): bought once
+            if ("lug", i) not in seen_conn:
+                seen_conn.add(("lug", i))
+                h_count(r[s + "_terminal_pn"], what="lug / terminal (%s)" % i)
         elif t == "terminal" or (t == "splice" and BD.STUD_SPLICE.match(i)):   # a lug on a bar stud (Dan N65 a)
             h_count(r[s + "_terminal_pn"], what="lug / terminal (%s)" % i)
         elif t in ("resistor", "diode") and ("rd", i) not in seen_conn:
