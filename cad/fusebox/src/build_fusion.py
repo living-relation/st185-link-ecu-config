@@ -939,12 +939,13 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             linked(cname + '_' + pn_, 'klauke', pn_, [i_[2] for i_ in mine], shift=sh_, appearance=AP['cu'],
                    fallback=lambda mine=mine, pn_=pn_: comp(cname + '_' + pn_, [i_[1] for i_ in mine], AP['cu'], None, sh_))
 
-    def ami_lug(awg):
-        """(maker, pn, dims) of an AMI output ring by its wire gauge (POWER parts list; K5 a): 6 AWG Klauke 3R5, 12 AWG TE PIDG 36161
-        (rev 8), else Klauke 2R5."""
+    def ami_lug(name):
+        """(maker, pn, dims) of the ring on AMI position `name`, as the POWER parts list buys it (parts_lists.lug_for; K5 a): 6 AWG
+        Klauke 3R5; rev 8: 12 AWG, and the EFI feed at 10 AWG (spec.AMI_LUG, C8 a), TE PIDG 36161; else Klauke 2R5."""
+        awg = S.AMI_AWG[name]
         if awg == 6:
             return 'klauke', '3R5', S.LUG_6AWG
-        if awg == 12 and SRF:
+        if SRF and (awg == 12 or S.AMI_LUG.get(name) == '36161'):
             return 'te', '36161', S.RING_36161
         return 'klauke', '2R5', S.LUG_M5
 
@@ -1711,7 +1712,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             for a in ami:
                 s_, xo_ = a['sgn'], a['x_out']
                 a['x_lug'] = xo_ + s_ * ST['lug']
-                a['lz'] = ST['z_bl'] - ami_lug(S.AMI_AWG[a['name']])[2]['t']      # palm underside: the flat face on the strap leg (K4 a: t per lug)
+                a['lz'] = ST['z_bl'] - ami_lug(a['name'])[2]['t']      # palm underside: the flat face on the strap leg (K4 a: t per lug)
                 a['g'] = dict(x_tl0=xo_ - s_ * ST['top_in'], x_wi=xo_ + s_ * ST['web'][0], x_wo=xo_ + s_ * ST['web'][1],
                               x_lip=xo_ + s_ * (ST['web'][1] + ST['lip']), x_bl0=a['x_lug'] - s_ * S.STRAP_STUD['edge'], ro=ST['ri'] + ST['t'])
             report['straps'] = dict(z_bl=ST['z_bl'], lug_palm_underside={a['name']: a['lz'] for a in ami}, top=(btop - ST['t'], btop), z_d=z_d, z_t=z_t,
@@ -2179,7 +2180,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 continue
             awg = S.AMI_AWG[a['name']]
             od = S.OD[awg]
-            mk_, pn_k, lg = ami_lug(awg)
+            mk_, pn_k, lg = ami_lug(a['name'])
             t, e = ring_lug(a['x_lug'], a['y'], a['lz'], lg['b'], lg.get('hole', 5.5), lg['t'], lg['d4'], (a['sgn'], 'x'), lg['l'] - lg['tip'], up=bool(R7), zc=lg['zc'])
             # rev 7+: palm UP under the strap leg -> the flat face on the strap (z lz + t), barrel below
             hf_, nf_ = (a['x_lug'], a['y'], a['lz'] + (lg['t'] if R7 else 0.0)), (0, 0, -1 if R7 else 1)
@@ -2253,7 +2254,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 comp(pre + 'Lug_BusNeg_Klauke6R8_PIDG', [i_[1] for i_ in bus_neg], AP['cu'], None, sh)
             comp(pre + 'Wire_neg', neg_w, AP['black'], None, sh)
         klauke(pre + 'Lug_Klauke', lugs, sh)
-        if te_r:          # rev 8: the 12 AWG output ring is a TE PIDG 36161 (POWER parts list), linked from TE's STEP (G3 a)
+        if te_r:          # rev 8: the STR (12 AWG) and EFI (C8 a) output rings are TE PIDG 36161 (POWER parts list), linked from TE's STEP (G3 a)
             linked(pre + 'Lug_TE_PIDG_36161', 'te', '36161', [m_ for _, m_ in te_r], shift=sh,
                    fallback=lambda: comp(pre + 'Lug_TE_PIDG_36161', [b_ for b_, _ in te_r], AP['cu'], None, sh))
         comp(pre + 'Wire_feed', wires, AP['wire'], None, sh)
@@ -2282,7 +2283,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         for a in ami:            # rev 6: OUT-row lugs / cables leave under the skirt, through the belly pan's outboard wall
             if a['row'] == 'OUT' and a['amps']:
                 awg = S.AMI_AWG[a['name']]
-                lg = ami_lug(awg)[2]
+                lg = ami_lug(a['name'])[2]
                 wall_in = L - S.SKIRT - W_CL - PN['t'] - 0.5
                 zc_ = (a['lz'] + lg['t'] - lg['zc']) if R7 else (a['lz'] + lg['zc'])     # barrel centre (R155: palm-up lug; K4 a: zc)
                 if a['x_lug'] + (lg['l'] - lg['tip'] - 9.0) > wall_in:      # the flat tongue reaches the pan wall (JB1 3R5): notch round the tongue
@@ -3188,7 +3189,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     keys = sorted(pad_bs, key=lambda b: (round(b.boundingBox.minPoint.x), b.boundingBox.minPoint.y))
     neigh = [dist(p1, p2) for i_, p1 in enumerate(keys) for p2 in keys[i_ + 1:]
              if abs(p1.boundingBox.minPoint.x - p2.boundingBox.minPoint.x) < 0.5 and abs(p1.boundingBox.minPoint.y - p2.boundingBox.minPoint.y) < 2.0]
-    lug_bs = bodies('Power_Lug_Klauke') + bodies('Power_Lug_TE')   # rev 8: the 12 AWG output ring is a TE PIDG 36161
+    lug_bs = bodies('Power_Lug_Klauke') + bodies('Power_Lug_TE')   # rev 8: the STR / EFI output rings are TE PIDG 36161
     bus_lugs = bodies('Power_Lug_Bus')
     if bus_lugs:          # rev 7: the 1/0 lugs are the bus terminals; every Lug_Klauke is under the deck
         in_lugs, out_lugs = bus_lugs, lug_bs
