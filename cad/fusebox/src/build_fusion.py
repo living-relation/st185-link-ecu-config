@@ -416,6 +416,14 @@ def export_name():
     return 'ST185_fusebox_rev%d' % REV[0] if REV[0] >= 7 else DOC
 
 
+def kind_of(name):
+    """'Power_Strap_Out_...' -> 'Strap_Out_...'. An SR Fasteners part is named by its SR part number (no box prefix): returned whole."""
+    return name.split('_', 1)[1] if '_' in name else name
+
+
+BOXES = ('Power_', 'Logic_', 'BattRelay_')
+
+
 def open_doc():
     if REV[0] >= 8:      # TASK step 4: the working model lives in the work hub, ST185 Fuse Box folder (STATE), found by its lineage id
         for i in range(app.documents.count):
@@ -3397,7 +3405,9 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     report['bar_metal'] = S.BAR_METAL
     coll = adsk.core.ObjectCollection.create()
     for o in root.occurrences:
-        nm = o.component.name.split('_', 1)[1]
+        nm = kind_of(o.component.name)
+        if not o.component.name.startswith(BOXES):   # SR Fasteners parts: left out, as the hand-drawn fasteners were
+            continue
         if not nm.startswith(('Wire_', 'Harness_', 'BarBolt_', 'SetScrew_', 'LugBolt_', 'EarBolt_', 'StripBolt_', 'FlangeBolt_', 'Nut_', 'Lug_', 'Standoff_', 'Limiter_')):
             coll.add(o)
     try:
@@ -3408,14 +3418,14 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     except Exception as ex:   # report, do not hide
         report['interference_error'] = str(ex)
     report['mass_g'] = {o.component.name: round(o.component.physicalProperties.mass * 1000, 1) for o in root.occurrences
-                        if o.component.name.split('_', 1)[1].startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_'))}
+                        if kind_of(o.component.name).startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_'))}
 
     # ------------------------------------------------------------------ exports
     em = design.exportManager
     exported = []
     for o in root.occurrences:
         n = o.component.name
-        if n.endswith('_printed') or n.split('_', 1)[1].startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_')):
+        if n.endswith('_printed') or kind_of(n).startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_')):
             p = os.path.join(out_dir, '%s.step' % n)
             em.execute(em.createSTEPExportOptions(p, o.component))
             exported.append(os.path.basename(p))
@@ -3466,7 +3476,7 @@ def render_all(out_dir, root, report, sizes):
     report['image_size'] = [IMG_W, img_h]
 
     def kind(n):
-        return n.split('_', 1)[1]
+        return kind_of(n)
 
     def show(pred):
         for o in root.occurrences:
