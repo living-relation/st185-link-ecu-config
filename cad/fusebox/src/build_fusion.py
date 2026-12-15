@@ -971,8 +971,9 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
 
     def ami_lug(name):
         """(maker, pn, dims) of the ring on AMI position `name`, as the POWER parts list buys it (parts_lists.lug_for; K5 a): 6 AWG
-        Klauke 3R5; rev 8: 12 AWG, and the EFI feed at 10 AWG (spec.AMI_LUG, C8 a), TE PIDG 36161; else Klauke 2R5."""
-        awg = S.AMI_AWG[name]
+        Klauke 3R5; rev 8: 12 AWG, and the EFI feed at 10 AWG (spec.AMI_LUG, C8 a), TE PIDG 36161; else Klauke 2R5. A spare
+        position ('SP', no wire, no lug) takes the 2R5 numbers, so its strap keeps the usual palm height."""
+        awg = S.AMI_AWG.get(name)
         if awg == 6:
             return 'klauke', '3R5', S.LUG_6AWG
         if SRF and (awg == 12 or S.AMI_LUG.get(name) == '36161'):
