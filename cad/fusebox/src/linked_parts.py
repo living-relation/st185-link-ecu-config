@@ -17,10 +17,17 @@ import adsk.fusion
 FUSEBOX_LINEAGE = 'urn:adsk.wipprod:dm.lineage:eduK3w5PQvmtjVVucnHprQ'   # ST185_fusebox_rev7 in the work hub (STATE)
 PARTS = 'Parts'
 _cache = {}
+_created = set()     # derived designs saved by this build: Fusion refuses to insert them until the script ends (2026-12-15 run)
 
 
 def reset():
     _cache.clear()
+    _created.clear()
+
+
+def created(name):
+    """True if derived_file() saved the design `name` during this build."""
+    return name in _created
 
 
 def file_name(maker, pn):
@@ -138,6 +145,7 @@ def derived_file(app, folder, name, bodies, material=None, appearance=None, note
             adsk.doEvents()
             time.sleep(0.5)
         _cache[name] = doc.dataFile
+        _created.add(name)
         return doc.dataFile
     finally:
         doc.close(False)

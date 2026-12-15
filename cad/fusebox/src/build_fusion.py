@@ -3218,19 +3218,26 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                                       pn=pn, description='TE terminal %s, shown crimped on %s AWG (wire OD %.2f mm)' % (pn, awg_, od_))
             except Exception as e_:
                 report.setdefault('linked_errors', []).append('%s: %s' % (nm_, e_))
-            if df_ is None:
-                report.setdefault('linked_missing', []).append(nm_)
-                for m_ in ms_:
-                    for b_ in crimped[(pn, awg_, od_)][0]:
-                        t_ = tb.copy(b_)
-                        tb.transform(t_, m_)
-                        by.setdefault((bx_, pn), []).append(t_)
-                continue
-            occ_ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
-            occ_.component.name = cname_
-            LP.insert(occ_.component, df_, ms_)
-            occs[cname_] = occ_
-            report.setdefault('linked', {})[cname_] = '%s (%d)' % (nm_, len(ms_))
+            if df_ is not None:
+                occ_ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
+                occ_.component.name = cname_
+                try:
+                    # a design saved during this build cannot be inserted until the script ends (Fusion: "InternalValidationError :
+                    # group", 2026-12-15): try briefly, else the bodies this time and the link on the next build
+                    LP.insert(occ_.component, df_, ms_, timeout=20.0 if LP.created(nm_) else 300.0)
+                    occs[cname_] = occ_
+                    report.setdefault('linked', {})[cname_] = '%s (%d)' % (nm_, len(ms_))
+                    continue
+                except Exception as e_:
+                    occ_.deleteMe()
+                    report.setdefault('linked_errors', []).append('%s: %s%s' % (nm_, e_, ' (saved by this build: it links on the next build)'
+                                                                                   if LP.created(nm_) else ''))
+            report.setdefault('linked_missing', []).append(nm_)
+            for m_ in ms_:
+                for b_ in crimped[(pn, awg_, od_)][0]:
+                    t_ = tb.copy(b_)
+                    tb.transform(t_, m_)
+                    by.setdefault((bx_, pn), []).append(t_)
         for (bx_, pn), bl in by.items():
             comp(('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s' % pn, bl, AP['brass'], MAT['brass'])
         for bx_, bl in stubs.items():
