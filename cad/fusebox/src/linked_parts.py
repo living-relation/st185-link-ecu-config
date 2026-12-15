@@ -27,14 +27,29 @@ def file_name(maker, pn):
     return '%s %s' % (maker, pn)
 
 
+# Klauke R-series tubular ring lugs: the maker STEP frame (revA/Parts/klauke/klauke_<pn>.stp, read 2026-12-15). Barrel axis = x,
+# mouth at x 0, palm toward -x, hole centre at x -l (axis y, z 0), flat palm face at y -yb, palm thickness t (to y -yb + t).
+# l and c1 (hole centre to palm end) equal Klauke's data sheet "Tubular cable lugs, Cu, standard type": 1R6 l 21 / c1 6.5,
+# 2R5 22 / 6.5, 3R5 26 / 5.5, 6R8 37 / 10 (the STEP lengths 27.5 / 28.5 / 31.5 / 47 = l + c1). Units mm.
+KLAUKE = {'1R6': dict(l=21.0, c1=6.5, yb=4.25, t=1.8, d4=6.5),
+          '2R5': dict(l=22.0, c1=6.5, yb=4.5, t=1.8, d4=7.0),
+          '3R5': dict(l=26.0, c1=5.5, yb=5.25, t=2.8, d4=8.5),
+          '6R8': dict(l=37.0, c1=10.0, yb=8.0, t=3.8, d4=14.0)}
+
+
 def find_step(dirs, maker, pn):
-    """The maker STEP of pn: <dir>/<maker>/<pn>/*.stp|*.step in the first dir that has one (not a *_fusion.step re-export)."""
+    """The maker STEP of pn: <dir>/<maker>/<pn>/*.stp|*.step in the first dir that has one (not a *_fusion.step re-export).
+    Files filed before the per-pn layout (the Klauke lugs) sit at <dir>/revA/Parts/<maker>/<maker>_<pn>.stp: found there too."""
     for d in dirs:
         p = os.path.join(d, maker, pn)
         if os.path.isdir(p):
             st = sorted(f for f in os.listdir(p) if f.lower().endswith(('.stp', '.step')) and not f.lower().endswith('_fusion.step'))
             if st:
                 return os.path.join(p, st[0])
+        for ext in ('.stp', '.step'):
+            f = os.path.join(d, 'revA', 'Parts', maker, '%s_%s%s' % (maker, pn, ext))
+            if os.path.isfile(f):
+                return f
     return None
 
 
