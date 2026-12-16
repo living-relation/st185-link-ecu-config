@@ -113,7 +113,9 @@ class Lists:
         for r in self.rows[box]:
             if (r['group'], r['part_number'], r['unit']) == (group, pn, unit):
                 r['qty'] += qty
-                if item not in r['item']:
+                if r['item'] in item or item in r['item']:     # one says the other (the nut holder and its copies): keep the shorter
+                    r['item'] = min(r['item'], item, key=len)
+                else:
                     r['item'] += ' + ' + item
                 if note and note not in r['note']:
                     r['note'] = (r['note'] + ' ' + note).strip()
