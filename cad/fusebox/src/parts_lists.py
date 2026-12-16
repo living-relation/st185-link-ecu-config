@@ -113,10 +113,14 @@ class Lists:
         for r in self.rows[box]:
             if (r['group'], r['part_number'], r['unit']) == (group, pn, unit):
                 r['qty'] += qty
-                if r['item'] in item or item in r['item']:     # one says the other (the nut holder and its copies): keep the shorter
-                    r['item'] = min(r['item'], item, key=len)
+                parts = r['item'].split(' + ')      # one item text per role; a role already there (or one that says another,
+                for i_, p_ in enumerate(parts):      # the nut holder and its copies) keeps the shorter text
+                    if p_ in item or item in p_:
+                        parts[i_] = min(p_, item, key=len)
+                        break
                 else:
-                    r['item'] += ' + ' + item
+                    parts.append(item)
+                r['item'] = ' + '.join(parts)
                 if note and note not in r['note']:
                     r['note'] = (r['note'] + ' ' + note).strip()
                 return

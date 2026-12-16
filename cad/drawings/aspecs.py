@@ -125,7 +125,7 @@ def drb():
       notes=['PLATE FASTENS TO THE FIREWALL WITH 10X M5 SCREWS INTO THE TAPPED HOLES (SCREWS NOT IN SOURCE BOM).','FIREWALL (1 mm REFERENCE) AND SOCKET KEEP-OUT NOT SHOWN.','CONNECTOR BODIES ARE ENVELOPE MODELS.'])
 ASM.update(csb3=csb3,busbar=busbar,drb=drb)
 
-import csv, re
+import csv, json, re
 def _short(t,n=46):
     t=re.sub(r'\s+',' ',t).strip()
     if len(t)<=n: return t.upper()
@@ -134,94 +134,77 @@ def _short(t,n=46):
         if 0<i<=n: return t[:i].upper()
     return (t[:n-1]+'…').upper()
 def _mat(r):
-    g=r['group']; d=(r['item']+' '+r['description']).lower()
+    g=r['group']; pn=r['part_number']; d=(r['item']+' '+r['description']).lower(); m=(r.get('material') or '').lower()
     w=lambda *ks: any(re.search(r'\b%s\b'%re.escape(k),d) for k in ks)      # whole words: "plug" is not a "lug", "130 A, 2" is not "A2"
     if g=='Printed': return 'PA12, 3D PRINTED'
-    if g=='Copper' and w('stud') and w('stainless'): return '400-SERIES STAINLESS'   # PEM FHS-M5-12 sits in the Copper group but is a stainless stud (pemnet.com FHS-M5-12, Bulletin FH)
     if g=='Copper': return 'C110 Cu, TINNED'
-    if g in ('Relay','Relays','Fuses','Terminals','Jumpers') and not w('lug','bolt','washer'): return 'PURCHASED'
-    if w('a4','316'): return 'A4 STAINLESS'
-    if w('a2','stainless'): return 'A2 STAINLESS'
-    if w('brass'): return 'BRASS'
-    if w('zinc','steel'): return 'STEEL, ZINC'
-    if w('copper','lug'): return 'Cu, TINNED'
+    if pn.startswith('FHS-'): return '400-SERIES STAINLESS'     # PEM FHS flush-head stud (pemnet.com FHS-M5-12, Bulletin FH)
+    if '18-8' in d: return '18-8 STAINLESS'
+    if '254 smo' in d: return '254 SMO STAINLESS'
+    if 'zinc' in m or w('zinc-plated'): return 'STEEL, ZINC'
+    if 'brass' in m or w('brass') and g=='Fasteners': return 'BRASS'
+    if g in ('Fuses','Relays','Terminals','Box wiring'): return 'PURCHASED'
+    if w('lug'): return 'Cu, TINNED'
     return 'PURCHASED'
 _FB=None
 def fb_children():
     global _FB
     if _FB is None: _FB=load_children('src/st185_fusebox_rev8/ST185_fusebox_rev8_assembly.step')   # rev 8 (Dan A15 b)
     return _FB
+PREFIX={'POWER':'Power_','LOGIC':'Logic_','BATTRELAY':'BattRelay_'}
+_BOM=None
+def model_bom():
+    """The model BOM of the build report (G8 a): which root components of the model hold each (box, part number).
+    The parts lists are written from the same rows (cad/fusebox/src/parts_lists.py), so every list line finds its model bodies here."""
+    global _BOM
+    if _BOM is None:
+        _BOM={}
+        for r in json.load(open(os.path.join(CAD,'fusebox','rev8','fusebox_report.json'),encoding='utf-8'))['bom']:
+            if r['kind']!='sr': _BOM.setdefault((r['box'],r['part_number']),[]).append(r['component'])
+    return _BOM
+def _box_of(box,shapes):
+    """SR Fasteners parts are root occurrences named after their part number in every box: keep the ones over this box's base."""
+    ch=fb_children(); bb=Compound(ch[PREFIX[box]+'Base_PA12_printed']).bounding_box(); m=15.0
+    def inside(s):
+        c=s.center(); return bb.min.X-m<=c.X<=bb.max.X+m and bb.min.Y-m<=c.Y<=bb.max.Y+m
+    return [s for s in shapes if inside(s)]
 def fusebox(box):
     ch=fb_children()
     g=lambda *ks:[s for n,v in ch.items() if any(n.startswith(k) for k in ks) for s in v]
     rows=list(csv.DictReader(open(f'src/csv/fusebox-parts-{box.lower()}.csv',encoding='utf-8-sig')))
-    M=MAP[box]
+    M=MAP[box]; B=model_bom()
     items=[];n=0
     for r in rows:
-        q=int(float(r.get('qty') or r.get('qty_need') or 0))   # G8 a lists: qty (older lists: qty_need)
-        if q==0 and r['group']!='Copper': continue
+        pn=r['part_number']; q=int(float(r.get('qty') or r.get('qty_need') or 0))   # G8 a lists: qty (older lists: qty_need)
+        if q==0: continue
+        if pn=='ST185-FB-116':           # one model body holds both strips (FB-115 BUS1 + FB-116 BUS2): one item
+            continue
         n+=1
-        it=dict(item=n,qty=q if q else 1,pn=r['part_number'][:30],desc=_short(r['item']),mat=_mat(r))
-        if r['item'].startswith('OPTIONAL'): it['desc']=('M3 HEAT-SET INSERT' if 'insert' in r['item'].lower() else 'M3 x 10 CAP SCREW')+' (OPTIONAL COVER BACKUP)'
-        for key,(labels,pn,desc) in M.items():
-            if key.lower() in (r['item']+'|'+r['part_number']).lower():
-                if labels=='same': it['desc']=it['desc'][:40]+' (SEE NOTE 2)'
-                elif labels: it['shapes']=g(*labels)
-                if pn: it['pn']=pn
-                if desc: it['desc']=desc
-                break
+        unit=(r.get('unit') or 'ea').lower()
+        it=dict(item=n,qty=q,pn=pn[:30],desc=_short(r['item'])+('' if unit=='ea' else ' (%d %s)'%(q,unit.upper())),mat=_mat(r))
+        if unit!='ea': it['qty']=1
+        labels,pn_,desc_=M.get(pn,(None,None,None))
+        if labels is None and r['group']=='Fasteners' and (box,pn) not in B:
+            labels=[re.sub(r'[ .]','_',pn)]           # an SR part: the STEP names it by its part number (. and space -> _)
+            sh=_box_of(box,g(*labels))
+        elif labels is None:             # the model BOM's components, by exact name (a '<name>_spare' fit-check body is not the part)
+            sh=[s for c in B.get((box,pn),[]) for s in ch.get(c,[])]
+        else:
+            sh=g(*labels)
+        if sh: it['shapes']=sh
+        if pn=='ST185-FB-115': it['qty']=2
+        if pn_: it['pn']=pn_
+        if desc_: it['desc']=desc_
         items.append(it)
-    _tails_to_terminals(box, items, g)
     return items
-def _tails_to_terminals(box, items, g):
-    """rev 8: the assembly STEP has no terminal bodies, only the harness wire tails at the cavities (<Box>_Harness_wires). Each
-    tail is drawn as the terminal item of the cavity it ends in (wiring_plan.json cavities: part per cavity), so the balloons and the
-    wire label sheets have something to point at."""
-    if box not in ('LOGIC','POWER') or any(it.get('shapes') for it in items if it['pn'] in ('42281-1','1-968849-1')): return
-    import json, fb_labels as L
-    px,py=L.S.PLACE.get(box,(0.0,0.0))
-    cav=[(e['x']+px,e['y']+py,e['part']) for e in json.load(open(L.PLAN,encoding='utf-8'))['cavities'] if e['box']==box]
-    byp={it['pn']:it for it in items}
-    for b in g(box.capitalize()+'_Harness_wires'):
-        bb=b.bounding_box(); top=[v for v in b.vertices() if v.Z>bb.max.Z-2.0] or list(b.vertices())
-        x=sum(v.X for v in top)/len(top); y=sum(v.Y for v in top)/len(top)
-        d,part=min(((((x-cx)**2+(y-cy)**2)**0.5,pt) for cx,cy,pt in cav), default=(1e9,None))
-        if d<4.0 and part in byp:
-            it=byp[part]; it.setdefault('shapes',[]).append(b); it['desc']=it['desc'].replace(' (NOT SHOWN)',''); it['tails']=True
-# Maps follow the rev 8 parts lists (cad/fusebox/rev8/fusebox-parts-*.csv, Dan A15 b 2026-11-12; first written 2026-10-18 for rev 7, R155 C-straps).
-# Rev 8: no heater relay R1 or ACPS fuse (A16 a: empty spares); the box wires (R1 a, TXL) and the ATUM sleeve are (K7 a, 2026-12-15: the TE 320572 ground ring is gone)
-# parts-list rows without a model body (not shown). Keys are matched in order against "item|part number" - a longer key goes before a key it contains.
+# Rev 8 parts lists from the model BOM (G8 a, Dan 2026-12-15; cad/fusebox/rev8/fusebox-parts-*.csv). Each list line finds its model bodies
+# by part number: printed, copper and bought parts through the build report's model BOM (component names), SR Fasteners parts by their
+# part number (one root occurrence each, kept to the box they sit in). MAP holds only the exceptions: (labels, drawing pn, drawing desc).
+# Parts-list rows with no model body (box wires, sleeves, the McMaster insert until its STEP is in, coil plug contacts) are not shown.
 MAP={
- 'POWER':{'Power Base':(['Power_Base'],'ST185-FB-101',None),'Power Pan':(['Power_Pan'],'ST185-FB-102',None),'Power Cover':(['Power_Cover'],'ST185-FB-103',None),
-   'POS bus bar':(['Power_Bar_Power','Power_BarNeg'],'ST185-FB-113/-114','POS BUS BAR L226 + NEG BAR L105'),
-   'Output C-straps':(['Power_Strap_Out'],'ST185-FB-117','OUTPUT C-STRAP 15 x 3 (14 FROM 1 BAR)'),'FHS-M5-12':(['Power_Stud_PEM'],None,None),
-   'Top-nut holder':(['Power_NutHolder'],'ST185-FB-118','C-STRAP TOP-NUT HOLDER, PA12 (1 PER STRAP)'),'RS 527-268':(['Power_Nut_DIN934'],None,'HEX NUT M5 DIN 934, TOP NUT IN ITS HOLDER'),
-   'AMI-30':(['Power_Fuse_AMI_orange'],None,None),'AMI-40':(['Power_Fuse_AMI_ltgreen'],None,None),'AMI-50':(['Power_Fuse_AMI_red'],None,None),'AMI-60':(['Power_Fuse_AMI_yellow'],None,None),
-   'ATM-10':(['Power_Fuse_ATM'],None,None),'1-1414687-0':(['Power_Relay_TE_PowerB'],None,None),'1-1414147-0':(['Power_Relay_TE_F7_1-1414147-0'],None,'MAXI ISO F7 RELAY 680 OHM (K-EFI, K-FAN)'),
-   '1-1393304-0':('same',None,None),'1-1414286-0':(['Power_Relay_TE_F7_1-1414286-0'],None,'MAXI ISO F7 RELAY, DIODE COIL (K-FAN2)'),'280756-4':(['Power_Terminal_TE_280756'],None,None),'280755-4':(['Power_Terminal_TE_280755'],None,None),
-   '87a receptacle':('same',None,None),'42281-1':(['Power_Terminal_TE_42281'],None,None),
-   '1-968851-1':(['Power_Terminal_TE_1-968851'],None,None),'1-968849-1':(['Power_Terminal_TE_1-968849'],None,None),
-   'Klauke 2R5':(['Power_Lug_Klauke'],None,None),'Klauke 6R8':(['Power_Lug_BusPos','Power_Lug_BusNeg'],None,None),
-   'RS 287-3921':(['Power_EarBolt'],None,'HEX BOLT M5 x 10, EAR (DOWN INTO THE TOP NUT)'),'RS 263-2205':(['Power_BarBolt'],None,'HEX BOLT M5 x 16 / M8 x 25, BAR STUDS'),
-   'RS 190-276':('same',None,None),'RS 264-6432':(['Power_Nut_Keps','Power_LugNut'],None,'KEPS NUT M5 (BAR STUDS + LUG STUDS) / HEX NUT M8'),'RS 530-769':('same',None,None),
-   'EFC 10S00056':(['Power_Limiter'],None,None)},
- 'LOGIC':{'Logic Base':(['Logic_Base'],'ST185-FB-105',None),'Logic Pan':(['Logic_Pan'],'ST185-FB-106',None),'Logic Cover':(['Logic_Cover'],'ST185-FB-107',None),
-   'Logic strips':(['Logic_Strip'],'ST185-FB-115/-116','LOGIC BUS STRIPS BUS1 + BUS2'),'S-M4-2ZI':(['Logic_Nut_PEM_S-M4'],None,None),'SS-M5-2ZI':(['Logic_Nut_PEM_SS-M5'],None,None),
-   'ATM-20':(['Logic_Fuse_ATM_20A'],None,None),'ATM-2':(['Logic_Fuse_ATM_2A'],None,None),'ATM-5':(['Logic_Fuse_ATM_5A'],None,None),
-   'ATM-7':(['Logic_Fuse_ATM_7p5A'],None,None),'ATM-10':(['Logic_Fuse_ATM_10A'],None,None),'ATM-15':(['Logic_Fuse_ATM_15A'],None,None),
-   '4-1904124-2':(['Logic_Relay'],None,'MICRO RELAY (ALL 7 POSITIONS)'),'4-1904124-3':('same',None,None),'5-1393292-8':('same',None,None),'6-1419137-4':('same',None,None),
-   '280919-2':(['Logic_Terminal_TE_280919'],None,None),'42281-1':(['Logic_Terminal_TE_42281'],None,None),
-   '1-968849-1':(['Logic_Terminal_TE_1-968849'],None,None),'1-968851-1':(['Logic_Terminal_TE_1-968851'],None,None),
-   '320554':(['Logic_Lug_TE_PIDG'],None,None),'53941-1':('same',None,None),'M22759/16-14':(['Logic_Wire_jumper'],None,None),
-   'M22759/16-16':('same',None,None),'M22759/16-18':('same',None,None),'M22759/16-20':('same',None,None),
-   'RS 287-3915':(['Logic_LugBolt_M4'],None,None),'RS 231-0691':(['Logic_Washer'],None,None),'Klauke 2R5':(['Logic_Lug_Klauke'],None,None),
-   'RS 287-3921':(['Logic_LugBolt_M5'],None,None),'EFC 10S00056':(['Logic_Limiter'],None,None)},
- 'BATTRELAY':{'BattRelay Base':(['BattRelay_Base'],'ST185-FB-108',None),'BattRelay Cover':(['BattRelay_Cover'],'ST185-FB-109',None),
-   'Bar 25.4':(['BattRelay_Bar'],'ST185-FB-111',None),'Pad 25.4':(['BattRelay_Pad'],'ST185-FB-112',None),'1416010-1':(['BattRelay_Relay'],None,None),
-   '282080-1':(['BattRelay_CoilPlug'],None,None),'AMI-40':(['BattRelay_Fuse'],None,None),'Klauke 1R6':(['BattRelay_Lug_Klauke'],None,'RING LUG 6 mm², M6 / 10 mm² M5 (4 LUGS)'),
-   'Klauke 2R5':('same',None,None),'RS 190-169':(['BattRelay_FlangeBolt'],None,None),'RS 527-274':(['BattRelay_Nut'],None,'HEX NUT M6 / KEPS M5 (ALL NUTS)'),
-   'RS 264-6432':('same',None,None),'RS 263-2205':(['BattRelay_BarBolt'],None,'HEX BOLT M5 x 16 / M5 x 12 / M6 FEED STUD'),'RS 484-0098':('same',None,None),
-   'EFC 10S00056':(['BattRelay_Limiter'],None,'COMPRESSION LIMITERS (ALL 4)'),'EFC 10S00052':('same',None,None)},
+ 'POWER':{},
+ 'LOGIC':{'ST185-FB-115':(None,'ST185-FB-115/-116','LOGIC BUS STRIPS BUS1 + BUS2'),'M22759/16-14-2':(['Logic_Wire_jumper'],None,None)},
+ 'BATTRELAY':{},
 }
 def _stages(items,plan):
     num=lambda key:[it['item'] for it in items if key.lower() in (it['desc']+'|'+it['pn']).lower() and it.get('shapes')]
@@ -240,12 +223,13 @@ def fb_power():
     items=fusebox('POWER')
     ch=fb_children(); n=max(i['item'] for i in items)
     # N37 (2026-10-19): the M5 x 10 row of the parts list is the ear bolt now (the lug end is an FHS stud with a Keps nut)
-    plan=[('LIMITERS; BAR BOLTS FROM BELOW',[('EFC',(0,0,-25)),('263-2205',(0,0,-30))]),
-          ('BARS; C-STRAPS STRAIGHT DOWN (NOTE 4)',[('ST185-FB-113',(0,0,40)),('ST185-FB-117',(0,0,45)),('FHS-M5',(0,0,45)),('TOP-NUT HOLDER',(0,0,45)),('527-268',(0,0,45))]),
-          ('TERMINALS, LUGS UNDER THE STRAPS',[('280756',(0,0,-30)),('280755',(0,0,-30)),('42281',(0,0,-30)),
-            ('968851',(0,0,-30)),('968849',(0,0,-30)),('2R5',(0,0,-40))]),
-          ('FUSES, EAR BOLTS, NUTS, LUGS, RELAYS',[('AMI-',(0,0,40)),('ATM',(0,0,40)),('EAR (DOWN',(0,0,60)),('264-6432',(0,0,60)),('6R8',(0,0,45)),('RELAY',(0,0,50))]),
-          ('BELLY PAN + COVER',[('ST185-FB-102',(0,0,-50)),('ST185-FB-103',(0,0,70))])]
+    plan=[('LIMITERS; BAR STUDS UP FROM BELOW',[('10S00056',(0,0,-25)),('HHB-M5-0.8 x 16',(0,0,-30)),('HHB-M8-1.25 x 25',(0,0,-30))]),
+          ('BARS; C-STRAPS STRAIGHT DOWN (NOTE 4)',[('ST185-FB-113',(0,0,40)),('ST185-FB-114',(0,0,40)),('ST185-FB-117',(0,0,45)),('FHS-M5',(0,0,45)),
+            ('ST185-FB-118',(0,0,45)),('NHX-M5',(0,0,45))]),
+          ('TERMINALS, LUGS UNDER THE STRAPS',[('280756',(0,0,-30)),('42281',(0,0,-30)),('2R5',(0,0,-40)),('3R5',(0,0,-40)),('36161',(0,0,-40))]),
+          ('FUSES, EAR SCREWS ON NORD-LOCK PAIRS, NUTS, LUGS, RELAYS',[('AMI-',(0,0,40)),('NL5ss',(0,0,50)),('HHB-M5-0.8 x 12',(0,0,60)),('NSF-M5',(0,0,60)),
+            ('6R8',(0,0,45)),('2R8',(0,0,45)),('NSF-M8',(0,0,60)),('WSL-M8',(0,0,55)),('NHX-M8',(0,0,65)),('RELAY',(0,0,50))]),
+          ('BELLY PAN + COVER',[('ST185-FB-102',(0,0,-50)),('ST185-FB-103',(0,0,70)),('SSH-M3',(0,0,85))])]
     st=_stages(items,plan)
     base=[it['item'] for it in items if it['pn']=='ST185-FB-101']
     for s in st: s['base']=base+s['base']
@@ -253,36 +237,38 @@ def fb_power():
       source=SRC+FB+'ST185_fusebox_rev8_assembly.step',open_hide=[i['item'] for i in items if i['pn'] in ('ST185-FB-103',)],open_label='TRIMETRIC - COVER REMOVED',
       revlog=os.path.join(REV7,'ST185-FB-100P.REVLOG.md'),
       notes=['OVERALL DIMENSIONS ONLY (REFERENCE). ITEMS MARKED (NOT SHOWN) ARE NOT MODELED; WIRES/HARNESS OMITTED FOR CLARITY.',
-             'RELAY / FASTENER ITEMS THAT SHARE ONE MODEL BODY ARE BALLOONED ON THE FIRST ITEM OF THE GROUP.',
+             'NEG BAR STUDS: HEX NUT ON A SPLIT LOCK WASHER (K8 A).',
              'M5 BOLTS AND NUTS 4 N·m MAX (AMI SHEET). C-STRAP: STUD PRESSED AND TOP NUT + HOLDER IN BEFORE INSTALL, SEE FB-117.',
              'C-STRAPS GO STRAIGHT DOWN INTO THEIR WELLS: THE LIPS PUSH THE SNAP HOOKS OUT (40 DEG LEAD-IN) AND THE HOOKS SNAP BACK OVER THE LIP ENDS (R181).']+TERM_NOTES)
 def fb_logic():
     items=fusebox('LOGIC')
-    plan=[('LIMITERS; STRIPS SLID IN FROM THE REAR',[('EFC',(0,0,-25)),('ST185-FB-115',(0,60,0)),('S-M4',(0,60,0)),('SS-M5',(0,60,0))]),
+    plan=[('LIMITERS; STRIPS SLID IN FROM THE REAR',[('10S00056',(0,0,-25)),('ST185-FB-115',(0,60,0)),('S-M4-2ZI',(0,60,0)),('SS-M5-2ZI',(0,60,0))]),
           ('TERMINALS UP INTO THE CAVITIES',[('280919',(0,0,-30)),('42281',(0,0,-30)),('968849',(0,0,-30)),('968851',(0,0,-30))]),
-          ('FEED LUGS (NOTE 3) + JUMPERS',[('2R5',(0,0,-35)),('287-3921',(0,0,-45)),('320554',(0,0,-30)),('M22759',(0,0,-30)),('231-0691',(0,0,-40)),('287-3915',(0,0,-50))]),
+          ('FEED LUGS (NOTE 3) + JUMPERS',[('2R5',(0,0,-35)),('HHB-M5-0.8 x 10',(0,0,-45)),('320554',(0,0,-30)),('53941',(0,0,-30)),('M22759',(0,0,-30)),
+            ('WSL-M4',(0,0,-40)),('HHB-M4',(0,0,-50))]),
           ('FUSES + RELAYS',[('ATM',(0,0,45)),('RELAY',(0,0,55))]),
-          ('BELLY PAN + COVER',[('ST185-FB-106',(0,0,-50)),('ST185-FB-107',(0,0,70))])]
+          ('BELLY PAN + COVER',[('ST185-FB-106',(0,0,-50)),('ST185-FB-107',(0,0,70)),('SSH-M3',(0,0,85))])]
     st=_stages(items,plan); base=[it['item'] for it in items if it['pn']=='ST185-FB-105']
     for s in st: s['base']=base+s['base']
     return dict(title='LOGIC FUSE BOX - ASSEMBLY',pn='ST185-FB-100L',items=items,stage_sheets=[st],bom_h=1.4,bom_cols=(8,8,36,80,28),   # 46 rows: 1.6 ran into the title block at row 42
       source=SRC+FB+'ST185_fusebox_rev8_assembly.step',open_hide=[i['item'] for i in items if i['pn'] in ('ST185-FB-107',)],open_label='TRIMETRIC - COVER REMOVED',
       revlog=os.path.join(REV7,'ST185-FB-100L.REVLOG.md'),
       notes=['OVERALL DIMENSIONS ONLY (REFERENCE). ITEMS MARKED (NOT SHOWN) ARE NOT MODELED; WIRES/HARNESS OMITTED FOR CLARITY.',
-             'RELAY / LUG / WIRE ITEMS THAT SHARE ONE MODEL BODY ARE BALLOONED ON THE FIRST ITEM OF THE GROUP (ALL 7 MICRO RELAYS SHARE ONE ENVELOPE).',
+             'THE JUMPER WIRE BODIES ARE BALLOONED ON THE 14 AWG ITEM (ONE MODEL BODY FOR ALL JUMPERS).',
              'THE M5 x 10 FEED BOLT TIP RUNS 1.7 INTO THE SPINE: IT IS THE LENGTHWISE LOCK OF EACH STRIP - USE x 10, NOT SHORTER.']+TERM_NOTES)
 def fb_br():
     items=fusebox('BATTRELAY')
-    plan=[('LIMITERS, FLANGE BOLTS, HCR150 RELAY',[('LIMITER',(0,0,-25)),('190-169',(0,0,-30)),('1416010',(0,0,50))]),
-          ('BAR, PAD, FUSE, STUDS, NUTS, LUGS',[('ST185-FB-111',(0,0,40)),('ST185-FB-112',(0,0,40)),('263-2205',(0,0,-25)),('AMI-40',(0,0,55)),('527-274',(0,0,70)),('1R6',(0,0,85)),('282080',(0,-30,0))]),
-          ('COVER',[('ST185-FB-109',(0,0,70))])]
+    plan=[('LIMITERS, FLANGE BOLTS, HCR150 RELAY',[('10S0005',(0,0,-25)),('HHB-M6',(0,0,-30)),('1416010',(0,0,50))]),
+          ('BAR, PAD, FUSE, STUDS, NUTS, LUGS',[('ST185-FB-111',(0,0,40)),('ST185-FB-112',(0,0,40)),('HHB-M5',(0,0,-25)),('AMI-40',(0,0,55)),('NHX-',(0,0,70)),
+            ('1R6',(0,0,85)),('2R5',(0,0,85)),('282080',(0,-30,0))]),
+          ('COVER',[('ST185-FB-109',(0,0,70)),('SSH-M3',(0,0,85))])]
     st=_stages(items,plan); base=[it['item'] for it in items if it['pn']=='ST185-FB-108']
     for s in st: s['base']=base+s['base']
     return dict(title='BATT RELAY BOX - ASSEMBLY',pn='ST185-FB-100B',items=items,stage_sheets=[st],bom_h=1.9,bom_cols=(8,8,40,74,30),
       revlog=os.path.join(REV7,'ST185-FB-100B.REVLOG.md'),
       source=SRC+FB+'ST185_fusebox_rev8_assembly.step',open_hide=[i['item'] for i in items if i['pn'] in ('ST185-FB-109',)],open_label='TRIMETRIC - COVER REMOVED',
       notes=['OVERALL DIMENSIONS ONLY (REFERENCE). ITEMS MARKED (NOT SHOWN) ARE NOT MODELED; WIRES OMITTED FOR CLARITY.',
-             'LUG / NUT / BOLT / LIMITER ITEMS THAT SHARE ONE MODEL BODY ARE BALLOONED ON THE FIRST ITEM OF THE GROUP.',
+             'THE COIL PLUG IS A STAND-IN BODY; ITS CONTACTS AND SEALS ARE NOT SHOWN.',
              'BAR AND PAD: PUSH DOWN PAST THE STANDING SNAP HOOKS (R157); BOTH ARE THEN BOLTED.'])
 FB='\\\\fusebox\\\\rev8\\\\'
 ASM.update(fb_power=fb_power,fb_logic=fb_logic,fb_br=fb_br)
