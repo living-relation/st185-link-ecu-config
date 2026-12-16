@@ -9,6 +9,7 @@ Kinds:
 - 'printed'  : a 3D printed part we make (PA12, HP MJF), part number from cad/DRAWING-REVS.md.
 - 'machined' : a copper part we cut and drill from tinned flat bar stock (spec.BAR_METAL, R76), part number from DRAWING-REVS.
 - 'reference': wires drawn for routing and clearance only; the harness wire list buys them, not the fuse box parts list.
+- 'assembly' : a subassembly of the parts above and bought parts, built before it goes into the box (ASSY; its own drawing).
 - 'envelope' : a stand-in body for a bought part (no maker model linked, or an older rev). Rev 8 lists each one in the report
                (part_info_envelopes) so the rebuild shows what is still not the maker's model.
 """
@@ -45,6 +46,11 @@ FAB = {
     'Power_NutHolder_PA12_printed': ('ST185-FB-118', 'POWER C-strap top-nut holder'),
     'Power_NutHolder_PA12_copies': ('ST185-FB-118', 'POWER C-strap top-nut holder (the other stations: copies of the first)'),
 }
+# Subassemblies the build groups after its checks (kind 'assembly'): name -> (part number, what it is). Dan 2026-12-16: the C-strap is
+# built before it goes into the box (strap FB-117 + press-in FHS stud + top nut + nut holder FB-118), so it is its own drawing.
+ASSY = {
+    'Power_CStrap_Assy': ('ST185-FB-119', 'POWER output C-strap assembly: C-strap, press-in stud, top nut and nut holder'),
+}
 _WIRE = re.compile(r'(^|_)(Harness_wires|Wire_[A-Za-z0-9_]+)$')
 
 
@@ -63,6 +69,9 @@ def _fab(name):
 def info(name):
     """dict(pn, description, material, kind) for component `name`. pn is '' where the component has no part number of its own
     (reference wires, envelopes: their parts list line comes from the wire list or the bought part)."""
+    if name in ASSY:
+        pn, what = ASSY[name]
+        return dict(pn=pn, description=what, material='', kind='assembly')
     v, metal = _fab(name)
     if v is not None:
         pn, what = v
@@ -170,6 +179,7 @@ def self_test():
     assert bought('Power_Relay_TE_F7_1-1414286-0')['pn'] == '1-1414286-0' and bought('Power_Washer_NordLock_NL5ss-254')['pn'] == 'NL5ss-254'
     assert bought('Power_Base_PA12_printed') is None
     assert bought('Power_Terminal_TE_280755-4_8AWG_spare') is None and info('Power_Terminal_TE_63467-1_spare')['kind'] == 'reference'
+    assert info('Power_CStrap_Assy') == dict(pn='ST185-FB-119', description=ASSY['Power_CStrap_Assy'][1], material='', kind='assembly')
     assert len({v[0] for v in FAB.values()}) == 15          # FB-101 .. -118 less the retired -104 / -110 and -116 (one model with -115)
     # Every part the last rev 8 build reported as printed or copper has its part number here, and DRAWING-REVS agrees.
     rep = json.load(open(os.path.join(REPO, 'cad', 'fusebox', 'rev8', 'fusebox_report.json'), encoding='utf-8'))
@@ -186,6 +196,9 @@ def self_test():
         row = [l for l in revs.splitlines() if l.startswith('| ') and '| %s |' % pn in l and '.step' in l]
         if pn and not any(name.replace('_copies', '_printed') in l for l in row):
             bad.append('%s: DRAWING-REVS has no %s row for it' % (name, pn))
+    for r in rep.get('bom', []):          # a subassembly has its own DRAWING-REVS row (Dan 2026-12-16)
+        if r['kind'] == 'assembly' and not any(l.startswith('| ') and '| %s |' % info(r['component'])['pn'] in l for l in revs.splitlines()):
+            bad.append('%s: DRAWING-REVS has no %s row for it' % (r['component'], info(r['component'])['pn']))
     assert not bad, '\n'.join(bad)
     return 'ok'
 
