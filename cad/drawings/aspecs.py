@@ -129,10 +129,14 @@ import csv, json, re
 def _short(t,n=46):
     t=re.sub(r'\s+',' ',t).strip()
     if len(t)<=n: return t.upper()
-    for sep in [' (',', ',' - ',': ']:
-        i=t.find(sep,18)
-        if 0<i<=n: return t[:i].upper()
+    i=max((m.start() for m in re.finditer(r' \(|, | - |: ',t) if 18<=m.start()<=n),default=-1)   # the longest whole part that fits
+    if i>0: return t[:i].upper()
     return (t[:n-1]+'…').upper()
+def _sr_desc(d):
+    """An SR Fasteners part's drawing text from its catalog description: the type and the size ('Hex Head Bolt, Fully Threaded, M5 x 0.8,
+    18-8 Stainless Steel' -> 'HEX HEAD BOLT M5 X 0.8'); its length is in the part number."""
+    ps=[p.strip() for p in d.split(',')]
+    return (ps[0]+' '+next((p for p in ps[1:] if re.match(r'M\d',p)),'')).strip().upper()
 def _mat(r):
     g=r['group']; pn=r['part_number']; d=(r['item']+' '+r['description']).lower(); m=(r.get('material') or '').lower()
     w=lambda *ks: any(re.search(r'\b%s\b'%re.escape(k),d) for k in ks)      # whole words: "plug" is not a "lug", "130 A, 2" is not "A2"
@@ -181,12 +185,13 @@ def fusebox(box):
             continue
         n+=1
         unit=(r.get('unit') or 'ea').lower()
-        it=dict(item=n,qty=q,pn=pn[:30],desc=_short(r['item'])+('' if unit=='ea' else ' (%d %s)'%(q,unit.upper())),mat=_mat(r))
+        it=dict(item=n,qty=q,pn=pn[:30],desc=_short(r['item'])+'' if unit=='ea' else _short(r['item'],34)+' (%d %s)'%(q,unit.upper()),mat=_mat(r))
         if unit!='ea': it['qty']=1
         labels,pn_,desc_=M.get(pn,(None,None,None))
         if labels is None and r['group']=='Fasteners' and (box,pn) not in B:
             labels=[re.sub(r'[ .]','_',pn)]           # an SR part: the STEP names it by its part number (. and space -> _)
             sh=_box_of(box,g(*labels))
+            if sh: it['desc']=_sr_desc(r['description'])
         elif labels is None:             # the model BOM's components, by exact name (a '<name>_spare' fit-check body is not the part)
             sh=[s for c in B.get((box,pn),[]) for s in ch.get(c,[])]
         else:
@@ -201,10 +206,11 @@ def fusebox(box):
 # by part number: printed, copper and bought parts through the build report's model BOM (component names), SR Fasteners parts by their
 # part number (one root occurrence each, kept to the box they sit in). MAP holds only the exceptions: (labels, drawing pn, drawing desc).
 # Parts-list rows with no model body (box wires, sleeves, the McMaster insert until its STEP is in, coil plug contacts) are not shown.
+INSERT='M3 BRASS HEAT-SET INSERT, COVER SCREW BOSS'     # McMaster 94459A140: no model body until its STEP is in (TASK step 3)
 MAP={
- 'POWER':{},
- 'LOGIC':{'ST185-FB-115':(None,'ST185-FB-115/-116','LOGIC BUS STRIPS BUS1 + BUS2'),'M22759/16-14-2':(['Logic_Wire_jumper'],None,None)},
- 'BATTRELAY':{},
+ 'POWER':{'94459A140':(None,None,INSERT)},
+ 'LOGIC':{'94459A140':(None,None,INSERT),'ST185-FB-115':(None,'ST185-FB-115/-116','LOGIC BUS STRIPS BUS1 + BUS2'),'M22759/16-14-2':(['Logic_Wire_jumper'],None,None)},
+ 'BATTRELAY':{'94459A140':(None,None,INSERT)},
 }
 def _stages(items,plan):
     num=lambda key:[it['item'] for it in items if key.lower() in (it['desc']+'|'+it['pn']).lower() and it.get('shapes')]
