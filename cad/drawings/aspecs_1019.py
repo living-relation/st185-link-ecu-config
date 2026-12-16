@@ -156,7 +156,7 @@ def fb_cstrap():
         desc = aspecs._sr_desc(r['description']) if r['kind'] == 'sr' else aspecs._short(r['description'].split(',')[0])
         items.append(dict(item=n, qty=r['qty'] // n_of, pn=pn[:30], desc=desc,
                           mat=aspecs._mat(dict(group=g, part_number=pn, item='', description=r['description'], material=r['material'])),
-                          shapes=sh, primary=r['kind'] == 'machined'))
+                          shapes=sh, primary=r['kind'] in ('machined', 'printed') or pn.startswith('FHS-')))   # the nut is inside: balloon it on sheet 2
     it = {k: next(i['item'] for i in items if (k == 'machined' and i['pn'] == 'ST185-FB-117') or (k == 'printed' and i['pn'] == 'ST185-FB-118')
                   or (k not in ('machined', 'printed') and i['pn'].startswith(k))) for k in ('machined', 'FHS-', 'NHX-', 'printed')}
     sgn0 = -1 if S.AMI_SLOTS['IN'] else +1          # station 0: the first IN-row station (build_fusion ami order)
@@ -173,7 +173,6 @@ def fb_cstrap():
                 source='%s.step' % CSTRAP, revlog=os.path.join(aspecs.REV7, 'ST185-FB-119.REVLOG.md'), tol=TOL, rev='A',
                 notes=['%d PER CAR, BUILT BEFORE THE STRAP GOES INTO THE POWER BOX (ST185-FB-100P).' % n_of,
                        'STUD: PRESS FROM THE INSIDE FACE WITH A FLAT PUNCH UNTIL THE HEAD IS FLUSH, ON THE FLAT BLANK BEFORE THE BENDS (FB-117).',
-                       'FIRST PART: M5 FLANGE NUT ON THE STUD AT 6 N·m; THE STUD MUST NOT TURN OR PUSH OUT. SCRAP THAT PART.',
                        'HOLDER: PUSH IT INTO THE C FROM THE OPEN SIDE WITH THE NUT IN ITS POCKET; THE WELL IN THE BASE KEEPS IT THERE.',
                        'THE AMI EAR SCREW THREADS INTO THE TOP NUT AT INSTALL (FB-100P).'])
 

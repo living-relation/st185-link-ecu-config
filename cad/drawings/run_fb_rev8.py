@@ -46,7 +46,7 @@ REG = CDC.register()                   # the current rev of every drawing (cad/D
 # Ra 3.2 as printed). Until the HB CAD template does this itself (handoff given), every fuse box drawing gets it here.
 def iso_tol(process):
     cls = 'c' if process == 'printed' else 'm'
-    return ('DIMENSIONS ARE IN MILLIMETERS\nUNLESS OTHERWISE SPECIFIED:\nGENERAL TOLERANCES ISO 2768-%s\n(LINEAR AND ANGULAR, BY SIZE)\n'
+    return ('DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-%s\n(LINEAR AND ANGULAR, BY SIZE)\n'
             'INTERPRET PER ASME Y14.5-2018' % cls)
 
 
@@ -57,6 +57,7 @@ def finish(p):
     p.setdefault('rev_marks_exempt_through', EXEMPT.get(p['pn']))
     p['units'] = 'mm'
     p['tol'] = iso_tol(p.get('process'))
+    p.setdefault('project', PARTS['fb_power_base']['project'])
     p['source'] = os.path.basename(str(p.get('source', '')).replace('\\', '/').split(' ')[0]) or os.path.basename(p['file'])
 
 

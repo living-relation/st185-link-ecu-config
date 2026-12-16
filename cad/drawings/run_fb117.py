@@ -198,14 +198,14 @@ def spec(mdl):
               ],
               tol=TOL,
               notes=[
-                  'C110 TINNED COPPER FROM 3 x 15 BAR (BOPAODAO B09Z7NBLDK). 14 PER CAR. KEEP THE TIN ON THE CLAMP FACES.',
+                  'C110 TINNED COPPER FROM 3 x 15 BAR (BOPAODAO B09Z7NBLDK). 14 PER CAR (IN ST185-FB-119). KEEP THE TIN ON THE CLAMP FACES.',
                   'SAW %.2f LONG. DRILL ⌀%.1f AT THE TOP HOLE, ⌀%.1f +0.08/0 AT THE LUG HOLE.' % (BL['cut_length'], BL['hole_top'], BL['hole_lug']),
                   'SLOTS 0.5 WIDE, 3.5 - 4.0 EACH SIDE OF CENTRE, %.2f TO %.2f; NOTCH 3.5 - 7.5 TO %.2f; FILE TO %.1f WIDE FROM %.2f TO THE END.'
                   % (BL['kerf']['x'][0], BL['kerf']['x'][1], BL['notch']['x'][1], BL['w_low'], BL['low_from']),
                   'PRESS THE PEM %s STUD IN FROM THE INSIDE FACE UNTIL ITS HEAD IS FLUSH. NOTHING IS TRIMMED.' % SD['pn'],
                   'BEND 2 x 90 DEG, R%.1f INSIDE, AT %.2f AND %.2f FROM THE TOP END; BEND 1 ON THE TONGUE ONLY. CHECK THE FIRST PART.'
                   % (ST['ri'], BL['bend_centres'][0], BL['bend_centres'][1]),
-                  'FIRST PART: M5 FLANGE NUT ON THE STUD AT 6 N·m; THE STUD MUST NOT TURN OR PUSH OUT. SCRAP THAT PART. TOP NUT + HOLDER: ST185-FB-119.',
+                  'FIRST PART: M5 FLANGE NUT ON THE STUD AT 6 N·m; THE STUD MUST NOT TURN OR PUSH OUT. SCRAP THAT PART.',
               ],
               stage_items=[
                   dict(item=1, pn='ST185-FB-117', desc='C-STRAP', shapes=[formed()]),
