@@ -1371,6 +1371,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             return [('x', y_) for y_ in S.PAN_SNAPS_X]
         return [('x', DIM['D'] * 0.3), ('x', DIM['D'] * 0.7)]
 
+    PAD_Z_MIN = 0.5   # mm: a belly pan floor pad stops here, inside the legs' plane (see belly_pan)
+
     def belly_pan(L, z_d, faces, exits, pre, sh, rib=None, reliefs=(), walls=(), box_name=None):
         """Rev 5 (Dan: snap-on covers for every live point underneath): a shallow PA12 tray under the open bottom. Its wall
         slides PAN over mm up inside the skirt; 4 tongues catch in pockets in the skirt's inner face. exits = U-notches open
@@ -1431,7 +1433,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                     exempt(part_, 'notch at corner', u - wd / 2 - 3.0, u + wd / 2 + 3.0, yw_ - 4.1, yw_ + 4.1, zb_ - 0.1, ztop + 0.1, sh)
             if REV[0] >= 7 and PN['z0'] + 0.01 < zb_ < PN['z0'] + t - 0.01:
                 # R127 sweep: a notch that dips into the floor - the floor under it is thickened downward to min_wall (inside the legs' plane)
-                pad_z0 = max(0.5, zb_ - S.HOLE['min_wall'])
+                pad_z0 = max(PAD_Z_MIN, zb_ - S.HOLE['min_wall'])
                 if axis == 'x':
                     xw_ = x0 if side < 0 else x1
                     bo(pan, box(min(xw_, xw_ - side * (wd / 2 + 4)), u - wd / 2 - 2, pad_z0, max(xw_, xw_ - side * (wd / 2 + 4)), u + wd / 2 + 2, PN['z0'] + 0.01), 'u')
@@ -2384,6 +2386,13 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 if a['x_lug'] + (lg['l'] - lg['tip'] - 9.0) > wall_in:      # the flat tongue reaches the pan wall (JB1 3R5): notch round the tongue
                     wd = 2 * max(math.hypot(lg['b'] / 2 + 0.6, 1.0), lg['d4'] / 2 + 0.6, S.OD[awg] / 2 + 0.6)
                     zb_ = (min(a['lz'] + 1.0, zc_) if R7 else a['lz'] + 1.0) - wd / 2
+                    # The U is as wide as the tongue, so its round bottom dips below the barrel by more than the 0.6 clearance. Where that
+                    # dip puts the notch so low that the floor pad under it (it stops at PAD_Z_MIN) is under min_wall (K4 a 3R5 at JB1:
+                    # 1.9, wall check 2026-12-16), the notch bottom comes up to PAD_Z_MIN + min_wall, as long as the barrel / cable keeps 0.6.
+                    z_ok = PAD_Z_MIN + S.HOLE['min_wall']
+                    if zb_ < z_ok <= zc_ - max(lg['d4'], S.OD[awg]) / 2 - 0.6:
+                        report.setdefault('pan_notch_raised', []).append('%s%s %.2f -> %.2f' % (pre, a['name'], zb_, z_ok))
+                        zb_ = z_ok
                 else:
                     wd = max(lg['d4'], S.OD[awg]) + 1.2
                     zb_ = zc_ - wd / 2
