@@ -81,6 +81,8 @@ NOTES = {
     'AMI-60': 'Bolt-down fuse: 4 N.m max on the M5 ears (Bussmann AMI sheet).',
     '36161': 'EFI feed (10 AWG, C8 a). Hole 5.1 mm over the M5 stud: snug, check a sample.',
     '1-1414286-0': 'K-FAN2 (B15): coil diode, 86 = coil +12 V, 85 = Ign 5 - fit it the right way round.',
+    '94459A140': 'R122: heat it in with a soldering iron, wide knurl end first-up and flush with the boss face (McMaster: 4.0 mm max hole, '
+                 '6.5 mm min material; the boss hole is 4.0 x 6.0 in 8.0 of plastic).',
     '10S00056': 'C1 (Dan): M6 limiters in every mount point. Mount bolts and nuts are not part of the box (C3).',
     '10S00052': 'Under the HCR150 flange, over the captured M6 nut.',
     '2R8': 'K7 a: one lug on the NEG bar GND stud carries both 10 AWG ground wires (w66 + w_cabin_gnd).',

@@ -128,6 +128,8 @@ BOUGHT = {   # part number -> (group, maker, description)
     '42281-1': ('Terminals', 'TE Connectivity', 'FASTON .250 receptacle, 18-14 AWG, brass'),
     '280756-4': ('Terminals', 'TE Connectivity', 'FASTON .375 receptacle, 12-10 AWG, tin'),
     '280755-4': ('Terminals', 'TE Connectivity', 'FASTON .375 receptacle, 10-7 AWG, tin'),
+    '94459A140': ('Fasteners', 'McMaster-Carr', 'Heat-set insert for plastic, brass, M3 x 0.5, 5.7 mm installed length, 4.0 mm max hole, '
+                  '6.5 mm min material'),
     '63467-1': ('Terminals', 'TE Connectivity', 'FASTIN-FASTON .250 receptacle, 14-10 AWG, locking lance'),
 }
 _BOUGHT_NAME = [   # build_fusion component name -> part number
@@ -141,6 +143,7 @@ _BOUGHT_NAME = [   # build_fusion component name -> part number
     (re.compile(r'_Relay_TE_(?:F7|Micro|HCR150)_([\w-]+)$'), lambda m: m.group(1)),
     (re.compile(r'_Terminal_TE_([\w-]+?)(?:_\d+AWG)?$'), lambda m: m.group(1)),
     (re.compile(r'_CoilPlug_TE_Superseal_([\w-]+)$'), lambda m: m.group(1)),
+    (re.compile(r'_Insert_McMaster_(\w+)$'), lambda m: m.group(1)),
 ]
 
 
@@ -177,6 +180,7 @@ def self_test():
     assert bought('Logic_Terminal_TE_1-968849-1_18AWG')['pn'] == '1-968849-1' and bought('Power_Terminal_TE_63467-1')['pn'] == '63467-1'
     assert bought('BattRelay_Limiter_steel_M6_EFC_10S00052')['pn'] == '10S00052'
     assert bought('Power_Relay_TE_F7_1-1414286-0')['pn'] == '1-1414286-0' and bought('Power_Washer_NordLock_NL5ss-254')['pn'] == 'NL5ss-254'
+    assert bought('Logic_Insert_McMaster_94459A140')['pn'] == '94459A140' and bought('Logic_Insert_McMaster_94459A140')['group'] == 'Fasteners'
     assert bought('Power_Base_PA12_printed') is None
     assert bought('Power_Terminal_TE_280755-4_8AWG_spare') is None and info('Power_Terminal_TE_63467-1_spare')['kind'] == 'reference'
     assert info('Power_CStrap_Assy') == dict(pn='ST185-FB-119', description=ASSY['Power_CStrap_Assy'][1], material='', kind='assembly')

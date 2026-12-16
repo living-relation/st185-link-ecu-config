@@ -667,6 +667,31 @@ def cstrap_assembly(design, root, report, stations, set_info, tol_mm=0.02):
     return rep
 
 
+INSERT_PN = '94459A140'
+INSERT_TOP_MM = 2.87     # McMaster's 94459A140 STEP (fetched 2026-12-16): axis +y, centred on its origin, y -2.87 .. +2.87 (5.74 long);
+                         # the wide knurl end is +y, the pilot end -y. The wide end sits flush with the boss's outer face.
+
+
+def insert_mat(occs, seat):
+    """The linked insert's matrix (cm) for a seat from SRH.insert_seats (outer edge centre p, mm; hole axis): its +y along the hole
+    out of the part (away from the host body's centre), its +y end on the outer face, so it sits 5.74 deep in the 6.0 hole."""
+    p, a = seat['p'], seat['axis']
+    bb = _bb(SRH.occ_bodies(occs[seat['host']]))
+    c = [(bb[0][k] + bb[1][k]) * 5.0 for k in range(3)]
+    sg = 1.0 if sum((p[k] - c[k]) * a[k] for k in range(3)) > 0 else -1.0
+    o = adsk.core.Vector3D.create(*[sg * a[k] for k in range(3)])
+    o.normalize()
+    u = o.crossProduct(adsk.core.Vector3D.create(0, 0, 1)) if abs(o.z) < 0.9 else adsk.core.Vector3D.create(1, 0, 0)
+    u.normalize()
+    w = u.crossProduct(o)
+    w.normalize()
+    q = adsk.core.Point3D.create(*[(p[k] - INSERT_TOP_MM * sg * a[k]) / 10.0 for k in range(3)])
+    m = adsk.core.Matrix3D.create()
+    m.setToAlignCoordinateSystems(adsk.core.Point3D.create(0, 0, 0), adsk.core.Vector3D.create(1, 0, 0), adsk.core.Vector3D.create(0, 1, 0),
+                                  adsk.core.Vector3D.create(0, 0, 1), q, u, o, w)
+    return m
+
+
 def open_doc():
     if REV[0] >= 8:      # TASK step 4: the working model lives in the work hub, ST185 Fuse Box folder (STATE), found by its lineage id
         for i in range(app.documents.count):
@@ -3531,6 +3556,14 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         if len(report['inserts_pending']) != sum(v['x'] + v['y'] for v in CSCREW.values()):
             report.setdefault('sr', {}).setdefault('missing', []).append('heat-set insert holes: model has %d, covers have %d screw holes'
                                                                          % (len(report['inserts_pending']), sum(v['x'] + v['y'] for v in CSCREW.values())))
+        if report['inserts_pending'] and LP.find_step(VENDOR_DIRS, 'mcmaster', INSERT_PN):     # TASK step 3: McMaster's own model, linked
+            by_box = {}
+            for i_ in report['inserts_pending']:
+                by_box.setdefault(next(b_ for b_ in BOXES if i_['host'].startswith(b_)), []).append(i_)
+            for b_, seats_ in by_box.items():
+                linked(b_ + 'Insert_McMaster_' + INSERT_PN, 'mcmaster', INSERT_PN, [insert_mat(occs, i_) for i_ in seats_],
+                       appearance=AP['brass'])
+            report['inserts'] = report.pop('inserts_pending')
         # SR Fasteners misplaces parts in a direct-mode design: on 2026-12-15 an M8 nut for the NEG bar hole at (175, 205, 54.5) landed at
         # (353, -83.5, 112.8), with SR's own note "moved off its hole after placing"; in a parametric design the same call seats it on the
         # hole (and adds its joint). So the design turns parametric here; the occurrences are read again, since the switch can drop proxies.
@@ -3659,7 +3692,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         nm = kind_of(o.component.name)
         if not o.component.name.startswith(BOXES):   # SR Fasteners parts: left out, as the hand-drawn fasteners were
             continue
-        if not nm.startswith(('Wire_', 'Harness_', 'BarBolt_', 'SetScrew_', 'LugBolt_', 'EarBolt_', 'StripBolt_', 'FlangeBolt_', 'Nut_', 'Lug_', 'Standoff_', 'Limiter_')):
+        if not nm.startswith(('Wire_', 'Harness_', 'BarBolt_', 'SetScrew_', 'LugBolt_', 'EarBolt_', 'StripBolt_', 'FlangeBolt_', 'Nut_', 'Lug_', 'Standoff_', 'Limiter_',
+                                 'Insert_')):     # a heat-set insert is wider than its 4.0 hole by design: it melts in (McMaster 94459A140)
             coll.add(o)
     try:
         ir = design.analyzeInterference(design.createInterferenceInput(coll))
