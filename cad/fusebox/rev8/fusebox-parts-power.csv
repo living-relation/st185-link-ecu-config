@@ -1,4 +1,5 @@
 box,group,item,part_number,description,material,qty,unit,note
+POWER,Assemblies,POWER output C-strap assembly,ST185-FB-119,"POWER output C-strap assembly: C-strap, press-in stud, top nut and nut holder",,14,ea,"Dan 2026-12-16: built before it goes into the box (drawing ST185-FB-119): press the FHS stud into the strap blank, bend it, put the top nut in the holder, push the holder into the C. Its parts are the C-strap, nut holder, FHS-M5-12 and top-nut lines (one each per assembly)."
 POWER,Printed,POWER box base,ST185-FB-101,"POWER box base, 3D printed PA12, HP Multi Jet Fusion","PA12, HP Multi Jet Fusion",1,ea,
 POWER,Printed,POWER box belly pan,ST185-FB-102,"POWER box belly pan, 3D printed PA12, HP Multi Jet Fusion","PA12, HP Multi Jet Fusion",1,ea,
 POWER,Printed,POWER box cover,ST185-FB-103,"POWER box cover, 3D printed PA12, HP Multi Jet Fusion","PA12, HP Multi Jet Fusion",1,ea,

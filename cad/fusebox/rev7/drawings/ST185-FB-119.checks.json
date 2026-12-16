@@ -1,0 +1,77 @@
+{
+ "pn": "ST185-FB-119",
+ "pdf_sha": "f8a9445a3ed1a1a9",
+ "engine_rules": "2026-11-30",
+ "tangent_edges_in_pictorial": true,
+ "dotted_explode_lines": true,
+ "notes": [
+  "14 PER CAR, BUILT BEFORE THE STRAP GOES INTO THE POWER BOX (ST185-FB-100P).",
+  "STUD: PRESS FROM THE INSIDE FACE WITH A FLAT PUNCH UNTIL THE HEAD IS FLUSH, ON THE FLAT BLANK BEFORE THE BENDS (FB-117).",
+  "HOLDER: PUSH IT INTO THE C FROM THE OPEN SIDE WITH THE NUT IN ITS POCKET; THE WELL IN THE BASE KEEPS IT THERE.",
+  "THE AMI EAR SCREW THREADS INTO THE TOP NUT AT INSTALL (FB-100P)."
+ ],
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-m\n(LINEAR AND ANGULAR, BY SIZE)\nINTERPRET PER ASME Y14.5-2018",
+ "units": "mm",
+ "balloon_views": [
+  {
+   "view": "TRIMETRIC VIEW",
+   "placed": 3,
+   "overlaps": 0,
+   "crowded": 0,
+   "crossings": 0,
+   "hidden": []
+  },
+  {
+   "view": "STEP 1",
+   "placed": 2,
+   "overlaps": 0,
+   "crowded": 0,
+   "crossings": 0,
+   "hidden": []
+  },
+  {
+   "view": "STEP 2",
+   "placed": 2,
+   "overlaps": 0,
+   "crowded": 0,
+   "crossings": 0,
+   "hidden": []
+  },
+  {
+   "view": "STEP 3",
+   "placed": 2,
+   "overlaps": 0,
+   "crowded": 0,
+   "crossings": 0,
+   "hidden": []
+  }
+ ],
+ "not_ballooned": [],
+ "ok": true,
+ "sheets": 2,
+ "sheet_order": [
+  {
+   "sheet": 1,
+   "kind": "main"
+  },
+  {
+   "sheet": 2,
+   "kind": "install",
+   "k": 1,
+   "steps": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "bom_sheets": [],
+ "layout_overlaps": [],
+ "sheet_refs": [],
+ "sheet_ref_problems": [],
+ "rev_marks": {},
+ "rev_marks_unplaced": [],
+ "rev_marks_accumulate": true,
+ "rev_marks_missing": [],
+ "revlog_date_problems": []
+}
