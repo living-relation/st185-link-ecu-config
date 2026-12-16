@@ -1,18 +1,19 @@
 {
  "pn": "ST185-FB-100P",
- "pdf_sha": "317b3c692dab961f",
- "engine_rules": "2026-10-18",
+ "pdf_sha": "ebdc2b6f36ef2c06",
+ "engine_rules": "2026-11-30",
  "tangent_edges_in_pictorial": true,
  "dotted_explode_lines": true,
  "notes": [
-  "SIZES IN BRACKETS ARE FOR REFERENCE. SHEETS 2 - 5: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.",
-  "PARTS THAT SHARE ONE MODEL (RELAYS, LUGS, NUTS, BOLTS) ARE BALLOONED ON THE FIRST ITEM OF THEIR GROUP.",
+  "SIZES IN BRACKETS ARE FOR REFERENCE. SHEETS 2-5: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.",
+  "NEG STUDS: HEX NUT ON A SPLIT WASHER. AMI EAR SCREWS: ON A NORD-LOCK PAIR. FASTENERS ARE SR FASTENERS PARTS.",
   "M5 BOLTS AND NUTS: 4 N\u00b7m MAX (AMI FUSE SHEET).",
-  "C-STRAPS: BUILD THEM AS ST185-FB-117 SHEET 2, THEN PUSH EACH STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK OVER THE LIPS.",
+  "C-STRAPS: BUILD AS DRAWING ST185-FB-117, THEN PUSH EACH STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK.",
   "TERMINALS GO UP FROM UNDER THE DECK UNTIL THE LANCE CLICKS; TUG THE WIRE TO CHECK (TE 114-2025 3.6, 114-20021 3.7).",
   "TIE THE HARNESS NO CLOSER THAN 38 mm UNDER THE DECK; NO SHARP BENDS AT THE DECK (TE 114-20021 3.7 C)."
  ],
  "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5      X.X  \u00b10.2\n  X.XX  \u00b10.05    ANGLES \u00b10.5\u00b0\nSURFACE FINISH Ra 3.2 \u00b5m\nINTERPRET PER ASME Y14.5-2018",
+ "units": "mm",
  "balloon_views": [
   {
    "view": "TRIMETRIC VIEW",
@@ -46,7 +47,7 @@
    "crowded": 0,
    "crossings": 0,
    "hidden": [],
-   "labels": 9
+   "labels": 8
   },
   {
    "view": "LABELS 3",
@@ -73,22 +74,23 @@
    "crowded": 0,
    "crossings": 0,
    "hidden": [
-    26
+    24,
+    25
    ]
   },
   {
    "view": "STEP 2",
-   "placed": 5,
+   "placed": 7,
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
    "hidden": [
-    7
+    26
    ]
   },
   {
    "view": "STEP 3",
-   "placed": 3,
+   "placed": 5,
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
@@ -96,7 +98,7 @@
   },
   {
    "view": "STEP 4",
-   "placed": 12,
+   "placed": 15,
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
@@ -104,32 +106,112 @@
   },
   {
    "view": "STEP 5",
-   "placed": 9,
+   "placed": 11,
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
    "hidden": [
-    31,
-    26,
-    4,
+    33,
+    24,
+    25,
     5,
     6,
-    8,
     7,
+    22,
+    4,
+    26,
+    14,
     15,
-    16,
-    25,
+    18,
+    28,
+    23,
+    29,
+    20,
+    17,
+    30,
+    32,
     27,
-    24,
-    14
+    13
    ]
   }
  ],
  "not_ballooned": [],
  "ok": true,
+ "sheets": 9,
+ "sheet_order": [
+  {
+   "sheet": 1,
+   "kind": "main"
+  },
+  {
+   "sheet": 2,
+   "kind": "label",
+   "k": 1
+  },
+  {
+   "sheet": 3,
+   "kind": "label",
+   "k": 2
+  },
+  {
+   "sheet": 4,
+   "kind": "label",
+   "k": 3
+  },
+  {
+   "sheet": 5,
+   "kind": "label",
+   "k": 4
+  },
+  {
+   "sheet": 6,
+   "kind": "install",
+   "k": 1,
+   "steps": [
+    1,
+    2
+   ]
+  },
+  {
+   "sheet": 7,
+   "kind": "install",
+   "k": 2,
+   "steps": [
+    3
+   ]
+  },
+  {
+   "sheet": 8,
+   "kind": "install",
+   "k": 3,
+   "steps": [
+    4
+   ]
+  },
+  {
+   "sheet": 9,
+   "kind": "install",
+   "k": 4,
+   "steps": [
+    5
+   ]
+  }
+ ],
+ "bom_sheets": [],
+ "layout_overlaps": [],
+ "sheet_refs": [
+  {
+   "where": "notes[1]",
+   "text": "SIZES IN BRACKETS ARE FOR REFERENCE. {sheets:label:1..label:4}: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.",
+   "resolved": "SIZES IN BRACKETS ARE FOR REFERENCE. SHEETS 2-5: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END."
+  }
+ ],
+ "sheet_ref_problems": [],
  "rev_marks": {
-  "AG": 1
+  "AH": 7
  },
  "rev_marks_unplaced": [],
- "rev_marks_accumulate": false
+ "rev_marks_accumulate": true,
+ "rev_marks_missing": [],
+ "revlog_date_problems": []
 }

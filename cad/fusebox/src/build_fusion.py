@@ -422,6 +422,54 @@ def kind_of(name):
 
 
 BOXES = ('Power_', 'Logic_', 'BattRelay_')
+BOM_BOX = {'Power_': 'POWER', 'Logic_': 'LOGIC', 'BattRelay_': 'BATTRELAY'}
+
+
+def model_bom(root):
+    """G8 a (TASK step 6): the model's BOM, one row per root component, written into report['bom'] for parts_lists.py.
+    A bought-part component the build named after its part (part_info.bought: limiters, lugs, washers, fuses, relays, terminals, the
+    coil plug) first gets its part number, description and kind 'bought' (rule 27), like comp() gives the printed and copper parts.
+    qty: the linked copies under a bought part; the bodies of a printed or copper part (14 straps, 13 nut holder copies); 1 for an
+    SR Fasteners part (one occurrence per fastener). The box comes from the name, or from the SR group (fusebox_sr / group)."""
+    rows = []
+    for o in root.occurrences:
+        c = o.component
+        n = c.name
+        b_ = PI.bought(n)
+        if b_ is not None:
+            try:
+                c.partNumber = b_['pn']
+                c.description = b_['description']
+                c.attributes.add(PI.ATTR_GROUP, 'kind', 'bought')
+                c.attributes.add(PI.ATTR_GROUP, 'group', b_['group'])
+            except Exception:
+                pass
+        ka = c.attributes.itemByName(PI.ATTR_GROUP, 'kind')
+        if b_ is None and ka is None and PI.info(n)['kind'] == 'reference':     # a linked '_spare' terminal (no comp() call): fit check only
+            try:
+                c.description = PI.info(n)['description']
+                ka = c.attributes.add(PI.ATTR_GROUP, 'kind', 'reference')
+            except Exception:
+                pass
+            continue
+        ma = c.attributes.itemByName(PI.ATTR_GROUP, 'material')
+        ga = o.attributes.itemByName(SRH.ATTR_GROUP, 'group')
+        sr_grp = ga.value if ga else None
+        kind = ka.value if ka else ('sr' if sr_grp else '')
+        if kind == 'reference':
+            continue
+        if kind == 'bought':
+            qty = c.occurrences.count or c.bRepBodies.count or 1
+        elif kind in ('printed', 'machined'):
+            qty = c.bRepBodies.count
+        else:
+            qty = 1
+        where = sr_grp or n
+        box = next((v for k, v in BOM_BOX.items() if where.startswith(k)), '')
+        mat = ma.value if ma else (c.material.name if kind == 'sr' and c.material else '')
+        rows.append(dict(box=box, component=n, kind=kind, group=b_['group'] if b_ else (sr_grp or ''), part_number=c.partNumber,
+                         description=c.description, material=mat, qty=qty, bodies=c.bRepBodies.count))
+    return rows
 
 
 def open_doc():
@@ -1323,6 +1371,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             return [('x', y_) for y_ in S.PAN_SNAPS_X]
         return [('x', DIM['D'] * 0.3), ('x', DIM['D'] * 0.7)]
 
+    PAD_Z_MIN = 0.5   # mm: a belly pan floor pad stops here, inside the legs' plane (see belly_pan)
+
     def belly_pan(L, z_d, faces, exits, pre, sh, rib=None, reliefs=(), walls=(), box_name=None):
         """Rev 5 (Dan: snap-on covers for every live point underneath): a shallow PA12 tray under the open bottom. Its wall
         slides PAN over mm up inside the skirt; 4 tongues catch in pockets in the skirt's inner face. exits = U-notches open
@@ -1383,7 +1433,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                     exempt(part_, 'notch at corner', u - wd / 2 - 3.0, u + wd / 2 + 3.0, yw_ - 4.1, yw_ + 4.1, zb_ - 0.1, ztop + 0.1, sh)
             if REV[0] >= 7 and PN['z0'] + 0.01 < zb_ < PN['z0'] + t - 0.01:
                 # R127 sweep: a notch that dips into the floor - the floor under it is thickened downward to min_wall (inside the legs' plane)
-                pad_z0 = max(0.5, zb_ - S.HOLE['min_wall'])
+                pad_z0 = max(PAD_Z_MIN, zb_ - S.HOLE['min_wall'])
                 if axis == 'x':
                     xw_ = x0 if side < 0 else x1
                     bo(pan, box(min(xw_, xw_ - side * (wd / 2 + 4)), u - wd / 2 - 2, pad_z0, max(xw_, xw_ - side * (wd / 2 + 4)), u + wd / 2 + 2, PN['z0'] + 0.01), 'u')
@@ -2336,6 +2386,13 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 if a['x_lug'] + (lg['l'] - lg['tip'] - 9.0) > wall_in:      # the flat tongue reaches the pan wall (JB1 3R5): notch round the tongue
                     wd = 2 * max(math.hypot(lg['b'] / 2 + 0.6, 1.0), lg['d4'] / 2 + 0.6, S.OD[awg] / 2 + 0.6)
                     zb_ = (min(a['lz'] + 1.0, zc_) if R7 else a['lz'] + 1.0) - wd / 2
+                    # The U is as wide as the tongue, so its round bottom dips below the barrel by more than the 0.6 clearance. Where that
+                    # dip puts the notch so low that the floor pad under it (it stops at PAD_Z_MIN) is under min_wall (K4 a 3R5 at JB1:
+                    # 1.9, wall check 2026-12-16), the notch bottom comes up to PAD_Z_MIN + min_wall, as long as the barrel / cable keeps 0.6.
+                    z_ok = PAD_Z_MIN + S.HOLE['min_wall']
+                    if zb_ < z_ok <= zc_ - max(lg['d4'], S.OD[awg]) / 2 - 0.6:
+                        report.setdefault('pan_notch_raised', []).append('%s%s %.2f -> %.2f' % (pre, a['name'], zb_, z_ok))
+                        zb_ = z_ok
                 else:
                     wd = max(lg['d4'], S.OD[awg]) + 1.2
                     zb_ = zc_ - wd / 2
@@ -3194,13 +3251,16 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             m = adsk.core.Matrix3D.create()
             m.setWithCoordinateSystem(P(*org), V(*eW), V(*eH), V(*eZ))
             bl_c, cr_ = crimped_src(pn, c.get('awg'), c['wire_od']) if REV[0] >= 8 else (src[pn], None)
+            # G8 a (TASK step 6): a terminal in a spare seat (shown at the largest wire it takes, as a fit check) is not bought (A16 a): it
+            # goes in its own '_spare' component, which part_info marks reference, so the model BOM leaves it out
+            sp_ = '_spare' if c['source'].startswith('spare') else ''
             if SRF and cr_:      # G3 a (TASK step 3): a crimped terminal is its own linked Parts design per part number, gauge and wire OD
-                lk_.setdefault((c['box'], pn, c.get('awg'), round(c['wire_od'], 2)), []).append(m)
+                lk_.setdefault((c['box'], pn, c.get('awg'), round(c['wire_od'], 2), sp_), []).append(m)
             else:
                 for b_ in bl_c:
                     t_ = tb.copy(b_)
                     tb.transform(t_, m)
-                    by.setdefault((c['box'], pn), []).append(t_)
+                    by.setdefault((c['box'], pn, sp_), []).append(t_)
             rep_['placed'][c['box'] + ' ' + c['cav']] = pn
             if REV[0] >= 8:
                 if cr_:
@@ -3217,11 +3277,11 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                     if z_a > z_b + 0.05:
                         stubs.setdefault(c['box'], []).append(cyl((wx_, wy_, z_b), (wx_, wy_, z_a), c['wire_od']))
                         rep_.setdefault('wire_stubs', {})[c['box'] + ' ' + c['cav']] = round(z_a - z_b, 2)
-        for (bx_, pn, awg_, od_), ms_ in sorted(lk_.items()):
+        for (bx_, pn, awg_, od_, sp_), ms_ in sorted(lk_.items()):
             # the derived design "te <pn> crimped <awg> AWG OD <od>": TE's STEP trimmed at the wire barrel + the crimped barrels (B4 a);
             # its frame = the terminal frame above (contact end at z 0, wire toward -z), so the cavity matrices place it as before
             nm_ = '%s crimped %s AWG OD %.2f' % (LP.file_name('te', pn), awg_, od_)
-            cname_ = ('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s_%sAWG' % (pn, awg_)
+            cname_ = ('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s_%sAWG%s' % (pn, awg_, sp_)
             df_ = None
             try:
                 df_ = LP.derived_file(app, LP.parts_folder(app, app.activeDocument), nm_, crimped[(pn, awg_, od_)][0],
@@ -3249,9 +3309,9 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 for b_ in crimped[(pn, awg_, od_)][0]:
                     t_ = tb.copy(b_)
                     tb.transform(t_, m_)
-                    by.setdefault((bx_, pn), []).append(t_)
-        for (bx_, pn), bl in by.items():
-            comp(('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s' % pn, bl, AP['brass'], MAT['brass'])
+                    by.setdefault((bx_, pn, sp_), []).append(t_)
+        for (bx_, pn, sp_), bl in by.items():
+            comp(('Power_' if bx_ == 'POWER' else 'Logic_') + 'Terminal_TE_%s%s' % (pn, sp_), bl, AP['brass'], MAT['brass'])
         for bx_, bl in stubs.items():
             comp(('Power_' if bx_ == 'POWER' else 'Logic_') + 'Wire_into_terminals', bl, AP['harness'], None)
         rep_['count'] = len(rep_['placed'])
@@ -3284,6 +3344,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             print('SR Fasteners: %d position(s) not placed - see report["sr"]["missing"]' % len(report['sr']['missing']))
     if report.get('part_info_envelopes'):
         print('Part info: %d stand-in envelope(s) for bought parts - see report["part_info_envelopes"]' % len(report['part_info_envelopes']))
+    if SRF:
+        report['bom'] = model_bom(root)
 
     # ------------------------------------------------------------------ checks
     mm = app.measureManager

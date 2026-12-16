@@ -63,7 +63,7 @@ def add(section, assembly, pn, maker, desc, need, have, unit="ea", notes="", kin
     need = int(math.ceil(need))
     have = min(int(have), need)
     buy = need - have
-    L = LINKS.get(pn) or LINKS.get(ALIAS.get(pn, ""), {})
+    L = {} if kind == "model" else (LINKS.get(pn) or LINKS.get(ALIAS.get(pn, ""), {}))   # G8 a: fuse box rows carry no price or link
     dead = L.get("link_status", "").startswith("404")
     if not L.get("buy_url") and not dead and re.search(r"TE |DEUTSCH|Deutsch|Raychem|AMP", maker) and kind == "buy" and not pn.startswith("("):
         L = dict(L, buy_url="https://www.te.com/en/product-%s.html" % pn.replace("/", "-"),
@@ -76,6 +76,8 @@ def add(section, assembly, pn, maker, desc, need, have, unit="ea", notes="", kin
         link, status, price, basis = "", "printed on Dan's PA12 printer (R82: no buy link)", 0.0, MADE_AT_WORK
     elif kind == "machine":
         link, status, price, basis = "", "machined to the drawing (R210: made at work, no buy link)", 0.0, MADE_AT_WORK
+    elif kind == "model":       # a bought fuse box part: the model BOM line only (G8 a: no price or link)
+        link, status, price, basis = "", "fuse box model BOM (G8 a): no link", None, ""
     elif UNPRICED.match(pn) and section == SECTIONS[1]:
         price, basis = 0.0, "not priced (Dan)"
     elif not link:
@@ -229,17 +231,20 @@ MECH_PN = set()
 # The selected fuse box is rev 8 (cad/README.md "Selected for build"; Dan A15 b, 2026-11-12): its three lists are cad/fusebox/rev8/
 # (written by cad/fusebox/src/parts_lists.py from the rev 8 model and its wire plan).
 FB_LISTS = sorted(glob.glob(P("cad", "fusebox", "rev8", "fusebox-parts-*.csv")))
+# G8 a (Dan 2026-11-26): the fuse box lists are the model's BOM - no maker, price or link (buying help only when Dan asks), so
+# these rows carry none; on hand comes from the shelf list like the other Mechanical rows. Printed parts are printed and the copper
+# parts machined (no buy line).
 for f in FB_LISTS:
     for r in rd(f):
-        n = int(r["qty_need"] or 0) + int(r["qty_spare"] or 0)
+        n = int(r["qty"] or 0)
         pn = r["part_number"]
         if n == 0 or re.match(r"^(none$|cut from)", pn):
             continue
-        printed = r["group"] == "Printed"
+        kind = {"Printed": "print", "Copper": "machine"}.get(r["group"], "model")
         MECH_PN.add(pn)
-        add(SECTIONS[0], BOXNAME.get(r["box"], r["box"]), pn, r["maker"], "%s: %s" % (r["item"], r["description"]), n,
-            int(r["own"] or 0), kind="print" if printed else "buy",
-            price=None)
+        add(SECTIONS[0], BOXNAME.get(r["box"], r["box"]), pn, "",
+            r["description"] if r["item"] in r["description"] else "%s: %s" % (r["item"], r["description"]), n,
+            ONHAND.get(pn, 0) if kind == "model" else 0, unit=r["unit"] or "ea", kind=kind)
 for tag, fn, qk in (("CSB3 enclosure", "csb3-bom.csv", "qty"), ("VRC enclosure (2 per car)", "vr-conditioner-bom.csv", "qty_car")):
     for r in rd(P("docs", "enclosures", fn)):
         pn = r["pn"]

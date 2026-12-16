@@ -27,6 +27,10 @@ from specs_1017 import PARTS  # noqa: E402
 import part  # noqa: E402
 
 JOB = 'st185_fusebox_rev8'
+# Revision triangles (handbuilt-cad DRAWING-RULES 33 / CAD-RULES 18) came in after these drawings were first issued: every letter up to the
+# one each drawing carried on 2026-12-15 is exempt; from the next letter on, <pn>.REVMARKS.json beside the rev log says what changed.
+EXEMPT = {'ST185-FB-101': 'AA', 'ST185-FB-102': 'K', 'ST185-FB-103': 'J', 'ST185-FB-105': 'W', 'ST185-FB-106': 'K', 'ST185-FB-107': 'M',
+          'ST185-FB-109': 'K', 'ST185-FB-100P': 'AG', 'ST185-FB-100L': 'Z', 'ST185-FB-100B': 'S'}
 KEYS = ['fb_power_base', 'fb_power_pan', 'fb_power_cover', 'fb_logic_base', 'fb_logic_pan', 'fb_logic_cover', 'fb_br_cover']
 SRC8 = 'C:\\projects\\active\\st185-link-ecu-config\\cad\\fusebox\\rev8\\'
 for k in KEYS:
@@ -35,6 +39,8 @@ for k in KEYS:
     p['job'], p['file'], p['source'] = JOB, 'src/%s/%s' % (JOB, f), SRC8 + f
     rows = [r for r in open(p['revlog'], encoding='utf-8').read().splitlines() if r.startswith('| ') and not r.startswith('| Rev')]
     p['rev'] = rows[-1].split('|')[1].strip()          # the newest model row of the rev log (R152)
+    p.setdefault('rev_marks_exempt_through', EXEMPT.get(p['pn']))
+    p.setdefault('units', 'mm')                         # metric drawings (the engine prints inches unless told, DRAWING-RULES 43)
 keys = sys.argv[1:] or (KEYS + ['asm:fb_power', 'asm:fb_logic', 'asm:fb_br'])
 os.makedirs('out/' + JOB, exist_ok=True)
 for k in keys:
@@ -45,6 +51,8 @@ for k in keys:
         sp = (aspecs_1019.ASM if k[4:] == 'fb_power' else aspecs_1018.ASM)[k[4:]]()    # the live specs: aspecs.py + the 1018 / 1019 label sheets
         rows = [r for r in open(sp['revlog'], encoding='utf-8').read().splitlines() if r.startswith('| ') and not r.startswith('| Rev')]
         sp['rev'] = rows[-1].split('|')[1].strip()
+        sp.setdefault('rev_marks_exempt_through', EXEMPT.get(sp['pn']))
+        sp.setdefault('units', 'mm')
         r = asm.make_assembly(sp, 'out/%s/%s.pdf' % (JOB, sp['pn']), 'previews/%s' % sp['pn'])
         print('OK', k, sp['pn'], sp.get('rev'), 'checks ok' if r['ok'] else 'CHECKS FAIL', flush=True)
         continue

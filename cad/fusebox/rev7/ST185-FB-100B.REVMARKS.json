@@ -1,1 +1,15 @@
-{"accumulate": false, "marks": [{"rev": "P", "item": 2, "note_text": "rev 8 cover"}, {"rev": "R", "item": 2, "note_text": "cover J, HCR150 maker model"}, {"rev": "S", "item": 2, "note_text": "cover K"}]}
+{
+ "accumulate": true,
+ "marks": [
+  {
+   "rev": "T",
+   "bom": 8,
+   "note_text": "coil plug seal, new line"
+  },
+  {
+   "rev": "T",
+   "bom": 9,
+   "note_text": "coil plug contact, new line"
+  }
+ ]
+}

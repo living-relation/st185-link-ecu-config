@@ -4,7 +4,7 @@
   "Power_Base_PA12_printed": {
    "allowed": [],
    "attach_checked": true,
-   "volume_cm3": 831.6,
+   "volume_cm3": 836.5,
    "bounds": [
     128.0,
     341.8,
@@ -38,13 +38,13 @@
   "Power_Pan_PA12_printed": {
    "allowed": [],
    "attach_checked": false,
-   "volume_cm3": 158.4,
+   "volume_cm3": 156.4,
    "bounds": [
     163.45,
     337.05,
     2.25,
     240.75,
-    1.5,
+    0.5,
     36.0
    ],
    "exempt": {
@@ -112,7 +112,7 @@
   "Logic_Pan_PA12_printed": {
    "allowed": [],
    "attach_checked": false,
-   "volume_cm3": 84.0,
+   "volume_cm3": 84.1,
    "bounds": [
     2.25,
     87.3,
@@ -143,7 +143,7 @@
     89.9
    ],
    "exempt": {
-    "label": 1190,
+    "label": 1223,
     "cover screw hole": 48,
     "cover snap tongue": 30
    },
@@ -194,7 +194,7 @@
     54.0
    ],
    "exempt": {
-    "label": 298,
+    "label": 302,
     "cover screw hole": 12,
     "notch at corner": 5,
     "cover snap tongue": 4

@@ -90,13 +90,13 @@ def fb_power():
              for f in L.power_fuse_labels()]
     relays = [dict(item=_nearest(it, r['at'], ('1414', '1393304', 'RELAY')), at=r['at'], text=r['text']) for r in L.power_relay_labels()]
     wires = L.power_wire_labels()
-    top = [dict(w, item=_nearest(it, w['at'], ('6R8', '6432', '263-2205'))) for w in wires if w['side'] == 'top']
+    top = [dict(w, item=_nearest(it, w['at'], ('6R8', '2R8', 'NSF-M8', 'NHX-M8', 'HHB-M8'))) for w in wires if w['side'] == 'top']
     bot = [w for w in wires if w['side'] == 'bottom']
     tif = _term_item_for(it, ('280756-4', '280755-4', '42281-1', '1-968849-1', '1-968851-1'), 'POWER')   # rev 8: no terminal bodies
     term = [dict(w, item=_nearest(it, w['at'], ('28075', '42281', '9688')) or tif(w['at'][0], w['at'][1]))
             for w in bot if not w['text'].startswith('AMI')]
     term = [w for w in term if w['item'] is not None]
-    lugs = [dict(w, item=_nearest(it, w['at'], ('2R5', 'FHS-M5', '6432', 'ST185-FB-117'))) for w in bot if w['text'].startswith('AMI')]
+    lugs = [dict(w, item=_nearest(it, w['at'], ('2R5', '3R5', '36161', 'FHS-M5', 'NSF-M5', 'ST185-FB-117'))) for w in bot if w['text'].startswith('AMI')]
     hide_under = [cover['item'], pan['item']]
     sp['label_views'] = [
         dict(title='WHAT EACH FUSE AND RELAY FEEDS (COVER OFF)', view='top', hide=[cover['item']], labels=fuses + relays),
@@ -111,14 +111,14 @@ def fb_power():
         st['title'] = st['title'].replace(' (NOTE 4)', '')
         if st['title'].startswith('TERMINALS'):     # they go in from under the deck: show the step from below (as FB-100L)
             st.update(view=UNDER, subtitle='EXPLODED, SEEN FROM BELOW (NOT TO SCALE)', balloon_base=[])
-    sp['notes'] = ['SIZES IN BRACKETS ARE FOR REFERENCE. SHEETS 2 - 5: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.',
-                   'PARTS THAT SHARE ONE MODEL (RELAYS, LUGS, NUTS, BOLTS) ARE BALLOONED ON THE FIRST ITEM OF THEIR GROUP.',
+    sp['notes'] = ['SIZES IN BRACKETS ARE FOR REFERENCE. {sheets:label:1..label:4}: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.',
+                   'NEG STUDS: HEX NUT ON A SPLIT WASHER. AMI EAR SCREWS: ON A NORD-LOCK PAIR. FASTENERS ARE SR FASTENERS PARTS.',
                    'M5 BOLTS AND NUTS: 4 N·m MAX (AMI FUSE SHEET).',
-                   'C-STRAPS: BUILD THEM AS ST185-FB-117 SHEET 2, THEN PUSH EACH STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK OVER THE LIPS.',
+                   'C-STRAPS: BUILD AS DRAWING ST185-FB-117, THEN PUSH EACH STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK.',
                    'TERMINALS GO UP FROM UNDER THE DECK UNTIL THE LANCE CLICKS; TUG THE WIRE TO CHECK (TE 114-2025 3.6, 114-20021 3.7).',
                    'TIE THE HARNESS NO CLOSER THAN 38 mm UNDER THE DECK; NO SHARP BENDS AT THE DECK (TE 114-20021 3.7 C).']
     st = sp['stage_sheets'][0]          # steps 3 and 4 move 10+ parts each: each gets a full sheet so the balloons spread (R188)
-    nut = _by(it, pn='RS 527-268')['item']
+    nut = _by(it, pn='NHX-M5-0.8 18-8 SS')['item']
     st[3]['balloon_base'] = [nut]       # step 4: the parts it adds, plus the top nut (it is only seen here); base parts were ballooned before
     sp['stage_sheets'] = [st[:2], [st[2]], [st[3]], st[4:]]
     sp.update(tol=TOL, rev='Z.01')      # Z.01 clerical: step sheets split (Dispatch review 2026-10-19); run_fb_rev8.py sets the rev 8 letter

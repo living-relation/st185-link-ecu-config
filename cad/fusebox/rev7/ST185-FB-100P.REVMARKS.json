@@ -1,1 +1,41 @@
-{"accumulate": false, "marks": [{"rev": "AA", "item": 1, "note_text": "rev 8 base, pan, cover"}, {"rev": "AA", "bom": 2, "note_text": "rev 8 pan"}, {"rev": "AA", "item": 3, "note_text": "rev 8 base, pan, cover"}, {"rev": "AD", "bom": 14, "note_text": "K-FAN2 diode relay (A46, row 162)"}, {"rev": "AE", "bom": 14, "note_text": "K-FAN2 diode relay model, own balloon (v53, A65)"}, {"rev": "AF", "item": 1, "note_text": "base Z: R1 63467-1 lance seats, A81 seats"}, {"rev": "AF", "item": 3, "note_text": "pan K / cover J"}, {"rev": "AG", "item": 1, "note_text": "base AA: seats to TE max box, T-notch release (C9 a, C1 a)"}]}
+{
+ "accumulate": true,
+ "marks": [
+  {
+   "rev": "AH",
+   "item": 1,
+   "note_text": "base AB"
+  },
+  {
+   "rev": "AH",
+   "item": 2,
+   "sheet": "step:5",
+   "note_text": "pan M"
+  },
+  {
+   "rev": "AH",
+   "bom": 17,
+   "note_text": "K7 a: one Klauke 2R8 on the GND stud"
+  },
+  {
+   "rev": "AH",
+   "bom": 23,
+   "note_text": "J3 a: M5 x 12 ear screw"
+  },
+  {
+   "rev": "AH",
+   "bom": 27,
+   "note_text": "K8 a: M8 hex nut"
+  },
+  {
+   "rev": "AH",
+   "bom": 28,
+   "note_text": "J4 a: Nord-Lock pair"
+  },
+  {
+   "rev": "AH",
+   "bom": 32,
+   "note_text": "K8 a: M8 split lock washer"
+  }
+ ]
+}
