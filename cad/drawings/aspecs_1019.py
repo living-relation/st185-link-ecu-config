@@ -119,6 +119,7 @@ def fb_power():
                    'TIE THE HARNESS NO CLOSER THAN 38 mm UNDER THE DECK; NO SHARP BENDS AT THE DECK (TE 114-20021 3.7 C).']
     st = sp['stage_sheets'][0]          # steps 3 and 4 move 10+ parts each: each gets a full sheet so the balloons spread (R188)
     # step 4 balloons only the parts it adds (the top nut is inside the C-strap assembly now, Dan 2026-12-16)
+    st[3]['balloon_base'] = []          # (with base balloons too, the crowded step had no room for the Nord-Lock and M5 nut balloons)
     sp['stage_sheets'] = [st[:2], [st[2]], [st[3]], st[4:]]
     sp.update(tol=TOL, rev='Z.01')      # Z.01 clerical: step sheets split (Dispatch review 2026-10-19); run_fb_rev8.py sets the rev 8 letter
     return sp
