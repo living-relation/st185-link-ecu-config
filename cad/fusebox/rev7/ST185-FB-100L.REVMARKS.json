@@ -3,8 +3,13 @@
  "marks": [
   {
    "rev": "AA",
-   "note": 7,
-   "note_text": "SR Fasteners part numbers, bought parts by maker part number (G3 a, G8 a)"
+   "bom": 11,
+   "note_text": "micro relays linked from the makers' STEPs with their part numbers (G3 a)"
+  },
+  {
+   "rev": "AA",
+   "bom": 23,
+   "note_text": "SR Fasteners hardware by SR part number (G3 a, G8 a)"
   }
  ]
 }
