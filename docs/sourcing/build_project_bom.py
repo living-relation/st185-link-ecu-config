@@ -242,7 +242,8 @@ for f in FB_LISTS:
             continue
         kind = {"Printed": "print", "Copper": "machine"}.get(r["group"], "model")
         MECH_PN.add(pn)
-        add(SECTIONS[0], BOXNAME.get(r["box"], r["box"]), pn, "", "%s: %s" % (r["item"], r["description"]), n,
+        add(SECTIONS[0], BOXNAME.get(r["box"], r["box"]), pn, "",
+            r["description"] if r["item"] in r["description"] else "%s: %s" % (r["item"], r["description"]), n,
             ONHAND.get(pn, 0) if kind == "model" else 0, unit=r["unit"] or "ea", kind=kind)
 for tag, fn, qk in (("CSB3 enclosure", "csb3-bom.csv", "qty"), ("VRC enclosure (2 per car)", "vr-conditioner-bom.csv", "qty_car")):
     for r in rd(P("docs", "enclosures", fn)):

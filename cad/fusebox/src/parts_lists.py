@@ -22,7 +22,7 @@ Two kinds of line do not come from a model component, and say so in their note:
     python cad/fusebox/src/parts_lists.py            (writes the three CSVs)
     python cad/fusebox/src/parts_lists.py --check    (lint + the three CSVs current)
 """
-import csv, io, json, math, os, sys
+import csv, io, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -136,6 +136,20 @@ def short(desc):
     return desc
 
 
+def sr_role(text, pn):
+    """The roles of one SR part out of a role text that lists several, each with its size in brackets ('feed stud (M6), AMI input
+    stud (M5 x 16), ...'): only those whose size is this part's (M6 for an M6 part; M5 x 16 for an M5 x 16 part). Text with no sized
+    roles, or none that fit, comes back whole."""
+    roles = text.split(', ')
+    def fits(r_):
+        m = re.search(r'\((M\d+)(?: x (\d+))?\)$', r_)
+        if not m:
+            return None
+        return (m.group(1) + '-') in pn and (m.group(2) is None or (' x %s ' % m.group(2)) in pn + ' ')
+    got = [r_ for r_ in roles if fits(r_)]
+    return ', '.join(got) if got and all(fits(r_) is not None for r_ in roles) else text
+
+
 def from_model(L, bom, inserts):
     for r in bom:
         box, kind, pn = r['box'], r['kind'], r['part_number']
@@ -157,7 +171,7 @@ def from_model(L, bom, inserts):
             for g_, item, pn_, d_, n_ in INSIDE.get(r['component'], []):
                 L.add(box, g_, item, pn_, d_, n_, note='Inside the coil plug stand-in body: not a model component yet (TASK step 3).')
         elif kind == 'sr':
-            L.add(box, 'Fasteners', SR_ROLE.get(r['group'], r['group']), pn, r['description'], r['qty'], r['material'], note=NOTES.get(pn, ''))
+            L.add(box, 'Fasteners', sr_role(SR_ROLE.get(r['group'], r['group']), pn), pn, r['description'], r['qty'], r['material'], note=NOTES.get(pn, ''))
     for box, n in inserts.items():
         L.add(box, 'Fasteners', 'M3 brass heat-set insert in each cover screw boss', '94459A140',
               'McMaster-Carr 94459A140, heat-set insert for plastic, brass, M3 x 0.5, 5.7 mm installed length, 4.0 mm hole', n, 'Brass',
