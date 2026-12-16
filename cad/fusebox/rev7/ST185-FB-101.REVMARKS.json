@@ -5,8 +5,8 @@
    "rev": "AB",
    "view": "top",
    "at": [
-    262.0,
-    222.0,
+    27.1,
+    100.5,
     12.0
    ],
    "note_text": "K7 a: GND stud pocket for one Klauke 2R8"
@@ -15,11 +15,12 @@
    "rev": "AB",
    "view": "top",
    "at": [
-    328.0,
-    115.0,
+    93.1,
+    -6.5,
     10.0
    ],
    "note_text": "K4 a / K5 a: OUT-row lug pockets to the Klauke data sheet sizes (JB1 3R5 shown)"
   }
- ]
+ ],
+ "frame": "part drawing frame: the part centred in x / y, its lowest point at z 0 (handbuilt-cad part.py)"
 }

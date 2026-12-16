@@ -3,13 +3,14 @@
  "marks": [
   {
    "rev": "M",
-   "view": "top",
+   "view": "right",
    "at": [
-    336.0,
-    115.0,
-    3.0
+    85.75,
+    -6.5,
+    2.5
    ],
    "note_text": "JB1 3R5 tongue notch from the Klauke data sheet lug, floor kept at 2.0"
   }
- ]
+ ],
+ "frame": "part drawing frame: the part centred in x / y, its lowest point at z 0 (handbuilt-cad part.py)"
 }
