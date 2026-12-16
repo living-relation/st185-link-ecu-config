@@ -445,6 +445,13 @@ def model_bom(root):
             except Exception:
                 pass
         ka = c.attributes.itemByName(PI.ATTR_GROUP, 'kind')
+        if b_ is None and ka is None and PI.info(n)['kind'] == 'reference':     # a linked '_spare' terminal (no comp() call): fit check only
+            try:
+                c.description = PI.info(n)['description']
+                ka = c.attributes.add(PI.ATTR_GROUP, 'kind', 'reference')
+            except Exception:
+                pass
+            continue
         ma = c.attributes.itemByName(PI.ATTR_GROUP, 'material')
         ga = o.attributes.itemByName(SRH.ATTR_GROUP, 'group')
         sr_grp = ga.value if ga else None
