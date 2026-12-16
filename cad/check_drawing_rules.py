@@ -113,7 +113,7 @@ def initials_problems(pn, ent, pdf_text=None):
     if not a:
         out.append('K4 no Rev A row, so DRAWN is unknown')
     elif pdf_text is not None:
-        m = re.search(r'DRAWN\r?\n([^\r\n]*)\r?\n', pdf_text)       # the title block prints the label, then the value
+        m = re.search(r'DRAWN(?: BY)?\r?\n([^\r\n]*)\r?\n', pdf_text)       # the title block prints the label, then the value
         if not m or m.group(1).strip().upper() != a[0].upper():
             out.append('K4 the PDF title block DRAWN is "%s", the Rev A BY is %s: regenerate it'
                        % (m.group(1).strip() if m else '?', a[0]))
