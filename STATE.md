@@ -2,7 +2,7 @@
 Repo: st185-link-ecu-config
 Branch: main
 Last_Verified_SHA: a0490839
-Updated: 2026-12-16 -- fuse box thread vu5lpi (rev 8 saved with K8 a; step 6 parts lists from the model BOM); harness thread 7i4ge8 (K7 a harness.design files)
+Updated: 2026-12-16 -- fuse box thread vu5lpi (step 7: wall check clean after the pan notch fix; drawings FB-100P AH / 100L AA / 100B T / 101 AB / 102 M); harness thread 7i4ge8 (K7 a harness.design files)
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the fuse box closeout is the live work, in Dan's order: cross-check -> finalize models -> drawings and build material (DECISIONS "Fuse box closeout order").
@@ -13,7 +13,7 @@ Updated: 2026-12-16 -- fuse box thread vu5lpi (rev 8 saved with K8 a; step 6 par
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box step 7: the rev 8 model is saved (work hub ST185_fusebox_rev7, 2026-12-16: K8 a NEG hex nuts + split washers, every check passed, bought parts carry part numbers, spare-seat terminals are fit checks only) and step 6 is in (G8 a: the three parts lists and PROJECT-BOM come from the model BOM, report['bom']). Left: the wall check for the changed POWER base / pan, then the drawings (FB-101 / -102 / -100P model letters; every assembly parts list from the model BOM, aspecs MAP re-keyed), AP242 STEP + .f3d to the models folder. Envelope left: BattRelay coil plug 282080-1. Step 3 left: the M3 insert (Dan's McMaster download). Step list: TASK.md in the DANSPC checkout.
+- [NEXT] Fuse box: Dan's OK on the step 7 drawings (FB-100P AH, 100L AA, 100B T, 101 AB, 102 M; repo copies in cad/fusebox/rev7/drawings), then file rev 8 as models folder st185_fusebox_1101\revF (AP242 STEP + .f3d + drawings; latest + 2 would retire revC, needs his yes). Rev 8 is saved in the work hub with every check and the wall check clean (POWER pan JB1 notch floor kept at 2.0). Envelope left: BattRelay coil plug 282080-1. Step 3 left: the M3 insert (Dan's McMaster download). Step list: TASK.md in the DANSPC checkout.
 - [OPEN] Fuse box working model = work hub SparkleBots > Dan > Personal > ST185 Fuse Box, ST185_fusebox_rev7 v1 (bought-part files in its Parts folder; build_fusion.open_doc finds it by lineage id) (lineage urn:adsk.wipprod:dm.lineage:eduK3w5PQvmtjVVucnHprQ). SR Fasteners lives in the sr-drawing-pack repo (SRFastener folder, K6; sr_hardware finds it on DANSPC and the work PC). Fusion runs on the work PC again (Dan 2026-12-15, "switch back to my work pc"; built-in MCP on 127.0.0.1:27182 via Desktop Commander). C-strap 7.1 edge accepted (F8 a).
 - [OPEN] Fork pilot (K1 a): Dan reviews ST185-whole-car.tbh from docs/harness/tools/gen_tbh.py (switch, adjust or drop; harness.design stays B6 until then).
 - [OPEN] H2 (NEEDS-DAN): splice-end parts in the generated wire lists.
