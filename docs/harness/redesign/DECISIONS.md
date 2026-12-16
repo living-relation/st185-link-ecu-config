@@ -1543,3 +1543,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: K8 b the hex nut on the GND stud only (two kinds of M8 hardware on one bar); K8 c keep the flange nuts (under the 1.5 mm minimum, nut on the barrier).
   - Supersedes: the F9 SR map's NSF-M8 on the NEG bar.
   - Reopen if: the rebuild's NEG nut-to-nut gap is still under `neg_lug_gap`, or SR has no WSL-M8.
+- **Fork .tbh committed as an extra check (Dan, 2026-12-16)**
+  - Status: accepted (Dan in the project thread, 2026-12-16: "you may save the tbh file to the repo ... the tbh is an extra check for me. i don't want it affecting any other files in the repo").
+  - Context: K1 a ran the fork pilot with its output not committed. Dan tried the complete whole-car file (2026-12-15: shields at the cable's conductor gauge, jacket OD from build_drawings CABLE_OD, the routed layout and sleeving, parts added to the file's own library; "don't change any SOTs, BOMs, or wire lists") and had the app installed on his PC.
+  - Decision: `docs/harness/tools/gen_tbh.py` now builds the complete file and writes it to `docs/harness/tbh/ST185-harness-set.tbh`, which is committed. It reads the master, the layout tree and the build_drawings helpers only; nothing reads the .tbh, and no gate or CI check runs the script, so a master change in another PR never fails on it. When the master, the layout tree or build_drawings change, the .tbh is rebuilt in its own PR (`gen_tbh.py --check` says whether it is current).
+  - Rejected: a gate that fails when the .tbh is stale (it would block other threads' harness PRs: Dan, the .tbh must not affect other files); keeping it uncommitted (Dan asked for it in the repo).
+  - Supersedes: K1 a's "its output is not committed"; the pilot file name `ST185-whole-car.tbh`.
+  - Reopen if: Dan switches the harness files to the fork (then B6 changes) or drops it.
