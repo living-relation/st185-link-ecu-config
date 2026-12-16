@@ -206,7 +206,7 @@ def fusebox(box):
 # by part number: printed, copper and bought parts through the build report's model BOM (component names), SR Fasteners parts by their
 # part number (one root occurrence each, kept to the box they sit in). MAP holds only the exceptions: (labels, drawing pn, drawing desc).
 # Parts-list rows with no model body (box wires, sleeves, the McMaster insert until its STEP is in, coil plug contacts) are not shown.
-INSERT='M3 BRASS HEAT-SET INSERT, COVER SCREW BOSS'     # McMaster 94459A140: no model body until its STEP is in (TASK step 3)
+INSERT='M3 HEAT-SET INSERT, COVER BOSS'     # McMaster 94459A140: no model body until its STEP is in (TASK step 3)
 MAP={
  'POWER':{'94459A140':(None,None,INSERT)},
  'LOGIC':{'94459A140':(None,None,INSERT),'ST185-FB-115':(None,'ST185-FB-115/-116','LOGIC BUS STRIPS BUS1 + BUS2'),'M22759/16-14-2':(['Logic_Wire_jumper'],None,None)},
@@ -235,7 +235,7 @@ def fb_power():
           ('TERMINALS, LUGS UNDER THE STRAPS',[('280756',(0,0,-30)),('42281',(0,0,-30)),('2R5',(0,0,-40)),('3R5',(0,0,-40)),('36161',(0,0,-40))]),
           ('FUSES, EAR SCREWS ON NORD-LOCK PAIRS, NUTS, LUGS, RELAYS',[('AMI-',(0,0,40)),('NL5ss',(0,0,50)),('HHB-M5-0.8 x 12',(0,0,60)),('NSF-M5',(0,0,60)),
             ('6R8',(0,0,45)),('2R8',(0,0,45)),('NSF-M8',(0,0,60)),('WSL-M8',(0,0,55)),('NHX-M8',(0,0,65)),('RELAY',(0,0,50))]),
-          ('BELLY PAN + COVER',[('ST185-FB-102',(0,0,-50)),('ST185-FB-103',(0,0,70)),('SSH-M3',(0,0,85))])]
+          ('BELLY PAN + COVER',[('ST185-FB-102',(0,0,-50)),('ST185-FB-103',(0,0,70)),('SSH-M3',(0,0,125))])]
     st=_stages(items,plan)
     base=[it['item'] for it in items if it['pn']=='ST185-FB-101']
     for s in st: s['base']=base+s['base']
@@ -253,7 +253,7 @@ def fb_logic():
           ('FEED LUGS (NOTE 3) + JUMPERS',[('2R5',(0,0,-35)),('HHB-M5-0.8 x 10',(0,0,-45)),('320554',(0,0,-30)),('53941',(0,0,-30)),('M22759',(0,0,-30)),
             ('WSL-M4',(0,0,-40)),('HHB-M4',(0,0,-50))]),
           ('FUSES + RELAYS',[('ATM',(0,0,45)),('RELAY',(0,0,55))]),
-          ('BELLY PAN + COVER',[('ST185-FB-106',(0,0,-50)),('ST185-FB-107',(0,0,70)),('SSH-M3',(0,0,85))])]
+          ('BELLY PAN + COVER',[('ST185-FB-106',(0,0,-50)),('ST185-FB-107',(0,0,70)),('SSH-M3',(0,0,125))])]
     st=_stages(items,plan); base=[it['item'] for it in items if it['pn']=='ST185-FB-105']
     for s in st: s['base']=base+s['base']
     return dict(title='LOGIC FUSE BOX - ASSEMBLY',pn='ST185-FB-100L',items=items,stage_sheets=[st],bom_h=1.4,bom_cols=(8,8,36,80,28),   # 46 rows: 1.6 ran into the title block at row 42
@@ -267,7 +267,7 @@ def fb_br():
     plan=[('LIMITERS, FLANGE BOLTS, HCR150 RELAY',[('10S0005',(0,0,-25)),('HHB-M6',(0,0,-30)),('1416010',(0,0,50))]),
           ('BAR, PAD, FUSE, STUDS, NUTS, LUGS',[('ST185-FB-111',(0,0,40)),('ST185-FB-112',(0,0,40)),('HHB-M5',(0,0,-25)),('AMI-40',(0,0,55)),('NHX-',(0,0,70)),
             ('1R6',(0,0,85)),('2R5',(0,0,85)),('282080',(0,-30,0))]),
-          ('COVER',[('ST185-FB-109',(0,0,70)),('SSH-M3',(0,0,85))])]
+          ('COVER',[('ST185-FB-109',(0,0,70)),('SSH-M3',(0,0,125))])]
     st=_stages(items,plan); base=[it['item'] for it in items if it['pn']=='ST185-FB-108']
     for s in st: s['base']=base+s['base']
     return dict(title='BATT RELAY BOX - ASSEMBLY',pn='ST185-FB-100B',items=items,stage_sheets=[st],bom_h=1.9,bom_cols=(8,8,40,74,30),

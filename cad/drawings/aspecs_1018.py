@@ -131,7 +131,7 @@ def _logic_steps(it):
         dict(no=6, title='FUSES AND RELAYS IN FROM THE TOP', base=held + terms + [flug, fbolt, jwire, jwash, jbolt] + jlugs,
              move=[(f, (0, 0, 45)) for f in fuses] + [(r, (0, 0, 55)) for r in relays], balloon_base=[]),
         dict(no=7, title='BELLY PAN, COVER AND COVER SCREWS', base=held + terms + fuses + relays + [flug, fbolt, jwire, jwash, jbolt] + jlugs,
-             move=[(pan, (0, 0, -50)), (cover, (0, 0, 70)), (cscrew, (0, 0, 85))], balloon_base=[]),
+             move=[(pan, (0, 0, -50)), (cover, (0, 0, 70)), (cscrew, (0, 0, 125))], balloon_base=[]),
     ]
 
 
@@ -171,7 +171,7 @@ def fb_logic():
                    'THE JUMPER WIRES ARE ONE MODEL BODY, BALLOONED ON THE 14 AWG JUMPER WIRE ITEM.',
                    'USE THE M5 x 10 FEED BOLT, NOT A SHORTER ONE: ITS TIP GOES 1.7 INTO THE SPINE AND LOCKS THE STRIP.',
                    '{sheet:label:1}: WHAT EACH FUSE AND RELAY FEEDS. {sheets:label:2..label:3}: THE HARNESS WIRE AT EACH TERMINAL, NAMED AS ON THE HARNESS '
-                   'DRAWINGS.'] + TERM_NOTES
+                   'DRAWINGS.'] + TERM_NOTES + ['FASTENER LINES (FHS, HHB, NHX, NSF, SSH, WSL, S / SS) ARE SR FASTENERS PARTS; BOUGHT PARTS ARE LISTED BY MAKER PART NUMBER.']
     sp.update(tol=TOL, rev=REV['ST185-FB-100L'])
     return sp
 
@@ -194,7 +194,8 @@ def fb_br():
     sp['notes'] = ['OVERALL SIZES ARE FOR REFERENCE.',
                    'THE COIL PLUG IS DRAWN AS A STAND-IN BODY; ITS CONTACTS AND SEALS ARE INSIDE IT.',
                    'BAR AND PAD: PUSH EACH ONE DOWN PAST THE SNAP HOOKS UNTIL IT CLICKS, THEN BOLT IT.',
-                   '{sheet:label:1}: WHAT THE FUSE AND RELAY FEED, AND THE HARNESS WIRE AT EACH CONNECTION, NAMED AS ON THE HARNESS DRAWINGS.']
+                   '{sheet:label:1}: WHAT THE FUSE AND RELAY FEED, AND THE HARNESS WIRE AT EACH CONNECTION, NAMED AS ON THE HARNESS DRAWINGS.',
+                   'FASTENER LINES (FHS, HHB, NHX, NSF, SSH, WSL, S / SS) ARE SR FASTENERS PARTS; BOUGHT PARTS ARE LISTED BY MAKER PART NUMBER.']
     sp.update(tol=TOL, rev=REV['ST185-FB-100B'])
     return sp
 

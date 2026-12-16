@@ -116,7 +116,8 @@ def fb_power():
                    'M5 BOLTS AND NUTS: 4 N·m MAX (AMI FUSE SHEET).',
                    'C-STRAPS: BUILD THEM AS DRAWING ST185-FB-117 SHOWS (STUD, TOP NUT AND HOLDER IN FIRST), THEN PUSH EACH STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK OVER THE LIPS.',
                    'TERMINALS GO UP FROM UNDER THE DECK UNTIL THE LANCE CLICKS; TUG THE WIRE TO CHECK (TE 114-2025 3.6, 114-20021 3.7).',
-                   'TIE THE HARNESS NO CLOSER THAN 38 mm UNDER THE DECK; NO SHARP BENDS AT THE DECK (TE 114-20021 3.7 C).']
+                   'TIE THE HARNESS NO CLOSER THAN 38 mm UNDER THE DECK; NO SHARP BENDS AT THE DECK (TE 114-20021 3.7 C).',
+                   'FASTENER LINES (FHS, HHB, NHX, NSF, SSH, WSL, S / SS) ARE SR FASTENERS PARTS; BOUGHT PARTS ARE LISTED BY MAKER PART NUMBER.']
     st = sp['stage_sheets'][0]          # steps 3 and 4 move 10+ parts each: each gets a full sheet so the balloons spread (R188)
     nut = _by(it, pn='NHX-M5-0.8 18-8 SS')['item']
     st[3]['balloon_base'] = [nut]       # step 4: the parts it adds, plus the top nut (it is only seen here); base parts were ballooned before

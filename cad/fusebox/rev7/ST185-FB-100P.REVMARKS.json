@@ -9,27 +9,13 @@
   {
    "rev": "AH",
    "item": 2,
+   "sheet": "step:5",
    "note_text": "pan M"
   },
   {
    "rev": "AH",
    "bom": 17,
-   "note_text": "K7 a: Klauke 2R8 on the GND stud"
-  },
-  {
-   "rev": "AH",
-   "bom": 27,
-   "note_text": "K8 a: M8 hex nut"
-  },
-  {
-   "rev": "AH",
-   "bom": 32,
-   "note_text": "K8 a: M8 split lock washer"
-  },
-  {
-   "rev": "AH",
-   "bom": 28,
-   "note_text": "J4 a: Nord-Lock pair"
+   "note_text": "K7 a: one Klauke 2R8 on the GND stud"
   },
   {
    "rev": "AH",
@@ -38,38 +24,23 @@
   },
   {
    "rev": "AH",
-   "bom": 22,
-   "note_text": "SR FHS stud"
+   "bom": 27,
+   "note_text": "K8 a: M8 hex nut"
   },
   {
    "rev": "AH",
-   "bom": 24,
-   "note_text": "SR bolt"
+   "bom": 28,
+   "note_text": "J4 a: Nord-Lock pair"
   },
   {
    "rev": "AH",
-   "bom": 25,
-   "note_text": "SR bolt"
+   "bom": 32,
+   "note_text": "K8 a: M8 split lock washer"
   },
   {
    "rev": "AH",
-   "bom": 26,
-   "note_text": "SR nut"
-  },
-  {
-   "rev": "AH",
-   "bom": 29,
-   "note_text": "SR nut"
-  },
-  {
-   "rev": "AH",
-   "bom": 30,
-   "note_text": "SR nut"
-  },
-  {
-   "rev": "AH",
-   "bom": 31,
-   "note_text": "SR cover screw"
+   "note": 7,
+   "note_text": "SR Fasteners part numbers, bought parts by maker part number (G3 a, G8 a)"
   }
  ]
 }
