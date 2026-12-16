@@ -1543,3 +1543,14 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: K8 b the hex nut on the GND stud only (two kinds of M8 hardware on one bar); K8 c keep the flange nuts (under the 1.5 mm minimum, nut on the barrier).
   - Supersedes: the F9 SR map's NSF-M8 on the NEG bar.
   - Reopen if: the rebuild's NEG nut-to-nut gap is still under `neg_lug_gap`, or SR has no WSL-M8.
+- **K9 a: general tolerance block - ISO 2768-1 on metric sheets, decimal tiers on inch sheets (Dan, 2026-12-16)**
+  - Status: accepted (decision card "Which general tolerance rule should the drawing template use?", fuse box thread vu5lpi; the card carried no ID, K9 is logged here as the next one).
+  - Context: Dan's review of the rev 8 drawings: the block must follow the sheet's units and the standards ("+-0.5 mm for X mm might be ok, but would be far too large if it were inches"). The repo hard-coded one metric block (`specs_1018.TOL`: X +-0.5, X.X +-0.2, X.XX +-0.05, angles +-0.5 deg, Ra 3.2) on every drawing, so an inch sheet printed mm tolerances. Checked against ISO 2768-1:1989 (size-based: class m is +-0.1 to 6 mm, +-0.2 to 30, +-0.3 to 120, +-0.5 to 400; class c +-0.3 / +-0.5 / +-0.8 / +-1.2) and ASME practice (inch tiers by decimal places). HP MJF PA12 holds about +-0.3 mm and is rougher than Ra 3.2 as printed.
+  - Decision: a metric sheet says GENERAL TOLERANCES ISO 2768-m (machined parts, assemblies) or ISO 2768-c (printed PA12); an inch sheet keeps .X +-.1 / .XX +-.01 / .XXX +-.005; no surface finish line in the general block. The fix belongs in the HB CAD drawing template (handoff to the HB and WS Plugins project, Dan); until it lands, `cad/drawings/run_fb_rev8.py` `iso_tol()` sets it on every fuse box drawing.
+  - Rejected: decimal tiers for both units (no metric standard behind them); keeping the project's fixed block.
+  - Supersedes: `specs_1018.TOL` on the fuse box drawings.
+  - Reopen if: a part needs a tighter or looser general class, or the HB CAD template lands a different rule.
+- **C-strap subassembly ST185-FB-119 (Dan, 2026-12-16)**
+  - Status: accepted (Dan's own words in the fuse box thread: "I need to see the c strap with the stud and nut holder as a separate subassembly because that needs to be assembled before it's installed").
+  - Decision: the model groups each POWER C-strap station (strap FB-117, SR FHS-M5-12 press-in stud, SR NHX-M5 top nut, nut holder FB-118) into one component `Power_CStrap_Assy`, part number ST185-FB-119, placed 14 times (`build_fusion.cstrap_assembly`, after the checks; every station is checked against the moved copy first). It has its own assembly drawing (`aspecs_1019.fb_cstrap`); FB-100P shows it as one item, qty 14; the parts lists keep its parts as lines (group Assemblies for the subassembly itself, not a buy line in the project BOM).
+  - Reopen if: a station stops matching station 0 (the build then leaves the parts ungrouped and says why).

@@ -25,4 +25,4 @@ Updated: 2026-12-16 -- fuse box thread vu5lpi (step 7: wall check clean after th
 - Latest_ADR: K8 a (NEG bar M8 hex nut + split washer), K7 a (one shared GND stud lug), K6 (SR Fasteners in sr-drawing-pack), K4 a / K5 a (lug sizes, plain 3R5), K1 a / K2 a / K3 a (fork pilot), J6 a, J7 a, Template refresh 2026-12-14, J5 a, J4 a, J3 a, H9 a, G8 a, H6, H7 b; F1 a met (2026-12-01)
 - Last_Cleanup: 2026-12-08 @ 9df79fa (docs cleanup pass, Dan B4 a)
 - Kept_Branches: none
-- Question_Counter: K8
+- Question_Counter: K9

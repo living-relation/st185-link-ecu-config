@@ -82,7 +82,7 @@ def fb_power():
     sp = aspecs.ASM['fb_power']()
     it = sp['items']
     base, cover, pan = (_by(it, pn=p) for p in ('ST185-FB-101', 'ST185-FB-103', 'ST185-FB-102'))
-    strap = _by(it, pn='ST185-FB-117')
+    strap = _by(it, pn='ST185-FB-119')      # Dan 2026-12-16: the C-strap is one subassembly item (strap, stud, top nut, holder)
     for i in (base, cover):
         i['primary'] = True
     sp['iso_balloons'] = {'open': [base['item'], strap['item']]}
@@ -96,7 +96,7 @@ def fb_power():
     term = [dict(w, item=_nearest(it, w['at'], ('28075', '42281', '9688')) or tif(w['at'][0], w['at'][1]))
             for w in bot if not w['text'].startswith('AMI')]
     term = [w for w in term if w['item'] is not None]
-    lugs = [dict(w, item=_nearest(it, w['at'], ('2R5', '3R5', '36161', 'FHS-M5', 'NSF-M5', 'ST185-FB-117'))) for w in bot if w['text'].startswith('AMI')]
+    lugs = [dict(w, item=_nearest(it, w['at'], ('2R5', '3R5', '36161', 'NSF-M5', 'ST185-FB-119'))) for w in bot if w['text'].startswith('AMI')]
     hide_under = [cover['item'], pan['item']]
     sp['label_views'] = [
         dict(title='WHAT EACH FUSE AND RELAY FEEDS (COVER OFF)', view='top', hide=[cover['item']], labels=fuses + relays),
@@ -114,15 +114,68 @@ def fb_power():
     sp['notes'] = ['SIZES IN BRACKETS ARE FOR REFERENCE. {sheets:label:1..label:4}: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.',
                    'NEG STUDS: HEX NUT ON A SPLIT WASHER. AMI EAR SCREWS: ON A NORD-LOCK PAIR. FASTENERS ARE SR FASTENERS PARTS.',
                    'M5 BOLTS AND NUTS: 4 N·m MAX (AMI FUSE SHEET).',
-                   'C-STRAPS: BUILD AS DRAWING ST185-FB-117, THEN PUSH EACH STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK.',
+                   'C-STRAPS: BUILD EACH AS DRAWING ST185-FB-119, THEN PUSH IT STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK.',
                    'TERMINALS GO UP FROM UNDER THE DECK UNTIL THE LANCE CLICKS; TUG THE WIRE TO CHECK (TE 114-2025 3.6, 114-20021 3.7).',
                    'TIE THE HARNESS NO CLOSER THAN 38 mm UNDER THE DECK; NO SHARP BENDS AT THE DECK (TE 114-20021 3.7 C).']
     st = sp['stage_sheets'][0]          # steps 3 and 4 move 10+ parts each: each gets a full sheet so the balloons spread (R188)
-    nut = _by(it, pn='NHX-M5-0.8 18-8 SS')['item']
-    st[3]['balloon_base'] = [nut]       # step 4: the parts it adds, plus the top nut (it is only seen here); base parts were ballooned before
+    # step 4 balloons only the parts it adds (the top nut is inside the C-strap assembly now, Dan 2026-12-16)
     sp['stage_sheets'] = [st[:2], [st[2]], [st[3]], st[4:]]
     sp.update(tol=TOL, rev='Z.01')      # Z.01 clerical: step sheets split (Dispatch review 2026-10-19); run_fb_rev8.py sets the rev 8 letter
     return sp
 
 
 ASM['fb_power'] = fb_power
+
+
+# ---------- ST185-FB-119 POWER C-strap assembly (Dan 2026-12-16: "I need to see the c strap with the stud and nut holder as a separate
+# subassembly because that needs to be assembled before it's installed") ----------
+import os
+import sys
+sys.path.insert(0, os.path.join(aspecs.CAD, 'fusebox', 'src'))
+import spec as S  # noqa: E402
+
+CSTRAP = 'Power_CStrap_Assy'
+_ORDER = ('machined', 'sr:FHS-', 'sr:NHX-', 'printed')     # strap, stud, top nut, holder: the order they go together
+
+
+def fb_cstrap():
+    """The model's Power_CStrap_Assy (build_fusion.cstrap_assembly): station 0's strap, nut holder, SR FHS stud and SR top nut, in the
+    model's own frame (the IN row's first station; the C opens toward -sgn x). Items and quantities from the model BOM rows whose
+    parent is the subassembly; the step sheets follow FB-117 sheet 2 (stud and bend on the blank) and the holder note (FB-118)."""
+    ch = aspecs.load_children('src/st185_fusebox_rev8/%s.step' % CSTRAP)
+    rows = [r for r in aspecs.bom_rows() if r.get('parent') == CSTRAP]
+    n_of = next(r['qty'] for r in aspecs.bom_rows() if r['component'] == CSTRAP and r['kind'] == 'assembly')
+    key = lambda r: next(i for i, k in enumerate(_ORDER) if (r['kind'] + ':' + r['part_number']).startswith(k) or r['kind'] == k)
+    labels = {'machined': 'Power_Strap_Out_', 'printed': 'Power_NutHolder_'}
+    items = []
+    for n, r in enumerate(sorted(rows, key=key), 1):
+        pn = r['part_number']
+        lab = labels.get(r['kind']) or pn.split(' ')[0].split('-0.8')[0]           # SR labels: the part number ('.' and ' ' may be '_')
+        sh = [s for nm, v in ch.items() if nm.startswith(lab) for s in v]
+        g = {'machined': 'Copper', 'printed': 'Printed'}.get(r['kind'], 'Fasteners')
+        desc = aspecs._sr_desc(r['description']) if r['kind'] == 'sr' else aspecs._short(r['description'].split(',')[0])
+        items.append(dict(item=n, qty=r['qty'] // n_of, pn=pn[:30], desc=desc,
+                          mat=aspecs._mat(dict(group=g, part_number=pn, item='', description=r['description'], material=r['material'])),
+                          shapes=sh, primary=r['kind'] == 'machined'))
+    it = {k: next(i['item'] for i in items if (k == 'machined' and i['pn'] == 'ST185-FB-117') or (k == 'printed' and i['pn'] == 'ST185-FB-118')
+                  or (k not in ('machined', 'printed') and i['pn'].startswith(k))) for k in ('machined', 'FHS-', 'NHX-', 'printed')}
+    sgn0 = -1 if S.AMI_SLOTS['IN'] else +1          # station 0: the first IN-row station (build_fusion ami order)
+    out = -sgn0 * 25.0                               # pulled out of the C's open side
+    stages = [[
+        dict(no=1, title='FHS STUD INTO THE STRAP, HEAD FLUSH ON THE INSIDE FACE',
+             subtitle='SHOWN BENT: PRESS IT ON THE FLAT BLANK, BEFORE THE BENDS (FB-117)', base=[it['machined']], move=[(it['FHS-'], (0, 0, 15))]),
+        dict(no=2, title='TOP NUT INTO THE HOLDER POCKET', subtitle='EXPLODED (NOT TO SCALE)', base=[it['machined'], it['FHS-']],
+             move=[(it['printed'], (out, 0, 0)), (it['NHX-'], (out, 0, 15))]),
+        dict(no=3, title='HOLDER, NUT IN ITS POCKET, INTO THE C FROM THE OPEN SIDE', subtitle='EXPLODED (NOT TO SCALE)',
+             base=[it['machined'], it['FHS-']], move=[(it['printed'], (out, 0, 0)), (it['NHX-'], (out, 0, 0))]),
+    ]]
+    return dict(title='POWER OUTPUT C-STRAP - ASSEMBLY', pn='ST185-FB-119', items=items, stage_sheets=stages,
+                source='%s.step' % CSTRAP, revlog=os.path.join(aspecs.REV7, 'ST185-FB-119.REVLOG.md'), tol=TOL, rev='A',
+                notes=['%d PER CAR, BUILT BEFORE THE STRAP GOES INTO THE POWER BOX (ST185-FB-100P).' % n_of,
+                       'STUD: PRESS FROM THE INSIDE FACE WITH A FLAT PUNCH UNTIL THE HEAD IS FLUSH, ON THE FLAT BLANK BEFORE THE BENDS (FB-117).',
+                       'FIRST PART: M5 FLANGE NUT ON THE STUD AT 6 N·m; THE STUD MUST NOT TURN OR PUSH OUT. SCRAP THAT PART.',
+                       'HOLDER: PUSH IT INTO THE C FROM THE OPEN SIDE WITH THE NUT IN ITS POCKET; THE WELL IN THE BASE KEEPS IT THERE.',
+                       'THE AMI EAR SCREW THREADS INTO THE TOP NUT AT INSTALL (FB-100P).'])
+
+
+ASM['fb_cstrap'] = fb_cstrap

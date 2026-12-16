@@ -9,11 +9,12 @@ Run in WSL with the handbuilt-cad venv, from the repo root:
     ST185_WORK=<work dir> ~/projects/handbuilt-cad/.venv/bin/python cad/drawings/run_fb117.py
 
 -> <work>/out/st185_fb117/ST185-FB-117.pdf / .dxf, <work>/previews/ST185-FB-117_sh1.png / _sh2.png. Sheet 2 (handbuilt-cad DRAWING-RULES 31)
-= 4 install steps: stud pressed in, bent, nut + holder (ST185-FB-118) into the C, dropped into its well in the base (cut down to one well). Rev log: cad/fusebox/rev7/ST185-FB-117.REVLOG.md.
+= 2 steps: stud pressed in on the flat blank, then bent. The top nut and holder go in on the C-strap assembly drawing ST185-FB-119, and
+the built strap drops into its well on ST185-FB-100P (Dan 2026-12-16: the C-strap is its own subassembly). Rev log: cad/fusebox/rev7/ST185-FB-117.REVLOG.md.
 FB117_MODEL_ONLY=1 writes the two model STEPs only (R196 / R197: models first, drawings after):
   ST185-FB-117_model.step  - the formed strap and its flat blank, each with its PEM FHS-M5-12 flush stud at the lug end (N37, 2026-10-19);
   ST185-FB-117_stages.step - the steps, one named solid per piece: S1 (y 0) blank with the stud below its hole, head side down; S2 (y -40)
-      stud pressed flush; S3 (y -80) bent; S4 (y -120) the DIN 934 top nut and its printed holder pulled 25 out of the C's open side.
+      stud pressed flush; S3 (y -80) bent.
 The stud is built from PEM Bulletin FH p. FH-5 (spec.STRAP_STUD), the nut from DIN 934, the holder from spec.NUT_HOLDER (as build_fusion).
 Claude Code, 2026-10-17; nuts + stages 2026-10-18.
 """
@@ -36,7 +37,7 @@ os.makedirs('previews', exist_ok=True)
 import specs  # noqa: E402,F401  (title block project / drawn-by)
 from specs_1018 import TOL  # noqa: E402  (tolerance block without the edge-break line, R191)
 import part  # noqa: E402
-from build123d import Box, Compound, Cylinder, Location, Pos, RegularPolygon, export_step, extrude, import_step  # noqa: E402
+from build123d import Box, Compound, Cylinder, Location, Pos, RegularPolygon, Rot, export_step, extrude, import_step  # noqa: E402
 
 REV7 = os.path.join(REPO, 'cad', 'fusebox', 'rev7')
 JOB = 'st185_fb117'
@@ -44,9 +45,19 @@ ST, BL, SD, TN, NH = S.STRAP, S.strap_blank(), S.STRAP_STUD, S.STRAP_TOP_NUT, S.
 FX = 30.0                      # flat blank: its top end at x = FX, beside the formed strap in both views
 
 
+# Rev 8 (Dan 2026-12-16): the strap STEP is the one strap of the C-strap assembly (ST185-FB-119), at station 0; run_fb_rev8.py points
+# FB117_STRAP_STEP at the rev 8 copy. The older 14-strap STEP is still read the old way.
+STRAP_STEP = os.environ.get('FB117_STRAP_STEP') or os.path.join(REV7, 'Power_Strap_Out_CuC110_15x3_C.step')
+
+
 def formed():
-    sols = import_step(os.path.join(REV7, 'Power_Strap_Out_CuC110_15x3_C.step')).solids()
+    sols = import_step(STRAP_STEP).solids()
     px, py = S.PLACE['POWER']
+    if len(sols) == 1:    # station 0 = the first station of the first row (build_fusion ami: IN row first); strap frame x = sgn (X - x_out)
+        sgn = -1 if S.AMI_SLOTS['IN'] else +1
+        x0 = S.POWER['x_bar'] + sgn * (S.AMI_IN_OFF + S.AMI['c']) + px
+        s = sols[0].moved(Location((-x0, -(S.AMI_Y0 + py), -ST['z_bl'])))
+        return s if sgn > 0 else Rot(0, 0, 180) * s
     y_jb1 = S.AMI_Y0 + [n for n, _a in S.AMI_ROWS['OUT']].index('JB1') * S.AMI_PITCH + py
     x_out = S.POWER['x_bar'] + S.AMI_IN_OFF + S.AMI['c'] + px
 
@@ -148,8 +159,6 @@ def model_steps():
     st = [named(blank(FX, 0.0), 'S1_BLANK'), named(flat_stud(FX, 0.0, drop=15.0), 'S1_STUD_LOOSE')]
     st += [named(blank(FX, -40.0), 'S2_BLANK'), named(flat_stud(FX, -40.0), 'S2_STUD_PRESSED')]
     st += [named(formed().moved(Location((0, -80.0, 0))), 'S3_STRAP_BENT'), named(formed_stud().moved(Location((0, -80.0, 0))), 'S3_STUD')]
-    st += [named(formed().moved(Location((0, -120.0, 0))), 'S4_STRAP'), named(formed_stud().moved(Location((0, -120.0, 0))), 'S4_STUD'),
-           named(top_nut(-25.0).moved(Location((0, -120.0, 0))), 'S4_TOP_NUT_DIN934'), named(holder(-25.0).moved(Location((0, -120.0, 0))), 'S4_NUT_HOLDER')]
     stg = os.path.join(src, 'ST185-FB-117_stages.step')
     export_step(Compound(children=st, label='ST185-FB-117 stages'), stg)
     for f in (mdl, stg):
@@ -157,11 +166,7 @@ def model_steps():
     return mdl, stg
 
 
-def main():
-    mdl, stg = model_steps()
-    if os.environ.get('FB117_MODEL_ONLY'):
-        print('model only:', mdl, stg)
-        return
+def spec(mdl):
     x0, L = -ST['top_in'], BL['length']
     zt = S.POWER['bar_top'] - ST['z_bl']            # top of the top leg in the strap frame (40.5)
     xwo, xlip = ST['web'][1], ST['web'][1] + ST['lip']
@@ -200,27 +205,27 @@ def main():
                   'PRESS THE PEM %s STUD IN FROM THE INSIDE FACE UNTIL ITS HEAD IS FLUSH. NOTHING IS TRIMMED.' % SD['pn'],
                   'BEND 2 x 90 DEG, R%.1f INSIDE, AT %.2f AND %.2f FROM THE TOP END; BEND 1 ON THE TONGUE ONLY. CHECK THE FIRST PART.'
                   % (ST['ri'], BL['bend_centres'][0], BL['bend_centres'][1]),
-                  'FIRST PART: M5 FLANGE NUT ON THE STUD AT 6 N·m; THE STUD MUST NOT TURN OR PUSH OUT. SCRAP THAT PART. ASSEMBLY: SHEET 2.',
+                  'FIRST PART: M5 FLANGE NUT ON THE STUD AT 6 N·m; THE STUD MUST NOT TURN OR PUSH OUT. SCRAP THAT PART. TOP NUT + HOLDER: ST185-FB-119.',
               ],
               stage_items=[
                   dict(item=1, pn='ST185-FB-117', desc='C-STRAP', shapes=[formed()]),
-                  dict(item=2, pn='PEM ' + SD['pn'], desc='FLUSH STUD', shapes=[formed_stud()]),
-                  dict(item=3, pn='RS 527-268', desc='HEX NUT M5 DIN 934', shapes=[top_nut()]),
-                  dict(item=4, pn='ST185-FB-118', desc='TOP-NUT HOLDER', shapes=[holder()]),
-                  dict(item=5, pn='ST185-FB-101', desc='POWER BOX BASE (PART)', shapes=base_at_strap()),
+                  dict(item=2, pn=SD['pn'], desc='FLUSH-HEAD STUD M5 X 0.8', shapes=[formed_stud()]),
               ],
               stage_sheets=[[
                   dict(no=1, title='PRESS THE STUD IN FROM THE INSIDE FACE', subtitle='FLAT BLANK, EXPLODED (NOT TO SCALE)',
                        custom=[(1, flat(), (0, 0, 0)), (2, flat_stud(FX), (0, 0, -15.0))]),
                   dict(no=2, title='STUD FLUSH, THEN BEND 2 x 90 DEG', subtitle='NOTHING IS TRIMMED (NOT TO SCALE)',
                        custom=[(1, formed(), (0, 0, 0)), (2, formed_stud(), (0, 0, 0))]),
-                  dict(no=3, title='NUT INTO THE HOLDER, HOLDER INTO THE C', subtitle='EXPLODED (NOT TO SCALE)', base=[1, 2],
-                       custom=[(4, holder(), (-25.0, 0, 0)), (3, top_nut(), (-25.0, 0, 15.0))]),
-                  dict(no=4, title='DROP THE BUILT STRAP STRAIGHT DOWN INTO ITS WELL', subtitle='BASE CUT DOWN TO ONE WELL (NOT TO SCALE)',
-                       # the strap goes in as the unit built in steps 1-3: its stud, nut and holder ride with item 1 (one balloon, R188)
-                       base=[5], custom=[(1, formed(), (0, 0, 50.0)), (1, formed_stud(), (0, 0, 50.0)), (1, top_nut(), (0, 0, 50.0)),
-                                         (1, holder(), (0, 0, 50.0))]),
               ]])
+    return sp
+
+
+def main():
+    mdl, stg = model_steps()
+    if os.environ.get('FB117_MODEL_ONLY'):
+        print('model only:', mdl, stg)
+        return
+    sp = spec(mdl)
     os.makedirs('out/' + JOB, exist_ok=True)
     stats = part.make_part(sp, 'out/%s/ST185-FB-117.pdf' % JOB, 'out/%s/ST185-FB-117.dxf' % JOB, 'previews/ST185-FB-117')
     print('OK', stats)

@@ -41,12 +41,22 @@ import check_drawings_current as CDC  # noqa: E402
 REG = CDC.register()                   # the current rev of every drawing (cad/DRAWING-REVS.md): model letter or clerical X.0n
 
 
+# Tolerance block (Dan 2026-12-16, card "ISO 2768 for mm, tiers for inch"): a metric sheet cites ISO 2768-1 general tolerances, class m for
+# machined parts and assemblies, class c for printed PA12 (HP MJF holds about +-0.3 mm); no surface finish line (MJF PA12 is rougher than
+# Ra 3.2 as printed). Until the HB CAD template does this itself (handoff given), every fuse box drawing gets it here.
+def iso_tol(process):
+    cls = 'c' if process == 'printed' else 'm'
+    return ('DIMENSIONS ARE IN MILLIMETERS\nUNLESS OTHERWISE SPECIFIED:\nGENERAL TOLERANCES ISO 2768-%s\n(LINEAR AND ANGULAR, BY SIZE)\n'
+            'INTERPRET PER ASME Y14.5-2018' % cls)
+
+
 def finish(p):
     """Rev from the register (a drawing-only change is a clerical X.0n, R147 - R152), metric sheet (the engine prints inches unless told,
     DRAWING-RULES 43), triangles for new letters only, and the title block SOURCE = the model file name only (Dan 2026-12-16)."""
     p['rev'] = REG.get(p['pn'], p.get('rev'))
     p.setdefault('rev_marks_exempt_through', EXEMPT.get(p['pn']))
     p['units'] = 'mm'
+    p['tol'] = iso_tol(p.get('process'))
     p['source'] = os.path.basename(str(p.get('source', '')).replace('\\', '/').split(' ')[0]) or os.path.basename(p['file'])
 
 
@@ -56,17 +66,26 @@ for k in KEYS:
     p['job'], p['file'] = JOB, 'src/%s/%s' % (JOB, f)
     p['source'] = f
     finish(p)
-keys = sys.argv[1:] or (KEYS + ['asm:fb_power', 'asm:fb_logic', 'asm:fb_br'])
+keys = sys.argv[1:] or (KEYS + ['fb117', 'asm:fb_cstrap', 'asm:fb_power', 'asm:fb_logic', 'asm:fb_br'])
 os.makedirs('out/' + JOB, exist_ok=True)
 for k in keys:
     if k.startswith('asm:'):
         import aspecs_1018
         import aspecs_1019
         import asm
-        sp = (aspecs_1019.ASM if k[4:] == 'fb_power' else aspecs_1018.ASM)[k[4:]]()    # the live specs: aspecs.py + the 1018 / 1019 label sheets
+        sp = (aspecs_1019.ASM if k[4:] in ('fb_power', 'fb_cstrap') else aspecs_1018.ASM)[k[4:]]()    # the live specs: aspecs.py + the 1018 / 1019 sheets
         finish(sp)
         r = asm.make_assembly(sp, 'out/%s/%s.pdf' % (JOB, sp['pn']), 'previews/%s' % sp['pn'])
         print('OK', k, sp['pn'], sp.get('rev'), 'checks ok' if r['ok'] else 'CHECKS FAIL', flush=True)
+        continue
+    if k == 'fb117':        # the C-strap part drawing (formed + flat blank), from the rev 8 strap: the one in the FB-119 assembly
+        os.environ['FB117_STRAP_STEP'] = os.path.abspath('src/%s/Power_Strap_Out_CuC110_15x3_C.step' % JOB)
+        import run_fb117
+        mdl, _stg = run_fb117.model_steps()
+        sp = run_fb117.spec(mdl)
+        finish(sp)
+        part.make_part(sp, 'out/%s/%s.pdf' % (JOB, sp['pn']), None, 'previews/%s' % sp['pn'])
+        print('OK', k, sp['pn'], sp['rev'], 'checks ok' if sp['_checks']['ok'] else 'CHECKS FAIL', flush=True)
         continue
     sp = PARTS[k]
     pdf = 'out/%s/%s.pdf' % (JOB, sp['pn'])
