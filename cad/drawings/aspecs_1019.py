@@ -111,10 +111,10 @@ def fb_power():
         st['title'] = st['title'].replace(' (NOTE 4)', '')
         if st['title'].startswith('TERMINALS'):     # they go in from under the deck: show the step from below (as FB-100L)
             st.update(view=UNDER, subtitle='EXPLODED, SEEN FROM BELOW (NOT TO SCALE)', balloon_base=[])
-    sp['notes'] = ['SIZES IN BRACKETS ARE FOR REFERENCE. SHEETS 2 - 5: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.',
+    sp['notes'] = ['SIZES IN BRACKETS ARE FOR REFERENCE. {sheets:label:1..label:4}: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.',
                    'NEG BAR STUDS: A HEX NUT ON A SPLIT LOCK WASHER. AMI OUTPUT EAR SCREWS: ON A NORD-LOCK WASHER PAIR, CAM FACES INSIDE.',
                    'M5 BOLTS AND NUTS: 4 N·m MAX (AMI FUSE SHEET).',
-                   'C-STRAPS: BUILD THEM AS ST185-FB-117 SHEET 2, THEN PUSH EACH STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK OVER THE LIPS.',
+                   'C-STRAPS: BUILD THEM AS DRAWING ST185-FB-117 SHOWS (STUD, TOP NUT AND HOLDER IN FIRST), THEN PUSH EACH STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK OVER THE LIPS.',
                    'TERMINALS GO UP FROM UNDER THE DECK UNTIL THE LANCE CLICKS; TUG THE WIRE TO CHECK (TE 114-2025 3.6, 114-20021 3.7).',
                    'TIE THE HARNESS NO CLOSER THAN 38 mm UNDER THE DECK; NO SHARP BENDS AT THE DECK (TE 114-20021 3.7 C).']
     st = sp['stage_sheets'][0]          # steps 3 and 4 move 10+ parts each: each gets a full sheet so the balloons spread (R188)
