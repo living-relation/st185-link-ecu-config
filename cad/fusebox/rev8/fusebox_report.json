@@ -290,7 +290,7 @@
    "where": "POWER AMI IN HTR (40A) -> harness w_rb4_feed (seat R1 vacant)",
    "awg": "8",
    "od": 5.13,
-   "path": "straight -x under the deck, two 6 deg bends down to the bundle height, out of the inboard end",
+   "path": "straight -x under the deck, two 4 deg bends down to the bundle height, out of the inboard end",
    "r_inside": null,
    "need": 51.3,
    "rule": "10 x OD",
@@ -301,7 +301,7 @@
    "where": "POWER AMI IN EFI (30A) -> k_efi terminal 30",
    "awg": "10",
    "od": 4.7,
-   "path": "straight 34 mm, then 90 deg up round the printed saddle into the cavity",
+   "path": "straight 27 mm, then 90 deg up round the printed saddle into the cavity",
    "r_inside": 16.0,
    "need": 14.1,
    "rule": "3 x OD, supported",
@@ -312,7 +312,7 @@
    "where": "POWER AMI IN FAN (30A) -> k_fan terminal 30",
    "awg": "10",
    "od": 4.7,
-   "path": "straight 34 mm, then 90 deg up round the printed saddle into the cavity",
+   "path": "straight 28 mm, then 90 deg up round the printed saddle into the cavity",
    "r_inside": 16.0,
    "need": 14.1,
    "rule": "3 x OD, supported",
@@ -323,7 +323,7 @@
    "where": "POWER AMI IN FAN2 (30A) -> k_fan2 terminal 30",
    "awg": "10",
    "od": 4.7,
-   "path": "straight 5 mm, then 90 deg up round the printed saddle into the cavity",
+   "path": "straight -1 mm, then 90 deg up round the printed saddle into the cavity",
    "r_inside": 16.0,
    "need": 14.1,
    "rule": "3 x OD, supported",
@@ -648,7 +648,7 @@
    "EPSEN 5",
    "ACC 10",
    "ALMIG 2",
-   "SP",
+   "SPARE",
    "B30 2",
    "BUS1",
    "BUS2",
@@ -692,7 +692,7 @@
   "BattRelay_Cover_PA12_printed": [
    "BATT +",
    "FP 40A",
-   "K_FP  FUEL PUMP",
+   "K-FP  FUEL PUMP",
    "3",
    "5",
    "PUMP",
@@ -770,12 +770,12 @@
      "w_k_eps_en_86_cp",
      "w_lam12_cp",
      "w_k_on_86_cp",
+     "w_k_on_85_cp",
      "w_drl_85_cp",
      "w_r8_d2_k_cp",
      "w_drl_87_cp",
      "w_pod_85_cp",
-     "w_pod_87_cp",
-     "w_k_on_85_cp"
+     "w_pod_87_cp"
     ],
     "room": 17.4
    }
@@ -8505,7 +8505,7 @@
     205.4,
     55.85,
     58.45,
-    5.85,
+    4.85,
     32.3
    ]
   },
@@ -8518,7 +8518,7 @@
     205.4,
     63.55,
     66.15,
-    5.85,
+    4.85,
     32.3
    ]
   },
@@ -8531,7 +8531,7 @@
     205.4,
     91.85,
     94.45,
-    5.85,
+    4.85,
     32.3
    ]
   },
@@ -8544,7 +8544,7 @@
     205.4,
     99.55,
     102.15,
-    5.85,
+    4.85,
     32.3
    ]
   },
@@ -8557,7 +8557,7 @@
     234.4,
     109.85,
     112.45,
-    5.85,
+    4.85,
     32.3
    ]
   },
@@ -8570,7 +8570,7 @@
     234.4,
     117.55,
     120.15,
-    5.85,
+    4.85,
     32.3
    ]
   },
@@ -9702,7 +9702,7 @@
     217.8,
     244.59,
     53.7,
-    59.8
+    60.6
    ]
   },
   {
@@ -9715,7 +9715,7 @@
     217.8,
     244.59,
     53.7,
-    59.8
+    60.6
    ]
   },
   {
@@ -9728,7 +9728,7 @@
     217.8,
     244.59,
     53.7,
-    59.8
+    60.6
    ]
   },
   {
@@ -15774,6 +15774,61 @@
    138.1
   ]
  ],
+ "linked": {
+  "Logic_Limiter_steel_M6_EFC_10S00056": "efc 10S00056 (4)",
+  "Logic_Lug_TE_PIDG_320554": "te 320554 (15)",
+  "Logic_Lug_TE_PIDG_53941-1": "te 53941-1 (4)",
+  "Logic_Lug_Klauke_2R5": "klauke 2R5 (2)",
+  "Logic_Fuse_ATM_5A": "eaton ATM (6)",
+  "Logic_Fuse_ATM_15A": "eaton ATM (3)",
+  "Logic_Fuse_ATM_20A": "eaton ATM (1)",
+  "Logic_Fuse_ATM_10A": "eaton ATM (3)",
+  "Logic_Fuse_ATM_2A": "eaton ATM (4)",
+  "Logic_Fuse_ATM_7p5A": "eaton ATM (3)",
+  "Logic_Relay_TE_Micro_4-1904124-2": "te 4-1904124-2 (2)",
+  "Logic_Relay_TE_Micro_4-1904124-3": "te 4-1904124-3 (2)",
+  "Logic_Relay_TE_Micro_5-1393292-8": "te 5-1393292-8 (2)",
+  "Logic_Relay_TE_Micro_6-1419137-4": "te 6-1419137-4 (3)",
+  "Power_Limiter_steel_M6_EFC_10S00056": "efc 10S00056 (4)",
+  "Power_Washer_NordLock_NL5ss-254": "nord-lock NL5ss-254 (10)",
+  "Power_Fuse_AMI_ltgreen": "eaton AMI (2)",
+  "Power_Fuse_AMI_orange": "eaton AMI (5)",
+  "Power_Fuse_AMI_red": "eaton AMI (2)",
+  "Power_Fuse_AMI_yellow": "eaton AMI (1)",
+  "Power_Relay_TE_F7_1-1414147-0": "te 1-1414147-0 (2)",
+  "Power_Relay_TE_F7_1-1414286-0": "te 1-1414286-0 (1)",
+  "Power_Lug_BusPos_Klauke_6R8": "klauke 6R8 (2)",
+  "Power_Lug_BusNeg_Klauke_2R8": "klauke 2R8 (1)",
+  "Power_Lug_BusNeg_Klauke_6R8": "klauke 6R8 (4)",
+  "Power_Lug_Klauke_2R5": "klauke 2R5 (8)",
+  "Power_Lug_Klauke_3R5": "klauke 3R5 (1)",
+  "Power_Lug_TE_PIDG_36161": "te 36161 (1)",
+  "BattRelay_Limiter_steel_M6_EFC_10S00052": "efc 10S00052 (2)",
+  "BattRelay_Limiter_steel_M6_EFC_10S00056": "efc 10S00056 (2)",
+  "BattRelay_Relay_TE_HCR150_1416010-1": "te 1416010-1 (1)",
+  "BattRelay_Fuse_AMI_ltgreen": "eaton AMI (1)",
+  "BattRelay_Lug_Klauke_1R6": "klauke 1R6 (3)",
+  "BattRelay_Lug_Klauke_2R5": "klauke 2R5 (1)",
+  "Logic_Terminal_TE_1-968849-1_18AWG": "te 1-968849-1 crimped 18 AWG OD 2.50 (9)",
+  "Logic_Terminal_TE_1-968849-1_18AWG_spare": "te 1-968849-1 crimped 18 AWG OD 2.50 (2)",
+  "Logic_Terminal_TE_1-968849-1_20AWG": "te 1-968849-1 crimped 20 AWG OD 2.40 (16)",
+  "Logic_Terminal_TE_1-968851-1_14AWG": "te 1-968851-1 crimped 14 AWG OD 3.20 (8)",
+  "Logic_Terminal_TE_1-968851-1_16AWG": "te 1-968851-1 crimped 16 AWG OD 2.90 (7)",
+  "Logic_Terminal_TE_280919-2_16AWG": "te 280919-2 crimped 16 AWG OD 2.90 (4)",
+  "Logic_Terminal_TE_280919-2_18AWG": "te 280919-2 crimped 18 AWG OD 2.50 (9)",
+  "Logic_Terminal_TE_280919-2_18AWG_spare": "te 280919-2 crimped 18 AWG OD 2.50 (2)",
+  "Logic_Terminal_TE_280919-2_20AWG": "te 280919-2 crimped 20 AWG OD 2.40 (5)",
+  "Logic_Terminal_TE_42281-1_14AWG": "te 42281-1 crimped 14 AWG OD 3.20 (8)",
+  "Logic_Terminal_TE_42281-1_14AWG_spare": "te 42281-1 crimped 14 AWG OD 3.20 (2)",
+  "Logic_Terminal_TE_42281-1_16AWG": "te 42281-1 crimped 16 AWG OD 2.90 (4)",
+  "Logic_Terminal_TE_42281-1_18AWG": "te 42281-1 crimped 18 AWG OD 2.50 (6)",
+  "Power_Terminal_TE_1-968851-1_14AWG_spare": "te 1-968851-1 crimped 14 AWG OD 3.20 (2)",
+  "Power_Terminal_TE_280755-4_8AWG_spare": "te 280755-4 crimped 8 AWG OD 5.13 (6)",
+  "Power_Terminal_TE_280756-4_10AWG": "te 280756-4 crimped 10 AWG OD 4.70 (6)",
+  "Power_Terminal_TE_42281-1_14AWG_spare": "te 42281-1 crimped 14 AWG OD 3.20 (2)",
+  "Power_Terminal_TE_42281-1_18AWG": "te 42281-1 crimped 18 AWG OD 2.50 (6)",
+  "Power_Terminal_TE_42281-1_18AWG_spare": "te 42281-1 crimped 18 AWG OD 2.50 (6)"
+ },
  "edge_break": {
   "Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": {
    "d": 0.3,
@@ -15807,7 +15862,7 @@
  },
  "pan_exits_joined": [
   "Logic_y 9.2-9.4",
-  "Logic_y 9.4-16.7",
+  "Logic_y 9.4-15.7",
   "Logic_y 46.5-59.5",
   "Power_terminal R6 30 - exit 124.0"
  ],
@@ -15927,7 +15982,19 @@
  ],
  "straps": {
   "z_bl": 14.0,
-  "lug_palm_underside": 12.0,
+  "lug_palm_underside": {
+   "HTR": 12.2,
+   "EFI": 13.02,
+   "SP": 12.2,
+   "FAN": 12.2,
+   "FAN2": 12.2,
+   "BUS1": 12.2,
+   "RTR": 12.2,
+   "AM1": 12.2,
+   "AM2": 12.2,
+   "JB1": 11.2,
+   "EPS": 12.2
+  },
   "top": [
    51.5,
    54.5
@@ -16063,20 +16130,20 @@
   {
    "relay": "R2",
    "terminal_end_z": 23.33,
-   "bend_top_z": 28.85,
-   "straight_wire_mm": -5.52
+   "bend_top_z": 27.85,
+   "straight_wire_mm": -4.52
   },
   {
    "relay": "R4",
    "terminal_end_z": 23.33,
-   "bend_top_z": 28.85,
-   "straight_wire_mm": -5.52
+   "bend_top_z": 27.85,
+   "straight_wire_mm": -4.52
   },
   {
    "relay": "R5",
    "terminal_end_z": 23.33,
-   "bend_top_z": 28.85,
-   "straight_wire_mm": -5.52
+   "bend_top_z": 27.85,
+   "straight_wire_mm": -4.52
   }
  ],
  "saddle_top_cut": [
@@ -16690,7 +16757,7 @@
      84.0,
      102.0
     ],
-    "gap": 0.59
+    "gap": -0.3
    }
   ],
   "neg_pockets": {
@@ -16710,10 +16777,10 @@
    ],
    "outer": [
     4.6,
-    109.01
+    109.9
    ],
    "floor": 54.2,
-   "top": 59.5,
+   "top": 60.3,
    "y": [
     218.1,
     244.29
@@ -16734,7 +16801,7 @@
   "under_deck_ribs": {
    "IN": {
     "x": [
-     78.9,
+     72.9,
      103.7
     ],
     "ribs": [
@@ -16818,11 +16885,11 @@
      [
       106.0,
       103.4,
-      108.1
+      108.6
      ],
      [
       124.0,
-      121.9,
+      121.4,
       126.6
      ],
      [
@@ -16898,9 +16965,20 @@
    "1-1414286-0": "te/1-1414286-0 (1)"
   }
  },
+ "pan_floor_pads": [
+  "Power_x 43.0",
+  "Power_x 61.0",
+  "Power_x 79.0",
+  "Power_x 97.0",
+  "Power_x 115.0",
+  "Power_x 133.0"
+ ],
  "battrelay": {
-  "hcr150_model": "cad/vendor/te/1416010-1/c-1416010-1-a-3d.stp"
+  "hcr150_model": "linked: te 1416010-1"
  },
+ "part_info_envelopes": [
+  "BattRelay_CoilPlug_TE_Superseal_282080-1"
+ ],
  "terminals": {
   "placed": {
    "LOGIC BUS1-1": "1-968849-1",
@@ -18200,37 +18278,2999 @@
    }
   }
  },
+ "inserts_pending": [
+  {
+   "host": "Logic_Base_PA12_printed",
+   "p": [
+    54.16,
+    182.3,
+    51.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Logic_Base_PA12_printed",
+   "p": [
+    35.39,
+    182.3,
+    51.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Logic_Base_PA12_printed",
+   "p": [
+    54.16,
+    -1.3,
+    51.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Logic_Base_PA12_printed",
+   "p": [
+    35.39,
+    -1.3,
+    51.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Power_Base_PA12_printed",
+   "p": [
+    158.7,
+    111.0,
+    43.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Power_Base_PA12_printed",
+   "p": [
+    158.7,
+    65.0,
+    43.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Power_Base_PA12_printed",
+   "p": [
+    307.0,
+    244.3,
+    43.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Power_Base_PA12_printed",
+   "p": [
+    271.0,
+    244.3,
+    43.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Power_Base_PA12_printed",
+   "p": [
+    282.38,
+    -1.3,
+    43.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Power_Base_PA12_printed",
+   "p": [
+    237.25,
+    -1.3,
+    43.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "Power_Base_PA12_printed",
+   "p": [
+    218.12,
+    -1.3,
+    43.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "BattRelay_Base_PA12_printed",
+   "p": [
+    33.0,
+    -82.7,
+    8.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "BattRelay_Base_PA12_printed",
+   "p": [
+    151.0,
+    -175.3,
+    8.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  },
+  {
+   "host": "BattRelay_Base_PA12_printed",
+   "p": [
+    33.0,
+    -175.3,
+    8.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pn": "McMaster 94459A140 (M3 brass heat-set, R122)"
+  }
+ ],
+ "sr": {
+  "groups": {
+   "Logic_Nut_PEM": {
+    "placed": 21,
+    "pn": [
+     "S-M4-2ZI",
+     "SS-M5-2ZI"
+    ]
+   },
+   "Logic_LugBolt": {
+    "placed": 38,
+    "pn": [
+     "WSL-M4 x 7.6 18-8 SS",
+     "HHB-M4-0.7 x 8 18-8 SS"
+    ]
+   },
+   "Logic_FeedBolt": {
+    "placed": 2,
+    "pn": [
+     "HHB-M5-0.8 x 10 18-8 SS"
+    ]
+   },
+   "Power_Stud_PEM": {
+    "placed": 14,
+    "pn": [
+     "FHS-M5-12"
+    ]
+   },
+   "Power_Nut_DIN934": {
+    "placed": 14,
+    "pn": [
+     "NHX-M5-0.8 18-8 SS"
+    ]
+   },
+   "Power_EarBolt": {
+    "placed": 10,
+    "pn": [
+     "HHB-M5-0.8 x 12 18-8 SS"
+    ]
+   },
+   "Power_BarBolt": {
+    "placed": 22,
+    "pn": [
+     "HHB-M5-0.8 x 16 18-8 SS",
+     "HHB-M8-1.25 x 25 18-8 SS"
+    ]
+   },
+   "Power_LugNut": {
+    "placed": 10,
+    "pn": [
+     "NSF-M5-0.8 18-8 SS"
+    ]
+   },
+   "Power_Nut_Keps": {
+    "placed": 13,
+    "pn": [
+     "NSF-M5-0.8 18-8 SS",
+     "NSF-M8-1.25 18-8 SS"
+    ]
+   },
+   "Power_Nut_Hex_NEG": {
+    "placed": 10,
+    "pn": [
+     "WSL-M8 x 14.8 18-8 SS",
+     "NHX-M8-1.25 18-8 SS"
+    ]
+   },
+   "BattRelay_BarBolt": {
+    "placed": 3,
+    "pn": [
+     "HHB-M6-1 x 16 18-8 SS",
+     "HHB-M5-0.8 x 16 18-8 SS",
+     "HHB-M5-0.8 x 12 18-8 SS"
+    ]
+   },
+   "BattRelay_FlangeBolt": {
+    "placed": 2,
+    "pn": [
+     "HHB-M6-1 x 16 18-8 SS"
+    ]
+   },
+   "BattRelay_Nut": {
+    "placed": 5,
+    "pn": [
+     "NHX-M5-0.8 18-8 SS",
+     "NHX-M6-1 18-8 SS"
+    ]
+   },
+   "Logic_CoverScrew": {
+    "placed": 4,
+    "pn": [
+     "SSH-M3-0.5 x 10 18-8 SS"
+    ]
+   },
+   "Power_CoverScrew": {
+    "placed": 7,
+    "pn": [
+     "SSH-M3-0.5 x 10 18-8 SS"
+    ]
+   },
+   "BattRelay_CoverScrew": {
+    "placed": 3,
+    "pn": [
+     "SSH-M3-0.5 x 10 18-8 SS"
+    ]
+   }
+  },
+  "missing": [],
+  "notes": [],
+  "sr_dir": "C:\\Users\\Administrator\\Projects\\active\\sr-drawing-pack\\SRFastener"
+ },
+ "bom": [
+  {
+   "box": "LOGIC",
+   "component": "Logic_Base_PA12_printed",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-105",
+   "description": "LOGIC box base, 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Limiter_steel_M6_EFC_10S00056",
+   "kind": "bought",
+   "group": "Mounting",
+   "part_number": "10S00056",
+   "description": "EFC International 10S00056, Knurled solid compression limiter, M6, ID 6.80, OD 9.8, L 6 mm, zinc-plated steel",
+   "material": "",
+   "qty": 4,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Strip_Logic_CuC110_25p4x3p2_on_edge",
+   "kind": "machined",
+   "group": "",
+   "part_number": "ST185-FB-115",
+   "description": "LOGIC bus strips: BUS1 (ST185-FB-115) and BUS2 (ST185-FB-116), one model, machined from tinned C110 copper flat bar",
+   "material": "C110 copper, tinned",
+   "qty": 2,
+   "bodies": 2
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Lug_TE_PIDG_320554",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "320554",
+   "description": "TE Connectivity 320554, PIDG ring tongue, 22-16 AWG, #8 / M4 stud, tin",
+   "material": "",
+   "qty": 15,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Lug_TE_PIDG_53941-1",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "53941-1",
+   "description": "TE Connectivity 53941-1, PIDG ring tongue, 16-14 AWG, #8 / M4 stud, tin",
+   "material": "",
+   "qty": 4,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Lug_Klauke_2R5",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "2R5",
+   "description": "Klauke 2R5, Tubular ring lug, tinned copper, 10 mm2, M5 (hole 5.3)",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Fuse_ATM_5A",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "ATM-5",
+   "description": "Eaton Bussmann ATM-5, ATM mini blade fuse 5 A",
+   "material": "",
+   "qty": 6,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Fuse_ATM_15A",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "ATM-15",
+   "description": "Eaton Bussmann ATM-15, ATM mini blade fuse 15 A",
+   "material": "",
+   "qty": 3,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Fuse_ATM_20A",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "ATM-20",
+   "description": "Eaton Bussmann ATM-20, ATM mini blade fuse 20 A",
+   "material": "",
+   "qty": 1,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Fuse_ATM_10A",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "ATM-10",
+   "description": "Eaton Bussmann ATM-10, ATM mini blade fuse 10 A",
+   "material": "",
+   "qty": 3,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Fuse_ATM_2A",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "ATM-2",
+   "description": "Eaton Bussmann ATM-2, ATM mini blade fuse 2 A",
+   "material": "",
+   "qty": 4,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Fuse_ATM_7p5A",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "ATM-7-1/2",
+   "description": "Eaton Bussmann ATM-7-1/2, ATM mini blade fuse 7.5 A",
+   "material": "",
+   "qty": 3,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Relay_TE_Micro_4-1904124-2",
+   "kind": "bought",
+   "group": "Relays",
+   "part_number": "4-1904124-2",
+   "description": "TE Connectivity 4-1904124-2, Micro Relay A (V23074-A1001-A402), 1 form A, 12 V, resistor",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Relay_TE_Micro_4-1904124-3",
+   "kind": "bought",
+   "group": "Relays",
+   "part_number": "4-1904124-3",
+   "description": "TE Connectivity 4-1904124-3, Micro Relay A (V23074-A1001-A403), 1 form C, 12 V, resistor",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Relay_TE_Micro_5-1393292-8",
+   "kind": "bought",
+   "group": "Relays",
+   "part_number": "5-1393292-8",
+   "description": "TE Connectivity 5-1393292-8, Micro Relay A (V23074-A2001-A402-EV-CBOX), change-over, 12 V, diode",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Relay_TE_Micro_6-1419137-4",
+   "kind": "bought",
+   "group": "Relays",
+   "part_number": "6-1419137-4",
+   "description": "TE Connectivity 6-1419137-4, Micro Relay A (V23074-A2001-A403), 1 form C, 25 A, 12 V, diode",
+   "material": "",
+   "qty": 3,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Pan_PA12_printed",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-106",
+   "description": "LOGIC box belly pan, 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Cover_PA12_printed",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-107",
+   "description": "LOGIC box cover, 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Base_PA12_printed",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-101",
+   "description": "POWER box base, 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Limiter_steel_M6_EFC_10S00056",
+   "kind": "bought",
+   "group": "Mounting",
+   "part_number": "10S00056",
+   "description": "EFC International 10S00056, Knurled solid compression limiter, M6, ID 6.80, OD 9.8, L 6 mm, zinc-plated steel",
+   "material": "",
+   "qty": 4,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Strap_Out_CuC110_15x3_C",
+   "kind": "machined",
+   "group": "",
+   "part_number": "ST185-FB-117",
+   "description": "POWER output C-strap, machined from tinned C110 copper flat bar",
+   "material": "C110 copper, tinned",
+   "qty": 14,
+   "bodies": 14
+  },
+  {
+   "box": "POWER",
+   "component": "Power_NutHolder_PA12_printed",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-118",
+   "description": "POWER C-strap top-nut holder, 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "Power_NutHolder_PA12_copies",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-118",
+   "description": "POWER C-strap top-nut holder (the other stations: copies of the first), 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 13,
+   "bodies": 13
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Bar_Power_CuC110_25x6p35_POS_bus_L226",
+   "kind": "machined",
+   "group": "",
+   "part_number": "ST185-FB-114",
+   "description": "POWER POS bus bar, machined from tinned C110 copper flat bar",
+   "material": "C110 copper, tinned",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "Power_BarNeg_CuC110_25x6p35_L105",
+   "kind": "machined",
+   "group": "",
+   "part_number": "ST185-FB-113",
+   "description": "POWER NEG bar, machined from tinned C110 copper flat bar",
+   "material": "C110 copper, tinned",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Washer_NordLock_NL5ss-254",
+   "kind": "bought",
+   "group": "Fasteners",
+   "part_number": "NL5ss-254",
+   "description": "Nord-Lock NL5ss-254, Wedge-locking washer pair M5, 254 SMO stainless, ID 5.4, OD 9.0, T 2.2",
+   "material": "",
+   "qty": 10,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Fuse_AMI_ltgreen",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "AMI-40",
+   "description": "Eaton Bussmann AMI-40, AMI bolt-down fuse 40 A, 32 VDC, M5 ears",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Fuse_AMI_orange",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "AMI-30",
+   "description": "Eaton Bussmann AMI-30, AMI bolt-down fuse 30 A, 32 VDC, M5 ears",
+   "material": "",
+   "qty": 5,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Fuse_AMI_red",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "AMI-50",
+   "description": "Eaton Bussmann AMI-50, AMI bolt-down fuse 50 A, 32 VDC, M5 ears",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Fuse_AMI_yellow",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "AMI-60",
+   "description": "Eaton Bussmann AMI-60, AMI bolt-down fuse 60 A, 32 VDC, M5 ears",
+   "material": "",
+   "qty": 1,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Relay_TE_F7_1-1414147-0",
+   "kind": "bought",
+   "group": "Relays",
+   "part_number": "1-1414147-0",
+   "description": "TE Connectivity 1-1414147-0, Power Relay F7 (V23134-J0052-X429), Maxi ISO, 50 A, 680 ohm coil resistor",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Relay_TE_F7_1-1414286-0",
+   "kind": "bought",
+   "group": "Relays",
+   "part_number": "1-1414286-0",
+   "description": "TE Connectivity 1-1414286-0, Power Relay F7 (V23134-J0052-X439), Maxi ISO, 70 A, coil diode",
+   "material": "",
+   "qty": 1,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Lug_BusPos_Klauke_6R8",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "6R8",
+   "description": "Klauke 6R8, Tubular ring lug, tinned copper, 50 mm2, M8 (hole 8.4)",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Lug_BusNeg_Klauke_2R8",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "2R8",
+   "description": "Klauke 2R8, Tubular ring lug, tinned copper, 10 mm2, M8 (hole 8.4)",
+   "material": "",
+   "qty": 1,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Lug_BusNeg_Klauke_6R8",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "6R8",
+   "description": "Klauke 6R8, Tubular ring lug, tinned copper, 50 mm2, M8 (hole 8.4)",
+   "material": "",
+   "qty": 4,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Lug_Klauke_2R5",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "2R5",
+   "description": "Klauke 2R5, Tubular ring lug, tinned copper, 10 mm2, M5 (hole 5.3)",
+   "material": "",
+   "qty": 8,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Lug_Klauke_3R5",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "3R5",
+   "description": "Klauke 3R5, Tubular ring lug, tinned copper, 16 mm2, M5 (hole 5.5)",
+   "material": "",
+   "qty": 1,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Lug_TE_PIDG_36161",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "36161",
+   "description": "TE Connectivity 36161, PIDG ring tongue, 12-10 AWG, #10 / M5 stud, tin, partly insulated",
+   "material": "",
+   "qty": 1,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Pan_PA12_printed",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-102",
+   "description": "POWER box belly pan, 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Cover_PA12_printed",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-103",
+   "description": "POWER box cover, 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Base_PA12_printed",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-108",
+   "description": "Battery relay box base, 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Limiter_steel_M6_EFC_10S00052",
+   "kind": "bought",
+   "group": "Mounting",
+   "part_number": "10S00052",
+   "description": "EFC International 10S00052, Knurled solid compression limiter, M6, ID 6.80, OD 9.8, L 4 mm, zinc-plated steel",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Limiter_steel_M6_EFC_10S00056",
+   "kind": "bought",
+   "group": "Mounting",
+   "part_number": "10S00056",
+   "description": "EFC International 10S00056, Knurled solid compression limiter, M6, ID 6.80, OD 9.8, L 6 mm, zinc-plated steel",
+   "material": "",
+   "qty": 2,
+   "bodies": 0
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Relay_TE_HCR150_1416010-1",
+   "kind": "bought",
+   "group": "Relays",
+   "part_number": "1416010-1",
+   "description": "TE Connectivity 1416010-1, High Current Relay 150 (V23132-A2001-B200), M6 load studs, Superseal 1.5 coil plug",
+   "material": "",
+   "qty": 1,
+   "bodies": 0
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_CoilPlug_TE_Superseal_282080-1",
+   "kind": "bought",
+   "group": "Relays",
+   "part_number": "282080-1",
+   "description": "TE Connectivity 282080-1, AMP Superseal 1.5 receptacle housing, 2 way (HCR150 coil plug)",
+   "material": "",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Bar_Power_CuC110_25x6p35",
+   "kind": "machined",
+   "group": "",
+   "part_number": "ST185-FB-111",
+   "description": "Battery relay bar, machined from tinned C110 copper flat bar",
+   "material": "C110 copper, tinned",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Pad_Out_CuC110_25p4x3p2",
+   "kind": "machined",
+   "group": "",
+   "part_number": "ST185-FB-112",
+   "description": "Battery block pad, machined from tinned C110 copper flat bar",
+   "material": "C110 copper, tinned",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Fuse_AMI_ltgreen",
+   "kind": "bought",
+   "group": "Fuses",
+   "part_number": "AMI-40",
+   "description": "Eaton Bussmann AMI-40, AMI bolt-down fuse 40 A, 32 VDC, M5 ears",
+   "material": "",
+   "qty": 1,
+   "bodies": 0
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Lug_Klauke_1R6",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "1R6",
+   "description": "Klauke 1R6, Tubular ring lug, tinned copper, 6 mm2, M6 (hole 6.5)",
+   "material": "",
+   "qty": 3,
+   "bodies": 0
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Lug_Klauke_2R5",
+   "kind": "bought",
+   "group": "Lugs",
+   "part_number": "2R5",
+   "description": "Klauke 2R5, Tubular ring lug, tinned copper, 10 mm2, M5 (hole 5.3)",
+   "material": "",
+   "qty": 1,
+   "bodies": 0
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "BattRelay_Cover_PA12_printed",
+   "kind": "printed",
+   "group": "",
+   "part_number": "ST185-FB-109",
+   "description": "Battery relay box cover, 3D printed PA12, HP Multi Jet Fusion",
+   "material": "PA12, HP Multi Jet Fusion",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_1-968849-1_18AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "1-968849-1",
+   "description": "TE Connectivity 1-968849-1, AMP MCP 2.8 receptacle, 20 / 18 AWG, locking lance, tin",
+   "material": "",
+   "qty": 9,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_1-968849-1_20AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "1-968849-1",
+   "description": "TE Connectivity 1-968849-1, AMP MCP 2.8 receptacle, 20 / 18 AWG, locking lance, tin",
+   "material": "",
+   "qty": 16,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_1-968851-1_14AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "1-968851-1",
+   "description": "TE Connectivity 1-968851-1, AMP MCP 2.8 receptacle, 16 / 14 AWG, locking lance, tin",
+   "material": "",
+   "qty": 8,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_1-968851-1_16AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "1-968851-1",
+   "description": "TE Connectivity 1-968851-1, AMP MCP 2.8 receptacle, 16 / 14 AWG, locking lance, tin",
+   "material": "",
+   "qty": 7,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_280919-2_16AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "280919-2",
+   "description": "TE Connectivity 280919-2, FASTIN-FASTON .187 receptacle, 20-15 AWG, locking lance, tin",
+   "material": "",
+   "qty": 4,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_280919-2_18AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "280919-2",
+   "description": "TE Connectivity 280919-2, FASTIN-FASTON .187 receptacle, 20-15 AWG, locking lance, tin",
+   "material": "",
+   "qty": 9,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_280919-2_20AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "280919-2",
+   "description": "TE Connectivity 280919-2, FASTIN-FASTON .187 receptacle, 20-15 AWG, locking lance, tin",
+   "material": "",
+   "qty": 5,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_42281-1_14AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "42281-1",
+   "description": "TE Connectivity 42281-1, FASTON .250 receptacle, 18-14 AWG, brass",
+   "material": "",
+   "qty": 8,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_42281-1_16AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "42281-1",
+   "description": "TE Connectivity 42281-1, FASTON .250 receptacle, 18-14 AWG, brass",
+   "material": "",
+   "qty": 4,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "Logic_Terminal_TE_42281-1_18AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "42281-1",
+   "description": "TE Connectivity 42281-1, FASTON .250 receptacle, 18-14 AWG, brass",
+   "material": "",
+   "qty": 6,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Terminal_TE_280756-4_10AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "280756-4",
+   "description": "TE Connectivity 280756-4, FASTON .375 receptacle, 12-10 AWG, tin",
+   "material": "",
+   "qty": 6,
+   "bodies": 0
+  },
+  {
+   "box": "POWER",
+   "component": "Power_Terminal_TE_42281-1_18AWG",
+   "kind": "bought",
+   "group": "Terminals",
+   "part_number": "42281-1",
+   "description": "TE Connectivity 42281-1, FASTON .250 receptacle, 18-14 AWG, brass",
+   "material": "",
+   "qty": 6,
+   "bodies": 0
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "SS-M5-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "SS-M5-2ZI",
+   "description": "Self-Clinching Nut, M5 x 0.8, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "S-M4-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "S-M4-2ZI",
+   "description": "Self-Clinching Nut, M4 x 0.7, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "SS-M5-2ZI",
+   "kind": "sr",
+   "group": "Logic_Nut_PEM",
+   "part_number": "SS-M5-2ZI",
+   "description": "Self-Clinching Nut, M5 x 0.8, Zinc Plated Steel",
+   "material": "Zinc Plated Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "WSL-M4 x 7.6 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "WSL-M4 x 7.6 18-8 SS",
+   "description": "Split Lock Washer, M4, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M4-0.7 x 8 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_LugBolt",
+   "part_number": "HHB-M4-0.7 x 8 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M4 x 0.7, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M5-0.8 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_FeedBolt",
+   "part_number": "HHB-M5-0.8 x 10 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "HHB-M5-0.8 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_FeedBolt",
+   "part_number": "HHB-M5-0.8 x 10 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "FHS-M5-12",
+   "kind": "sr",
+   "group": "Power_Stud_PEM",
+   "part_number": "FHS-M5-12",
+   "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_DIN934",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "Power_EarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M8-1.25 x 25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M8-1.25 x 25 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M8-1.25 x 25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M8-1.25 x 25 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M8-1.25 x 25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M8-1.25 x 25 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M8-1.25 x 25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M8-1.25 x 25 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M8-1.25 x 25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M8-1.25 x 25 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M8-1.25 x 25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M8-1.25 x 25 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M8-1.25 x 25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M8-1.25 x 25 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "HHB-M8-1.25 x 25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_BarBolt",
+   "part_number": "HHB-M8-1.25 x 25 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_LugNut",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M5-0.8 18-8 SS",
+   "description": "Serrated Flange Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M8-1.25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M8-1.25 18-8 SS",
+   "description": "Serrated Flange Nut, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M8-1.25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M8-1.25 18-8 SS",
+   "description": "Serrated Flange Nut, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NSF-M8-1.25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Keps",
+   "part_number": "NSF-M8-1.25 18-8 SS",
+   "description": "Serrated Flange Nut, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "WSL-M8 x 14.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "WSL-M8 x 14.8 18-8 SS",
+   "description": "Split Lock Washer, M8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M8-1.25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "NHX-M8-1.25 18-8 SS",
+   "description": "Hex Nut, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "WSL-M8 x 14.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "WSL-M8 x 14.8 18-8 SS",
+   "description": "Split Lock Washer, M8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M8-1.25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "NHX-M8-1.25 18-8 SS",
+   "description": "Hex Nut, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "WSL-M8 x 14.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "WSL-M8 x 14.8 18-8 SS",
+   "description": "Split Lock Washer, M8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M8-1.25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "NHX-M8-1.25 18-8 SS",
+   "description": "Hex Nut, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "WSL-M8 x 14.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "WSL-M8 x 14.8 18-8 SS",
+   "description": "Split Lock Washer, M8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M8-1.25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "NHX-M8-1.25 18-8 SS",
+   "description": "Hex Nut, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "WSL-M8 x 14.8 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "WSL-M8 x 14.8 18-8 SS",
+   "description": "Split Lock Washer, M8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "NHX-M8-1.25 18-8 SS",
+   "kind": "sr",
+   "group": "Power_Nut_Hex_NEG",
+   "part_number": "NHX-M8-1.25 18-8 SS",
+   "description": "Hex Nut, M8 x 1.25, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "HHB-M6-1 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_BarBolt",
+   "part_number": "HHB-M6-1 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M6 x 1, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "HHB-M5-0.8 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_BarBolt",
+   "part_number": "HHB-M5-0.8 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "HHB-M5-0.8 x 12 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_BarBolt",
+   "part_number": "HHB-M5-0.8 x 12 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "HHB-M6-1 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_FlangeBolt",
+   "part_number": "HHB-M6-1 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M6 x 1, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "HHB-M6-1 x 16 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_FlangeBolt",
+   "part_number": "HHB-M6-1 x 16 18-8 SS",
+   "description": "Hex Head Bolt, Fully Threaded, M6 x 1, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_Nut",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "NHX-M5-0.8 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_Nut",
+   "part_number": "NHX-M5-0.8 18-8 SS",
+   "description": "Hex Nut, M5 x 0.8, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "NHX-M6-1 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_Nut",
+   "part_number": "NHX-M6-1 18-8 SS",
+   "description": "Hex Nut, M6 x 1, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "NHX-M6-1 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_Nut",
+   "part_number": "NHX-M6-1 18-8 SS",
+   "description": "Hex Nut, M6 x 1, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "NHX-M6-1 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_Nut",
+   "part_number": "NHX-M6-1 18-8 SS",
+   "description": "Hex Nut, M6 x 1, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "LOGIC",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Logic_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Power_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Power_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Power_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Power_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Power_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Power_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "POWER",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "Power_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  },
+  {
+   "box": "BATTRELAY",
+   "component": "SSH-M3-0.5 x 10 18-8 SS",
+   "kind": "sr",
+   "group": "BattRelay_CoverScrew",
+   "part_number": "SSH-M3-0.5 x 10 18-8 SS",
+   "description": "Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",
+   "material": "Stainless Steel",
+   "qty": 1,
+   "bodies": 1
+  }
+ ],
  "live_clearance": {
   "strap_to_strap_min_mm": 3.0,
   "bar_to_strap_min_mm": 17.05,
-  "input_lug_to_strap_min_mm": 13.72,
-  "under_deck_lug_to_lug_min_mm": 5.5,
+  "input_lug_to_strap_min_mm": 14.08,
+  "under_deck_lug_to_lug_min_mm": 6.0,
   "logic_strip_to_strip_mm": 9.2,
-  "logic_feed_lug_to_lug_mm": 103.58,
+  "logic_feed_lug_to_lug_mm": 102.59,
   "battrelay_bar_to_pad_mm": 17.0,
-  "battrelay_relay_lug_to_lug_mm": 5.0,
-  "pan_to_nearest_live_power_mm": 0.6,
+  "battrelay_relay_lug_to_lug_mm": 48.95,
+  "pan_to_nearest_live_power_mm": 0.35,
   "strap_station_to_station_min_mm": 3.0,
-  "bus_neg_gnd_ring_to_lug_min_mm": 1.39,
+  "bus_neg_gnd_ring_to_lug_min_mm": 0.63,
   "bus_pos_lug_to_lug_min_mm": 4.0,
   "bus_neg_lug_to_lug_min_mm": 3.0,
-  "bus_neg_nut_to_nut_min_mm": 2.99,
-  "bus_neg_nut_to_barrier_mm": 0.99,
+  "bus_neg_nut_to_nut_min_mm": 3.24,
+  "bus_neg_nut_to_barrier_mm": 1.1,
   "bus_neg_to_pos_min_mm": 5.8,
-  "bus_pos_lug_to_out_strap_min_mm": 13.72,
-  "logic_jumper_lug_to_lug_min_mm": 2.6,
-  "logic_jumper_parts_to_printed_min_mm": 0.3,
+  "bus_pos_lug_to_out_strap_min_mm": 14.08,
+  "logic_jumper_lug_to_lug_min_mm": 0.04,
+  "logic_jumper_parts_to_printed_min_mm": 0.0,
   "logic_jumper_parts_to_harness_min_mm": 0.0,
   "logic_strip_to_printed_min_mm": 0.0,
-  "logic_bolt_to_other_strip_min_mm": 4.41,
+  "logic_bolt_to_other_strip_min_mm": 6.07,
   "logic_pem_nut_to_other_strip_min_mm": 7.2,
-  "logic_bus1_to_bus2_min_mm": 3.13,
-  "logic_pan_rib_to_live_min_mm": 0.6,
+  "logic_bus1_to_bus2_min_mm": 3.14,
+  "logic_pan_rib_to_live_min_mm": 0.49,
   "logic_base_to_live_min_mm": 0.0
  },
  "wire_to_printed_contact": [
   [
-   "Power_Wire_neg",
+   "Power_Wire_feed",
    "Power_Base_PA12_printed",
    0.0
   ],
@@ -18298,8 +21338,8 @@
     307.0,
     72.5
    ],
-   "volume_cm3": 831.6,
-   "mass_g_pa12": 840.0,
+   "volume_cm3": 836.6,
+   "mass_g_pa12": 845.0,
    "bodies": 1,
    "lumps": 1,
    "shells": 1
@@ -18320,10 +21360,10 @@
    "size_mm": [
     173.6,
     238.5,
-    34.5
+    35.5
    ],
-   "volume_cm3": 158.4,
-   "mass_g_pa12": 160.0,
+   "volume_cm3": 156.4,
+   "mass_g_pa12": 158.0,
    "bodies": 1,
    "lumps": 1,
    "shells": 1
@@ -18395,79 +21435,469 @@
  "bar_metal": "CuC110",
  "interference": [
   [
+   "Logic_Base_PA12_printed",
+   "te 4-1904124-2",
+   0.156
+  ],
+  [
+   "Logic_Base_PA12_printed",
+   "te 4-1904124-2",
+   0.156
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 18 AWG OD 2.50",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 16 AWG OD 2.90",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 16 AWG OD 2.90",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 18 AWG OD 2.50",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 14 AWG OD 3.20",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 16 AWG OD 2.90",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 14 AWG OD 3.20",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 16 AWG OD 2.90",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 14 AWG OD 3.20",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 16 AWG OD 2.90",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 14 AWG OD 3.20",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 14 AWG OD 3.20",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 18 AWG OD 2.50",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 14 AWG OD 3.20",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 18 AWG OD 2.50",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 14 AWG OD 3.20",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 18 AWG OD 2.50",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 16 AWG OD 2.90",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 20 AWG OD 2.40",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 18 AWG OD 2.50",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 16 AWG OD 2.90",
+   11.622
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 18 AWG OD 2.50",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 18 AWG OD 2.50",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968849-1 crimped 18 AWG OD 2.50",
+   1.67
+  ],
+  [
+   "eaton ATM",
+   "te 1-968851-1 crimped 14 AWG OD 3.20",
+   11.622
+  ],
+  [
+   "te 4-1904124-2",
+   "te 280919-2 crimped 20 AWG OD 2.40",
+   1.231
+  ],
+  [
+   "te 4-1904124-2",
+   "te 280919-2 crimped 20 AWG OD 2.40",
+   1.231
+  ],
+  [
+   "te 4-1904124-2",
+   "te 42281-1 crimped 16 AWG OD 2.90",
+   4.467
+  ],
+  [
+   "te 4-1904124-2",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.467
+  ],
+  [
+   "te 4-1904124-2",
+   "te 280919-2 crimped 18 AWG OD 2.50",
+   1.231
+  ],
+  [
+   "te 4-1904124-2",
+   "te 280919-2 crimped 20 AWG OD 2.40",
+   1.231
+  ],
+  [
+   "te 4-1904124-2",
+   "te 42281-1 crimped 16 AWG OD 2.90",
+   4.467
+  ],
+  [
+   "te 4-1904124-2",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.467
+  ],
+  [
+   "te 4-1904124-3",
+   "te 280919-2 crimped 16 AWG OD 2.90",
+   1.228
+  ],
+  [
+   "te 4-1904124-3",
+   "te 280919-2 crimped 18 AWG OD 2.50",
+   1.228
+  ],
+  [
+   "te 4-1904124-3",
+   "te 42281-1 crimped 14 AWG OD 3.20",
+   4.466
+  ],
+  [
+   "te 4-1904124-3",
+   "te 42281-1 crimped 14 AWG OD 3.20",
+   4.466
+  ],
+  [
+   "te 4-1904124-3",
+   "te 280919-2 crimped 18 AWG OD 2.50",
+   1.228
+  ],
+  [
+   "te 4-1904124-3",
+   "te 280919-2 crimped 20 AWG OD 2.40",
+   1.228
+  ],
+  [
+   "te 4-1904124-3",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.466
+  ],
+  [
+   "te 4-1904124-3",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.466
+  ],
+  [
+   "te 5-1393292-8",
+   "te 280919-2 crimped 16 AWG OD 2.90",
+   0.941
+  ],
+  [
+   "te 5-1393292-8",
+   "te 280919-2 crimped 18 AWG OD 2.50",
+   0.941
+  ],
+  [
+   "te 5-1393292-8",
+   "te 42281-1 crimped 14 AWG OD 3.20",
+   4.71
+  ],
+  [
+   "te 5-1393292-8",
+   "te 42281-1 crimped 14 AWG OD 3.20",
+   4.71
+  ],
+  [
+   "te 5-1393292-8",
+   "te 280919-2 crimped 16 AWG OD 2.90",
+   0.941
+  ],
+  [
+   "te 5-1393292-8",
+   "te 280919-2 crimped 18 AWG OD 2.50",
+   0.941
+  ],
+  [
+   "te 5-1393292-8",
+   "te 42281-1 crimped 14 AWG OD 3.20",
+   4.71
+  ],
+  [
+   "te 5-1393292-8",
+   "te 42281-1 crimped 14 AWG OD 3.20",
+   4.71
+  ],
+  [
+   "te 6-1419137-4",
+   "te 280919-2 crimped 16 AWG OD 2.90",
+   1.033
+  ],
+  [
+   "te 6-1419137-4",
+   "te 280919-2 crimped 18 AWG OD 2.50",
+   1.033
+  ],
+  [
+   "te 6-1419137-4",
+   "te 42281-1 crimped 16 AWG OD 2.90",
+   4.741
+  ],
+  [
+   "te 6-1419137-4",
+   "te 42281-1 crimped 16 AWG OD 2.90",
+   4.741
+  ],
+  [
+   "te 6-1419137-4",
+   "te 280919-2 crimped 18 AWG OD 2.50",
+   1.033
+  ],
+  [
+   "te 6-1419137-4",
+   "te 280919-2 crimped 18 AWG OD 2.50",
+   1.033
+  ],
+  [
+   "te 6-1419137-4",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.741
+  ],
+  [
+   "te 6-1419137-4",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.741
+  ],
+  [
+   "te 6-1419137-4",
+   "te 280919-2 crimped 18 AWG OD 2.50",
+   1.033
+  ],
+  [
+   "te 6-1419137-4",
+   "te 280919-2 crimped 20 AWG OD 2.40",
+   1.033
+  ],
+  [
+   "te 6-1419137-4",
+   "te 42281-1 crimped 14 AWG OD 3.20",
+   4.741
+  ],
+  [
+   "te 6-1419137-4",
+   "te 42281-1 crimped 14 AWG OD 3.20",
+   4.741
+  ],
+  [
    "Power_Base_PA12_printed",
-   "Power_Relay_TE_F7_1-1414286-0",
+   "te 1-1414286-0",
    26.232
   ],
   [
    "Power_Base_PA12_printed",
-   "Power_Terminal_TE_63467-1",
+   "Power_Terminal_TE_63467-1_spare",
    0.76
   ],
   [
    "Power_Base_PA12_printed",
-   "Power_Terminal_TE_63467-1",
+   "Power_Terminal_TE_63467-1_spare",
    0.76
   ],
   [
-   "Power_Relay_TE_F7_1-1414147-0",
-   "Power_Terminal_TE_42281-1",
-   4.907
-  ],
-  [
-   "Power_Relay_TE_F7_1-1414147-0",
-   "Power_Terminal_TE_42281-1",
-   4.907
-  ],
-  [
-   "Power_Relay_TE_F7_1-1414147-0",
-   "Power_Terminal_TE_280756-4",
+   "te 1-1414147-0",
+   "te 280756-4 crimped 10 AWG OD 4.70",
    7.441
   ],
   [
-   "Power_Relay_TE_F7_1-1414147-0",
-   "Power_Terminal_TE_280756-4",
+   "te 1-1414147-0",
+   "te 280756-4 crimped 10 AWG OD 4.70",
    7.406
   ],
   [
-   "Power_Relay_TE_F7_1-1414147-0",
-   "Power_Terminal_TE_42281-1",
+   "te 1-1414147-0",
+   "te 42281-1 crimped 18 AWG OD 2.50",
    4.907
   ],
   [
-   "Power_Relay_TE_F7_1-1414147-0",
-   "Power_Terminal_TE_42281-1",
+   "te 1-1414147-0",
+   "te 42281-1 crimped 18 AWG OD 2.50",
    4.907
   ],
   [
-   "Power_Relay_TE_F7_1-1414147-0",
-   "Power_Terminal_TE_280756-4",
+   "te 1-1414147-0",
+   "te 280756-4 crimped 10 AWG OD 4.70",
    7.441
   ],
   [
-   "Power_Relay_TE_F7_1-1414147-0",
-   "Power_Terminal_TE_280756-4",
+   "te 1-1414147-0",
+   "te 280756-4 crimped 10 AWG OD 4.70",
    7.406
   ],
   [
-   "Power_Relay_TE_F7_1-1414286-0",
-   "Power_Terminal_TE_42281-1",
-   4.947
+   "te 1-1414147-0",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.907
   ],
   [
-   "Power_Relay_TE_F7_1-1414286-0",
-   "Power_Terminal_TE_42281-1",
-   4.946
+   "te 1-1414147-0",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.907
   ],
   [
-   "Power_Relay_TE_F7_1-1414286-0",
-   "Power_Terminal_TE_280756-4",
+   "te 1-1414286-0",
+   "te 280756-4 crimped 10 AWG OD 4.70",
    14.442
   ],
   [
-   "Power_Relay_TE_F7_1-1414286-0",
-   "Power_Terminal_TE_280756-4",
+   "te 1-1414286-0",
+   "te 280756-4 crimped 10 AWG OD 4.70",
    7.607
+  ],
+  [
+   "te 1-1414286-0",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.947
+  ],
+  [
+   "te 1-1414286-0",
+   "te 42281-1 crimped 18 AWG OD 2.50",
+   4.946
   ]
  ],
  "mass_g": {
