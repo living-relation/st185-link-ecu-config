@@ -117,7 +117,8 @@
     "fusebox/rev8/Power_Bar_Power_CuC110_25x6p35_POS_bus_L226.step": "1d3223cfaa9cce63",
     "fusebox/rev8/Power_Strap_Out_CuC110_15x3_C.step": "d0b84896fda268f9",
     "fusebox/rev7/ST185-FB-117_model.step": "33b74928fdf3ff32",
-    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "25c766011be88688"
+    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "25c766011be88688",
+    "fusebox/rev8/Power_CStrap_Assy.step": ""
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "b92b12c895489228",
@@ -446,6 +447,19 @@
    },
    "rev": "A.01",
    "pdf_sha": "263e9bbd3dd97c83"
+  },
+  "ST185-FB-119": {
+   "pdf": "fusebox/rev7/drawings/ST185-FB-119.pdf",
+   "revlog": "fusebox/rev7/ST185-FB-119.REVLOG.md",
+   "steps": {
+    "fusebox/rev8/Power_CStrap_Assy.step": ""
+   },
+   "ci": {
+    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "",
+    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": ""
+   },
+   "rev": "A",
+   "pdf_sha": ""
   }
  }
 }

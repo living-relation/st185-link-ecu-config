@@ -8,7 +8,8 @@ does not touch form, fit or function).
 
 The register of drawings is `cad/DRAWING-REVS.md`; `cad/drawing-models.json` records, for each drawing, the model files it was made from
 and their fingerprints at the time it was issued:
-  steps  - the STEP files (DATA section sha256: the header with the export time is ignored, so a re-export of the same geometry matches);
+  steps  - the STEP files (DATA section sha256: the header and Fusion's export-time stamps in PRODUCT ids are ignored, so a re-export
+           of the same geometry matches);
            the files are gitignored, so this is checked only where they are on disk (the main checkout; CI has none)
   ci     - tracked fingerprints CI can check: `report` = a part's geometry entry in a tracked build report (size / volume / bbox / mass),
            `src` = a build script (comments, blank lines and docstrings ignored)
@@ -95,10 +96,16 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()[:16]
 
 
+# Fusion writes its export time into the DATA section too: PRODUCT('2026-12-16-07-48-35-153', ...) and PRODUCT_DEFINITION(...). Those
+# stamps are blanked, so a re-export of the same geometry keeps its fingerprint (found 2026-12-16: every re-exported fuse box STEP
+# differed only there).
+_STEP_STAMP = re.compile(rb"'\d{4}-\d\d-\d\d-\d\d-\d\d-\d\d-\d{1,3}'")
+
+
 def step_fp(path):
     t = open(path, 'rb').read()
     i = t.find(b'DATA;')
-    return sha(t[i:] if i >= 0 else t)
+    return sha(_STEP_STAMP.sub(b"''", t[i:] if i >= 0 else t))
 
 
 def src_fp(path):
