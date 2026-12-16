@@ -1,1 +1,55 @@
-{"accumulate": false, "marks": [{"rev": "P", "item": 2, "note_text": "rev 8 cover"}, {"rev": "R", "item": 2, "note_text": "cover J, HCR150 maker model"}, {"rev": "S", "item": 2, "note_text": "cover K"}]}
+{
+ "accumulate": true,
+ "marks": [
+  {
+   "rev": "T",
+   "bom": 8,
+   "note_text": "coil plug seal, new line"
+  },
+  {
+   "rev": "T",
+   "bom": 9,
+   "note_text": "coil plug contact, new line"
+  },
+  {
+   "rev": "T",
+   "bom": 10,
+   "note_text": "Klauke 1R6, own line"
+  },
+  {
+   "rev": "T",
+   "bom": 11,
+   "note_text": "Klauke 2R5, own line"
+  },
+  {
+   "rev": "T",
+   "bom": 13,
+   "note_text": "SR bolt"
+  },
+  {
+   "rev": "T",
+   "bom": 14,
+   "note_text": "SR bolt"
+  },
+  {
+   "rev": "T",
+   "bom": 15,
+   "note_text": "SR bolt"
+  },
+  {
+   "rev": "T",
+   "bom": 16,
+   "note_text": "SR nut"
+  },
+  {
+   "rev": "T",
+   "bom": 17,
+   "note_text": "SR nut"
+  },
+  {
+   "rev": "T",
+   "bom": 18,
+   "note_text": "SR cover screw"
+  }
+ ]
+}
