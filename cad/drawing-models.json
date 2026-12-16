@@ -74,10 +74,10 @@
    "pdf": "fusebox/rev7/drawings/ST185-FB-100B.pdf",
    "revlog": "fusebox/rev7/ST185-FB-100B.REVLOG.md",
    "steps": {
-    "fusebox/rev8/BattRelay_Base_PA12_printed.step": "7d7e40c3bfe1ed1a",
-    "fusebox/rev8/BattRelay_Cover_PA12_printed.step": "cd6cf8d329af3d9f",
-    "fusebox/rev8/BattRelay_Bar_Power_CuC110_25x6p35.step": "bf711d4434206de4",
-    "fusebox/rev8/BattRelay_Pad_Out_CuC110_25p4x3p2.step": "a5d0c1c80deb0fcd"
+    "fusebox/rev8/BattRelay_Base_PA12_printed.step": "e3b3a30dcd7283d7",
+    "fusebox/rev8/BattRelay_Cover_PA12_printed.step": "3466e20bc50d5d84",
+    "fusebox/rev8/BattRelay_Bar_Power_CuC110_25x6p35.step": "fabd8f5acf03fefb",
+    "fusebox/rev8/BattRelay_Pad_Out_CuC110_25p4x3p2.step": "e75e0ff4c0b2d35f"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#BattRelay_Base_PA12_printed": "c3c4bd01fa659983",
@@ -85,17 +85,17 @@
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Bar_Power_CuC110_25x6p35": "fa3969d8f63fc4a5",
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Pad_Out_CuC110_25p4x3p2": "80b8062fef2cf5ac"
    },
-   "rev": "T",
-   "pdf_sha": "4a1f12ce011df564"
+   "rev": "T.01",
+   "pdf_sha": "26e0f83170cfcff1"
   },
   "ST185-FB-100L": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-100L.pdf",
    "revlog": "fusebox/rev7/ST185-FB-100L.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Logic_Base_PA12_printed.step": "e68b4cde617f4f41",
-    "fusebox/rev8/Logic_Pan_PA12_printed.step": "85dc2897733a736e",
-    "fusebox/rev8/Logic_Cover_PA12_printed.step": "ad094959d30fdea0",
-    "fusebox/rev8/Logic_Strip_Logic_CuC110_25p4x3p2_on_edge.step": "789ac660c1313d86"
+    "fusebox/rev8/Logic_Base_PA12_printed.step": "d7f6cc4a8fe288fe",
+    "fusebox/rev8/Logic_Pan_PA12_printed.step": "97f7fac7fcb29de9",
+    "fusebox/rev8/Logic_Cover_PA12_printed.step": "dea3ecf25aa4a2e4",
+    "fusebox/rev8/Logic_Strip_Logic_CuC110_25p4x3p2_on_edge.step": "d168a01e1121f3cc"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Base_PA12_printed": "ed7390f9d87d5d4e",
@@ -103,21 +103,22 @@
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Cover_PA12_printed": "24f63b35a3ee2c2e",
     "report:fusebox/rev8/fusebox_report.json#mass_g#Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": "62589853cbe97d21"
    },
-   "rev": "AA",
-   "pdf_sha": "09bc3103c85abc23"
+   "rev": "AA.01",
+   "pdf_sha": "6150b8867df06cf8"
   },
   "ST185-FB-100P": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-100P.pdf",
    "revlog": "fusebox/rev7/ST185-FB-100P.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_Base_PA12_printed.step": "c9c42088522eca20",
-    "fusebox/rev8/Power_Pan_PA12_printed.step": "4c73d80d5975dd6f",
-    "fusebox/rev8/Power_Cover_PA12_printed.step": "2ed391427e65d58c",
-    "fusebox/rev8/Power_BarNeg_CuC110_25x6p35_L105.step": "3654c9e321f28ee6",
-    "fusebox/rev8/Power_Bar_Power_CuC110_25x6p35_POS_bus_L226.step": "1d3223cfaa9cce63",
-    "fusebox/rev8/Power_Strap_Out_CuC110_15x3_C.step": "d0b84896fda268f9",
-    "fusebox/rev7/ST185-FB-117_model.step": "33b74928fdf3ff32",
-    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "25c766011be88688"
+    "fusebox/rev8/Power_Base_PA12_printed.step": "57d25ba63b94d01c",
+    "fusebox/rev8/Power_Pan_PA12_printed.step": "267338aa50253706",
+    "fusebox/rev8/Power_Cover_PA12_printed.step": "58f12831c90f65ae",
+    "fusebox/rev8/Power_BarNeg_CuC110_25x6p35_L105.step": "ef252e0e39339b0a",
+    "fusebox/rev8/Power_Bar_Power_CuC110_25x6p35_POS_bus_L226.step": "d781d2285701df76",
+    "fusebox/rev8/Power_Strap_Out_CuC110_15x3_C.step": "a2814e793ca8ab2e",
+    "fusebox/rev7/ST185-FB-117_model.step": "21da736ece410a68",
+    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "2ee9aa5be6245317",
+    "fusebox/rev8/Power_CStrap_Assy.step": "17d95b85c3b11345"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "b92b12c895489228",
@@ -125,192 +126,192 @@
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Cover_PA12_printed": "72d9365e142e70b7",
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_BarNeg_CuC110_25x6p35_L105": "2d260a611cf2195a",
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Bar_Power_CuC110_25x6p35_POS_bus_L226": "32d258988577cf3d",
-    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "49bd751c8a634132",
+    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "ef36e4147c0427f5",
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "2cc454081ebf7b66"
    },
-   "rev": "AH",
-   "pdf_sha": "ebdc2b6f36ef2c06"
+   "rev": "AJ",
+   "pdf_sha": "217f1b6c4417bef1"
   },
   "ST185-FB-101": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-101.pdf",
    "revlog": "fusebox/rev7/ST185-FB-101.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_Base_PA12_printed.step": "c9c42088522eca20"
+    "fusebox/rev8/Power_Base_PA12_printed.step": "57d25ba63b94d01c"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "b92b12c895489228"
    },
-   "rev": "AB",
-   "pdf_sha": "3084d5222d123f8a"
+   "rev": "AB.01",
+   "pdf_sha": "a1948bf8588e03a6"
   },
   "ST185-FB-102": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-102.pdf",
    "revlog": "fusebox/rev7/ST185-FB-102.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_Pan_PA12_printed.step": "4c73d80d5975dd6f"
+    "fusebox/rev8/Power_Pan_PA12_printed.step": "267338aa50253706"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Pan_PA12_printed": "150dd06478c83bdd"
    },
-   "rev": "M",
-   "pdf_sha": "90c2a8021f501e17"
+   "rev": "M.01",
+   "pdf_sha": "af8d53b7c9d0e749"
   },
   "ST185-FB-103": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-103.pdf",
    "revlog": "fusebox/rev7/ST185-FB-103.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_Cover_PA12_printed.step": "b2a9f0119a24ca7f"
+    "fusebox/rev8/Power_Cover_PA12_printed.step": "58f12831c90f65ae"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Cover_PA12_printed": "72d9365e142e70b7"
    },
-   "rev": "J",
-   "pdf_sha": "86a7b8ae8bd8a45d"
+   "rev": "J.01",
+   "pdf_sha": "3d09fb253de7bd3d"
   },
   "ST185-FB-105": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-105.pdf",
    "revlog": "fusebox/rev7/ST185-FB-105.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Logic_Base_PA12_printed.step": "bf12dd46e01a991f"
+    "fusebox/rev8/Logic_Base_PA12_printed.step": "d7f6cc4a8fe288fe"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Base_PA12_printed": "ed7390f9d87d5d4e"
    },
-   "rev": "W",
-   "pdf_sha": "03d99aaa13d35337"
+   "rev": "W.01",
+   "pdf_sha": "70ae45aeca3f4b94"
   },
   "ST185-FB-106": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-106.pdf",
    "revlog": "fusebox/rev7/ST185-FB-106.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Logic_Pan_PA12_printed.step": "4c1db28b978cf580"
+    "fusebox/rev8/Logic_Pan_PA12_printed.step": "97f7fac7fcb29de9"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Pan_PA12_printed": "2f461b37d571c76f"
    },
-   "rev": "K",
-   "pdf_sha": "bc40790d654e365c"
+   "rev": "K.01",
+   "pdf_sha": "5b881f1e2eb10fe0"
   },
   "ST185-FB-107": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-107.pdf",
    "revlog": "fusebox/rev7/ST185-FB-107.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Logic_Cover_PA12_printed.step": "62238b94d7932353"
+    "fusebox/rev8/Logic_Cover_PA12_printed.step": "dea3ecf25aa4a2e4"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Cover_PA12_printed": "24f63b35a3ee2c2e"
    },
-   "rev": "M",
-   "pdf_sha": "fdcced18ba777eb0"
+   "rev": "M.01",
+   "pdf_sha": "8efcc34af6d87a6e"
   },
   "ST185-FB-108": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-108.pdf",
    "revlog": "fusebox/rev7/ST185-FB-108.REVLOG.md",
    "steps": {
-    "fusebox/rev8/BattRelay_Base_PA12_printed.step": "9305bff4f33ba244"
+    "fusebox/rev8/BattRelay_Base_PA12_printed.step": "e3b3a30dcd7283d7"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#BattRelay_Base_PA12_printed": "c3c4bd01fa659983"
    },
-   "rev": "J.02",
-   "pdf_sha": "27d7a22830f86919"
+   "rev": "J.03",
+   "pdf_sha": "7a7fce8e9d93700a"
   },
   "ST185-FB-109": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-109.pdf",
    "revlog": "fusebox/rev7/ST185-FB-109.REVLOG.md",
    "steps": {
-    "fusebox/rev8/BattRelay_Cover_PA12_printed.step": "3cd0ae7f97b33db5"
+    "fusebox/rev8/BattRelay_Cover_PA12_printed.step": "3466e20bc50d5d84"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#BattRelay_Cover_PA12_printed": "b16c48df9b7aa080"
    },
-   "rev": "K",
-   "pdf_sha": "a7c3a96f1b70c2b2"
+   "rev": "K.01",
+   "pdf_sha": "f7a395ec21793e5b"
   },
   "ST185-FB-111": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-111.pdf",
    "revlog": "fusebox/rev7/ST185-FB-111.REVLOG.md",
    "steps": {
-    "fusebox/rev8/BattRelay_Bar_Power_CuC110_25x6p35.step": "5b74dd91e4fd5164"
+    "fusebox/rev8/BattRelay_Bar_Power_CuC110_25x6p35.step": "fabd8f5acf03fefb"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Bar_Power_CuC110_25x6p35": "fa3969d8f63fc4a5"
    },
-   "rev": "C.02",
-   "pdf_sha": "a7e61d15b5744017"
+   "rev": "C.03",
+   "pdf_sha": "6a752136f6c67e9c"
   },
   "ST185-FB-112": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-112.pdf",
    "revlog": "fusebox/rev7/ST185-FB-112.REVLOG.md",
    "steps": {
-    "fusebox/rev8/BattRelay_Pad_Out_CuC110_25p4x3p2.step": "c9bf1d7e2ff8b8de"
+    "fusebox/rev8/BattRelay_Pad_Out_CuC110_25p4x3p2.step": "e75e0ff4c0b2d35f"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Pad_Out_CuC110_25p4x3p2": "80b8062fef2cf5ac"
    },
-   "rev": "C.02",
-   "pdf_sha": "b15aed154a75b3f8"
+   "rev": "C.03",
+   "pdf_sha": "3439f842c2c12d36"
   },
   "ST185-FB-113": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-113.pdf",
    "revlog": "fusebox/rev7/ST185-FB-113.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_BarNeg_CuC110_25x6p35_L105.step": "31adb2d813a35969"
+    "fusebox/rev8/Power_BarNeg_CuC110_25x6p35_L105.step": "ef252e0e39339b0a"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_BarNeg_CuC110_25x6p35_L105": "2d260a611cf2195a"
    },
-   "rev": "C.02",
-   "pdf_sha": "b3824c27b83dd6e7"
+   "rev": "C.03",
+   "pdf_sha": "9118dc4dd1d3df5d"
   },
   "ST185-FB-114": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-114.pdf",
    "revlog": "fusebox/rev7/ST185-FB-114.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_Bar_Power_CuC110_25x6p35_POS_bus_L226.step": "49a088679f1ee81b"
+    "fusebox/rev8/Power_Bar_Power_CuC110_25x6p35_POS_bus_L226.step": "d781d2285701df76"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Bar_Power_CuC110_25x6p35_POS_bus_L226": "32d258988577cf3d"
    },
-   "rev": "B.02",
-   "pdf_sha": "55d695cae80322ae"
+   "rev": "B.03",
+   "pdf_sha": "4a551ec084045abb"
   },
   "ST185-FB-115": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-115.pdf",
    "revlog": "fusebox/rev7/ST185-FB-115.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Logic_Strip_Logic_CuC110_25p4x3p2_on_edge.step": "eddad9d191437286"
+    "fusebox/rev8/Logic_Strip_Logic_CuC110_25p4x3p2_on_edge.step": "d168a01e1121f3cc"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": "62589853cbe97d21"
    },
-   "rev": "E.02",
-   "pdf_sha": "0210da5458d6b3cb"
+   "rev": "E.03",
+   "pdf_sha": "d803b3509585ee96"
   },
   "ST185-FB-116": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-116.pdf",
    "revlog": "fusebox/rev7/ST185-FB-116.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Logic_Strip_Logic_CuC110_25p4x3p2_on_edge.step": "eddad9d191437286"
+    "fusebox/rev8/Logic_Strip_Logic_CuC110_25p4x3p2_on_edge.step": "d168a01e1121f3cc"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": "62589853cbe97d21"
    },
-   "rev": "E.02",
-   "pdf_sha": "c9ebab00cfbf0a7f"
+   "rev": "E.03",
+   "pdf_sha": "779eb6c7d0b9ee4c"
   },
   "ST185-FB-117": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-117.pdf",
    "revlog": "fusebox/rev7/ST185-FB-117.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_Strap_Out_CuC110_15x3_C.step": "a44c3e2fc138e42c",
-    "fusebox/rev7/ST185-FB-117_model.step": "33b74928fdf3ff32"
+    "fusebox/rev8/Power_Strap_Out_CuC110_15x3_C.step": "a2814e793ca8ab2e",
+    "fusebox/rev7/ST185-FB-117_model.step": "21da736ece410a68"
    },
    "ci": {
-    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "49bd751c8a634132"
+    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "ef36e4147c0427f5"
    },
-   "rev": "D.02",
-   "pdf_sha": "b570450c762b1d7d"
+   "rev": "E",
+   "pdf_sha": "02cdcd5b0046e71c"
   },
   "ST185-FH-100": {
    "pdf": "fuel-hanger/drawings/ST185-FH-100.pdf",
@@ -439,13 +440,26 @@
    "pdf": "fusebox/rev7/drawings/ST185-FB-118.pdf",
    "revlog": "fusebox/rev7/ST185-FB-118.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "8d0f0470dc567121"
+    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "2ee9aa5be6245317"
    },
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "2cc454081ebf7b66"
    },
-   "rev": "A.01",
-   "pdf_sha": "263e9bbd3dd97c83"
+   "rev": "A.02",
+   "pdf_sha": "d60e6857219b1959"
+  },
+  "ST185-FB-119": {
+   "pdf": "fusebox/rev7/drawings/ST185-FB-119.pdf",
+   "revlog": "fusebox/rev7/ST185-FB-119.REVLOG.md",
+   "steps": {
+    "fusebox/rev8/Power_CStrap_Assy.step": "17d95b85c3b11345"
+   },
+   "ci": {
+    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "ef36e4147c0427f5",
+    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "2cc454081ebf7b66"
+   },
+   "rev": "A",
+   "pdf_sha": "f8a9445a3ed1a1a9"
   }
  }
 }

@@ -3,39 +3,51 @@
  "marks": [
   {
    "rev": "AH",
-   "item": 1,
+   "item": 2,
    "note_text": "base AB"
   },
   {
    "rev": "AH",
-   "item": 2,
+   "item": 3,
    "sheet": "step:5",
    "note_text": "pan M"
   },
   {
    "rev": "AH",
-   "bom": 17,
+   "bom": 16,
    "note_text": "K7 a: one Klauke 2R8 on the GND stud"
   },
   {
    "rev": "AH",
-   "bom": 23,
+   "bom": 21,
    "note_text": "J3 a: M5 x 12 ear screw"
   },
   {
    "rev": "AH",
-   "bom": 27,
+   "bom": 24,
    "note_text": "K8 a: M8 hex nut"
   },
   {
    "rev": "AH",
-   "bom": 28,
+   "bom": 25,
    "note_text": "J4 a: Nord-Lock pair"
   },
   {
    "rev": "AH",
-   "bom": 32,
+   "bom": 29,
    "note_text": "K8 a: M8 split lock washer"
+  },
+  {
+   "rev": "AJ",
+   "bom": 1,
+   "note_text": "C-strap assembly ST185-FB-119 (Dan 2026-12-16): one line for the strap, stud, top nut and nut holder"
+  },
+  {
+   "rev": "AJ",
+   "item": 1,
+   "sheet": "step:2",
+   "note_text": "C-strap assemblies go in as built units"
   }
- ]
+ ],
+ "renumbered": "2026-12-16: AH marks follow the BOM renumbering when FB-119 became item 1 (base 1->2, pan 2->3, 2R8 17->16, HHB-M5x12 23->21, NHX-M8 27->24, NL5ss 28->25, WSL-M8 32->29)"
 }

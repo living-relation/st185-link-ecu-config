@@ -238,7 +238,7 @@ for f in FB_LISTS:
     for r in rd(f):
         n = int(r["qty"] or 0)
         pn = r["part_number"]
-        if n == 0 or re.match(r"^(none$|cut from)", pn):
+        if n == 0 or re.match(r"^(none$|cut from)", pn) or r["group"] == "Assemblies":   # a subassembly (C-strap FB-119): its parts are lines
             continue
         kind = {"Printed": "print", "Copper": "machine"}.get(r["group"], "model")
         MECH_PN.add(pn)

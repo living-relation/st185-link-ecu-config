@@ -140,6 +140,7 @@ def _sr_desc(d):
 def _mat(r):
     g=r['group']; pn=r['part_number']; d=(r['item']+' '+r['description']).lower(); m=(r.get('material') or '').lower()
     w=lambda *ks: any(re.search(r'\b%s\b'%re.escape(k),d) for k in ks)      # whole words: "plug" is not a "lug", "130 A, 2" is not "A2"
+    if g=='Assemblies': return 'ASSEMBLY'
     if g=='Printed': return 'PA12, 3D PRINTED'
     if g=='Copper': return 'C110 Cu, TINNED'
     if pn.startswith('FHS-'): return '400-SERIES STAINLESS'     # PEM FHS flush-head stud (pemnet.com FHS-M5-12, Bulletin FH)
@@ -163,9 +164,21 @@ def model_bom():
     global _BOM
     if _BOM is None:
         _BOM={}
-        for r in json.load(open(os.path.join(CAD,'fusebox','rev8','fusebox_report.json'),encoding='utf-8'))['bom']:
-            if r['kind']!='sr': _BOM.setdefault((r['box'],r['part_number']),[]).append(r['component'])
+        for r in bom_rows():
+            if r['kind']!='sr' and not r.get('parent'): _BOM.setdefault((r['box'],r['part_number']),[]).append(r['component'])
     return _BOM
+def bom_rows():
+    return json.load(open(os.path.join(CAD,'fusebox','rev8','fusebox_report.json'),encoding='utf-8'))['bom']
+def in_subassy():
+    """(box, part number) -> qty of it that sits inside a subassembly (the C-strap FB-119, Dan 2026-12-16): the box drawing shows
+    the subassembly as one item, so these parts list lines are its parts, not items of the box."""
+    out={}
+    for r in bom_rows():
+        if r.get('parent'): out[(r['box'],r['part_number'])]=out.get((r['box'],r['part_number']),0)+r['qty']
+    return out
+def _label(ch,name):
+    """Solids of a component in the assembly STEP: its label, or its instances' labels (a subassembly placed 14 times)."""
+    return [s for n,v in ch.items() if n==name or (n.startswith(name) and n[len(name):][:1] in (':',' ','(')) for s in v]
 def _box_of(box,shapes):
     """SR Fasteners parts are root occurrences named after their part number in every box: keep the ones over this box's base."""
     ch=fb_children(); bb=Compound(ch[PREFIX[box]+'Base_PA12_printed']).bounding_box(); m=15.0
@@ -176,11 +189,12 @@ def fusebox(box):
     ch=fb_children()
     g=lambda *ks:[s for n,v in ch.items() if any(n.startswith(k) for k in ks) for s in v]
     rows=list(csv.DictReader(open(f'src/csv/fusebox-parts-{box.lower()}.csv',encoding='utf-8-sig')))
-    M=MAP[box]; B=model_bom()
+    M=MAP[box]; B=model_bom(); SUB=in_subassy()
     items=[];n=0
     for r in rows:
         pn=r['part_number']; q=int(float(r.get('qty') or r.get('qty_need') or 0))   # G8 a lists: qty (older lists: qty_need)
-        if q==0: continue
+        q-=SUB.get((box,pn),0)            # its parts inside a subassembly are drawn on the subassembly's drawing
+        if q<=0: continue
         if pn=='ST185-FB-116':           # one model body holds both strips (FB-115 BUS1 + FB-116 BUS2): one item
             continue
         n+=1
@@ -193,7 +207,7 @@ def fusebox(box):
             sh=_box_of(box,g(*labels))
             if sh: it['desc']=_sr_desc(r['description'])
         elif labels is None:             # the model BOM's components, by exact name (a '<name>_spare' fit-check body is not the part)
-            sh=[s for c in B.get((box,pn),[]) for s in ch.get(c,[])]
+            sh=[s for c in B.get((box,pn),[]) for s in _label(ch,c)]
         else:
             sh=g(*labels)
         if sh: it['shapes']=sh
@@ -230,8 +244,7 @@ def fb_power():
     ch=fb_children(); n=max(i['item'] for i in items)
     # N37 (2026-10-19): the M5 x 10 row of the parts list is the ear bolt now (the lug end is an FHS stud with a Keps nut)
     plan=[('LIMITERS; BAR STUDS UP FROM BELOW',[('10S00056',(0,0,-25)),('HHB-M5-0.8 x 16',(0,0,-30)),('HHB-M8-1.25 x 25',(0,0,-30))]),
-          ('BARS; C-STRAPS STRAIGHT DOWN (NOTE 4)',[('ST185-FB-113',(0,0,40)),('ST185-FB-114',(0,0,40)),('ST185-FB-117',(0,0,45)),('FHS-M5',(0,0,45)),
-            ('ST185-FB-118',(0,0,45)),('NHX-M5',(0,0,45))]),
+          ('BARS; C-STRAP ASSEMBLIES STRAIGHT DOWN (NOTE 4)',[('ST185-FB-113',(0,0,40)),('ST185-FB-114',(0,0,40)),('ST185-FB-119',(0,0,45))]),
           ('TERMINALS, LUGS UNDER THE STRAPS',[('280756',(0,0,-30)),('42281',(0,0,-30)),('2R5',(0,0,-40)),('3R5',(0,0,-40)),('36161',(0,0,-40))]),
           ('FUSES, EAR SCREWS ON NORD-LOCK PAIRS, NUTS, LUGS, RELAYS',[('AMI-',(0,0,40)),('NL5ss',(0,0,50)),('HHB-M5-0.8 x 12',(0,0,60)),('NSF-M5',(0,0,60)),
             ('6R8',(0,0,45)),('2R8',(0,0,45)),('NSF-M8',(0,0,60)),('WSL-M8',(0,0,55)),('NHX-M8',(0,0,65)),('RELAY',(0,0,50))]),
@@ -244,7 +257,7 @@ def fb_power():
       revlog=os.path.join(REV7,'ST185-FB-100P.REVLOG.md'),
       notes=['OVERALL DIMENSIONS ONLY (REFERENCE). ITEMS MARKED (NOT SHOWN) ARE NOT MODELED; WIRES/HARNESS OMITTED FOR CLARITY.',
              'NEG BAR STUDS: HEX NUT ON A SPLIT LOCK WASHER (K8 A).',
-             'M5 BOLTS AND NUTS 4 N·m MAX (AMI SHEET). C-STRAP: STUD PRESSED AND TOP NUT + HOLDER IN BEFORE INSTALL, SEE FB-117.',
+             'M5 BOLTS AND NUTS 4 N·m MAX (AMI SHEET). C-STRAP: BUILT BEFORE INSTALL AS ST185-FB-119.',
              'C-STRAPS GO STRAIGHT DOWN INTO THEIR WELLS: THE LIPS PUSH THE SNAP HOOKS OUT (40 DEG LEAD-IN) AND THE HOOKS SNAP BACK OVER THE LIP ENDS (R181).']+TERM_NOTES)
 def fb_logic():
     items=fusebox('LOGIC')

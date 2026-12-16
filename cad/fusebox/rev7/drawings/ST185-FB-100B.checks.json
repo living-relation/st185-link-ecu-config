@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-100B",
- "pdf_sha": "4a1f12ce011df564",
+ "pdf_sha": "26e0f83170cfcff1",
  "engine_rules": "2026-11-30",
  "tangent_edges_in_pictorial": true,
  "dotted_explode_lines": true,
@@ -11,7 +11,7 @@
   "SHEET 2: WHAT THE FUSE AND RELAY FEED, AND THE HARNESS WIRE AT EACH CONNECTION, NAMED AS ON THE HARNESS DRAWINGS.",
   "FASTENERS ARE SR FASTENERS PARTS; BOUGHT PARTS BY MAKER PART NUMBER."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5      X.X  \u00b10.2\n  X.XX  \u00b10.05    ANGLES \u00b10.5\u00b0\nSURFACE FINISH Ra 3.2 \u00b5m\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-m\n(LINEAR AND ANGULAR, BY SIZE)\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "balloon_views": [
   {

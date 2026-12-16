@@ -33,7 +33,7 @@ FB = os.path.dirname(HERE)                                   # cad/fusebox
 REV8_DIR = os.path.join(FB, 'rev8')
 FILES = {'POWER': 'fusebox-parts-power.csv', 'LOGIC': 'fusebox-parts-logic.csv', 'BATTRELAY': 'fusebox-parts-battrelay.csv'}
 COLS = ['box', 'group', 'item', 'part_number', 'description', 'material', 'qty', 'unit', 'note']
-GROUP_ORDER = ['Printed', 'Copper', 'Fuses', 'Relays', 'Terminals', 'Lugs', 'Fasteners', 'Mounting', 'Box wiring']
+GROUP_ORDER = ['Assemblies', 'Printed', 'Copper', 'Fuses', 'Relays', 'Terminals', 'Lugs', 'Fasteners', 'Mounting', 'Box wiring']
 
 # What each SR Fasteners group does in the box (build_fusion sr() groups): the item text of its lines.
 SR_ROLE = {
@@ -59,6 +59,9 @@ SR_ROLE = {
 NOTES = {
     'ST185-FB-117': 'N37: saw the blank, drill the top hole and the lug hole, saw the kerfs beside the neck, press the FHS stud flush from '
                     'the inside face, bend 90 deg twice (anneal first if the bar is hard). Blank length: spec.strap_blank().',
+    'ST185-FB-119': 'Dan 2026-12-16: built before it goes into the box (drawing ST185-FB-119): press the FHS stud into the strap blank, '
+                    'bend it, put the top nut in the holder, push the holder into the C. Its parts are the C-strap, nut holder, FHS-M5-12 '
+                    'and top-nut lines (one each per assembly).',
     'ST185-FB-118': 'Push it into the C from the open side (nut in its pocket) before the strap goes into the box; the well keeps it there.',
     'ST185-FB-113': '0.3 x 45 edge break on every edge, hole rims included (D6, R76).',
     'ST185-FB-114': '0.3 x 45 edge break on every edge, hole rims included (D6, R76).',
@@ -78,6 +81,8 @@ NOTES = {
     'AMI-60': 'Bolt-down fuse: 4 N.m max on the M5 ears (Bussmann AMI sheet).',
     '36161': 'EFI feed (10 AWG, C8 a). Hole 5.1 mm over the M5 stud: snug, check a sample.',
     '1-1414286-0': 'K-FAN2 (B15): coil diode, 86 = coil +12 V, 85 = Ign 5 - fit it the right way round.',
+    '94459A140': 'R122: heat it in with a soldering iron, narrow pilot end into the hole, wide end flush with the boss face (McMaster: 4.0 mm max hole, '
+                 '6.5 mm min material; the boss hole is 4.0 x 6.0 in 8.0 of plastic).',
     '10S00056': 'C1 (Dan): M6 limiters in every mount point. Mount bolts and nuts are not part of the box (C3).',
     '10S00052': 'Under the HCR150 flange, over the captured M6 nut.',
     '2R8': 'K7 a: one lug on the NEG bar GND stud carries both 10 AWG ground wires (w66 + w_cabin_gnd).',
@@ -155,7 +160,9 @@ def from_model(L, bom, inserts):
         box, kind, pn = r['box'], r['kind'], r['part_number']
         if box not in L.rows or kind == 'reference':
             continue
-        if kind == 'printed':
+        if kind == 'assembly':      # Dan 2026-12-16: made from the part lines below it (parent = this component)
+            L.add(box, 'Assemblies', r['description'].split(':')[0], pn, r['description'], r['qty'], note=NOTES.get(pn, ''))
+        elif kind == 'printed':
             L.add(box, 'Printed', short(r['description']), pn, r['description'], r['qty'], r['material'], note=NOTES.get(pn, ''))
         elif kind == 'machined':
             if pn == 'ST185-FB-115':     # one model, two strips: BUS1 = FB-115, BUS2 = FB-116 (DRAWING-REVS)

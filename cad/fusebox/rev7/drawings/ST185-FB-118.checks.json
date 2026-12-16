@@ -1,16 +1,22 @@
 {
  "pn": "ST185-FB-118",
- "pdf_sha": "263e9bbd3dd97c83",
- "engine_rules": "2026-10-18",
+ "pdf_sha": "d60e6857219b1959",
+ "engine_rules": "2026-11-30",
  "tangent_edges_in_pictorial": true,
  "dotted_explode_lines": true,
  "notes": [
   "PA12, POWDER-BED PRINTED (SLS / MJF). PRINT FROM THE STEP MODEL.",
   "SIZES ON THIS SHEET ARE FOR CHECKING ONLY (OVERALL SIZE). THE 3D MODEL DEFINES EVERY OTHER FEATURE.",
-  "QTY 14 PER CAR (ONE IN EVERY C-STRAP, ST185-FB-117).",
-  "PUSH A DIN 934 M5 NUT (RS 527-268) INTO THE HEX POCKET, FLATS LINED UP WITH THE POCKET. THEN SLIDE THE HOLDER INTO THE OPEN SIDE OF THE C UNTIL IT SITS ON BOTH LEGS AND THE WEB."
+  "QTY 14 PER CAR (ONE IN EVERY C-STRAP ASSEMBLY, ST185-FB-119).",
+  "THE M5 TOP NUT (SR NHX-M5) GOES IN THE HEX POCKET, AND THE HOLDER INTO THE C: SEE ST185-FB-119."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5      X.X  \u00b10.2\n  X.XX  \u00b10.05    ANGLES \u00b10.5\u00b0\nSURFACE FINISH Ra 3.2 \u00b5m\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-c\n(LINEAR AND ANGULAR, BY SIZE)\nINTERPRET PER ASME Y14.5-2018",
+ "units": "mm",
  "ok": true,
- "tangent_lines_trimetric": 0
+ "tangent_lines_trimetric": 0,
+ "rev_marks": {},
+ "rev_marks_unplaced": [],
+ "rev_marks_accumulate": true,
+ "rev_marks_missing": [],
+ "revlog_date_problems": []
 }

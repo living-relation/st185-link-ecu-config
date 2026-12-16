@@ -429,11 +429,14 @@ def model_bom(root):
     """G8 a (TASK step 6): the model's BOM, one row per root component, written into report['bom'] for parts_lists.py.
     A bought-part component the build named after its part (part_info.bought: limiters, lugs, washers, fuses, relays, terminals, the
     coil plug) first gets its part number, description and kind 'bought' (rule 27), like comp() gives the printed and copper parts.
-    qty: the linked copies under a bought part; the bodies of a printed or copper part (14 straps, 13 nut holder copies); 1 for an
-    SR Fasteners part (one occurrence per fastener). The box comes from the name, or from the SR group (fusebox_sr / group)."""
+    qty: the linked copies under a bought part; the bodies of a printed or copper part; 1 for an SR Fasteners part (one occurrence
+    per fastener). The box comes from the name, or from the SR group (fusebox_sr / group).
+    A subassembly (kind 'assembly', the C-strap FB-119, Dan 2026-12-16) is one row with qty = its root occurrences; each part inside
+    it follows as a row with parent = the subassembly and qty = its count in one subassembly x that qty (what to buy or make)."""
     rows = []
-    for o in root.occurrences:
-        c = o.component
+    seen = []
+
+    def row(o, c, n_of=1, parent=''):
         n = c.name
         b_ = PI.bought(n)
         if b_ is not None:
@@ -451,25 +454,242 @@ def model_bom(root):
                 ka = c.attributes.add(PI.ATTR_GROUP, 'kind', 'reference')
             except Exception:
                 pass
-            continue
+            return
         ma = c.attributes.itemByName(PI.ATTR_GROUP, 'material')
         ga = o.attributes.itemByName(SRH.ATTR_GROUP, 'group')
         sr_grp = ga.value if ga else None
         kind = ka.value if ka else ('sr' if sr_grp else '')
         if kind == 'reference':
-            continue
+            return
         if kind == 'bought':
             qty = c.occurrences.count or c.bRepBodies.count or 1
         elif kind in ('printed', 'machined'):
             qty = c.bRepBodies.count
         else:
             qty = 1
-        where = sr_grp or n
+        where = sr_grp or parent or n
         box = next((v for k, v in BOM_BOX.items() if where.startswith(k)), '')
         mat = ma.value if ma else (c.material.name if kind == 'sr' and c.material else '')
-        rows.append(dict(box=box, component=n, kind=kind, group=b_['group'] if b_ else (sr_grp or ''), part_number=c.partNumber,
-                         description=c.description, material=mat, qty=qty, bodies=c.bRepBodies.count))
+        r_ = dict(box=box, component=n, kind=kind, group=b_['group'] if b_ else (sr_grp or ''), part_number=c.partNumber,
+                  description=c.description, material=mat, qty=qty * n_of, bodies=c.bRepBodies.count)
+        if parent:
+            r_['parent'] = parent
+        rows.append(r_)
+
+    for o in root.occurrences:
+        c = o.component
+        ka = c.attributes.itemByName(PI.ATTR_GROUP, 'kind')
+        if ka is not None and ka.value == 'assembly':
+            if c.name in seen:
+                continue
+            seen.append(c.name)
+            n_of = sum(1 for o2 in root.occurrences if o2.component.name == c.name)
+            rows.append(dict(box=next((v for k, v in BOM_BOX.items() if c.name.startswith(k)), ''), component=c.name, kind='assembly',
+                             group='', part_number=c.partNumber, description=c.description, material='', qty=n_of, bodies=0))
+            for k in range(c.occurrences.count):
+                row(c.occurrences.item(k), c.occurrences.item(k).component, n_of, c.name)
+            continue
+        row(o, c)
     return rows
+
+CSTRAP = dict(assy='Power_CStrap_Assy', strap='Power_Strap_Out_', holder=('Power_NutHolder_PA12_printed', 'Power_NutHolder_PA12_copies'),
+              sr=('Power_Stud_PEM', 'Power_Nut_DIN934'))
+
+
+def _station_matrix(s0, si):
+    """Station s0's parts -> station si (mm dicts from CSTRAP_ST): a shift along the row, or, for the other row (the C opens the
+    other way), a half turn about z through s0's stud then the shift. The strap and holder are symmetric about their own y centre
+    line (spec.STRAP, nut_holder), so the half turn is the same part the build cut for that row; cstrap_assembly checks it."""
+    m = adsk.core.Matrix3D.create()
+    x0, y0, xi, yi = s0['x_lug'] / 10.0, s0['y'] / 10.0, si['x_lug'] / 10.0, si['y'] / 10.0
+    if si['sgn'] == s0['sgn']:
+        m.setWithArray([1, 0, 0, xi - x0, 0, 1, 0, yi - y0, 0, 0, 1, 0, 0, 0, 0, 1])
+    else:
+        m.setWithArray([-1, 0, 0, xi + x0, 0, -1, 0, yi + y0, 0, 0, 1, 0, 0, 0, 0, 1])
+    return m
+
+
+def _bb(bodies):
+    """World bounding box (cm) of a list of bodies: (min xyz, max xyz)."""
+    lo = [min(getattr(b.boundingBox.minPoint, k) for b in bodies) for k in 'xyz']
+    hi = [max(getattr(b.boundingBox.maxPoint, k) for b in bodies) for k in 'xyz']
+    return lo, hi
+
+
+def _bb_moved(bb, m):
+    """An axis-aligned box moved by a shift or a half turn about z (both keep it axis-aligned)."""
+    ps = []
+    for x in (bb[0][0], bb[1][0]):
+        for y in (bb[0][1], bb[1][1]):
+            for z in (bb[0][2], bb[1][2]):
+                p = adsk.core.Point3D.create(x, y, z)
+                p.transformBy(m)
+                ps.append((p.x, p.y, p.z))
+    return [min(p[k] for p in ps) for k in range(3)], [max(p[k] for p in ps) for k in range(3)]
+
+
+def _bb_err(a, b, centre_z_only=False):
+    """Largest difference (mm) between two boxes; centre_z_only: the xy centre and the z extent (an SR nut may sit at any turn
+    about its own axis, so its xy box can differ while the part is in the same place)."""
+    if centre_z_only:
+        d = [abs((a[0][k] + a[1][k]) - (b[0][k] + b[1][k])) / 2 for k in (0, 1)] + [abs(a[0][2] - b[0][2]), abs(a[1][2] - b[1][2])]
+    else:
+        d = [abs(a[i][k] - b[i][k]) for i in (0, 1) for k in range(3)]
+    return max(d) * 10.0
+
+
+def cstrap_assembly(design, root, report, stations, set_info, tol_mm=0.02):
+    """Dan 2026-12-16: "I need to see the c strap with the stud and nut holder as a separate subassembly because that needs to be
+    assembled before it's installed". After the checks, the build's 14 C-strap stations (one strap component with 14 bodies, the
+    nut holder printed + copies, the SR press-in stud and top nut at each station) become ONE component, Power_CStrap_Assy
+    (ST185-FB-119), holding the strap (FB-117), the nut holder (FB-118), the FHS stud and the top nut, placed 14 times at the root.
+    Station 0's parts make the assembly; every other station's own parts must sit where the moved copy sits (bounding boxes within
+    tol_mm; the SR nut by its centre and height) or nothing changes and report['cstrap_assembly']['error'] says why.
+    Geometry is unchanged: the same bodies, now in a subassembly the drawings and parts lists can show as one item."""
+    rep = report.setdefault('cstrap_assembly', {})
+    I = adsk.core.Matrix3D.create()
+    try:
+        strap_occ = [o for o in root.occurrences if o.component.name.startswith(CSTRAP['strap'])]
+        hold_occ = [o for o in root.occurrences if o.component.name in CSTRAP['holder']]
+        if len(strap_occ) != 1 or len(hold_occ) != 2 or not stations:
+            rep['error'] = 'C-strap parts not found (%d strap, %d holder components, %d stations)' % (len(strap_occ), len(hold_occ), len(stations))
+            return rep
+        n = len(stations)
+        s0 = stations[0]
+
+        def station(b_):
+            """Index of the station a body (or SR occurrence) belongs to: nearest stud axis in y, on its row's side."""
+            lo, hi = _bb([b_]) if not isinstance(b_, list) else _bb(b_)
+            cx, cy = (lo[0] + hi[0]) * 5, (lo[1] + hi[1]) * 5
+            return min(range(n), key=lambda i: abs(cy - stations[i]['y']) * 10 + abs(cx - (stations[i]['x_lug'] + stations[i]['x_out']) / 2))
+
+        def by_station(bodies, what):
+            out = {}
+            for b_ in bodies:
+                out.setdefault(station(b_), []).append(b_)
+            if sorted(out) != list(range(n)) or any(len(v) != 1 for v in out.values()):
+                raise RuntimeError('%s: %s per station, want one at each of %d' % (what, {k: len(v) for k, v in out.items()}, n))
+            return {k: v[0] for k, v in out.items()}
+
+        straps = by_station([strap_occ[0].bRepBodies.item(i) for i in range(strap_occ[0].bRepBodies.count)], 'strap bodies')
+        holders = by_station([o.bRepBodies.item(i) for o in hold_occ for i in range(o.bRepBodies.count)], 'nut holder bodies')
+        sr = {}
+        for grp in CSTRAP['sr']:
+            occ_ = [adsk.fusion.Occurrence.cast(a_.parent) for a_ in design.findAttributes(SRH.ATTR_GROUP, 'group') if a_.value == grp]
+            occ_ = [o for o in occ_ if o is not None]
+            bs = {}
+            for o in occ_:
+                bs.setdefault(station(SRH.occ_bodies(o)), []).append(o)
+            if sorted(bs) != list(range(n)) or any(len(v) != 1 for v in bs.values()):
+                raise RuntimeError('%s: %s per station, want one at each of %d' % (grp, {k: len(v) for k, v in bs.items()}, n))
+            sr[grp] = {k: v[0] for k, v in bs.items()}
+        mats = [_station_matrix(s0, si) for si in stations]
+        # every station's own parts against station 0's, moved (before anything changes)
+        worst = {}
+        for i in range(n):
+            for what, b0, bi, cz in [('strap', [straps[0]], [straps[i]], False), ('holder', [holders[0]], [holders[i]], False)] + \
+                    [(g_, SRH.occ_bodies(sr[g_][0]), SRH.occ_bodies(sr[g_][i]), True) for g_ in CSTRAP['sr']]:
+                e = _bb_err(_bb_moved(_bb(b0), mats[i]), _bb(bi), cz)
+                if abs(sum(b.volume for b in b0) - sum(b.volume for b in bi)) > 1e-4 * sum(b.volume for b in b0):
+                    e = max(e, 99.0)
+                worst[what] = max(worst.get(what, 0.0), round(e, 4))
+        rep['station_match_mm'] = worst
+        if max(worst.values()) > tol_mm:
+            rep['error'] = 'a station differs from station 0 (mm): %s; nothing regrouped' % worst
+            return rep
+        # the subassembly, in station 0's place (identity: its parts keep their world positions)
+        a0 = root.occurrences.addNewComponent(I)
+        C = a0.component
+        C.name = CSTRAP['assy'] + '_new'
+        parametric = design.designType == adsk.fusion.DesignTypes.ParametricDesignType
+
+        def part_from(body, name, src_comp):
+            o = C.occurrences.addNewComponent(I)
+            c = o.component
+            c.name = name + '_new'
+            t_ = tb.copy(body)
+            if parametric:
+                bf = c.features.baseFeatures.add()
+                bf.startEdit()
+                c.bRepBodies.add(t_, bf)
+                bf.finishEdit()
+            else:
+                c.bRepBodies.add(t_)
+            nb = c.bRepBodies.item(0)
+            nb.name = name
+            try:
+                nb.appearance = body.appearance
+            except Exception:
+                pass
+            if src_comp.material is not None:
+                c.material = src_comp.material
+            return o
+
+        strap_name, hold_name = strap_occ[0].component.name, CSTRAP['holder'][0]
+        parts = [part_from(straps[0], strap_name, strap_occ[0].component),
+                 part_from(holders[0], hold_name, [o for o in hold_occ if o.component.name == hold_name][0].component)]
+        for g_ in CSTRAP['sr']:
+            o0 = sr[g_][0]
+            o = C.occurrences.addExistingComponent(o0.component, o0.transform2)
+            o.attributes.add(SRH.ATTR_GROUP, 'group', g_)
+            parts.append(o)
+        copies = [a0] + [root.occurrences.addExistingComponent(C, mats[i]) for i in range(1, n)]
+        # the copies against the originals they replace (world bodies, before the originals go)
+        worst2 = {}
+        for i, ai in enumerate(copies):
+            kids = {ai.childOccurrences.item(k).component.name: ai.childOccurrences.item(k) for k in range(ai.childOccurrences.count)}
+            for what, ref, key, cz in [('strap', [straps[i]], strap_name + '_new', False), ('holder', [holders[i]], hold_name + '_new', False)] + \
+                    [(g_, SRH.occ_bodies(sr[g_][i]), sr[g_][0].component.name, True) for g_ in CSTRAP['sr']]:
+                k_ = kids.get(key)
+                e = _bb_err(_bb(SRH.occ_bodies(k_)), _bb(ref), cz) if k_ is not None else 99.0
+                worst2[what] = max(worst2.get(what, 0.0), round(e, 4))
+        rep['copy_match_mm'] = worst2
+        if max(worst2.values()) > tol_mm:
+            for o in copies[::-1]:
+                o.deleteMe()
+            rep['error'] = 'the placed copies miss the originals (mm): %s; nothing regrouped' % worst2
+            return rep
+        for o in [sr[g_][i] for g_ in CSTRAP['sr'] for i in range(n)] + hold_occ + strap_occ:
+            o.deleteMe()
+        for o in parts[:2]:
+            o.component.name = o.component.name[:-len('_new')]
+            set_info(o.component, o.component.name)
+        C.name = CSTRAP['assy']
+        set_info(C, C.name)
+        for o in copies:
+            try:
+                o.isGrounded = True
+            except Exception:
+                pass
+        rep.update(component=C.name, count=n, parts=[o.component.name for o in parts])
+    except Exception as e_:
+        rep['error'] = 'C-strap subassembly: %s' % e_
+    return rep
+
+
+INSERT_PN = '94459A140'
+INSERT_TOP_MM = 2.87     # McMaster's 94459A140 STEP (fetched 2026-12-16): axis +y, centred on its origin, y -2.87 .. +2.87 (5.74 long);
+                         # the wide knurl end is +y, the pilot end -y. The wide end sits flush with the boss's outer face.
+
+
+def insert_mat(occs, seat):
+    """The linked insert's matrix (cm) for a seat from SRH.insert_seats (outer edge centre p, mm; hole axis): its +y along the hole
+    out of the part (away from the host body's centre), its +y end on the outer face, so it sits 5.74 deep in the 6.0 hole."""
+    p, a = seat['p'], seat['axis']
+    bb = _bb(SRH.occ_bodies(occs[seat['host']]))
+    c = [(bb[0][k] + bb[1][k]) * 5.0 for k in range(3)]
+    sg = 1.0 if sum((p[k] - c[k]) * a[k] for k in range(3)) > 0 else -1.0
+    o = adsk.core.Vector3D.create(*[sg * a[k] for k in range(3)])
+    o.normalize()
+    u = o.crossProduct(adsk.core.Vector3D.create(0, 0, 1)) if abs(o.z) < 0.9 else adsk.core.Vector3D.create(1, 0, 0)
+    u.normalize()
+    w = u.crossProduct(o)
+    w.normalize()
+    q = adsk.core.Point3D.create(*[(p[k] - INSERT_TOP_MM * sg * a[k]) / 10.0 for k in range(3)])
+    m = adsk.core.Matrix3D.create()
+    m.setToAlignCoordinateSystems(adsk.core.Point3D.create(0, 0, 0), adsk.core.Vector3D.create(1, 0, 0), adsk.core.Vector3D.create(0, 1, 0),
+                                  adsk.core.Vector3D.create(0, 0, 1), q, u, o, w)
+    return m
 
 
 def open_doc():
@@ -926,6 +1146,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
     SRQ = []                       # rev 8+: SR Fasteners queue (sr_hardware.place_all, before the checks)
     CSCREW = {}                    # R122 cover backup screws per box: {'Logic_': {'x': n, 'y': n}} (counted where the cover holes are cut)
     SRF = rev >= 8                 # handbuilt-cad rule 22 / F9: every rev 8 fastener is an SR Fasteners part, none drawn by hand
+    CSTRAP_ST = []                 # Dan 2026-12-16: the C-strap stations (world mm), for the FB-119 subassembly (cstrap_assembly)
     ZX, ZZ = (1, 0, 0), (0, 0, 1)
 
     def sr(group, host, main, pts, axis, rows=(), shift=(0.0, 0.0)):
@@ -2146,6 +2367,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             hl_ = [nut_holder(a) for a in ami]          # one printed file (the first station's holder); the other 13 are copies of it in the assembly
             comp(pre + 'NutHolder_PA12_printed', hl_[0], AP['pa12'], MAT['pa'], sh)
             comp(pre + 'NutHolder_PA12_copies', hl_[1:], AP['pa12'], MAT['pa'], sh)
+            CSTRAP_ST[:] = [dict(x_lug=a['x_lug'] + sh[0], x_out=a['x_out'] + sh[0], y=a['y'] + sh[1], sgn=a['sgn']) for a in ami]
         edge_break(comp(pre + ('Bar_Power_%s_25x6p35%s' % (BM['name'], '_POS_bus_L226' if R7 else '')), bar, AP['tin'], MAT['cu'], sh))
         if R7:            # NEG bar: same 1" x 1/4" stock on flat, M8 holes
             nbar = box(NB['x0'], NB['yc'] - B_['w'] / 2, bz0, NB['x1'], NB['yc'] + B_['w'] / 2, btop)
@@ -3334,6 +3556,14 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         if len(report['inserts_pending']) != sum(v['x'] + v['y'] for v in CSCREW.values()):
             report.setdefault('sr', {}).setdefault('missing', []).append('heat-set insert holes: model has %d, covers have %d screw holes'
                                                                          % (len(report['inserts_pending']), sum(v['x'] + v['y'] for v in CSCREW.values())))
+        if report['inserts_pending'] and LP.find_step(VENDOR_DIRS, 'mcmaster', INSERT_PN):     # TASK step 3: McMaster's own model, linked
+            by_box = {}
+            for i_ in report['inserts_pending']:
+                by_box.setdefault(next(b_ for b_ in BOXES if i_['host'].startswith(b_)), []).append(i_)
+            for b_, seats_ in by_box.items():
+                linked(b_ + 'Insert_McMaster_' + INSERT_PN, 'mcmaster', INSERT_PN, [insert_mat(occs, i_) for i_ in seats_],
+                       appearance=AP['brass'])
+            report['inserts'] = report.pop('inserts_pending')
         # SR Fasteners misplaces parts in a direct-mode design: on 2026-12-15 an M8 nut for the NEG bar hole at (175, 205, 54.5) landed at
         # (353, -83.5, 112.8), with SR's own note "moved off its hole after placing"; in a parametric design the same call seats it on the
         # hole (and adds its joint). So the design turns parametric here; the occurrences are read again, since the switch can drop proxies.
@@ -3344,8 +3574,6 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             print('SR Fasteners: %d position(s) not placed - see report["sr"]["missing"]' % len(report['sr']['missing']))
     if report.get('part_info_envelopes'):
         print('Part info: %d stand-in envelope(s) for bought parts - see report["part_info_envelopes"]' % len(report['part_info_envelopes']))
-    if SRF:
-        report['bom'] = model_bom(root)
 
     # ------------------------------------------------------------------ checks
     mm = app.measureManager
@@ -3457,17 +3685,6 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 if d <= 0.0:
                     wire_hits.append((wb.parentComponent.name, pb.parentComponent.name, d))
     report['wire_to_printed_contact'] = wire_hits
-    printed = {}
-    for o in root.occurrences:
-        n = o.component.name
-        if n.endswith('_printed'):
-            ob = mm.getOrientedBoundingBox(o.bRepBodies.item(0), V(1, 0, 0), V(0, 1, 0))
-            vol = sum(b.volume for b in o.bRepBodies)
-            printed[n] = dict(size_mm=[round(ob.length * 10, 1), round(ob.width * 10, 1), round(ob.height * 10, 1)], volume_cm3=round(vol, 1),
-                              mass_g_pa12=round(vol * 1.01, 0), bodies=o.bRepBodies.count,
-                              lumps=sum(b.lumps.count for b in o.bRepBodies),          # R101: one lump = nothing floating (check_printed_solid.py)
-                              shells=sum(l_.shells.count for b in o.bRepBodies for l_ in b.lumps))
-    report['printed_parts'] = printed
     report['boxes_mm'] = {k: {kk: round(vv, 1) for kk, vv in v.items() if isinstance(vv, (int, float))} for k, v in sizes.items()}
     report['bar_metal'] = S.BAR_METAL
     coll = adsk.core.ObjectCollection.create()
@@ -3475,7 +3692,8 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
         nm = kind_of(o.component.name)
         if not o.component.name.startswith(BOXES):   # SR Fasteners parts: left out, as the hand-drawn fasteners were
             continue
-        if not nm.startswith(('Wire_', 'Harness_', 'BarBolt_', 'SetScrew_', 'LugBolt_', 'EarBolt_', 'StripBolt_', 'FlangeBolt_', 'Nut_', 'Lug_', 'Standoff_', 'Limiter_')):
+        if not nm.startswith(('Wire_', 'Harness_', 'BarBolt_', 'SetScrew_', 'LugBolt_', 'EarBolt_', 'StripBolt_', 'FlangeBolt_', 'Nut_', 'Lug_', 'Standoff_', 'Limiter_',
+                                 'Insert_')):     # a heat-set insert is wider than its 4.0 hole by design: it melts in (McMaster 94459A140)
             coll.add(o)
     try:
         ir = design.analyzeInterference(design.createInterferenceInput(coll))
@@ -3484,21 +3702,42 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                                    round(r.interferenceBody.volume * 1000, 3)) for r in ir]
     except Exception as ex:   # report, do not hide
         report['interference_error'] = str(ex)
-    report['mass_g'] = {o.component.name: round(o.component.physicalProperties.mass * 1000, 1) for o in root.occurrences
-                        if kind_of(o.component.name).startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_'))}
+    if SRF and CSTRAP_ST:      # Dan 2026-12-16: the C-strap subassembly (FB-119), after the checks (same geometry, regrouped)
+        cs_ = cstrap_assembly(design, root, report, CSTRAP_ST, part_info)
+        if cs_.get('error'):
+            print('C-strap subassembly NOT made: %s' % cs_['error'])
+    if SRF:
+        report['bom'] = model_bom(root)
+    comps_ = []                # every component the model holds, once (the C-strap parts sit inside Power_CStrap_Assy)
+    for o in root.allOccurrences:
+        if o.component not in comps_:
+            comps_.append(o.component)
+    printed = {}
+    for c in comps_:
+        n = c.name
+        if n.endswith('_printed'):
+            ob = mm.getOrientedBoundingBox(c.bRepBodies.item(0), V(1, 0, 0), V(0, 1, 0))
+            vol = sum(b.volume for b in c.bRepBodies)
+            printed[n] = dict(size_mm=[round(ob.length * 10, 1), round(ob.width * 10, 1), round(ob.height * 10, 1)], volume_cm3=round(vol, 1),
+                              mass_g_pa12=round(vol * 1.01, 0), bodies=c.bRepBodies.count,
+                              lumps=sum(b.lumps.count for b in c.bRepBodies),          # R101: one lump = nothing floating (check_printed_solid.py)
+                              shells=sum(l_.shells.count for b in c.bRepBodies for l_ in b.lumps))
+    report['printed_parts'] = printed
+    report['mass_g'] = {c.name: round(c.physicalProperties.mass * 1000, 1) for c in comps_
+                        if kind_of(c.name).startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_'))}
 
     # ------------------------------------------------------------------ exports
     em = design.exportManager
     exported = []
-    for o in root.occurrences:
-        n = o.component.name
-        if n.endswith('_printed') or kind_of(n).startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_')):
+    for c in comps_:
+        n = c.name
+        if n.endswith('_printed') or n == CSTRAP['assy'] or kind_of(n).startswith(('Bar_', 'BarNeg_', 'Pad_', 'Strip_', 'Strap_')):
             p = os.path.join(out_dir, '%s.step' % n)
-            em.execute(em.createSTEPExportOptions(p, o.component))
+            em.execute(em.createSTEPExportOptions(p, c))
             exported.append(os.path.basename(p))
         if n.endswith('_printed'):
             p = os.path.join(out_dir, '%s.stl' % n)
-            so_ = em.createSTLExportOptions(o, p)
+            so_ = em.createSTLExportOptions(c, p)
             so_.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementHigh
             em.execute(so_)
             exported.append(os.path.basename(p))
