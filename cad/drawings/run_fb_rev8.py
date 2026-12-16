@@ -30,17 +30,32 @@ JOB = 'st185_fusebox_rev8'
 # Revision triangles (handbuilt-cad DRAWING-RULES 33 / CAD-RULES 18) came in after these drawings were first issued: every letter up to the
 # one each drawing carried on 2026-12-15 is exempt; from the next letter on, <pn>.REVMARKS.json beside the rev log says what changed.
 EXEMPT = {'ST185-FB-101': 'AA', 'ST185-FB-102': 'K', 'ST185-FB-103': 'J', 'ST185-FB-105': 'W', 'ST185-FB-106': 'K', 'ST185-FB-107': 'M',
-          'ST185-FB-109': 'K', 'ST185-FB-100P': 'AG', 'ST185-FB-100L': 'Z', 'ST185-FB-100B': 'S'}
-KEYS = ['fb_power_base', 'fb_power_pan', 'fb_power_cover', 'fb_logic_base', 'fb_logic_pan', 'fb_logic_cover', 'fb_br_cover']
-SRC8 = 'C:\\projects\\active\\st185-link-ecu-config\\cad\\fusebox\\rev8\\'
+          'ST185-FB-108': 'J', 'ST185-FB-109': 'K', 'ST185-FB-111': 'C', 'ST185-FB-112': 'C', 'ST185-FB-113': 'C', 'ST185-FB-114': 'B',
+          'ST185-FB-115': 'E', 'ST185-FB-116': 'E', 'ST185-FB-117': 'D', 'ST185-FB-118': 'A',
+          'ST185-FB-100P': 'AG', 'ST185-FB-100L': 'Z', 'ST185-FB-100B': 'S'}
+# Every fuse box part drawing drawn from the rev 8 STEPs (Dan 2026-12-16: he reviews every drawing, the machined parts too).
+KEYS = ['fb_power_base', 'fb_power_pan', 'fb_power_cover', 'fb_logic_base', 'fb_logic_pan', 'fb_logic_cover', 'fb_br_base', 'fb_br_cover',
+        'fb_bar_br', 'fb_pad', 'fb_barneg', 'fb_barpos', 'fb_strip1', 'fb_strip2', 'fb_nut_holder']
+sys.path.insert(0, os.path.dirname(HERE))
+import check_drawings_current as CDC  # noqa: E402
+REG = CDC.register()                   # the current rev of every drawing (cad/DRAWING-REVS.md): model letter or clerical X.0n
+
+
+def finish(p):
+    """Rev from the register (a drawing-only change is a clerical X.0n, R147 - R152), metric sheet (the engine prints inches unless told,
+    DRAWING-RULES 43), triangles for new letters only, and the title block SOURCE = the model file name only (Dan 2026-12-16)."""
+    p['rev'] = REG.get(p['pn'], p.get('rev'))
+    p.setdefault('rev_marks_exempt_through', EXEMPT.get(p['pn']))
+    p['units'] = 'mm'
+    p['source'] = os.path.basename(str(p.get('source', '')).replace('\\', '/').split(' ')[0]) or os.path.basename(p['file'])
+
+
 for k in KEYS:
     p = PARTS[k]
     f = os.path.basename(p['file'])
-    p['job'], p['file'], p['source'] = JOB, 'src/%s/%s' % (JOB, f), SRC8 + f
-    rows = [r for r in open(p['revlog'], encoding='utf-8').read().splitlines() if r.startswith('| ') and not r.startswith('| Rev')]
-    p['rev'] = rows[-1].split('|')[1].strip()          # the newest model row of the rev log (R152)
-    p.setdefault('rev_marks_exempt_through', EXEMPT.get(p['pn']))
-    p.setdefault('units', 'mm')                         # metric drawings (the engine prints inches unless told, DRAWING-RULES 43)
+    p['job'], p['file'] = JOB, 'src/%s/%s' % (JOB, f)
+    p['source'] = f
+    finish(p)
 keys = sys.argv[1:] or (KEYS + ['asm:fb_power', 'asm:fb_logic', 'asm:fb_br'])
 os.makedirs('out/' + JOB, exist_ok=True)
 for k in keys:
@@ -49,10 +64,7 @@ for k in keys:
         import aspecs_1019
         import asm
         sp = (aspecs_1019.ASM if k[4:] == 'fb_power' else aspecs_1018.ASM)[k[4:]]()    # the live specs: aspecs.py + the 1018 / 1019 label sheets
-        rows = [r for r in open(sp['revlog'], encoding='utf-8').read().splitlines() if r.startswith('| ') and not r.startswith('| Rev')]
-        sp['rev'] = rows[-1].split('|')[1].strip()
-        sp.setdefault('rev_marks_exempt_through', EXEMPT.get(sp['pn']))
-        sp.setdefault('units', 'mm')
+        finish(sp)
         r = asm.make_assembly(sp, 'out/%s/%s.pdf' % (JOB, sp['pn']), 'previews/%s' % sp['pn'])
         print('OK', k, sp['pn'], sp.get('rev'), 'checks ok' if r['ok'] else 'CHECKS FAIL', flush=True)
         continue
