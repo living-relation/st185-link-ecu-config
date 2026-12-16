@@ -1,1 +1,15 @@
-{"accumulate": false, "marks": [{"rev": "J", "view": "top", "at": [250.2, 121.5, 36.0], "note_text": "rebuilt with rev 8"}, {"rev": "K", "view": "top", "at": [250.2, 121.5, 36.0], "note_text": "A82 wire notches"}]}
+{
+ "accumulate": true,
+ "marks": [
+  {
+   "rev": "M",
+   "view": "top",
+   "at": [
+    336.0,
+    115.0,
+    3.0
+   ],
+   "note_text": "JB1 3R5 tongue notch from the Klauke data sheet lug, floor kept at 2.0"
+  }
+ ]
+}
