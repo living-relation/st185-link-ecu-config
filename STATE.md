@@ -2,7 +2,7 @@
 Repo: st185-link-ecu-config
 Branch: main
 Last_Verified_SHA: a0490839
-Updated: 2026-12-16 -- fuse box thread vu5lpi (step 7: wall check clean after the pan notch fix; drawings FB-100P AH / 100L AA / 100B T / 101 AB / 102 M); harness thread 7i4ge8 (K7 a harness.design files)
+Updated: 2026-12-16 -- project thread 6g157r (fork .tbh committed as an extra check, Dan 2026-12-16); fuse box thread vu5lpi (step 7 drawings); harness thread 7i4ge8 (K7 a harness.design files)
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the fuse box closeout is the live work, in Dan's order: cross-check -> finalize models -> drawings and build material (DECISIONS "Fuse box closeout order").
