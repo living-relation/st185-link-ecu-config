@@ -158,7 +158,7 @@ def fusebox(box):
     M=MAP[box]
     items=[];n=0
     for r in rows:
-        q=int(float(r['qty_need'] or 0))
+        q=int(float(r.get('qty') or r.get('qty_need') or 0))   # G8 a lists: qty (older lists: qty_need)
         if q==0 and r['group']!='Copper': continue
         n+=1
         it=dict(item=n,qty=q if q else 1,pn=r['part_number'][:30],desc=_short(r['item']),mat=_mat(r))
