@@ -2,7 +2,7 @@
 Repo: st185-link-ecu-config
 Branch: main
 Last_Verified_SHA: a0490839
-Updated: 2026-12-16 -- fuse box thread vu5lpi (Dan's drawing review: C-strap subassembly FB-119, ISO 2768 tolerance block K9 a, SOURCE = file name; every fuse box drawing regenerated, FB-100P AJ, FB-117 E); project thread 6g157r (fork .tbh: harness.design parts, Dan 2026-12-17)
+Updated: 2026-12-16 -- fuse box thread vu5lpi (Dan's drawing review: C-strap subassembly FB-119, ISO 2768 tolerance block K9 a, SOURCE = file name; every fuse box drawing regenerated, FB-100P AJ, FB-117 E); project thread 6g157r (fork .tbh: harness.design parts; CAN flying leads one per wire, Dan 2026-12-17)
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the fuse box closeout is the live work, in Dan's order: cross-check -> finalize models -> drawings and build material (DECISIONS "Fuse box closeout order").

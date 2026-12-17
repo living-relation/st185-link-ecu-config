@@ -274,8 +274,10 @@ class Car:
             tpn = r[s + "_terminal_pn"]
             fl = tpn.startswith("flying lead")
             label = NAMES.get(i, i)
-            if not fl and TERM_WIRES[i] > 1 and i not in bd.SHARED_LUG and r["wire_id"]:
-                # several wires on one stud, each on its own lug (the project BOM counts one lug per wire): one ring each
+            if TERM_WIRES[i] > 1 and i not in bd.SHARED_LUG and r["wire_id"]:
+                # several wires at one terminal point are separate ends: each wire on its own lug on a stud (the project
+                # BOM counts one lug per wire), or its own lead of a flying-lead pair (CAN H / L to the cluster and
+                # RealDash: one shared free end would join them)
                 label = "%s (%s)" % (label, r["wire_id"])
                 i = "%s (%s)" % (i, r["wire_id"])
             self.note_item(i, r, s)
@@ -613,13 +615,10 @@ class Car:
                     gauges[t].append(w["gauge"]["value"])
         for t, gs in gauges.items():
             maker, desc = part(t)
-            mm2 = re.search(r"\b(\d+(?:\.\d+)?) MM2\b", desc)
-            if not awg_range(desc) and mm2:       # a lug sold by cross-section (Klauke 2R5 / 2R8 / 3R5 / 6R8)
-                size = {"system": "mm2", "value": float(mm2.group(1))}
-                lo_size = hi_size = size
-            else:
-                lo, hi = awg_range(desc) or (max(gs), min(gs))
-                lo_size, hi_size = {"system": "awg", "value": max(lo, hi)}, {"system": "awg", "value": min(lo, hi)}
+            # the range a contact's description states; a lug sold by its nominal cross-section only (Klauke 2R5 / 2R8 /
+            # 3R5 / 5R8 / 6R8, sized per K4 a) gets the sizes the master puts on it, not an invented range
+            lo, hi = awg_range(desc) or (max(gs), min(gs))
+            lo_size, hi_size = {"system": "awg", "value": max(lo, hi)}, {"system": "awg", "value": min(lo, hi)}
             pins[("terminal", t)] = {"kind": "terminal", "partNumber": t, "manufacturer": maker,
                                      "description": desc or "Contact", "approximate": not desc,
                                      "wireMin": lo_size, "wireMax": hi_size}
