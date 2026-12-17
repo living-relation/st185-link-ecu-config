@@ -153,8 +153,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Pan_PA12_printed": "150dd06478c83bdd"
    },
-   "rev": "M.01",
-   "pdf_sha": "af8d53b7c9d0e749"
+   "rev": "M.02",
+   "pdf_sha": "d2ba6828325d6ea0"
   },
   "ST185-FB-103": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-103.pdf",
