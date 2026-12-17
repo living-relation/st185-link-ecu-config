@@ -74,7 +74,7 @@ FB101_TABLE = '\n'.join([
 FB101_SHEET1.append(('text', 224, 258, FB101_TABLE, 2.2))
 # Sheet 2: section A-A through the strap station at x 6.5 (JB1: the K5 a lug pocket and one of the K4 a lug saddles, rev AB).
 FB101_SHEET2 = dict(
-    FB101_LAYOUT, notes=['SEE SHEET 1.'],
+    FB101_LAYOUT, notes=[],
     section=dict(slot='right', origin=(6.5, 0, 0), label='A-A'),
     dims=[
         lin('right', (6.5, 40.5, 52.5), (6.5, 66.7, 52.5), 'h', 'above', '26.2', 1),
@@ -142,7 +142,7 @@ FB102_TABLE = '\n'.join([
 FB102_SHEET1.append(('text', 205, 258, FB102_TABLE, 2.2))
 # Sheet 2: section A-A just inside the back wall (y 80), looking at its 6 lug exit notches and the pads under them (rev M).
 FB102_SHEET2 = dict(
-    FB102_LAYOUT, gy=26, notes=['SEE SHEET 1.'],
+    FB102_LAYOUT, gy=26, notes=[],
     section=dict(slot='front', origin=(0, 80.0, 0), label='A-A'),
     dims=[
         lin('front', (-118.05, 80, 35.5), (-18.18, 80, 35.5), 'h', 'above', '99.9', 1),
@@ -160,7 +160,7 @@ FB102_SHEET2 = dict(
 # Detail C: one tab and its two slots, from the right view. Detail D: the cut tab profile with its catch bump, from B-B.
 # Slot centres x -2.5, 6.55, 15.55, 24.55, 33.5, 51.5, 60.55, 69.55, 78.55 (STEP faces, cyl102); inside wall face y -84.3.
 FB102_SHEET3 = dict(
-    FB102_LAYOUT, gy=26, notes=['SEE SHEET 1.'],
+    FB102_LAYOUT, gy=26, notes=[],
     section=dict(slot='front', look='back', origin=(0, -45.12, 0), label='B-B'),
     dims=[
         lin('front', (-118.05, -84.3, 35.5), (-2.5, -84.3, 35.5), 'h', 'above', '115.6', 1),
@@ -251,7 +251,7 @@ FB103_SHEET1.append(('text', 230, 258, FB103_TABLE, 2.2))
 # Sheet 2: section A-A at x -105 (the straight part of the side walls), looking at the inside of the left end: its cable notches,
 # the GND cable notch (rev K, K7 a), and the wall / lip / deck profile.
 FB103_SHEET2 = dict(
-    FB103_LAYOUT, notes=['SEE SHEET 1.'],
+    FB103_LAYOUT, notes=[],
     section=dict(slot='right', origin=(-105.0, 0, 0), label='A-A'),
     dims=[
         lin('right', (-105, 92.0, 30.0), (-105, 94.5, 30.0), 'h', 'above', '2.5', 1),

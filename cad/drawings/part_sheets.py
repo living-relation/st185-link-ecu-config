@@ -17,6 +17,7 @@ every sheet (views, dimensions, frame, title block, rev log); this module only
 Two more drawing rules from Dan's FB-102 review (2026-12-17), applied here until HB CAD has them (handoff given):
   - standard views carry no label: the engine's "TRIMETRIC VIEW (SCALE ...)" caption is left off (a view scale is printed
     only where it differs from the sheet scale, and a standard view prints neither); section labels stay;
+  - a sheet with no notes has no NOTES block (no "SEE SHEET 1");
   - a section can look either way: section dict(slot='front', look='back', ...) cuts like slot 'front' but looks toward
     -Y (from the inside of the far wall), so the wall nearest the viewer of the front view can be shown cut. The arrows on
     the cutting line point the way it looks.
@@ -47,15 +48,17 @@ def _drop_std_captions(real_txt):
 
 def _make_part(sp, path, png_prefix=None):
     """part.make_part with this module's view rules (no standard-view captions; sections that look toward -Y)."""
-    real_txt, real_front = dwg.Sheet.txt, dwg.VIEWDIR['front']
+    real_txt, real_front, real_notes = dwg.Sheet.txt, dwg.VIEWDIR['front'], part.notes_block
     look_back = (sp.get('section') or {}).get('look') == 'back'
     try:
         dwg.Sheet.txt = _drop_std_captions(real_txt)
+        part.notes_block = lambda sh, x, y, notes, *a, **k: real_notes(sh, x, y, notes, *a, **k) if notes else None
         if look_back:
             dwg.VIEWDIR['front'] = dwg.VIEWDIR['back']             # the front slot looks toward -Y on this sheet only
         part.make_part(sp, path, None, png_prefix)
     finally:
         dwg.Sheet.txt = real_txt
+        part.notes_block = real_notes
         dwg.VIEWDIR['front'] = real_front
 
 NO_REPEAT = dict(overall=False, max_hole_groups=0, center_marks=True, notes=[], ordinates=False)
