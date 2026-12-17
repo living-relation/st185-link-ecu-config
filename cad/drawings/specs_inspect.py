@@ -109,7 +109,6 @@ def _fb101(p):
 # each, 12.0 wide between 1.2 slots (y +-39.12 .. +-51.12), slots from z 24.5, R1.2 x 11.0 catch bump at z 33.5.
 FB102_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=20, gy=12, areaW=300, area_y0=77)
 FB102_SHEET1 = [
-    lin('front', (-119.25, 0, 33.5), (119.25, 0, 33.5), 'h', 'below', '238.5', 2),
     lin('front', (-118.05, 0, 1.0), (118.05, 0, 1.0), 'h', 'below', '236.1', 1),
     lin('front', (-118.05, 0, 1.0), (-118.05, 0, 35.5), 'v', 'left', '34.5', 1),
     lin('front', (87.0, 0, 0.0), (118.05, 0, 35.5), 'v', 'right', '35.5', 1),
@@ -228,9 +227,8 @@ FB103_TABLE = '\n'.join([
     '   RIGHT END   Y 63.9, 83.0, 128.1',
     '   LEFT END    Y 116.8, 152.8',
     '',
-    '9X SNAP TAB 12.0 WIDE BETWEEN 1.2 SLOTS,',
-    '11.0 HIGH; R1.2 x 11.0 CATCH BUMP INSIDE,',
-    'CENTRE Z 3.0 (TAB CENTRES)',
+    '9X SNAP TAB, SHEET 2 DETAILS B AND C',
+    '(TAB CENTRES)',
     '   FRONT FACE  X 124.8, 196.8',
     '   BACK FACE   X 22.8, 228.8',
     '   RIGHT END   Y 50.9, 96.0, 141.1',
@@ -252,7 +250,7 @@ FB103_SHEET1.append(('text', 230, 258, FB103_TABLE, 2.2))
 # the GND cable notch (rev K, K7 a), and the wall / lip / deck profile.
 FB103_SHEET2 = dict(
     FB103_LAYOUT, notes=[],
-    section=dict(slot='right', origin=(-105.0, 0, 0), label='A-A'),
+    section=dict(slot='right', origin=(-104.5, 0, 0), label='A-A'),
     dims=[
         lin('right', (-105, 92.0, 30.0), (-105, 94.5, 30.0), 'h', 'above', '2.5', 1),
         lin('right', (-105, 92.0, 0.0), (-105, 96.0, 0.0), 'h', 'below', '4.0', 1),
@@ -262,6 +260,18 @@ FB103_SHEET2 = dict(
         lin('right', (-105, 92.0, 0.0), (-105, 80.0, 39.8), 'v', 'right', '39.8', 3),
         note('right', (-105, 93.04, 40.84), 'TOP EDGE R5.0 OUTSIDE,\nR2.5 INSIDE, ALL ROUND', 36, 16),
         note('right', (-105, 11.75, 25.0), 'GND CABLE NOTCH 10.0 WIDE,\n25.0 HIGH, R5.0 TOP\n(2 x 10 AWG, ONE 2R8 LUG)', -40, -38),
+    ],
+    details=[
+        # B: a front snap tab from outside (tab x -8.5 .. 3.5, slots 1.2, 11.0 high, catch bump 11.0 long inside)
+        dict(parent='front', label='B', center=(-2.5, -96.0, 5.5), radius=9.0, scale=2,
+             dims=[('lin', (-8.5, -96.0, 11.0), (3.5, -96.0, 11.0), 'h', 5, '12.0'),
+                   ('lin', (-9.7, -96.0, 11.0), (-8.5, -96.0, 11.0), 'h', 11, '1.2'),
+                   ('lin', (-9.7, -96.0, 0.0), (-9.7, -96.0, 11.0), 'v', -5, '11.0')]),
+        # C: the tab profile, cut by A-A through the back tab at x -104.5: 4.0 thick at the lip, R1.2 catch bump inside at z 3.0
+        dict(parent='right', label='C', center=(-104.5, 93.0, 4.5), radius=5.5, scale=4, min_pg_r=2.5,
+             dims=[('lin', (-104.5, 92.0, 6.0), (-104.5, 96.0, 6.0), 'h', 4, '4.0'),
+                   ('lin', (-104.5, 90.8, 3.0), (-104.5, 92.0, 3.0), 'h', 9, '1.2'),
+                   ('lin', (-104.5, 90.8, 0.0), (-104.5, 90.8, 3.0), 'v', -6, '3.0')]),
     ])
 
 
