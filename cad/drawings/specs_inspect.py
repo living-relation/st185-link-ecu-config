@@ -168,7 +168,87 @@ def _fb102(p):
     p['extra_sheets'] = [FB102_SHEET2]
 
 
-APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102}
+# ---------------------------------------------------------------------------------------------------------------- FB-103
+# POWER box cover, turned 90 deg about Z (frame: x = -y, y = x of the STEP). Lip x +-127.25 / y +-96 (z 0 - 6.0); skin x +-125.75 /
+# y +-94.5 up to z 37.3, R5 round to the top z 42.3; inside x +-123.25 / y +-92; deck z 39.8 - 42.3. Ribs 3.0 wide, 1.5 proud (to the
+# lip face), z 6.0 - 36.8. Top: 24 slots 2.6 x 14.0 in 3 rows (y -59.25, -14.25, 81.75), centres x -38.5 .. 87.5 at 18.0. Left end
+# (x -127.25): 4 cable notches 15.6 wide (R7.8 top, z 30.3) and the GND cable notch (y 6.76 - 16.74, R5 top at z 25.0; rev K).
+FB103_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=20, gy=12, areaW=300, area_y0=77)
+FB103_SHEET1 = [
+    lin('front', (-127.25, 0, 3.0), (127.25, 0, 3.0), 'h', 'below', '254.5', 2),
+    lin('front', (-125.75, 0, 20.0), (125.75, 0, 20.0), 'h', 'below', '251.5', 1),
+    lin('front', (-127.25, 0, 0), (-120.75, 0, 42.3), 'v', 'left', '42.3', 2),
+    lin('front', (-127.25, 0, 0), (-127.25, 0, 6.0), 'v', 'left', '6.0', 1),
+    lin('right', (127.25, -96.0, 3.0), (127.25, 96.0, 3.0), 'h', 'below', '192.0', 2),
+    lin('right', (127.25, -94.5, 20.0), (127.25, 94.5, 20.0), 'h', 'below', '189.0', 1),
+    lin('top', (-127.25, 81.75, 6.0), (-45.5, 81.75, 42.3), 'h', 'above', '81.8', 1),
+    lin('top', (-45.5, 81.75, 42.3), (80.5, 81.75, 42.3), 'h', 'above', '7X 18.0 = 126.0', 1),
+    lin('top', (80.5, 81.75, 42.3), (94.5, 81.75, 42.3), 'h', 'above', '14.0', 1),
+    lin('top', (127.25, -96.0, 6.0), (94.5, -59.25, 42.3), 'v', 'right', '36.8', 1),
+    lin('top', (127.25, -96.0, 6.0), (94.5, -14.25, 42.3), 'v', 'right', '81.8', 2),
+    lin('top', (127.25, -96.0, 6.0), (94.5, 81.75, 42.3), 'v', 'right', '177.8', 3),
+    note('top', (-38.5, -59.25, 42.3), '24X SLOT 2.6 x 14.0\nTHRU, 3 ROWS OF 8', -51, 20),
+    note('top', (-112.5, 33.3, 42.3), 'LABELS ENGRAVED\n0.5 DEEP (TEXT PER\nTHE 3D MODEL)', -14, 14),
+]
+FB103_TABLE = '\n'.join([
+    'FEATURE LOCATIONS',
+    'X: FROM THE LEFT END LIP FACE',
+    'Y: FROM THE FRONT LIP FACE',
+    'Z: FROM THE BOTTOM EDGE',
+    '(LEFT END AND FRONT AS IN THE FRONT VIEW)',
+    '',
+    '7X %s3.4 THRU SCREW HOLES, CENTRE Z 3.5' % U,
+    '   FRONT FACE  X 137.8, 183.8',
+    '   RIGHT END   Y 63.9, 83.0, 128.1',
+    '   LEFT END    Y 116.8, 152.8',
+    '',
+    '9X SNAP TAB 12.0 WIDE BETWEEN 1.2 SLOTS,',
+    '11.0 HIGH; R1.2 x 11.0 CATCH BUMP INSIDE,',
+    'CENTRE Z 3.0 (TAB CENTRES)',
+    '   FRONT FACE  X 124.8, 196.8',
+    '   BACK FACE   X 22.8, 228.8',
+    '   RIGHT END   Y 50.9, 96.0, 141.1',
+    '   LEFT END    Y 129.8, 165.8',
+    '',
+    '6X CABLE NOTCH 15.6 WIDE, R7.8 TOP,',
+    '30.3 HIGH (CENTRES)',
+    '   BACK FACE   X 46.8, 70.8',
+    '   LEFT END    Y 20.8, 43.8, 66.8, 89.8',
+    '',
+    '22X RIB 3.0 WIDE, 1.5 PROUD, Z 6.0 - 36.8',
+    '(CENTRES)',
+    '   FRONT AND BACK  X 34.8, 58.8, 106.8,',
+    '                   142.8, 178.8, 214.8',
+    '   BOTH ENDS       Y 32.3, 55.3, 78.3,',
+    '                   145.8, 171.3'])
+FB103_SHEET1.append(('text', 230, 258, FB103_TABLE, 2.2))
+# Sheet 2: section A-A at x -105 (the straight part of the side walls), looking at the inside of the left end: its cable notches,
+# the GND cable notch (rev K, K7 a), and the wall / lip / deck profile.
+FB103_SHEET2 = dict(
+    FB103_LAYOUT, notes=['SEE SHEET 1.'],
+    section=dict(slot='right', origin=(-105.0, 0, 0), label='A-A'),
+    dims=[
+        lin('right', (-105, 92.0, 30.0), (-105, 94.5, 30.0), 'h', 'above', '2.5', 1),
+        lin('right', (-105, 92.0, 0.0), (-105, 96.0, 0.0), 'h', 'below', '4.0', 1),
+        lin('right', (-105, 6.76, 0.0), (-105, 16.74, 0.0), 'h', 'below', '10.0', 1),
+        lin('right', (-105, 96.0, 0.0), (-105, 96.0, 6.0), 'v', 'right', '6.0', 1),
+        lin('right', (-105, 80.0, 39.8), (-105, 89.5, 42.3), 'v', 'right', '2.5', 2),
+        lin('right', (-105, 92.0, 0.0), (-105, 80.0, 39.8), 'v', 'right', '39.8', 3),
+        note('right', (-105, 93.04, 40.84), 'TOP EDGE R5.0 OUTSIDE,\nR2.5 INSIDE, ALL ROUND', 10, 10),
+        note('right', (-105, 11.75, 25.0), 'GND CABLE NOTCH 10.0 WIDE,\n25.0 HIGH, R5.0 TOP\n(2 x 10 AWG, ONE 2R8 LUG)', -30, -30),
+    ])
+
+
+def _fb103(p):
+    p.update(FB103_LAYOUT)
+    p['overall'] = False
+    p['max_hole_groups'] = 0        # the 7 screw holes are in the table
+    p['dims'] = list(FB103_SHEET1)
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
+    p['extra_sheets'] = [FB103_SHEET2]
+
+
+APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103}
 
 
 def apply(key, p):
