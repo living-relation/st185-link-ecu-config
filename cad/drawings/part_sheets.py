@@ -14,6 +14,13 @@ every sheet (views, dimensions, frame, title block, rev log); this module only
   - sends each revision mark to the sheet it names ("sheet": 2 in <pn>.REVMARKS.json; default sheet 1),
   - renders all sheets into the one PDF (+ <png_prefix>_sh<i>.png) and writes one <pdf>.checks.json for the drawing.
 
+Two more drawing rules from Dan's FB-102 review (2026-12-17), applied here until HB CAD has them (handoff given):
+  - standard views carry no label: the engine's "TRIMETRIC VIEW (SCALE ...)" caption is left off (a view scale is printed
+    only where it differs from the sheet scale, and a standard view prints neither); section labels stay;
+  - a section can look either way: section dict(slot='front', look='back', ...) cuts like slot 'front' but looks toward
+    -Y (from the inside of the far wall), so the wall nearest the viewer of the front view can be shown cut. The arrows on
+    the cutting line point the way it looks.
+
 The engine's own checks run on every sheet (layout overlaps, revision record). Sheet 1 carries the revision record: each
 full letter needs a triangle there or on a later sheet; the merged checks list what is missing across all sheets.
 Claude Code, 2026-12-17.
@@ -22,9 +29,34 @@ import hashlib
 import json
 import os
 
+import dwg
 import part
 import revmarks
 import revs
+
+STD_VIEW_CAPTIONS = ('TRIMETRIC VIEW',)
+
+
+def _drop_std_captions(real_txt):
+    def txt(sh, x, y, t, *a, **k):
+        if isinstance(t, str) and t.startswith(STD_VIEW_CAPTIONS):
+            return None                                            # standard views carry no label (Dan 2026-12-17)
+        return real_txt(sh, x, y, t, *a, **k)
+    return txt
+
+
+def _make_part(sp, path, png_prefix=None):
+    """part.make_part with this module's view rules (no standard-view captions; sections that look toward -Y)."""
+    real_txt, real_front = dwg.Sheet.txt, dwg.VIEWDIR['front']
+    look_back = (sp.get('section') or {}).get('look') == 'back'
+    try:
+        dwg.Sheet.txt = _drop_std_captions(real_txt)
+        if look_back:
+            dwg.VIEWDIR['front'] = dwg.VIEWDIR['back']             # the front slot looks toward -Y on this sheet only
+        part.make_part(sp, path, None, png_prefix)
+    finally:
+        dwg.Sheet.txt = real_txt
+        dwg.VIEWDIR['front'] = real_front
 
 NO_REPEAT = dict(overall=False, max_hole_groups=0, center_marks=True, notes=[], ordinates=False)
 
@@ -47,7 +79,7 @@ def make_part_sheets(spec, out_pdf, png_prefix=None):
     """Draw spec (+ spec['extra_sheets']) into out_pdf; returns the merged checks dict (also left in spec['_checks'])."""
     extra = list(spec.get('extra_sheets') or [])
     if not extra:
-        part.make_part(spec, out_pdf, None, png_prefix)
+        _make_part(spec, out_pdf, png_prefix)
         return spec['_checks']
     n = 1 + len(extra)
     rev = spec.get('rev') or ''
@@ -79,7 +111,7 @@ def make_part_sheets(spec, out_pdf, png_prefix=None):
             path = out_pdf if no == 1 else '%s.sheet%d.pdf' % (os.path.splitext(out_pdf)[0], no)
             if no > 1:
                 tmp += [path, os.path.splitext(path)[0] + '.checks.json']
-            part.make_part(sp, path, None, None)
+            _make_part(sp, path)
             checks.append(dict(sp['_checks'], sheet=no))
     finally:
         part.render, part.frame, revmarks.load = real_render, real_frame, real_load

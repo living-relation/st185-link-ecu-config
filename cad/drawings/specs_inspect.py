@@ -115,10 +115,7 @@ FB102_SHEET1 = [
     lin('front', (87.0, 0, 0.0), (118.05, 0, 35.5), 'v', 'right', '35.5', 1),
     lin('top', (-118.05, -86.8, 35.5), (-118.05, 86.8, 35.5), 'v', 'left', '173.6', 1),
     lin('right', (118.05, -39.12, 35.5), (118.05, 39.12, 35.5), 'h', 'above', '78.2', 1),
-    lin('right', (118.05, 39.12, 35.5), (118.05, 51.12, 35.5), 'h', 'above', '12.0', 2),
-    lin('right', (118.05, 51.12, 24.5), (118.05, 51.12, 35.5), 'v', 'right', '11.0', 1),
-    note('right', (119.25, -45.12, 33.5), '4X SNAP TAB (2 EACH END):\n1.2 SLOT EACH SIDE,\nR1.2 x 11.0 CATCH BUMP,\n'
-         'CENTRE 2.0 BELOW THE RIM', 12, -26),
+    note('right', (119.25, -45.12, 30.0), '4X SNAP TAB, 2 EACH END\n(DETAILS C AND D)', 12, -26),
 ]
 FB102_TABLE = '\n'.join([
     'FEATURE LOCATIONS',
@@ -158,14 +155,43 @@ FB102_SHEET2 = dict(
              'FLOOR 2.0 UNDER EACH NOTCH', 22, -22),
     ])
 
+# Sheet 3 (Dan's review 2026-12-17): section B-B through the centres of the front snap tabs (y -45.12), looking toward the front
+# wall from inside (look 'back'), so the 9 wire exit slots show without the back wall behind them, and both tabs are cut.
+# Detail C: one tab and its two slots, from the right view. Detail D: the cut tab profile with its catch bump, from B-B.
+# Slot centres x -2.5, 6.55, 15.55, 24.55, 33.5, 51.5, 60.55, 69.55, 78.55 (STEP faces, cyl102); inside wall face y -84.3.
+FB102_SHEET3 = dict(
+    FB102_LAYOUT, gy=26, notes=['SEE SHEET 1.'],
+    section=dict(slot='front', look='back', origin=(0, -45.12, 0), label='B-B'),
+    dims=[
+        lin('front', (-118.05, -84.3, 35.5), (-2.5, -84.3, 35.5), 'h', 'above', '115.6', 1),
+        lin('front', (-2.5, -84.3, 35.5), (33.5, -84.3, 35.5), 'h', 'above', '4X 9.0', 1),
+        lin('front', (33.5, -84.3, 35.5), (51.5, -84.3, 35.5), 'h', 'above', '18.0', 1),
+        lin('front', (51.5, -84.3, 35.5), (78.55, -84.3, 35.5), 'h', 'above', '3X 9.0', 1),
+        lin('front', (-118.05, -84.3, 35.5), (-2.5, -84.3, 3.5), 'v', 'right', '32.0', 1),
+        lin('front', (-118.05, -84.3, 35.5), (-10.0, -84.3, 22.3), 'v', 'right', '13.2', 2),
+        note('front', (60.55, -84.3, 3.5), '9X WIRE EXIT SLOT, FULL ROUND\nBOTTOM AT THE INSIDE FLOOR;\n'
+             'WIDTHS IN THE FEATURE TABLE', 24, -24),
+    ],
+    details=[
+        dict(parent='right', label='C', center=(119.25, -45.12, 30.0), radius=9.0, scale=2,
+             dims=[('lin', (119.25, -51.12, 35.5), (119.25, -39.12, 35.5), 'h', 5, '12.0'),
+                   ('lin', (119.25, -52.32, 35.5), (119.25, -51.12, 35.5), 'h', 11, '1.2'),
+                   ('lin', (119.25, -52.32, 24.5), (119.25, -52.32, 35.5), 'v', -5, '11.0'),
+                   ('lin', (119.25, -50.62, 33.5), (119.25, -39.62, 33.5), 'h', -14, '11.0')]),
+        dict(parent='front', label='D', center=(117.5, -45.12, 32.0), radius=5.0, scale=4, min_pg_r=2.5,
+             dims=[('lin', (115.55, -45.12, 30.0), (118.05, -45.12, 30.0), 'h', -4, '2.5'),
+                   ('lin', (118.05, -45.12, 33.5), (119.25, -45.12, 33.5), 'h', 6, '1.2'),
+                   ('lin', (119.25, -45.12, 33.5), (118.05, -45.12, 35.5), 'v', -4, '2.0')]),
+    ])
+
 
 def _fb102(p):
     p.update(FB102_LAYOUT)
     p['overall'] = False
     p['max_hole_groups'] = 0
     p['dims'] = list(FB102_SHEET1)
-    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
-    p['extra_sheets'] = [FB102_SHEET2]
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=3)]
+    p['extra_sheets'] = [FB102_SHEET2, FB102_SHEET3]
 
 
 # ---------------------------------------------------------------------------------------------------------------- FB-103
