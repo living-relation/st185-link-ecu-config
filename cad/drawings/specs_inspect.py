@@ -134,15 +134,15 @@ FB102_SHEET1 = [
                 'C1  5.84 WIDE, R2.92 BOTTOM', 'D1  6.74 WIDE, R3.37 BOTTOM', 'E1  14.1 WIDE, FLAT BOTTOM',
                 'F1-F2  7.0 WIDE, FLAT BOTTOM', '(X: CENTRE; Y: BOTTOM R CENTRE,', ' OR BOTTOM FOR E, F)']}),
     _o('top', 'v', 'left', (-118.05, -86.8, 35.5), [((-118.05, 86.8, 35.5), 'WALL')]),
-    note('top', (-116.13, 84.88, 35.5), '4X R6.55 OUTSIDE', -10, 10),
-    note('top', (-114.36, -83.11, 35.5), '4X R4.05 INSIDE', -12, -8),
+    note('top', (-116.13, 84.88, 35.5), '4X R6.55 OUTSIDE', 14, 12),
+    note('top', (-114.36, -83.11, 35.5), '4X R4.05 INSIDE', -6, -8),
     _o('right', 'u', 'below', (118.05, -86.8, 1.0), [((118.05, -45.12, 24.5), 'TAB'), ((118.05, 45.12, 24.5), 'TAB'),
                                                      ((118.05, 86.8, 1.0), 'WALL')]),
-    note('right', (119.25, -45.12, 30.0), '4X SNAP TAB, 2 EACH END:\nSHEET 3, DETAILS C AND D', 12, -26),
+    note('right', (119.25, 45.12, 30.0), '4X SNAP TAB, 2 EACH END:\nSHEET 3, DETAILS C AND D', 30, -6),
 ]
 # Sheet 2: section A-A just inside the back wall (Y 80), looking at its 6 lug exit notches and the pads under them (rev M).
 FB102_SHEET2 = dict(
-    FB102_LAYOUT, gy=26, notes=[],
+    FB102_LAYOUT, gy=26, notes=[], lab_off={'front': 40},
     section=dict(slot='front', origin=(0, 80.0, 0), label='A-A'),
     dims=[
         _o('front', 'u', 'below', (-118.05, 80, 1.0), [((x, 80, 2.32), 'NOTCH') for x in (-11.5, 24.5, 42.5, 60.5, 78.5)]
@@ -152,8 +152,8 @@ FB102_SHEET2 = dict(
            origin_name='JB1 PAD'),
         lin('front', (115.55, 80, 35.5), (118.05, 80, 35.5), 'h', 'above', '2.5', 1),
         lin('front', (115.55, 80, 3.5), (118.05, 80, 1.0), 'v', 'right', '2.5', 1),
-        note('front', (47.22, 80, 4.28), '6X LUG EXIT NOTCH\n13.36 WIDE, R6.68', 30, 28),
-        note('front', (-17.0, 80, 0.5), '6X PAD 17.4 x 10.7\n(10.7 FROM THE BACK FACE)', -40, -30),
+        note('front', (47.22, 80, 4.28), '6X LUG EXIT NOTCH\n13.36 WIDE, R6.68', 70, 26),
+        note('front', (-17.0, 80, 0.5), '6X PAD 17.4 x 10.7\n(10.7 FROM THE BACK FACE)', -20, -34),
     ])
 
 # Sheet 3 (Dan's review 2026-12-17): the part turned a further 180 deg (net -90 from the STEP; frame: X, Y of sheet 1 negated), so
@@ -169,7 +169,7 @@ FB102_SHEET3 = dict(
              dims=[('lin', (119.25, 39.12, 35.5), (119.25, 51.12, 35.5), 'h', 5, '12.0'),
                    ('lin', (119.25, 51.12, 35.5), (119.25, 52.32, 35.5), 'h', 11, '1.2'),
                    ('lin', (119.25, 52.32, 24.5), (119.25, 52.32, 35.5), 'v', 5, '11.0'),
-                   ('lin', (119.25, 39.62, 33.5), (119.25, 50.62, 33.5), 'h', 19, '11.0')]),
+                   ('lin', (119.25, 39.62, 33.5), (119.25, 50.62, 33.5), 'h', 24, '11.0')]),
         dict(parent='front', label='D', center=(-117.5, 45.12, 32.0), radius=5.0, scale=4, min_pg_r=2.5,
              dims=[('lin', (-118.05, 45.12, 30.0), (-115.55, 45.12, 30.0), 'h', -4, '2.5'),
                    ('lin', (-119.25, 45.12, 33.5), (-118.05, 45.12, 33.5), 'h', 6, '1.2'),
@@ -223,21 +223,21 @@ FB103_SHEET1 = [
        + [((127.25, y, 3.5), 'HOLE') for y in (-32.12, -13.0, 32.12)]),
     note('right', (127.25, 33.32, 4.7), '7X %s3.4 THRU' % U, 26, 14),
     note('right', (127.25, 75.25, 30.0), '22X RIB 3.0 WIDE, FACE FLUSH\nWITH THE LIP; LEFT END RIBS\nAT THE SAME Y AS THE RIGHT END',
-         16, 22),
+         16, 38),
     note('right', (127.25, 45.12, 9.0), '9X SNAP TAB: SHEET 2,\nDETAILS B AND C', 30, -2),
-    note('right', (127.25, 92.04, 40.84), 'R5.0 OUTSIDE EDGE, ALL ROUND', 12, 10),
+    note('right', (127.25, 92.04, 40.84), 'R5.0 OUTSIDE EDGE, ALL ROUND', 12, 12),
     # top view: the slot pattern in a hole table; corner radii
     ('htable', 'top', (-127.25, -96, 42.3), FB103_SLOTS,
      {'at': (196, 244), 'blocks': 1, 'tag_off': (0.0, 2.4), 'title': 'HOLE TABLE',
       'sizes': ['A1 - A24: SLOT 2.6 x 14.0 THRU', '(X, Y: SLOT CENTRE)']}),
-    note('top', (-122.64, 91.39, 6.0), '4X R15.75 LIP', -10, 10),
-    note('top', (-124.89, 85.12, 37.3), '4X R14.25 WALL', -14, 0),
+    note('top', (-122.64, 91.39, 6.0), '4X R15.75 LIP', 8, 12),
+    note('top', (-124.89, 85.12, 37.3), '4X R14.25 WALL', 34, 22),
     note('top', (-112.5, 33.3, 42.3), 'LABELS\nENGRAVED\n0.5 DEEP\n(TEXT PER THE\n3D MODEL)', -14, 14),
 ]
 # Sheet 2 (STEP frame): section A-A at y 104.5 looking +y, inside of the left end (cable notches, GND cable notch, holes, tabs) and the
 # wall / lip / deck profile; right view = the back face (from the right end); details B (a snap tab) and C (its profile in A-A).
 FB103_SHEET2 = dict(
-    FB103_LAYOUT, notes=[], rotate=[('Z', 0)],
+    FB103_LAYOUT, notes=[], rotate=[('Z', 0)], gy=34, lab_off={'front': 40},
     section=dict(slot='front', origin=(0, 104.5, 0), label='A-A'),
     dims=[
         _o('front', 'u', 'below', (-96, 105, 0), [((x, 105, 0), 'NOTCH') for x in (-75.25, -52.25, -29.25, -6.25)]
@@ -247,12 +247,12 @@ FB103_SHEET2 = dict(
                                                   ((-75.25, 105, 22.5), 'NOTCH R CTR'), ((-89.5, 105, 39.8), 'DECK')]),
         lin('front', (92.0, 105, 30.0), (94.5, 105, 30.0), 'h', 'above', '2.5', 1),
         lin('front', (80.0, 105, 39.8), (89.5, 105, 42.3), 'v', 'right', '2.5', 1),
-        note('front', (-80.75, 105, 28.0), '6X CABLE NOTCH\n15.6 WIDE, R7.8', -14, 12),
-        note('front', (15.29, 105, 23.5), 'GND CABLE NOTCH\n10.0 WIDE, R5.0', 22, 22),
+        note('front', (-80.75, 105, 28.0), '6X CABLE NOTCH\n15.6 WIDE, R7.8', 2, 32),
+        note('front', (15.29, 105, 23.5), 'GND CABLE NOTCH\n10.0 WIDE, R5.0', -6, 20),
         note('front', (93.04, 105, 40.84), 'R5.0 OUTSIDE', 18, 18),
         note('front', (91.27, 105, 39.07), 'R2.5 INSIDE', 22, 9),
         # right view = back face, from its bottom-left (the right end)
-        _o('right', 'u', 'below', (96, -127.25, 0), [((96, -125.75, 6.0), 'WALL'), ((96, 125.75, 6.0), 'WALL'),
+        _o('right', 'u', 'above', (96, -127.25, 0), [((96, -125.75, 6.0), 'WALL'), ((96, 125.75, 6.0), 'WALL'),
                                                       ((96, 127.25, 0), 'LIP')]
            + [((96, -x, 6.0), 'RIB') for x in _RIBS_X] + [((96, y, 0), 'TAB') for y in (-101.5, 104.5)]
            + [((96, y, 0), 'NOTCH') for y in (56.5, 80.5)]),
@@ -278,8 +278,8 @@ def _fb103(p):
     p['max_hole_groups'] = 0        # the 7 screw holes: one callout + ordinates
     p['dims'] = list(FB103_SHEET1)
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
-    p['area_y0'] = 67                               # views 10 lower so the 1:2 trimetric clears the rev log
-    p['iso_at'] = (338, 178)
+    p['area_y0'] = 67                               # views 10 lower, clear of the rev log
+    p['iso_at'], p['iso_scale'] = (372, 196), 0.25   # no room for a 1:2 trimetric: 1:4, scale printed under it
     p['extra_sheets'] = [FB103_SHEET2]
 
 

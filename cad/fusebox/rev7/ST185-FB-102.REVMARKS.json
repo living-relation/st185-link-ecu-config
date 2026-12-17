@@ -7,9 +7,9 @@
    "sheet": 2,
    "view": "front",
    "at": [
-    161.0,
+    241.0,
     80.0,
-    60.3
+    56.3
    ],
    "note_text": "K4 a / K5 a: OUT-row lug exit notches follow the Klauke data sheet lugs (section A-A callout)"
   },
@@ -18,9 +18,9 @@
    "sheet": 2,
    "view": "front",
    "at": [
-    -97.0,
+    -57.0,
     80.0,
-    -59.5
+    -67.5
    ],
    "note_text": "Floor kept at 2.0 under the notches by pads below the floor, JB1 3R5 tongue notch (section A-A pad callout)"
   }

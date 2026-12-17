@@ -1,15 +1,15 @@
 {
  "accumulate": true,
- "frame": "sheet 2 part drawing frame (specs_inspect.py FB103_SHEET2: the STEP frame, rotate Z 0): the part centred in x / y, its lowest point at z 0. Each mark sits just past the text end of the callout that names the changed feature (Dan 2026-12-17: triangles next to the changed item). Letters through J are exempt (run_fb_rev8 EXEMPT).",
+ "frame": "sheet 2 part drawing frame (specs_inspect.py FB103_SHEET2: the STEP frame, rotate Z 0): the part centred in x / y, its lowest point at z 0. Each mark sits beside the text of the callout that names the changed feature (Dan 2026-12-17: triangles next to the changed item). Letters through J are exempt (run_fb_rev8 EXEMPT).",
  "marks": [
   {
    "rev": "K",
    "sheet": 2,
    "view": "front",
    "at": [
-    113.3,
+    -70.0,
     105.0,
-    67.5
+    63.5
    ],
    "note_text": "K7 a: rear GND cable notch 10.0 wide x 25.0 high, R5 top (was 10.5 x 19.8), for one Klauke 2R8 lug on 2 x 10 AWG (section A-A callout)"
   }

@@ -19,7 +19,8 @@ Two more drawing rules from Dan's FB-102 review (2026-12-17), applied here until
     only where it differs from the sheet scale, and a standard view prints neither); section labels stay;
   - a sheet with no notes has no NOTES block (no "SEE SHEET 1");
   - one trimetric per drawing, on sheet 1 unless spec iso_sheet names another; with spec iso_at = (x, y) (page mm,
-    its centre) it is drawn at the sheet scale there (Dan: keep every view at the sheet scale where there is room);
+    its centre) it is drawn at the sheet scale there (Dan: keep every view at the sheet scale where there is room), or at
+    spec iso_scale where the sheet has no room; no view label, and a scale that differs from the sheet's printed under it;
   - ordinate dimensions with a name on each line (Dan 2026-12-17: "use ordinate dims ... add a note for what it is like
     rib or lip or wall; the origin is usually standard at bottom left (0,0)"), as a spec dim
         ('ord', view, axis, side, origin, [(point, 'RIB'), (point, ''), ...], {'tier': 1})
@@ -190,13 +191,19 @@ def _make_part(sp, path, png_prefix=None):
                 v._hidden = True                                   # one trimetric per drawing (Dan 2026-12-17)
                 return real_place(v, -500.0, -500.0)
             if iso_at:                                             # at the sheet scale, where the spec found room
-                v.scale = sp['scale']
+                v.scale = sp.get('iso_scale') or sp['scale']       # (spec iso_scale: smaller, when the sheet has no room)
                 v.w, v.h = (v.umax - v.umin) * v.scale, (v.vmax - v.vmin) * v.scale
                 return real_place(v, *iso_at)
         return real_place(v, cx, cy)
 
     def draw(v, sh, *a, **k):
-        return None if getattr(v, '_hidden', False) else real_draw(v, sh, *a, **k)
+        if getattr(v, '_hidden', False):
+            return None
+        r = real_draw(v, sh, *a, **k)
+        if v.view == sp.get('iso', 'iso') and abs(v.scale - float(sp['scale'])) > 1e-9:
+            # no view label, but a scale that differs from the sheet's is printed under the view (Dan 2026-12-17)
+            real_txt(sh, v.cx, v.cy - v.h / 2 - 4, 'SCALE ' + dwg.scale_str(v.scale), h=2.8, va='top', bold=True)
+        return r
     def init(sh, *a, **k):
         real_init(sh, *a, **k)
         sheets.append(sh)
