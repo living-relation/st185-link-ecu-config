@@ -25,6 +25,8 @@ os.makedirs('previews', exist_ok=True)
 import specs_1019  # noqa: E402
 from specs_1017 import PARTS  # noqa: E402
 import part  # noqa: E402
+import part_sheets  # noqa: E402
+import specs_inspect  # noqa: E402
 
 JOB = 'st185_fusebox_rev8'
 # Revision triangles (handbuilt-cad DRAWING-RULES 33 / CAD-RULES 18) came in after these drawings were first issued: every letter up to the
@@ -67,6 +69,7 @@ for k in KEYS:
     p['job'], p['file'] = JOB, 'src/%s/%s' % (JOB, f)
     p['source'] = f
     finish(p)
+    specs_inspect.apply(k, p)       # inspection dimensions and extra sheets (Dan 2026-12-17)
 keys = sys.argv[1:] or (KEYS + ['fb117', 'asm:fb_cstrap', 'asm:fb_power', 'asm:fb_logic', 'asm:fb_br'])
 os.makedirs('out/' + JOB, exist_ok=True)
 for k in keys:
@@ -90,5 +93,5 @@ for k in keys:
         continue
     sp = PARTS[k]
     pdf = 'out/%s/%s.pdf' % (JOB, sp['pn'])
-    part.make_part(sp, pdf, None, 'previews/%s' % sp['pn'])
+    part_sheets.make_part_sheets(sp, pdf, 'previews/%s' % sp['pn'])
     print('OK', k, sp['pn'], sp['rev'], 'checks ok' if sp['_checks']['ok'] else 'CHECKS FAIL', flush=True)

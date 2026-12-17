@@ -1,26 +1,9 @@
 {
  "accumulate": true,
+ "frame": "part drawing frame after the drawing's 90 deg turn about Z (specs_inspect.py FB101_LAYOUT): the part centred in x / y, its lowest point at z 0. Each mark sits at the end of the leader of the callout that names the changed feature (Dan 2026-12-17: triangles next to the changed item).",
  "marks": [
-  {
-   "rev": "AB",
-   "view": "top",
-   "at": [
-    27.1,
-    100.5,
-    12.0
-   ],
-   "note_text": "K7 a: GND stud pocket for one Klauke 2R8"
-  },
-  {
-   "rev": "AB",
-   "view": "top",
-   "at": [
-    93.1,
-    -6.5,
-    10.0
-   ],
-   "note_text": "K4 a / K5 a: OUT-row lug pockets to the Klauke data sheet sizes (JB1 3R5 shown)"
-  }
- ],
- "frame": "part drawing frame: the part centred in x / y, its lowest point at z 0 (handbuilt-cad part.py)"
+  {"rev": "AB", "sheet": 2, "view": "right", "at": [6.5, -133.6, -23.0], "note_text": "K4 a: relay feed lug saddles to the Klauke data sheet sizes (section A-A callout)"},
+  {"rev": "AB", "sheet": 2, "view": "right", "at": [6.5, 136.7, -30.95], "note_text": "K4 a / K5 a: OUT-row lug pocket at the JB1 station now the plain 3R5 size, 12.8 like the others (section A-A callout)"},
+  {"rev": "AB", "sheet": 2, "view": "top", "at": [-137.7, 2.6, 60.3], "note_text": "K7 a: NEG bar GND stud pocket for one Klauke 2R8 on both ground wires (top view callout)"}
+ ]
 }

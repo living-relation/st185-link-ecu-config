@@ -1,0 +1,110 @@
+"""Inspection dimensions for the fuse box part drawings (Dan 2026-12-17, DECISIONS "Drawing rules": a part drawing dimensions
+every feature needed to inspect the finished part, never only overall or reference sizes; revision triangles sit next to the
+changed item). Applied by run_fb_rev8.py after the base specs (specs_1017 / specs_1019) and finish().
+
+Coordinates are the drawing's part frame (handbuilt-cad part.py): the part centred in x / y, its lowest point at z 0, after
+`rotate`. Values come from the rev 8 STEP (cad/fusebox/rev8, B-rep faces) and cad/fusebox/src/spec.py; a dimension's text is
+written out so the engine does not bracket it as a reference size (it brackets every dimension of a printed part otherwise).
+Extra sheets go through part_sheets.make_part_sheets. Claude Code, 2026-12-17.
+"""
+
+INSPECT_NOTE = ("INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-{n} (TOLERANCES: ISO 2768-c UNLESS SHOWN). FEATURES "
+                "WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN OR BY FITTING THE MATING PART.")
+PRINT_NOTE = "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL."
+U = '\u2300'     # diameter
+DEPTH = '\u21a7'
+
+
+def lin(view, p1, p2, orient, side, text, tier=None):
+    o = {'text': text}
+    if tier:
+        o['tier'] = tier
+    return ('lin', view, tuple(p1), tuple(p2), orient, side, o)
+
+
+def note(view, p, text, dx, dy):
+    return ('note', view, tuple(p), text, dx, dy)
+
+
+# ---------------------------------------------------------------------------------------------------------------- FB-101
+# POWER box base, turned 90 deg about Z so its long side runs across the sheet (1:2 fits one sheet that way). Frame after the
+# turn: skirt outer x +-122.8, y -76.2 .. 106.9 (front face y -76.2), deck top z 52.5, skirt bottom z 32.0, ears z 0 - 6.0.
+# Ear holes A (-91.5, -96.9), B (143.5, -44.9), C (143.5, 75.6), D (-143.5, 75.6). Strap stations (well centres) x -29.5 ..
+# 78.5 at 18.0; OUT-row wells y 78.4 - 99.0, IN-row wells y -2.0 - 28.8; well 14.8 wide (15.6 lead-in at the top).
+FB101_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=20, gy=12, areaW=300, area_y0=77)
+FB101_SHEET1 = [
+    lin('front', (-153.5, 0, 0), (153.5, 0, 0), 'h', 'below', '307.0', 2),
+    lin('front', (-122.8, 0, 32.0), (122.8, 0, 32.0), 'h', 'below', '245.6', 1),
+    lin('front', (-122.8, 0, 0), (-122.8, 0, 52.5), 'v', 'left', '52.5', 2),
+    lin('front', (-122.8, 0, 0), (-122.8, 0, 32.0), 'v', 'left', '32.0', 1),
+    lin('front', (143.5, 0, 0), (143.5, 0, 6.0), 'v', 'right', '6.0', 1),
+    lin('right', (0, -106.9, 0), (0, 106.9, 40), 'h', 'below', '213.8', 2),
+    lin('right', (0, -76.2, 40), (0, 106.9, 40), 'h', 'below', '183.1', 1),
+    lin('right', (0, 85.6, 0), (0, 106.9, 72.5), 'v', 'right', '72.5', 1),
+    lin('top', (-143.5, 75.6, 6), (143.5, 75.6, 6), 'h', 'above', '287.0', 2),
+    lin('top', (-143.5, 75.6, 6), (-91.5, -96.9, 6), 'h', 'above', '52.0', 1),
+    lin('top', (122.8, 106.9, 52.5), (143.5, 75.6, 6), 'h', 'above', '20.7', 1),
+    lin('top', (-37.3, 99.2, 52.5), (70.7, 99.2, 52.5), 'h', 'above', '6X 18.0 = 108.0', 1),
+    lin('top', (-122.8, -76.2, 52.5), (-37.3, -2.0, 52.5), 'h', 'below', '85.5', 1),
+    lin('top', (143.5, -44.9, 6), (143.5, 75.6, 6), 'v', 'right', '120.5', 2),
+    lin('top', (143.5, 75.6, 6), (122.8, 106.9, 52.5), 'v', 'right', '31.3', 1),
+    lin('top', (-91.5, -96.9, 6), (-143.5, 75.6, 6), 'v', 'left', '172.5', 1),
+    note('top', (147.1, -48.5, 6), '4X %s10.2 THRU' % U, 10, -12),
+]
+FB101_TABLE = '\n'.join([
+    'FEATURE LOCATIONS',
+    'X: FROM THE LEFT END FACE OF THE WALL',
+    'Y: FROM THE FRONT FACE OF THE WALL',
+    'Z: FROM THE EAR UNDERSIDE',
+    '',
+    '%s4.0 %s6.0 INSERT HOLES (7X), CENTRE Z 43.0' % (U, DEPTH),
+    '   FRONT FACE  X 133.3, 179.3',
+    '   RIGHT END   Y 59.4, 78.6, 123.7',
+    '   LEFT END    Y 112.3, 148.3',
+    '',
+    'R1.3 x 13.0 CATCH GROOVES (9X), CENTRE Z 42.5',
+    '   FRONT FACE  X 120.3, 192.3',
+    '   BACK FACE   X 18.3, 224.3',
+    '   RIGHT END   Y 46.4, 91.5, 136.7',
+    '   LEFT END    Y 125.3, 161.3',
+    '',
+    'R1.3 x 13.0 PAN CATCH GROOVES (4X),',
+    'INSIDE BOTH ENDS, CENTRE Z 34.0',
+    '   Y 46.4, 136.7'])
+FB101_SHEET1.append(('text', 224, 258, FB101_TABLE, 2.2))
+# Sheet 2: section A-A through the strap station at x 6.5 (JB1: the K5 a lug pocket and one of the K4 a lug saddles, rev AB).
+FB101_SHEET2 = dict(
+    FB101_LAYOUT, notes=['SEE SHEET 1.'],
+    section=dict(slot='right', origin=(6.5, 0, 0), label='A-A'),
+    dims=[
+        lin('right', (6.5, 40.5, 52.5), (6.5, 66.7, 52.5), 'h', 'above', '26.2', 1),
+        lin('right', (6.5, -76.2, 32.0), (6.5, -2.0, 52.5), 'h', 'above', '74.2', 2),
+        lin('right', (6.5, -76.2, 32.0), (6.5, 40.5, 52.5), 'h', 'above', '116.7', 3),
+        lin('right', (6.5, -76.2, 32.0), (6.5, 78.4, 52.5), 'h', 'above', '154.6', 4),
+        lin('right', (6.5, -2.0, 6.0), (6.5, 28.8, 6.0), 'h', 'below', '30.8', 1),
+        lin('right', (6.5, 78.4, 6.0), (6.5, 99.0, 6.0), 'h', 'below', '20.6', 1),
+        lin('right', (6.5, 53.6, 48.15), (6.5, 66.7, 52.5), 'v', 'right', '4.35', 1),
+        lin('right', (6.5, 99.0, 6.0), (6.5, 99.0, 10.0), 'v', 'right', '4.0', 2),
+        lin('right', (6.5, 102.6, 52.5), (6.5, 102.6, 57.7), 'v', 'right', '5.2', 3),
+        note('right', (6.5, -12.0, 12.4), '3X LUG SADDLE R15.8 / R18.8\n(RELAY FEED LUGS)', -60.8, -17.7),
+        note('right', (6.5, 88.7, 11.85), '14X LUG POCKET 12.8 x 3.7 HIGH\nUNDER THE STRAP LEDGE', 24, -21.4),
+        note('top', (-109.7, 34.6, 60.3), 'GND STUD POCKET\n(KLAUKE 2R8)', -14, -16),
+    ])
+
+
+def _fb101(p):
+    p.update(FB101_LAYOUT)
+    p['overall'] = False            # written out below as real sizes
+    p['max_hole_groups'] = 0        # ear holes called out by hand; the side holes are in the table
+    p['dims'] = list(FB101_SHEET1)
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2), p['notes'][-1]]
+    p['extra_sheets'] = [FB101_SHEET2]
+
+
+APPLY = {'fb_power_base': _fb101}
+
+
+def apply(key, p):
+    f = APPLY.get(key)
+    if f:
+        f(p)
