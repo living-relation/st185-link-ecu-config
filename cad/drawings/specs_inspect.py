@@ -101,7 +101,75 @@ def _fb101(p):
     p['extra_sheets'] = [FB101_SHEET2]
 
 
-APPLY = {'fb_power_base': _fb101}
+# ---------------------------------------------------------------------------------------------------------------- FB-102
+# POWER box belly pan, turned 90 deg about Z like FB-101 (frame: x = -y, y = x of the STEP). Walls: outer x +-118.05 (catch bumps
+# to +-119.25), y +-86.8, 2.5 thick; floor z 1.0 - 3.5, rim z 35.5. Front wall (y -86.8): 9 wire exit slots, full round bottom at
+# the floor top z 3.5. Back wall (y +86.8): 6 lug exit notches 13.4 wide (R6.68), centres x -11.5 .. 78.5 at 18.0, bottom z 2.32
+# (JB1 at x 6.5: z 2.0), each over a pad 17.4 x 10.7 below the floor (z 0.32; JB1 z 0.0) (rev M, K4 a / K5 a). Ends: 2 snap tabs
+# each, 12.0 wide between 1.2 slots (y +-39.12 .. +-51.12), slots from z 24.5, R1.2 x 11.0 catch bump at z 33.5.
+FB102_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=20, gy=12, areaW=300, area_y0=77)
+FB102_SHEET1 = [
+    lin('front', (-119.25, 0, 33.5), (119.25, 0, 33.5), 'h', 'below', '238.5', 2),
+    lin('front', (-118.05, 0, 1.0), (118.05, 0, 1.0), 'h', 'below', '236.1', 1),
+    lin('front', (-118.05, 0, 1.0), (-118.05, 0, 35.5), 'v', 'left', '34.5', 1),
+    lin('front', (87.0, 0, 0.0), (118.05, 0, 35.5), 'v', 'right', '35.5', 1),
+    note('front', (78.5, -86.8, 12.0), '9X WIRE EXIT SLOT\n(SEE TABLE)', 14, 10),
+    lin('top', (-118.05, -86.8, 35.5), (-118.05, 86.8, 35.5), 'v', 'left', '173.6', 1),
+    lin('right', (118.05, -39.12, 35.5), (118.05, 39.12, 35.5), 'h', 'above', '78.2', 1),
+    lin('right', (118.05, 39.12, 35.5), (118.05, 51.12, 35.5), 'h', 'above', '12.0', 1),
+    lin('right', (118.05, 51.12, 24.5), (118.05, 51.12, 35.5), 'v', 'right', '11.0', 1),
+    note('right', (119.25, -45.12, 33.5), '4X SNAP TAB (2 EACH END):\n1.2 SLOT EACH SIDE,\nR1.2 x 11.0 CATCH BUMP,\n'
+         'CENTRE 2.0 BELOW THE RIM', 12, -16),
+]
+FB102_TABLE = '\n'.join([
+    'FEATURE LOCATIONS',
+    'X: FROM THE LEFT END FACE OF THE WALL',
+    '(LEFT END = LEFT IN THE FRONT VIEW)',
+    '',
+    '9X WIRE EXIT SLOT IN THE FRONT WALL,',
+    'FULL ROUND BOTTOM AT THE INSIDE FLOOR,',
+    '32.0 BELOW THE RIM (X = SLOT CENTRE)',
+    '   X 115.6   4.1 WIDE; 14.1 WIDE (TO THE LEFT)',
+    '             FROM 13.2 BELOW THE RIM',
+    '   X 124.6   6.3 WIDE',
+    '   X 133.6   5.8 WIDE',
+    '   X 142.6   6.3 WIDE; 7.0 WIDE (TO THE RIGHT)',
+    '             FROM 13.2 BELOW THE RIM',
+    '   X 151.6   4.1 WIDE',
+    '   X 169.6   4.1 WIDE',
+    '   X 178.6   6.3 WIDE; 7.0 WIDE (TO THE RIGHT)',
+    '             FROM 13.2 BELOW THE RIM',
+    '   X 187.6   4.1 WIDE',
+    '   X 196.6   6.7 WIDE',
+    '',
+    '4X CORNER R6.55 OUTSIDE, R4.05 INSIDE'])
+FB102_SHEET1.append(('text', 205, 258, FB102_TABLE, 2.2))
+# Sheet 2: section A-A just inside the back wall (y 80), looking at its 6 lug exit notches and the pads under them (rev M).
+FB102_SHEET2 = dict(
+    FB102_LAYOUT, notes=['SEE SHEET 1.'],
+    section=dict(slot='front', origin=(0, 80.0, 0), label='A-A'),
+    dims=[
+        lin('front', (-118.05, 80, 35.5), (-18.18, 80, 35.5), 'h', 'above', '99.9', 1),
+        lin('front', (-18.18, 80, 35.5), (71.82, 80, 35.5), 'h', 'above', '5X 18.0 = 90.0', 1),
+        lin('front', (71.82, 80, 35.5), (85.18, 80, 35.5), 'h', 'above', '13.4', 1),
+        lin('front', (115.55, 80, 35.5), (118.05, 80, 35.5), 'h', 'above', '2.5', 1),
+        lin('front', (115.55, 80, 3.5), (118.05, 80, 1.0), 'v', 'right', '2.5', 1),
+        note('front', (42.5, 80, 2.32), '6X LUG EXIT NOTCH, FULL ROUND,\nBOTTOM 33.2 BELOW THE RIM\n(33.5 AT JB1, X 124.6)', -30, -14),
+        note('front', (78.5, 80, 0.6), '6X PAD 17.4 x 10.7 UNDER THE NOTCHES,\n0.7 BELOW THE FLOOR (1.0 AT JB1):\n'
+             'FLOOR 2.0 UNDER EACH NOTCH', 22, -14),
+    ])
+
+
+def _fb102(p):
+    p.update(FB102_LAYOUT)
+    p['overall'] = False
+    p['max_hole_groups'] = 0
+    p['dims'] = list(FB102_SHEET1)
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
+    p['extra_sheets'] = [FB102_SHEET2]
+
+
+APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102}
 
 
 def apply(key, p):
