@@ -55,8 +55,8 @@ def _drop_std_captions(real_txt):
     def txt(sh, x, y, t, *a, **k):
         if isinstance(t, str) and t.startswith(STD_VIEW_CAPTIONS):
             return None                                            # standard views carry no label (Dan 2026-12-17)
-        if isinstance(t, str) and t.startswith('SECTION '):
-            # the engine puts a section caption under its own dimensions; ordinates drawn below the view reach further
+        if isinstance(t, str) and t.startswith(('SECTION ', 'DETAIL ')):
+            # the engine puts a section / detail caption under its own dimensions; ordinates drawn below reach further
             for (x0, y0, x1, y1), floor in getattr(sh, '_ord_floors', {}).items():
                 if x0 - 1 <= x <= x1 + 1 and y0 >= y - 1:
                     y = min(y, floor - 2.0)
@@ -134,9 +134,8 @@ def detail_extras(real_body):
     import numpy as np
 
     def body(sh, pv, dt, px, py):
-        r = real_body(sh, pv, dt, px, py)
         if not (dt.get('ords') or dt.get('tags') or dt.get('angs')):
-            return r
+            return real_body(sh, pv, dt, px, py)
         c = np.asarray(dt['center'], float)
         cu = pv.uv(c)
         sc = dt['scale']
@@ -156,7 +155,7 @@ def detail_extras(real_body):
             vx, p1, p2 = a[:3]
             q = P(vx)
             _ang(sh, q, [P(p1) - q, P(p2) - q], dict(a[3]) if len(a) > 3 else {})
-        return r
+        return real_body(sh, pv, dt, px, py)     # last: its caption then drops under the ordinates drawn above
     return body
 
 
