@@ -187,8 +187,8 @@ FB103_SHEET1 = [
     lin('top', (127.25, -96.0, 6.0), (94.5, -59.25, 42.3), 'v', 'right', '36.8', 1),
     lin('top', (127.25, -96.0, 6.0), (94.5, -14.25, 42.3), 'v', 'right', '81.8', 2),
     lin('top', (127.25, -96.0, 6.0), (94.5, 81.75, 42.3), 'v', 'right', '177.8', 3),
-    note('top', (-38.5, -59.25, 42.3), '24X SLOT 2.6 x 14.0\nTHRU, 3 ROWS OF 8', -51, 20),
-    note('top', (-112.5, 33.3, 42.3), 'LABELS ENGRAVED\n0.5 DEEP (TEXT PER\nTHE 3D MODEL)', -14, 14),
+    note('top', (-38.5, -59.25, 42.3), '24X SLOT\n2.6 x 14.0\nTHRU, 3 ROWS\nOF 8', -51, 20),
+    note('top', (-112.5, 33.3, 42.3), 'LABELS\nENGRAVED\n0.5 DEEP\n(TEXT PER THE\n3D MODEL)', -14, 14),
 ]
 FB103_TABLE = '\n'.join([
     'FEATURE LOCATIONS',
@@ -234,8 +234,8 @@ FB103_SHEET2 = dict(
         lin('right', (-105, 96.0, 0.0), (-105, 96.0, 6.0), 'v', 'right', '6.0', 1),
         lin('right', (-105, 80.0, 39.8), (-105, 89.5, 42.3), 'v', 'right', '2.5', 2),
         lin('right', (-105, 92.0, 0.0), (-105, 80.0, 39.8), 'v', 'right', '39.8', 3),
-        note('right', (-105, 93.04, 40.84), 'TOP EDGE R5.0 OUTSIDE,\nR2.5 INSIDE, ALL ROUND', 10, 10),
-        note('right', (-105, 11.75, 25.0), 'GND CABLE NOTCH 10.0 WIDE,\n25.0 HIGH, R5.0 TOP\n(2 x 10 AWG, ONE 2R8 LUG)', -30, -30),
+        note('right', (-105, 93.04, 40.84), 'TOP EDGE R5.0 OUTSIDE,\nR2.5 INSIDE, ALL ROUND', 36, 16),
+        note('right', (-105, 11.75, 25.0), 'GND CABLE NOTCH 10.0 WIDE,\n25.0 HIGH, R5.0 TOP\n(2 x 10 AWG, ONE 2R8 LUG)', -40, -38),
     ])
 
 
