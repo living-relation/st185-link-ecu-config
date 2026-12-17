@@ -6,11 +6,12 @@ drawing as a redlined copy, so I can see what you changed immediately".
 Takes the old PDF (the issued drawing), compares every sheet with the new PDF and writes OUT.pdf: the OLD sheets, with
   - red ink:            what the new drawing adds (lines, dimensions, text that are only on the new sheet),
   - pink ink, red X'd:  what the new drawing removes (only on the old sheet),
-  - a red cloud with a number round each changed area, and
+  - a red cloud with a number round each changed area; a big area (a whole view, over 2 % of the sheet) gets no cloud: each removed
+    dimension or note in it is struck and clouded on its own, like a red pen on a print (Dan 2026-12-17), and
   - a red banner at the top of each sheet, plus a last sheet "REDLINE - CHANGE LIST": the notes given with --note, then one line per cloud
     (sheet, zone, the words removed and added inside it).
 Sheets only in the new drawing are added after the old ones, all in red, each with its own cloud. When the views were redrawn (one
-change area over 30 % of a sheet, e.g. the part turned or rescaled), the old views stay in pink with a boxed note, and every new sheet
+change area over 30 % of a sheet, e.g. the part turned or rescaled), the old views get a short note and no ink, and every new sheet
 follows as a clean copy with each triangle of the --mark letter clouded, so the changed features are found on the new sheets. The old and new sheets are compared as
 pictures (100 dpi), so the redline shows every visible change, whether it came from the model or the drawing; the words come from the PDFs'
 text. Needs PyMuPDF (`pip install pymupdf`). Read-only on both inputs. Claude Code, 2026-12-17.
@@ -130,7 +131,7 @@ def cloud(shape, rect, s=6.0):
 
 def words_in(words, rect):
     x0, y0, x1, y1 = rect
-    return [w for w in words if w[0] >= x0 - 2 and w[2] <= x1 + 2 and w[1] >= y0 - 2 and w[3] <= y1 + 2]
+    return [w for w in words if x0 - 2 <= (w[0] + w[2]) / 2 <= x1 + 2 and y0 - 2 <= (w[1] + w[3]) / 2 <= y1 + 2]
 
 
 def zone(page, rect):
@@ -143,6 +144,19 @@ def zone(page, rect):
 
 
 RELAYOUT = 0.30      # a change area over this share of the sheet means the views were redrawn, not edited
+BIG = 0.02           # a change area over this share of the sheet gets no cloud of its own (Dan 2026-12-17: no clouds round whole views)
+
+
+def _word_groups(words, gap=14.0):
+    """Words on one text line that sit close together, as groups (each a struck dimension or note line)."""
+    out = []
+    for w in sorted(words, key=lambda w: (round((w[1] + w[3]) / 2), w[0])):
+        g = out[-1] if out else None
+        if g and abs((g[-1][1] + g[-1][3]) / 2 - (w[1] + w[3]) / 2) < 3 and w[0] - g[-1][2] < gap:
+            g.append(w)
+        else:
+            out.append([w])
+    return out
 
 
 def _is_relayout(old, new, i):
@@ -193,29 +207,42 @@ def redline(old_pdf, new_pdf, out_pdf, notes=(), png_prefix=None, mark=None):
         for c in clouds(added | removed):
             r = tuple(v * f for v in c)
             r = (r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3)
-            k += 1
-            cloud(sh, r)
-            found.append((k, r))
             so = {w[4] for w in words_in(wo, r)}
             sn = {w[4] for w in words_in(wn, r)}
             gone_w = [w for w in words_in(wo, r) if w[4] not in sn]
             gone = [w[4] for w in gone_w]
             new_ = [w[4] for w in words_in(wn, r) if w[4] not in so]
-            big = i in relayout and (r[2] - r[0]) * (r[3] - r[1]) > RELAYOUT * page.rect.width * page.rect.height
-            if big:
-                # views redrawn: the old views stay in pink (removed), old words struck, and a note sends the reader to the new
-                # sheets, which follow as clean copies with the changed features clouded
+            area = (r[2] - r[0]) * (r[3] - r[1])
+            if area > BIG * page.rect.width * page.rect.height:
+                # Dan 2026-12-17: no cloud round a whole view or a big area; mark it like a red pen on a print: strike each removed
+                # dimension / note and cloud just that text; geometry keeps its red / pink ink. A redrawn view (the sheet was
+                # relaid) gets no ink at all, only a short note pointing to the new sheets.
                 y0, y1, x0, x1 = int(r[1] / f), int(r[3] / f) + 1, int(r[0] / f), int(r[2] / f) + 1
-                added[y0:y1, x0:x1] = False
-                for w in gone_w:
-                    ym = (w[1] + w[3]) / 2
-                    sh.draw_line(pymupdf.Point(w[0], ym), pymupdf.Point(w[2], ym))
-                    sh.finish(color=RED, width=1.0)
-                labels.append((r, 'VIEWS REDRAWN: THE OLD VIEWS (PINK) ARE REPLACED BY THE NEW SHEETS %s, WHICH FOLLOW THIS '
-                                  'REDLINE AS CLEAN COPIES WITH EACH CHANGED FEATURE CLOUDED. STRUCK TEXT IS REMOVED.'
-                               % ', '.join(str(j + 1) for j in range(new.page_count)), True))
-                new_ = []
-            elif gone or new_:
+                redrawn = i in relayout
+                if redrawn:
+                    added[y0:y1, x0:x1] = False
+                    removed[y0:y1, x0:x1] = False
+                for g in _word_groups(gone_w):
+                    for w in g:
+                        ym = (w[1] + w[3]) / 2
+                        sh.draw_line(pymupdf.Point(w[0], ym), pymupdf.Point(w[2], ym))
+                        sh.finish(color=RED, width=1.0)
+                    gr = (min(w[0] for w in g) - 3, min(w[1] for w in g) - 3, max(w[2] for w in g) + 3, max(w[3] for w in g) + 3)
+                    k += 1
+                    cloud(sh, gr, s=4.0)
+                    found.append((k, gr))
+                    rows.append('%d. Sheet %d, zone %s: removed: %s' % (k, i + 1, zone(page, gr), ' '.join(w[4] for w in g)[:160]))
+                if redrawn and not any(t.startswith('VIEWS REDRAWN') for _, t, _ in labels):
+                    labels.append((r, 'VIEWS REDRAWN: SEE THE NEW SHEETS %s AFTER THIS REDLINE (EACH CHANGED FEATURE MARKED). '
+                                      'STRUCK TEXT IS REMOVED.' % ', '.join(str(j + 1) for j in range(new.page_count)), True))
+                elif new_:
+                    labels.append((r, 'NEW: ' + ' '.join(new_)[:120], False))
+                continue
+            k += 1
+            cloud(sh, r)
+            found.append((k, r))
+            big = False
+            if gone or new_:
                 # text change: strike the old words, write the new words in a red box beside the cloud (red ink drawn over old
                 # text would be unreadable), and keep the picture overlay out of this cloud
                 y0, y1, x0, x1 = int(r[1] / f), int(r[3] / f) + 1, int(r[0] / f), int(r[2] / f) + 1
