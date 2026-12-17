@@ -446,7 +446,7 @@ class Car:
     def schematic(self):
         """One sheet per harness. Splices, free ends, inline parts and bussed plugs sit in the middle; every other
         part goes left or right so that most wires cross the middle (the busiest part, usually the ECU or a fuse box,
-        anchors the right side), sorted to keep wires straight, columns wrapped to a landscape page."""
+        anchors the right side), sorted to keep wires straight, columns wrapped so each sheet fits one landscape page."""
         sheets = [{"id": "s%d" % k, "name": h} for k, h in enumerate(ORDER, 1)]
         sid = {h: "s%d" % k for k, h in enumerate(ORDER, 1)}
         pos = collections.defaultdict(dict)
@@ -494,56 +494,72 @@ class Car:
                     hl = sum(height(x) for x, s in side.items() if s == "L")
                     hr = sum(height(x) for x, s in side.items() if s == "R" and x != i)
                     side[i] = "L" if hl <= hr else "R"
-            left = [i for i in sides if side[i] == "L"]
-            right = [i for i in sides if side[i] == "R"]
-            total = sum(height(i) + 40 for i in items)
-            cap = max(max(height(i) for i in items) + 40, 1400, int((total * 0.9) ** 0.5 * 28))
-            ypos = {}
+            left0 = [i for i in sides if side[i] == "L"]
+            right0 = [i for i in sides if side[i] == "R"]
             y0 = 160
 
-            def columns(order):
-                cols, col, used = [], [], 0
-                for i in order:
-                    if col and used + height(i) > cap:
+            def arrange(cap):
+                """columns no taller than `cap`: {item: (x, y)}, the left edge, and the sheet's width and height"""
+                at, ypos = {}, {}
+
+                def columns(order):
+                    cols, col, used = [], [], 0
+                    for i in order:
+                        if col and used + height(i) > cap:
+                            cols.append(col)
+                            col, used = [], 0
+                        col.append(i)
+                        used += height(i) + 40
+                    if col:
                         cols.append(col)
-                        col, used = [], 0
-                    col.append(i)
-                    used += height(i) + 40
-                if col:
-                    cols.append(col)
-                return cols
+                    return cols
 
-            def place(cols, x0, step, direction):
-                for k, col in enumerate(cols):
-                    x = x0 + direction * k * step
-                    y = y0
-                    for i in col:
-                        pos[i][h] = (x, y)
-                        ypos[i] = y + height(i) / 2
-                        y += height(i) + 40
+                def place(cols, x0, step, direction):
+                    for k, col in enumerate(cols):
+                        x = x0 + direction * k * step
+                        y = y0
+                        for i in col:
+                            at[i] = (x, y)
+                            ypos[i] = y + height(i) / 2
+                            y += height(i) + 40
 
-            def bary(i):
-                ys = [ypos[o] for o in L_.get(i, {}) if o in ypos]
-                return sum(ys) / len(ys) if ys else 1e9
+                def bary(i):
+                    ys = [ypos[o] for o in L_.get(i, {}) if o in ypos]
+                    return sum(ys) / len(ys) if ys else 1e9
 
-            right.sort(key=lambda i: (-sum(L_[i].values()), i))
-            rcols = columns(right)
-            left.sort(key=lambda i: (-sum(L_[i].values()), i))
-            lcols = columns(left)
-            mcols_n = max(1, -(-sum(height(i) + 40 for i in mid) // cap))
-            mid_w = 420
-            lx_inner = 0
-            mx0 = lx_inner + WIDTH + 260
-            rx0 = mx0 + mcols_n * mid_w + 200
-            place(rcols, rx0, WIDTH + 220, 1)
-            left.sort(key=lambda i: (bary(i), i))
-            lcols = columns(left)
-            place(lcols, lx_inner, WIDTH + 220, -1)
-            mid.sort(key=lambda i: (bary(i), i))
-            place(columns(mid), mx0, mid_w, 1)
-            right.sort(key=lambda i: (bary(i), i))
-            place(columns(right), rx0, WIDTH + 220, 1)
-            xl = lx_inner - (len(lcols) - 1) * (WIDTH + 220)
+                right = sorted(right0, key=lambda i: (-sum(L_[i].values()), i))
+                left = sorted(left0, key=lambda i: (-sum(L_[i].values()), i))
+                mcols_n = max(1, -(-sum(height(i) + 40 for i in mid) // cap))
+                mid_w = 420
+                lx_inner = 0
+                mx0 = lx_inner + WIDTH + 260
+                rx0 = mx0 + mcols_n * mid_w + 200
+                place(columns(right), rx0, WIDTH + 220, 1)
+                left.sort(key=lambda i: (bary(i), i))
+                lcols = columns(left)
+                place(lcols, lx_inner, WIDTH + 220, -1)
+                mcols = columns(sorted(mid, key=lambda i: (bary(i), i)))
+                place(mcols, mx0, mid_w, 1)
+                right.sort(key=lambda i: (bary(i), i))
+                rcols = columns(right)
+                place(rcols, rx0, WIDTH + 220, 1)
+                xl = lx_inner - (len(lcols) - 1) * (WIDTH + 220)
+                xr = rx0 + (len(rcols) - 1) * (WIDTH + 220) + WIDTH if rcols else mx0 + len(mcols) * mid_w
+                bottom = max(at[i][1] + height(i) for i in at)
+                return at, xl, xr - xl, bottom
+
+            # Landscape, one harness per page (Dan 2026-12-17): the tallest columns that still leave the sheet at
+            # least as wide for its height as an 11 x 17 landscape page (17 / 11 = 1.55), never shorter than the
+            # tallest part.
+            cap = max(height(i) for i in items) + 40
+            at, xl, _, _ = arrange(cap)
+            for c in range(cap + 40, 8000, 40):
+                at2, xl2, w2, h2 = arrange(c)
+                if w2 < 1.55 * h2:
+                    break
+                at, xl = at2, xl2
+            for i, xy in at.items():
+                pos[i][h] = xy
             title = TITLES.get(h, h.upper())
             notes.append({"id": "title-" + h, "position": {"x": xl, "y": 0}, "sheet": sid[h],
                           "text": "%s  -  %s\nST185 harness set, rev A, DG. Generated from the master wire list (MASTER-wirelist.csv); "
