@@ -1568,3 +1568,9 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: reading the harness.design library live (the daily rebuild must not need the cloud tools).
   - Supersedes: none.
   - Reopen if: the master parts list and a harness.design file disagree on a part (the parts list wins here).
+- **Fork .tbh drawings: landscape sheets, every wire on a shared part (Dan, 2026-12-17)**
+  - Status: accepted (Dan's marked-up screenshots in the project thread, 2026-12-17: sheets landscape with each harness on its page; a part shared by two harnesses drawn on both sheets with a "shared with" note, no extra BOM count, and the other harness's wires on it as short stubs ending in his off-sheet symbol: a grey dot with a blue outline under a blue arc).
+  - Decision: `gen_tbh.py` sizes each schematic sheet's columns so the sheet is at least 17 / 11 as wide as it is tall (an 11 x 17 landscape page), never shorter than the tallest part (the 102-pin DRB102 sets AB-cabin and AB-engine). The stubs, the off-sheet symbol and the "Shared with: <sheets>" caption are drawn by the fork app itself (living-relation/Twisted_Builds_Harness_Designer PR 1, View > Show Other Sheets' Wires, on by default), so the file format and the BOM are unchanged: a shared part stays one item placed on several sheets (`alsoOn`).
+  - Rejected: notes placed by the generator beside each shared part (they stay behind when a part is moved in the app).
+  - Supersedes: the square-ish column wrap of the first committed `.tbh`.
+  - Reopen if: Dan wants another page size, or the symbol drawn differently.
