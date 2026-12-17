@@ -124,23 +124,26 @@ FB102_SLOTS = [('A1', (-2.5, -86.8, _A), _DN), ('B1', (6.5, -86.8, _B), _DN), ('
                ('B2', (24.5, -86.8, _B), _DN), ('A2', (33.5, -86.8, _A), _DN), ('A3', (51.5, -86.8, _A), _DN),
                ('B3', (60.5, -86.8, _B), _DN), ('A4', (69.5, -86.8, _A), _DN), ('D1', (78.5, -86.8, _D), _DN),
                ('E1', (-7.49, -86.8, 22.32), _UP), ('F1', (24.87, -86.8, 22.32), _UP), ('F2', (60.88, -86.8, 22.32), _UP)]
-FB102_SHEET1 = [
+# Sheet 1 is the display sheet (Dan 2026-12-17: the standard views and the trimetric at 1:2, overall sizes only); the detail sheet
+# (sheet 2) repeats the standard views for room and carries every other dimension once.
+FB102_DISPLAY = [
     _o('front', 'u', 'below', (-118.05, -86.8, 1.0), [((118.05, -86.8, 1.0), 'WALL')]),
-    _o('front', 'v', 'left', (6.5, -86.8, 0.0), [((-118.05, -86.8, 1.0), 'FLOOR'), ((-118.05, -86.8, 35.5), 'RIM')],
-       origin_name='JB1 PAD'),
+    _o('front', 'v', 'left', (6.5, -86.8, 0.0), [((-118.05, -86.8, 35.5), 'RIM')], origin_name='JB1 PAD'),
+    _o('right', 'u', 'below', (118.05, -86.8, 1.0), [((118.05, 86.8, 1.0), 'WALL')]),
+]
+FB102_SHEET1 = [
+    _o('front', 'v', 'left', (6.5, -86.8, 0.0), [((-118.05, -86.8, 1.0), 'FLOOR')], origin_name='JB1 PAD'),
     ('htable', 'front', (-118.05, -86.8, 0.0), FB102_SLOTS,
      {'at': (196, 252), 'blocks': 1, 'title': 'HOLE TABLE',
       'sizes': ['WIRE EXIT SLOTS, FRONT WALL, TO THE RIM:', 'A1-A4  4.1 WIDE, R2.05 BOTTOM', 'B1-B3  6.3 WIDE, R3.15 BOTTOM',
                 'C1  5.84 WIDE, R2.92 BOTTOM', 'D1  6.74 WIDE, R3.37 BOTTOM', 'E1  14.1 WIDE, FLAT BOTTOM',
                 'F1-F2  7.0 WIDE, FLAT BOTTOM', '(X: CENTRE; Y: BOTTOM R CENTRE,', ' OR BOTTOM FOR E, F)']}),
-    _o('top', 'v', 'left', (-118.05, -86.8, 35.5), [((-118.05, 86.8, 35.5), 'WALL')]),
     note('top', (-116.13, 84.88, 35.5), '4X R6.55 OUTSIDE', 14, 12),
     note('top', (-114.36, -83.11, 35.5), '4X R4.05 INSIDE', -6, -8),
-    _o('right', 'u', 'below', (118.05, -86.8, 1.0), [((118.05, -45.12, 24.5), 'TAB'), ((118.05, 45.12, 24.5), 'TAB'),
-                                                     ((118.05, 86.8, 1.0), 'WALL')]),
-    note('right', (119.25, 45.12, 30.0), '4X SNAP TAB, 2 EACH END:\nSHEET 3, DETAILS C AND D', 30, -6),
+    _o('right', 'u', 'below', (118.05, -86.8, 1.0), [((118.05, -45.12, 24.5), 'TAB'), ((118.05, 45.12, 24.5), 'TAB')]),
+    note('right', (119.25, 45.12, 30.0), '4X SNAP TAB, 2 EACH END:\nSHEET 4, DETAILS C AND D', 30, -6),
 ]
-# Sheet 2: section A-A just inside the back wall (Y 80), looking at its 6 lug exit notches and the pads under them (rev M).
+# Sheet 3: section A-A just inside the back wall (Y 80), looking at its 6 lug exit notches and the pads under them (rev M).
 FB102_SHEET2 = dict(
     FB102_LAYOUT, gy=26, notes=[], lab_off={'front': 40},
     section=dict(slot='front', origin=(0, 80.0, 0), label='A-A'),
@@ -156,7 +159,7 @@ FB102_SHEET2 = dict(
         note('front', (-17.0, 80, 0.5), '6X PAD 17.4 x 10.7\n(10.7 FROM THE BACK FACE)', -20, -34),
     ])
 
-# Sheet 3 (Dan's review 2026-12-17): the part turned a further 180 deg (net -90 from the STEP; frame: X, Y of sheet 1 negated), so
+# Sheet 4 (Dan's review 2026-12-17): the part turned a further 180 deg (net -90 from the STEP; frame: X, Y of sheet 1 negated), so
 # section B-B through the front snap tab centres (sheet 1 Y -45.12, here Y +45.12) projects off the top view's cut line like a
 # front view and cuts both tabs. Detail C: one tab and its two slots, from the right view. Detail D: the cut tab profile with its
 # catch bump, from B-B.
@@ -181,14 +184,14 @@ def _fb102(p):
     p.update(FB102_LAYOUT)
     p['overall'] = False
     p['max_hole_groups'] = 0
-    p['dims'] = list(FB102_SHEET1)
-    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=3)]
-    p['iso_at'] = (348, 174)                         # 1:2 trimetric
-    p['extra_sheets'] = [FB102_SHEET2, FB102_SHEET3]
+    p['dims'] = list(FB102_DISPLAY)
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=4)]
+    p['iso_at'] = (348, 174)                         # 1:2 trimetric, on the display sheet only
+    p['extra_sheets'] = [dict(FB102_LAYOUT, notes=[], dims=list(FB102_SHEET1)), FB102_SHEET2, FB102_SHEET3]
 
 
 # ---------------------------------------------------------------------------------------------------------------- FB-103
-# POWER box cover, turned 90 deg about Z on sheet 1 (frame: X = -y, Y = x of the STEP); sheet 2 is the STEP frame (x = Y, y = -X).
+# POWER box cover, turned 90 deg about Z on sheet 1 (frame: X = -y, Y = x of the STEP); sheet 3 (section A-A) is the STEP frame (x = Y, y = -X).
 # Lip X +-127.25 / Y +-96 (z 0 - 6.0); wall skin X +-125.75 / Y +-94.5 up to z 37.3, R5 round to the top z 42.3; inside X +-123.25 /
 # Y +-92; deck z 39.8 - 42.3. Plan corners (centres X +-111.5, Y +-80.25): lip R15.75, wall R14.25, inside R11.75. Ribs 3.0 wide, face
 # flush with the lip, z 6.0 - 36.8. 7 holes 3.4 THRU at z 3.5. 9 snap tabs (12.0 wide, two 1.2 slots, 11.0 high, R1.2 catch bump
@@ -208,23 +211,28 @@ _SLOT_ROWS = (-59.25, -14.25, 81.75)
 _SLOT_X = (-38.5, -20.5, -2.5, 15.5, 33.5, 51.5, 69.5, 87.5)
 FB103_SLOTS = [('A%d' % (r * 8 + c + 1), (x, y, 42.3)) for r, y in enumerate(_SLOT_ROWS) for c, x in enumerate(_SLOT_X)]
 
+# Sheet 1 is the display sheet (Dan 2026-12-17: the standard views and the trimetric at 1:2, overall sizes only); the detail sheet
+# (sheet 2) repeats the standard views for room and carries every other dimension once.
+FB103_DISPLAY = [
+    _o('front', 'u', 'below', (-127.25, -96, 0), [((127.25, -96, 0), 'LIP')]),
+    _o('front', 'v', 'left', (-127.25, -96, 0), [((-120.75, -96, 42.3), 'TOP')]),
+    _o('right', 'u', 'below', (127.25, -96, 0), [((127.25, 96, 0), 'LIP')]),
+]
 FB103_SHEET1 = [
     # front view (front face): across from the left lip face, up from the bottom edge
-    _o('front', 'u', 'below', (-127.25, -96, 0), [((-125.75, -96, 6.0), 'WALL'), ((125.75, -96, 6.0), 'WALL'),
-                                                   ((127.25, -96, 0), 'LIP')]
+    _o('front', 'u', 'below', (-127.25, -96, 0), [((-125.75, -96, 6.0), 'WALL'), ((125.75, -96, 6.0), 'WALL')]
        + [((x, -96, 6.0), 'RIB') for x in _RIBS_X] + [((x, -96, 0), 'TAB') for x in (-2.5, 69.5)]
        + [((x, -96, 3.5), 'HOLE') for x in (10.5, 56.5)]),
     _o('front', 'v', 'left', (-127.25, -96, 0), [((10.5, -96, 3.5), 'HOLE'), ((-127.25, -96, 6.0), 'LIP'),
-                                                  ((-92.5, -96, 36.8), 'RIB'), ((-120.75, -96, 42.3), 'TOP')]),
+                                                  ((-92.5, -96, 36.8), 'RIB')]),
     # right view (right end): across from the front lip face
-    _o('right', 'u', 'below', (127.25, -96, 0), [((127.25, -94.5, 6.0), 'WALL'), ((127.25, 94.5, 6.0), 'WALL'),
-                                                  ((127.25, 96, 0), 'LIP')]
+    _o('right', 'u', 'below', (127.25, -96, 0), [((127.25, -94.5, 6.0), 'WALL'), ((127.25, 94.5, 6.0), 'WALL')]
        + [((127.25, y, 6.0), 'RIB') for y in _RIBS_Y] + [((127.25, y, 0), 'TAB') for y in (-45.12, 0.0, 45.12)]
        + [((127.25, y, 3.5), 'HOLE') for y in (-32.12, -13.0, 32.12)]),
     note('right', (127.25, 33.32, 4.7), '7X %s3.4 THRU' % U, 26, 14),
     note('right', (127.25, 75.25, 30.0), '22X RIB 3.0 WIDE, FACE FLUSH\nWITH THE LIP; LEFT END RIBS\nAT THE SAME Y AS THE RIGHT END',
          16, 38),
-    note('right', (127.25, 45.12, 9.0), '9X SNAP TAB: SHEET 2,\nDETAILS B AND C', 30, -2),
+    note('right', (127.25, 45.12, 9.0), '9X SNAP TAB: SHEET 3,\nDETAILS B AND C', 30, -2),
     note('right', (127.25, 92.04, 40.84), 'R5.0 OUTSIDE EDGE, ALL ROUND', 12, 12),
     # top view: the slot pattern in a hole table; corner radii
     ('htable', 'top', (-127.25, -96, 42.3), FB103_SLOTS,
@@ -234,7 +242,7 @@ FB103_SHEET1 = [
     note('top', (-124.89, 85.12, 37.3), '4X R14.25 WALL', 34, 22),
     note('top', (-112.5, 33.3, 42.3), 'LABELS\nENGRAVED\n0.5 DEEP\n(TEXT PER THE\n3D MODEL)', -14, 14),
 ]
-# Sheet 2 (STEP frame): section A-A at y 104.5 looking +y, inside of the left end (cable notches, GND cable notch, holes, tabs) and the
+# Sheet 3 (STEP frame): section A-A at y 104.5 looking +y, inside of the left end (cable notches, GND cable notch, holes, tabs) and the
 # wall / lip / deck profile; right view = the back face (from the right end); details B (a snap tab) and C (its profile in A-A).
 FB103_SHEET2 = dict(
     FB103_LAYOUT, notes=[], rotate=[('Z', 0)], gy=34, lab_off={'front': 40},
@@ -276,11 +284,11 @@ def _fb103(p):
     p.update(FB103_LAYOUT)
     p['overall'] = False
     p['max_hole_groups'] = 0        # the 7 screw holes: one callout + ordinates
-    p['dims'] = list(FB103_SHEET1)
-    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
+    p['dims'] = list(FB103_DISPLAY)
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=3)]
     p['area_y0'] = 67                               # views 10 lower, clear of the rev log
-    p['iso_at'], p['iso_scale'] = (372, 196), 0.25   # no room for a 1:2 trimetric: 1:4, scale printed under it
-    p['extra_sheets'] = [FB103_SHEET2]
+    p['iso_at'] = (338, 172)                         # 1:2 trimetric, on the display sheet only (Dan 2026-12-17)
+    p['extra_sheets'] = [dict(FB103_LAYOUT, notes=[], area_y0=67, dims=list(FB103_SHEET1)), FB103_SHEET2]
 
 
 APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103}

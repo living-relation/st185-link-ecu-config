@@ -1,10 +1,10 @@
 {
  "accumulate": true,
- "frame": "sheet 2 part drawing frame (specs_inspect.py FB103_SHEET2: the STEP frame, rotate Z 0): the part centred in x / y, its lowest point at z 0. Each mark sits beside the text of the callout that names the changed feature (Dan 2026-12-17: triangles next to the changed item). Letters through J are exempt (run_fb_rev8 EXEMPT).",
+ "frame": "sheet 3 part drawing frame (specs_inspect.py FB103_SHEET2: the STEP frame, rotate Z 0): the part centred in x / y, its lowest point at z 0. Each mark sits beside the text of the callout that names the changed feature (Dan 2026-12-17: triangles next to the changed item). Letters through J are exempt (run_fb_rev8 EXEMPT).",
  "marks": [
   {
    "rev": "K",
-   "sheet": 2,
+   "sheet": 3,
    "view": "front",
    "at": [
     -70.0,
