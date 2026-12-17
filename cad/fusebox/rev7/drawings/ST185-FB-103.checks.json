@@ -1,22 +1,28 @@
 {
  "pn": "ST185-FB-103",
- "pdf_sha": "3d09fb253de7bd3d",
+ "pdf_sha": "cda9ce40d0162af3",
  "engine_rules": "2026-11-30",
  "tangent_edges_in_pictorial": true,
  "dotted_explode_lines": true,
  "notes": [
-  "PA12, POWDER-BED PRINTED (SLS / MJF). PRINT FROM THE STEP MODEL.",
-  "SIZES ON THIS SHEET ARE FOR CHECKING ONLY (OVERALL SIZE). THE 3D MODEL DEFINES EVERY OTHER FEATURE."
+  "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL.",
+  "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-2 (TOLERANCES: ISO 2768-c UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN OR BY FITTING THE MATING PART."
  ],
  "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-c\n(LINEAR AND ANGULAR, BY SIZE)\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
- "tangent_lines_trimetric": 1177,
+ "tangent_lines_trimetric": 1132,
  "rev_marks": {
-  "J": 1
+  "K": 1
  },
  "rev_marks_unplaced": [],
- "rev_marks_accumulate": false,
+ "rev_marks_accumulate": true,
  "rev_marks_missing": [],
- "revlog_date_problems": []
+ "revlog_date_problems": [],
+ "sheet": 1,
+ "sheets": 2,
+ "per_sheet_ok": [
+  false,
+  true
+ ]
 }
