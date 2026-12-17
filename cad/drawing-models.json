@@ -141,8 +141,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "b92b12c895489228"
    },
-   "rev": "AB.02",
-   "pdf_sha": "1970f48b0e66983c"
+   "rev": "AB.03",
+   "pdf_sha": "b38171cd0a8b19d8"
   },
   "ST185-FB-102": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-102.pdf",
@@ -153,8 +153,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Pan_PA12_printed": "150dd06478c83bdd"
    },
-   "rev": "M.02",
-   "pdf_sha": "d2ba6828325d6ea0"
+   "rev": "M.03",
+   "pdf_sha": "7ceec09061656c47"
   },
   "ST185-FB-103": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-103.pdf",
@@ -165,8 +165,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Cover_PA12_printed": "72d9365e142e70b7"
    },
-   "rev": "K",
-   "pdf_sha": "cda9ce40d0162af3"
+   "rev": "K.01",
+   "pdf_sha": "dcd7e87ded7a45c3"
   },
   "ST185-FB-105": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-105.pdf",

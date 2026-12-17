@@ -45,11 +45,32 @@ REG = CDC.register()                   # the current rev of every drawing (cad/D
 
 # Tolerance block (Dan 2026-12-16, card "ISO 2768 for mm, tiers for inch"): a metric sheet cites ISO 2768-1 general tolerances, class m for
 # machined parts and assemblies, class c for printed PA12 (HP MJF holds about +-0.3 mm); no surface finish line (MJF PA12 is rougher than
-# Ra 3.2 as printed). Until the HB CAD template does this itself (handoff given), every fuse box drawing gets it here.
+# Ra 3.2 as printed). Dan 2026-12-17 (card "Print the ISO 2768-c size-range rows?" -> yes): the block also prints the class's rows, so the
+# reader needs no copy of the standard: linear sizes, angles (by the shorter leg) and external radii / chamfer heights, mm.
+# Values: ISO 2768-1:1989 tables 1-3 (classes m and c). Until the HB CAD template does this itself (handoff given), every fuse box
+# drawing gets it here.
+ISO2768 = {
+    'm': dict(lin=('0.5-3 \u00b10.1', '>3-6 \u00b10.1', '>6-30 \u00b10.2', '>30-120 \u00b10.3', '>120-400 \u00b10.5', '>400-1000 \u00b10.8'),
+              ang=("\u226410 \u00b11\u00b0", ">10-50 \u00b130'", ">50-120 \u00b120'", ">120-400 \u00b110'", ">400 \u00b15'"),
+              rad=('0.5-3 \u00b10.2', '>3-6 \u00b10.5', '>6 \u00b11.0')),
+    'c': dict(lin=('0.5-3 \u00b10.2', '>3-6 \u00b10.3', '>6-30 \u00b10.5', '>30-120 \u00b10.8', '>120-400 \u00b11.2', '>400-1000 \u00b12.0'),
+              ang=("\u226410 \u00b11\u00b030'", ">10-50 \u00b11\u00b0", ">50-120 \u00b130'", ">120-400 \u00b115'", ">400 \u00b110'"),
+              rad=('0.5-3 \u00b10.4', '>3-6 \u00b11.0', '>6 \u00b12.0')),
+}
+
+
 def iso_tol(process):
     cls = 'c' if process == 'printed' else 'm'
-    return ('DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-%s\n(LINEAR AND ANGULAR, BY SIZE)\n'
-            'INTERPRET PER ASME Y14.5-2018' % cls)
+    t = ISO2768[cls]
+    return '\n'.join([
+        'DIMENSIONS ARE IN MILLIMETERS',
+        'GENERAL TOLERANCES ISO 2768-%s:' % cls,
+        '  ' + '  '.join(t['lin'][:3]),
+        '  ' + '  '.join(t['lin'][3:]),
+        'ANGLES: ' + '  '.join(t['ang'][:3]),
+        '  ' + '  '.join(t['ang'][3:]),
+        'RADII, CHAMFERS: ' + '  '.join(t['rad']),
+        'INTERPRET PER ASME Y14.5-2018'])
 
 
 def finish(p):
