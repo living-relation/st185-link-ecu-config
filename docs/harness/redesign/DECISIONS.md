@@ -1577,3 +1577,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: notes placed by the generator beside each shared part (they stay behind when a part is moved in the app).
   - Supersedes: the square-ish column wrap of the first committed `.tbh`.
   - Reopen if: Dan wants another page size, or the symbol drawn differently.
+- **Fork .tbh: car outline under the layout (Dan L2 a, 2026-12-17)**
+  - Status: accepted (Dan picked "Trace it from the repair manual" on the L2 card, 2026-12-17).
+  - Context: Dan asked for a top view of the car body under the whole-car layout (engine bay, driver seat, dash, trunk) with the layout tree aligned to it. The repair manual (living-relation/st185-celica-repair-manual, read only) has no top view of the whole body; its plan views are the under-body plan (body manual DI-7, the picture the placement editors already show in car mm) and the Mitchell 1993 All-Trac bottom view.
+  - Decision: `docs/harness/tools/draw_car_outline.py` draws `docs/harness/tbh/car-outline.png` in car mm (the `tree_mm` frame: x forward of the front axle, y driver side -, front RIGHT, driver UP; 1 px = 1 mm): the body ends and floor pinchweld traced off DI-7, overall width 1745, wheelbase 2525, track 1475 / 1440 and 215/50R15 tyres from the manual's spec sheet; firewall, dash, seats, console and trunk as zones marked approximate, placed from the tree's own car-mm spots; bumper covers not drawn. `gen_tbh.py` embeds it as the fork's layout underlay (fork PR 1) and puts every tree point on its `mm` spot, with a branch point at each `tree_mm` bend (segment length shared in proportion, so every cut length is unchanged); the 14 engine-bay and glove-box breakout points with no `mm` spot are estimated from their nearest neighbours. The layout tree itself is not changed.
+  - Rejected: a picture of the DI-7 page itself (dimension lines and mirrored text, no seats or dash); a made-up outline from overall sizes only.
+  - Supersedes: the 0-100 drawing-frame positions (x 22) in the .tbh layout.
+  - Reopen if: Dan wants the bumpers, a real engine-bay layout, or other zone positions.
