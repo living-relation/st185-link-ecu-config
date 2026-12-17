@@ -1,16 +1,8 @@
 {
  "accumulate": true,
+ "frame": "part drawing frame after the drawing's 90 deg turn about Z (specs_inspect.py FB102_LAYOUT): the part centred in x / y, its lowest point at z 0. Each mark sits at the end of the leader of the callout that names the changed feature (Dan 2026-12-17: triangles next to the changed item).",
  "marks": [
-  {
-   "rev": "M",
-   "view": "right",
-   "at": [
-    85.75,
-    -6.5,
-    2.5
-   ],
-   "note_text": "JB1 3R5 tongue notch from the Klauke data sheet lug, floor kept at 2.0"
-  }
- ],
- "frame": "part drawing frame: the part centred in x / y, its lowest point at z 0 (handbuilt-cad part.py)"
+  {"rev": "M", "sheet": 2, "view": "front", "at": [-49.5, 80.0, -41.68], "note_text": "K4 a / K5 a: OUT-row lug exit notches follow the Klauke data sheet lugs (section A-A callout)"},
+  {"rev": "M", "sheet": 2, "view": "front", "at": [122.5, 80.0, -43.4], "note_text": "Floor kept at 2.0 under the notches by pads below the floor, JB1 3R5 tongue notch (section A-A callout)"}
+ ]
 }
