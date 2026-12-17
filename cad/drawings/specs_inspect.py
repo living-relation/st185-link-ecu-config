@@ -26,6 +26,11 @@ def note(view, p, text, dx, dy):
     return ('note', view, tuple(p), text, dx, dy)
 
 
+def _o(view, axis, side, origin, items, tier=1, origin_name=''):
+    """An ordinate dimension group (part_sheets.ords): origin printed 0, each item (point, name)."""
+    return ('ord', view, axis, side, origin, items, {'tier': tier, 'origin_name': origin_name})
+
+
 # ---------------------------------------------------------------------------------------------------------------- FB-101
 # POWER box base, turned 90 deg about Z so its long side runs across the sheet (1:2 fits one sheet that way). Frame after the
 # turn: skirt outer x +-122.8, y -76.2 .. 106.9 (front face y -76.2), deck top z 52.5, skirt bottom z 32.0, ears z 0 - 6.0.
@@ -103,77 +108,62 @@ def _fb101(p):
 
 
 # ---------------------------------------------------------------------------------------------------------------- FB-102
-# POWER box belly pan, turned 90 deg about Z like FB-101 (frame: x = -y, y = x of the STEP). Walls: outer x +-118.05 (catch bumps
-# to +-119.25), y +-86.8, 2.5 thick; floor z 1.0 - 3.5, rim z 35.5. Front wall (y -86.8): 9 wire exit slots, full round bottom at
-# the floor top z 3.5. Back wall (y +86.8): 6 lug exit notches 13.4 wide (R6.68), centres x -11.5 .. 78.5 at 18.0, bottom z 2.32
-# (JB1 at x 6.5: z 2.0), each over a pad 17.4 x 10.7 below the floor (z 0.32; JB1 z 0.0) (rev M, K4 a / K5 a). Ends: 2 snap tabs
-# each, 12.0 wide between 1.2 slots (y +-39.12 .. +-51.12), slots from z 24.5, R1.2 x 11.0 catch bump at z 33.5.
-FB102_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=20, gy=12, areaW=300, area_y0=77)
+# POWER box belly pan, turned 90 deg about Z like FB-101 (frame: X = -y, Y = x of the STEP). Walls: outer X +-118.05 (catch bumps to
+# +-119.25), Y +-86.8, 2.5 thick; floor z 1.0 - 3.5, rim z 35.5; plan corners R6.55 outside / R4.05 inside (centres X +-111.5,
+# Y +-80.25). Front wall (Y -86.8): 9 wire exit slots, full round bottom at the floor top z 3.5 (R2.05 / R3.15 / R2.92 / R3.37); three
+# have a wider top part from z 22.32 to the rim. Back wall: 6 lug exit notches 13.36 wide (R6.68, centre z 9.0; JB1 at X 6.5: 8.68),
+# each over a pad 17.4 x 10.7 below the floor (bottom z 0.32; JB1 z 0.0, the part's lowest point) (rev M, K4 a / K5 a). Ends: 2 snap
+# tabs each, 12.0 wide between 1.2 slots (Y +-39.12 .. +-51.12), slots from z 24.5, R1.2 x 11.0 catch bump at z 33.5.
+# Values from the rev 8 STEP B-rep (cyl102 / feat102). Dimensioned like FB-103: ordinates from each view's bottom-left, a hole table
+# for the wire exit slots (Dan 2026-12-17).
+FB102_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=45, gy=12, areaW=300, area_y0=77)
+_A, _B, _C, _D = 5.55, 6.65, 6.42, 6.87                    # slot bottom R centres (z)
+_DN = (0.0, -7.0)                                          # tag below the slot (its open top is at the rim)
+_UP = (0.0, 4.0)
+FB102_SLOTS = [('A1', (-2.5, -86.8, _A), _DN), ('B1', (6.5, -86.8, _B), _DN), ('C1', (15.5, -86.8, _C), _DN),
+               ('B2', (24.5, -86.8, _B), _DN), ('A2', (33.5, -86.8, _A), _DN), ('A3', (51.5, -86.8, _A), _DN),
+               ('B3', (60.5, -86.8, _B), _DN), ('A4', (69.5, -86.8, _A), _DN), ('D1', (78.5, -86.8, _D), _DN),
+               ('E1', (-7.49, -86.8, 22.32), _UP), ('F1', (24.87, -86.8, 22.32), _UP), ('F2', (60.88, -86.8, 22.32), _UP)]
 FB102_SHEET1 = [
-    lin('front', (-118.05, 0, 1.0), (118.05, 0, 1.0), 'h', 'below', '236.1', 1),
-    lin('front', (-118.05, 0, 1.0), (-118.05, 0, 35.5), 'v', 'left', '34.5', 1),
-    lin('front', (87.0, 0, 0.0), (118.05, 0, 35.5), 'v', 'right', '35.5', 1),
-    lin('top', (-118.05, -86.8, 35.5), (-118.05, 86.8, 35.5), 'v', 'left', '173.6', 1),
-    lin('right', (118.05, -39.12, 35.5), (118.05, 39.12, 35.5), 'h', 'above', '78.2', 1),
-    note('right', (119.25, -45.12, 30.0), '4X SNAP TAB, 2 EACH END\n(SHEET 3, DETAILS C AND D)', 12, -26),
+    _o('front', 'u', 'below', (-118.05, -86.8, 1.0), [((118.05, -86.8, 1.0), 'WALL')]),
+    _o('front', 'v', 'left', (6.5, -86.8, 0.0), [((-118.05, -86.8, 1.0), 'FLOOR'), ((-118.05, -86.8, 35.5), 'RIM')],
+       origin_name='JB1 PAD'),
+    ('htable', 'front', (-118.05, -86.8, 0.0), FB102_SLOTS,
+     {'at': (196, 252), 'blocks': 1, 'title': 'HOLE TABLE',
+      'sizes': ['WIRE EXIT SLOTS, FRONT WALL, TO THE RIM:', 'A1-A4  4.1 WIDE, R2.05 BOTTOM', 'B1-B3  6.3 WIDE, R3.15 BOTTOM',
+                'C1  5.84 WIDE, R2.92 BOTTOM', 'D1  6.74 WIDE, R3.37 BOTTOM', 'E1  14.1 WIDE, FLAT BOTTOM',
+                'F1-F2  7.0 WIDE, FLAT BOTTOM', '(X: CENTRE; Y: BOTTOM R CENTRE,', ' OR BOTTOM FOR E, F)']}),
+    _o('top', 'v', 'left', (-118.05, -86.8, 35.5), [((-118.05, 86.8, 35.5), 'WALL')]),
+    note('top', (-116.13, 84.88, 35.5), '4X R6.55 OUTSIDE', -10, 10),
+    note('top', (-114.36, -83.11, 35.5), '4X R4.05 INSIDE', -12, -8),
+    _o('right', 'u', 'below', (118.05, -86.8, 1.0), [((118.05, -45.12, 24.5), 'TAB'), ((118.05, 45.12, 24.5), 'TAB'),
+                                                     ((118.05, 86.8, 1.0), 'WALL')]),
+    note('right', (119.25, -45.12, 30.0), '4X SNAP TAB, 2 EACH END:\nSHEET 3, DETAILS C AND D', 12, -26),
 ]
-FB102_TABLE = '\n'.join([
-    'FEATURE LOCATIONS',
-    'X: FROM THE LEFT END FACE OF THE WALL',
-    '(LEFT END = LEFT IN THE FRONT VIEW)',
-    '',
-    '9X WIRE EXIT SLOT IN THE FRONT WALL,',
-    'FULL ROUND BOTTOM AT THE INSIDE FLOOR,',
-    '32.0 BELOW THE RIM (X = SLOT CENTRE)',
-    '   X 115.6   4.1 WIDE; 14.1 WIDE (TO THE LEFT)',
-    '             FROM 13.2 BELOW THE RIM',
-    '   X 124.6   6.3 WIDE',
-    '   X 133.6   5.8 WIDE',
-    '   X 142.6   6.3 WIDE; 7.0 WIDE (TO THE RIGHT)',
-    '             FROM 13.2 BELOW THE RIM',
-    '   X 151.6   4.1 WIDE',
-    '   X 169.6   4.1 WIDE',
-    '   X 178.6   6.3 WIDE; 7.0 WIDE (TO THE RIGHT)',
-    '             FROM 13.2 BELOW THE RIM',
-    '   X 187.6   4.1 WIDE',
-    '   X 196.6   6.7 WIDE',
-    '',
-    '4X CORNER R6.55 OUTSIDE, R4.05 INSIDE'])
-# Sheet 2: section A-A just inside the back wall (y 80), looking at its 6 lug exit notches and the pads under them (rev M).
+# Sheet 2: section A-A just inside the back wall (Y 80), looking at its 6 lug exit notches and the pads under them (rev M).
 FB102_SHEET2 = dict(
     FB102_LAYOUT, gy=26, notes=[],
     section=dict(slot='front', origin=(0, 80.0, 0), label='A-A'),
     dims=[
-        ('text', 300, 262, FB102_TABLE, 2.2),
-        lin('front', (-118.05, 80, 35.5), (-18.18, 80, 35.5), 'h', 'above', '99.9', 1),
-        lin('front', (-18.18, 80, 35.5), (71.82, 80, 35.5), 'h', 'above', '5X 18.0 = 90.0', 1),
-        lin('front', (71.82, 80, 35.5), (85.18, 80, 35.5), 'h', 'above', '13.4', 1),
+        _o('front', 'u', 'below', (-118.05, 80, 1.0), [((x, 80, 2.32), 'NOTCH') for x in (-11.5, 24.5, 42.5, 60.5, 78.5)]
+           + [((6.5, 80, 2.0), 'JB1 NOTCH')]),
+        _o('front', 'v', 'left', (6.5, 80, 0.0), [((-11.5, 80, 0.32), 'PAD'), ((-118.05, 80, 1.0), 'FLOOR'),
+                                                   ((6.5, 80, 8.68), 'JB1 R CTR'), ((-11.5, 80, 9.0), 'NOTCH R CTR')],
+           origin_name='JB1 PAD'),
         lin('front', (115.55, 80, 35.5), (118.05, 80, 35.5), 'h', 'above', '2.5', 1),
         lin('front', (115.55, 80, 3.5), (118.05, 80, 1.0), 'v', 'right', '2.5', 1),
-        note('front', (42.5, 80, 2.32), '6X LUG EXIT NOTCH, FULL ROUND,\nBOTTOM 33.2 BELOW THE RIM\n(33.5 AT JB1, X 124.6)', -46, -22),
-        note('front', (78.5, 80, 0.6), '6X PAD 17.4 x 10.7 UNDER THE NOTCHES,\n0.7 BELOW THE FLOOR (1.0 AT JB1):\n'
-             'FLOOR 2.0 UNDER EACH NOTCH', 22, -22),
+        note('front', (47.22, 80, 4.28), '6X LUG EXIT NOTCH\n13.36 WIDE, R6.68', 30, 28),
+        note('front', (-17.0, 80, 0.5), '6X PAD 17.4 x 10.7\n(10.7 FROM THE BACK FACE)', -40, -30),
     ])
 
-# Sheet 3 (Dan's review 2026-12-17): the part turned a further 180 deg (net -90 from the STEP; frame: x, y of sheet 1 negated), so
-# section B-B through the front snap tab centres (sheet 1 y -45.12, here y +45.12) projects off the top view's cut line like a
-# front view: the 9 wire exit slots show from inside without the back wall behind them, and both tabs are cut.
-# Detail C: one tab and its two slots, from the right view. Detail D: the cut tab profile with its catch bump, from B-B.
-# Slot centres (sheet 1 frame) x -2.5, 6.55, 15.55, 24.55, 33.5, 51.5, 60.55, 69.55, 78.55 (STEP faces, cyl102); inside wall
-# face y -84.3. Here all negated.
+# Sheet 3 (Dan's review 2026-12-17): the part turned a further 180 deg (net -90 from the STEP; frame: X, Y of sheet 1 negated), so
+# section B-B through the front snap tab centres (sheet 1 Y -45.12, here Y +45.12) projects off the top view's cut line like a
+# front view and cuts both tabs. Detail C: one tab and its two slots, from the right view. Detail D: the cut tab profile with its
+# catch bump, from B-B.
 FB102_SHEET3 = dict(
     FB102_LAYOUT, gy=26, notes=[], rotate=[('Z', -90)],
     section=dict(slot='front', origin=(0, 45.12, 0), label='B-B'),
-    dims=[
-        lin('front', (118.05, 84.3, 35.5), (2.5, 84.3, 35.5), 'h', 'above', '115.6', 1),
-        lin('front', (2.5, 84.3, 35.5), (-33.5, 84.3, 35.5), 'h', 'above', '4X 9.0', 1),
-        lin('front', (-33.5, 84.3, 35.5), (-51.5, 84.3, 35.5), 'h', 'above', '18.0', 2),
-        lin('front', (-51.5, 84.3, 35.5), (-78.55, 84.3, 35.5), 'h', 'above', '3X 9.0', 1),
-        lin('front', (118.05, 84.3, 35.5), (2.5, 84.3, 3.5), 'v', 'right', '32.0', 1),
-        lin('front', (118.05, 84.3, 35.5), (10.0, 84.3, 22.3), 'v', 'right', '13.2', 2),
-        note('front', (-60.55, 84.3, 3.5), '9X WIRE EXIT SLOT, FULL ROUND\nBOTTOM AT THE INSIDE FLOOR;\n'
-             'WIDTHS IN THE FEATURE TABLE', -24, -24),
-    ],
+    dims=[],
     details=[
         dict(parent='right', label='C', center=(119.25, 45.12, 30.0), radius=9.0, scale=2,
              dims=[('lin', (119.25, 39.12, 35.5), (119.25, 51.12, 35.5), 'h', 5, '12.0'),
@@ -193,7 +183,7 @@ def _fb102(p):
     p['max_hole_groups'] = 0
     p['dims'] = list(FB102_SHEET1)
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=3)]
-    p['iso_at'] = (345, 174)                         # 1:2 trimetric where the table was (table on sheet 2)
+    p['iso_at'] = (348, 174)                         # 1:2 trimetric
     p['extra_sheets'] = [FB102_SHEET2, FB102_SHEET3]
 
 
@@ -212,8 +202,6 @@ _RIBS_X = (-92.5, -68.5, -20.5, 15.5, 51.5, 87.5)          # front / back face r
 _RIBS_Y = (-63.75, -40.75, -17.75, 49.75, 75.25)           # end ribs (sheet 1 Y), both ends alike
 
 
-def _o(view, axis, side, origin, items, tier=1):
-    return ('ord', view, axis, side, origin, items, {'tier': tier})
 
 
 _SLOT_ROWS = (-59.25, -14.25, 81.75)

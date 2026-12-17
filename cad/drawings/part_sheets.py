@@ -107,7 +107,7 @@ def htable(sh, views, dims):
     """Draw the spec's ('htable', ...) hole tables: tabulated rectangular coordinates (ASME Y14.5-2018 4.6.3, tabular
     dimensioning; laid out like a CAD hole table). Each feature gets a tag beside it on the view, the view gets the X / Y
     origin arrows at its bottom-left, and the table lists TAG, X LOC, Y LOC; one size line per tag letter under it.
-        ('htable', view, origin, [('A1', point), ...], {'at': (x, y) top-left, 'sizes': ['A  SLOT 2.6 x 14.0 THRU'],
+        ('htable', view, origin, [('A1', point[, (dx, dy)]), ...], {'at': (x, y) top-left, 'sizes': ['A  SLOT 2.6 x 14.0 THRU'],
                                                          'blocks': 2, 'tag_off': (dx, dy), 'title': 'HOLE TABLE'})
     """
     import numpy as np
@@ -128,9 +128,11 @@ def htable(sh, views, dims):
         sh.txt(og[0] - 1.5, og[1] - 1.5, '0,0', h=2.2, ha='right', va='top')
         tdx, tdy = o.get('tag_off', (0.0, 2.6))
         cells = []
-        for tag, p in rows:
+        for row in rows:
+            tag, p = row[:2]
+            dx, dy = row[2] if len(row) > 2 else (tdx, tdy)        # a row may carry its own tag offset
             pg = v.P(np.asarray(p, float))
-            sh.txt(pg[0] + tdx, pg[1] + tdy, tag, h=o.get('tag_h', 2.0), ha='center', va='center')
+            sh.txt(pg[0] + dx, pg[1] + dy, tag, h=o.get('tag_h', 2.0), ha='center', va='center')
             uv = v.uv(np.asarray(p, float)) - v.uv(np.asarray(origin, float))
             cells.append((tag, dwg.dlen(abs(float(uv[0])), 2), dwg.dlen(abs(float(uv[1])), 2)))
         x0, y1 = o['at']
