@@ -87,6 +87,7 @@ def ords(sh, views, dims):
         k = 0 if axis == 'u' else 1
         rows.sort(key=lambda r: r[0][k])
         last = -1e9
+        n0 = len(sh.items)
         for pg, val, name in rows:
             c = pg[k]
             pos = max(c, last + ORD_STEP)
@@ -101,6 +102,8 @@ def ords(sh, views, dims):
                 sh.pl([(pg[0] + sgn * 1.2, c), (at - sgn * 3.0, c), (at - sgn * 0.5, pos)], 'dim')
                 t = ('%s %s' % (val, name) if sgn > 0 else '%s %s' % (name, val)).strip()
                 sh.txt(at, pos, t, h=ORD_H, ha='left' if sgn > 0 else 'right', va='center')
+        # the extension lines may be crossed by a detail's leader (ASME allows it); the detail placer only avoids the text
+        sh._ord_lines = getattr(sh, '_ord_lines', []) + [it for it in sh.items[n0:] if it[0] == 'pl']
 
 
 def htable(sh, views, dims):
@@ -173,7 +176,7 @@ def _make_part(sp, path, png_prefix=None):
     ordinate dimensions)."""
     real_txt, real_notes = dwg.Sheet.txt, part.notes_block
     real_place, real_draw = dwg.View.place, dwg.View.draw
-    real_init, real_holes = dwg.Sheet.__init__, part.hole_callouts
+    real_init, real_holes, real_detail = dwg.Sheet.__init__, part.hole_callouts, part.draw_detail
     views, sheets = {}, []
     no = int(sp.get('_sheet_no', 1))
     hide_iso = no != int(sp.get('iso_sheet', 1))
@@ -203,9 +206,18 @@ def _make_part(sp, path, png_prefix=None):
             ords(sheets[-1], views, sp.get('dims') or [])
             htable(sheets[-1], views, sp.get('dims') or [])
         return real_holes(*a, **k)
+    def detail(sh, *a, **k):
+        hide = {id(it) for it in getattr(sh, '_ord_lines', [])}
+        kept = [it for it in sh.items if id(it) in hide]
+        sh.items[:] = [it for it in sh.items if id(it) not in hide]
+        try:
+            return real_detail(sh, *a, **k)
+        finally:
+            sh.items.extend(kept)
     try:
         dwg.Sheet.txt = _drop_std_captions(real_txt)
         dwg.Sheet.__init__ = init
+        part.draw_detail = detail
         dwg.View.place, dwg.View.draw = place, draw
         part.hole_callouts = holes
         part.notes_block = lambda sh, x, y, notes, *a, **k: real_notes(sh, x, y, notes, *a, **k) if notes else None
@@ -213,7 +225,7 @@ def _make_part(sp, path, png_prefix=None):
     finally:
         dwg.Sheet.txt, dwg.Sheet.__init__ = real_txt, real_init
         dwg.View.place, dwg.View.draw = real_place, real_draw
-        part.hole_callouts = real_holes
+        part.hole_callouts, part.draw_detail = real_holes, real_detail
         part.notes_block = real_notes
 
 NO_REPEAT = dict(overall=False, max_hole_groups=0, center_marks=True, notes=[], ordinates=False)
