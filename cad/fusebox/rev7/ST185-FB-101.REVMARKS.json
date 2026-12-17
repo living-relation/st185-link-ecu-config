@@ -7,9 +7,9 @@
    "sheet": 4,
    "view": "front",
    "at": [
-    -88.0,
+    222.0,
     -6.5,
-    -15.32
+    20.65
    ],
    "note_text": "K4 a: relay feed lug saddles to the Klauke data sheet sizes (section A-A callout)"
   },
@@ -29,8 +29,8 @@
    "sheet": 2,
    "view": "top",
    "at": [
-    -126.0,
-    165.0,
+    -6.0,
+    193.0,
     54.2
    ],
    "note_text": "K7 a: NEG bar GND stud lug pocket for one Klauke 2R8 on both ground wires (top view callout)"
