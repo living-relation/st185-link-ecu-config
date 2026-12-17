@@ -19,7 +19,9 @@ What goes where (the fork's file format, its docs/file-format.md, schema 4):
   - cable screen end -> the cable's shield wire on a bare free end "<cable> screen"; shields take the cable's conductor
     gauge (Dan 2026-12-15); `cable` column -> a bought cable, jacket OD = build_drawings CABLE_OD
   - INTEGRAL (bus bar copper) and mated-pair pass rows -> factory links, named "not a wire to cut"
-  - layout: the layout tree's points and segments (0 mm segments merged), each part on its own breakout as long as the
+  - layout: the layout tree's points and segments (0 mm segments merged), drawn in car mm (each point's tree `mm` spot,
+    a branch point at each tree_mm bend; engine-bay points placed roughly) over the car outline underlay
+    (docs/harness/tbh/car-outline.png from draw_car_outline.py, Dan L2 a 2026-12-17); each part on its own breakout as long as the
     master end allowance (100 mm, 25 mm at a solder splice); strip allowances 0, so the fork's own cut length = the master
     length (the read-back checks it on the file's own layout)
 """
@@ -37,6 +39,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_drawings as bd  # noqa: E402
+import draw_car_outline as outline  # noqa: E402
 
 DEFAULT_OUT = os.path.join(HERE, "..", "tbh", "ST185-harness-set.tbh")
 STAMP = "2026-12-15T00:00:00.000Z"
@@ -44,7 +47,7 @@ ZIP_TIME = (2026, 12, 15, 0, 0, 0)
 COLOURS = {"Red": "RED", "White": "WHT", "Black": "BLK", "Yellow": "YEL", "Blue": "BLU", "Orange": "ORN", "Green": "GRN",
            "Brown": "BRN", "Violet": "VIO", "Grey": "GRY", "Gray": "GRY", "Pink": "PNK", "Tan": "TAN", "Shield": "#b8b8b8"}
 INLINE = ("resistor", "diode")
-SCALE = 22.0                      # layout tree drawing units -> fork layout scene units
+XY_MM = (22.6, -14.0)             # rough mm per layout tree drawing unit (x, y), for the few tree points with no car-mm spot
 HEADER, ROW, WIDTH = 46, 20, 300  # fork schematic connector box (src/app/schematic/SchematicItems.h)
 
 H = bd.Harness("ST185-harness")
@@ -154,6 +157,30 @@ def end_allow(r, s):
     if r[s + "_type"] == "splice" and not bd.STUD_SPLICE.match(r[s + "_id"]):
         return L.get("splice_allowance_mm", 25)
     return L.get("end_allowance_mm", 100)
+
+
+UNDERLAY = "layout-underlay.png"
+VIA = L.get("tree_mm", {}).get("via", {})
+UNDERLAY_PNG = os.path.join(HERE, "..", "tbh", "car-outline.png")
+
+
+def car_mm():
+    """each tree point's spot in the fork's layout scene, in car mm (x front +, y driver side -; front RIGHT, driver UP, as
+    the outline underlay): its `mm` spot from the tree (cabin, trunk and car-mm hand-off points), else (engine bay, the
+    glove-box breakouts) an estimate from its 4 nearest points that have one, offset by the drawing distance x XY_MM."""
+    pts = L["nodes"]
+    known = {k: v["mm"] for k, v in pts.items() if v.get("mm")}
+    out = {k: (float(m[0]), float(m[1])) for k, m in known.items()}
+    for k, v in pts.items():
+        if k in out:
+            continue
+        x, y = v["xy"]
+        near = sorted(known, key=lambda j: ((pts[j]["xy"][0] - x) ** 2 + (pts[j]["xy"][1] - y) ** 2, j))[:4]
+        ws = [1.0 / (0.01 + (pts[j]["xy"][0] - x) ** 2 + (pts[j]["xy"][1] - y) ** 2) for j in near]
+        ex = sum(w * (known[j][0] + (x - pts[j]["xy"][0]) * XY_MM[0]) for w, j in zip(ws, near)) / sum(ws)
+        ey = sum(w * (known[j][1] + (y - pts[j]["xy"][1]) * XY_MM[1]) for w, j in zip(ws, near)) / sum(ws)
+        out[k] = (round(ex, 1), round(ey, 1))
+    return out
 
 
 class Car:
@@ -377,7 +404,7 @@ class Car:
         for a, b, mm in L["segments"]:
             if not mm:
                 rep[find(b)] = find(a)
-        xy = {k: (v["xy"][0] * SCALE, -v["xy"][1] * SCALE) for k, v in L["nodes"].items()}
+        xy = car_mm()
         for k, v in L["nodes"].items():
             if find(k) == k:
                 nodes.append({"id": "t:" + k, "type": "branch", "refId": "", "position": {"x": xy[k][0], "y": xy[k][1]}})
@@ -400,8 +427,20 @@ class Car:
             sl = bd.dr25_for(1.2 * math.sqrt(sq[key])) if used[key] and small[key] else ""
             if sl:
                 self.sleeves.add(sl)
-            segs.append({"id": "s:%s-%s" % (a, b), "nodeA": "t:" + find(a), "nodeB": "t:" + find(b), "lengthMm": float(mm),
-                         "label": "", "sleevingId": sl, "sleevingCoverage": "full"})
+            # a segment that bends (tree_mm "via") gets a branch point at each bend, so it runs where the car has it;
+            # its pieces share the stored length in proportion to the drawn pieces
+            via = VIA.get("%s|%s" % (a, b)) or list(reversed(VIA.get("%s|%s" % (b, a), [])))
+            chain = ["t:" + find(a)] + ["v:%s-%s:%d" % (a, b, j) for j in range(len(via))] + ["t:" + find(b)]
+            spots = [xy[a]] + [(float(x), float(y)) for x, y in via] + [xy[b]]
+            for (vid, (x, y)) in zip(chain[1:-1], spots[1:-1]):
+                nodes.append({"id": vid, "type": "branch", "refId": "", "position": {"x": x, "y": y}})
+            run = [math.dist(p, q) for p, q in zip(spots, spots[1:])]
+            left = float(mm)
+            for j, (na, nb) in enumerate(zip(chain, chain[1:])):
+                piece = left if j == len(run) - 1 else round(float(mm) * run[j] / sum(run), 1)
+                left = round(left - piece, 1)
+                segs.append({"id": "s:%s-%s" % (a, b) + (":%d" % j if via else ""), "nodeA": na, "nodeB": nb,
+                             "lengthMm": piece, "label": "", "sleevingId": sl, "sleevingCoverage": "full"})
         # items hang off their tree point, fanned away from the tree
         adj = collections.defaultdict(list)
         for a, b, mm in L["segments"]:
@@ -435,12 +474,16 @@ class Car:
                 segs.append({"id": "b:" + i, "nodeA": "t:" + n, "nodeB": "i:" + i,
                              "lengthMm": float(self.item_drop.get(i, L.get("end_allowance_mm", 100))),
                              "label": "", "sleevingId": "", "sleevingCoverage": "full"})
-        notes = [{"id": "ln-title", "position": {"x": -19 * SCALE, "y": -132 * SCALE},
-                  "text": "ST185 HARNESS SET - WHOLE CAR LAYOUT. Front of car to the RIGHT, driver side UP. Branch lengths "
+        x0, y0, fw, fh = outline.FRAME
+        notes = [{"id": "ln-title", "position": {"x": x0, "y": y0 + fh + 40},
+                  "text": "ST185 HARNESS SET - WHOLE CAR LAYOUT. Front of car to the RIGHT, driver side UP, drawn in car mm "
+                          "over the car outline (draw_car_outline.py, traced from the repair manual). Branch lengths "
                           "from the one layout tree (ST185-harness.layout.json); each part hangs on its own breakout, "
                           "the master end allowance (100 mm at plugs, terminals and studs, 25 mm at solder splices). "
-                          "Sleeving: DR-25 sized from the bundle."}]
-        return {"nodes": nodes, "segments": segs, "notes": notes, "accessories": []}
+                          "Sleeving: DR-25 sized from the bundle. Engine-bay points have no car-mm spot in the tree: "
+                          "placed roughly."}]
+        return {"nodes": nodes, "segments": segs, "notes": notes, "accessories": [],
+                "underlay": {"image": UNDERLAY, "x": x0, "y": y0, "width": fw, "opacity": 0.5}}
 
     # ------------------------------------------------------------------ schematic
     def schematic(self):
@@ -695,21 +738,22 @@ class Car:
                 "harness.json": harness, "connectors.json": conns, "wires.json": wires, "cables.json": cables,
                 "splices.json": list(self.spl.values()), "freeEnds.json": list(self.free.values()),
                 "layout.json": self.layout(), "schematic.json": self.schematic(), "library.json": self.library(),
-                "bom.json": {"extras": self.bom_extras()}}
+                "bom.json": {"extras": self.bom_extras()}, UNDERLAY: open(UNDERLAY_PNG, "rb").read()}
 
 
 def pack(e):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
         for name in sorted(e):
-            z.writestr(zipfile.ZipInfo(name, ZIP_TIME), json.dumps(e[name], indent=2, sort_keys=True, ensure_ascii=False) + "\n",
-                       compress_type=zipfile.ZIP_DEFLATED)
+            data = e[name] if isinstance(e[name], bytes) else (
+                json.dumps(e[name], indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+            z.writestr(zipfile.ZipInfo(name, ZIP_TIME), data, compress_type=zipfile.ZIP_DEFLATED)
     return buf.getvalue()
 
 
 def read(path):
     with zipfile.ZipFile(path) as z:
-        return {n: json.loads(z.read(n)) for n in z.namelist()}
+        return {n: z.read(n) if not n.endswith(".json") else json.loads(z.read(n)) for n in z.namelist()}
 
 
 def read_back(e, car):
@@ -771,7 +815,7 @@ def main(argv):
     e = car.entries()
     data = pack(e)
     if check:
-        if not os.path.exists(out) or read(out) != json.loads(json.dumps(e)):
+        if not os.path.exists(out) or read(out) != {n: v if isinstance(v, bytes) else json.loads(json.dumps(v)) for n, v in e.items()}:
             print("gen_tbh: %s is out of date with the master: run python docs/harness/tools/gen_tbh.py" % out)
             return 1
         print("gen_tbh: %s matches the master" % out)
