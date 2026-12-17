@@ -24,6 +24,8 @@ What goes where (the fork's file format, its docs/file-format.md, schema 4):
     length (the read-back checks it on the file's own layout)
 """
 import collections
+import csv
+import glob
 import io
 import json
 import math
@@ -58,6 +60,76 @@ for r in ROWS:
         CONDUCTOR_GAUGE.setdefault(r["cable"], collections.Counter())[r["gauge_awg"]] += 1
 
 
+# The parts: the master parts list docs/sourcing/harness-parts.csv (maker and description of every part number; the same
+# parts the harness.design files use, Dan 2026-12-17) and the splice parts the harness.design generators use (gen_*.py SPLP).
+PARTS = {q["part_number"]: q for q in csv.DictReader(open(os.path.join(HERE, "..", "..", "sourcing", "harness-parts.csv"),
+                                                          encoding="utf-8"))}
+SPLP = {"solder splice": "GENERIC SOLDER SPLICE", "crimp splice": "GENERIC CRIMP SPLICE 14-10"}
+GENERIC = {"GENERIC SOLDER SPLICE": ("generic", "SPLICE, SOLDERED, ADHESIVE HEATSHRINK OVER"),
+           "GENERIC CRIMP SPLICE 14-10": ("generic", "SPLICE, CRIMP, UNINSULATED, COPPER, TINNED, COMBINED 14-10 AWG, "
+                                                     "ADHESIVE HEATSHRINK OVER")}
+# second source: the fuse box parts lists (relays, lugs: "<maker> <pn>, <description>")
+for _f in sorted(glob.glob(os.path.join(HERE, "..", "..", "..", "cad", "fusebox", "rev8", "fusebox-parts-*.csv"))):
+    for _q in csv.DictReader(open(_f, encoding="utf-8")):
+        _m = re.match(r"(.*?) ?%s, (.*)" % re.escape(_q["part_number"]), _q["description"])
+        if _m and _q["part_number"] not in PARTS:
+            PARTS[_q["part_number"]] = {"part_number": _q["part_number"], "manufacturer": _m.group(1),
+                                        "description": _m.group(2), "fixed_qty": ""}
+# third: parts the harness.design files use that neither list has, copied from the harness.design part library 5LO8
+# (2026-12-17); new parts for this file only, nothing else reads them
+HD_LIBRARY = {
+    "90980-12068": ("Toyota", "CONNECTOR, HOUSING, TOYOTA"),
+    "90980-10942": ("Toyota", "CONNECTOR, HOUSING, TOYOTA, 4 POS FEMALE, 2.3 II SEALED (MR-S EHPS PUMP PLUG C, RM1022E SEC D), "
+                              "REPAIR WIRE 82998-12440"),
+    "90980-10897": ("Toyota", "CONNECTOR, HOUSING, TOYOTA, 8 POS FEMALE, 2.3 II SEALED (MR-S EHPS PUMP PLUG B, RM1022E SEC D), "
+                              "REPAIR WIRE 82998-12440"),
+    "V23132-A2001-B200": ("TE Connectivity", "RELAY, HIGH CURRENT, TE HCR 150, IP67, 1 FORM A, 130 A AT 85 C, 12 VDC COIL 37 OHM "
+                                             "3.9 W, PARALLEL RESISTOR, STUD LOAD TERMINALS"),
+    "ST185-FB-LOGIC rev 7": ("In-house (printed PA12 box, tinned copper bus strips)",
+                             "ASSEMBLY, FUSE AND RELAY BOX, B2 LOGIC (GLOVE BOX INBOARD), DRAWING ST185-FB-100L"),
+    "ST185-FB-BATT rev 7": ("In-house (printed PA12 box, tinned copper bar)",
+                            "ASSEMBLY, RELAY BLOCK, B3 TRUNK BATTERY RELAY BLOCK (TRUNK, PASSENGER SIDE), DRAWING ST185-FB-100B"),
+}
+# master terminal / plug cells that are words, not part numbers (docs/sourcing/build_project_bom.py NOT_PN, plus kits)
+NOT_PN = re.compile(r"^(TBD|INTEGRAL|none|solder|screw terminal|flying lead|crimp|heavy crimp|factory|cut-and-cap|heat-shrink|"
+                    r"in kit|new-wire)", re.I)
+BOX = re.compile(r"^(LOGIC|POWER|BATT-RELAY-BLOCK)$|^K-")   # the fuse-box parts lists count these ends' extras
+                                                             # (docs/sourcing/build_project_bom.py BOX)
+
+
+TERM_WIRES = collections.Counter(r[s + "_id"] for r in ROWS if r["wire_id"] for s in ("from", "to")
+                                 if r[s + "_type"] == "terminal")
+
+
+def bare_pn(pn):
+    return re.sub(r" \(bussed (?:cap|receptacle)\)$", "", (pn or "").strip())
+
+
+def part(pn):
+    """(maker, description) of a part number from the master parts list, or ("", "")."""
+    pn = bare_pn(pn)
+    if pn in PARTS:
+        return PARTS[pn]["manufacturer"], PARTS[pn]["description"]
+    return GENERIC.get(pn) or HD_LIBRARY.get(pn) or ("", "")
+
+
+def awg_range(desc):
+    """the wire sizes a contact or lug takes, from its parts-list description ("16-20 AWG", "(20-18 AWG)", "20 AWG")."""
+    m = re.search(r"\b(\d+)-(\d+) AWG", desc)
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    m = re.search(r"\b(\d+) AWG", desc)
+    return (int(m.group(1)),) * 2 if m else None
+
+
+def gender_of(hp, desc):
+    if "PIN CONTACTS" in desc or re.match(r"DTM?P?04-|DTHD04-|AT04-", hp):
+        return "male"
+    if "SOCKET CONTACTS" in desc or re.match(r"DTM?P?06-|DTHD06-|AT06-", hp):
+        return "female"
+    return "none"
+
+
 def awg(g):
     return {"system": "awg", "value": 0 if g == "1/0" else int(g)}
 
@@ -74,10 +146,7 @@ def wire_type(pn, r):
         return "SPEC55"                                  # conductors and screen inside a bought Spec 55 cable
     if not pn or pn == "INTEGRAL":
         return ""
-    if pn.startswith("BC-"):
-        return "BC"
-    m = re.match(r"(.+?)-(?:\d+|1/0)(?:-|$)", pn)
-    return m.group(1) if m else pn
+    return pn                                            # the master wire part number, as in harness.design
 
 
 def end_allow(r, s):
@@ -94,6 +163,7 @@ class Car:
         self.item_drop = {}          # item id -> breakout length (mm)
         self.uses = collections.defaultdict(list)
         self.wires, self.cables = [], collections.OrderedDict()
+        self.extras = collections.defaultdict(list)     # part number -> where (housing extras: locks, mates, flanges)
         self.oem_split = {i for (t, i), n in self._nodes().items() if t == "OEM" and len(n) > 1}
 
     def _nodes(self):
@@ -137,18 +207,22 @@ class Car:
                 notes.append("Mates with / extra parts: %s." % extra)
             notes.append("Master id %s." % r[s + "_id"])
             hp = r[s + "_housing_pn"]
-            gender = "none"
-            if re.match(r"DTM?P?04-", hp):
-                gender = "male"
-            elif re.match(r"DTM?P?06-", hp):
-                gender = "female"
+            if re.match(r"(none|pigtail|TBD)\b", hp):
+                notes.append("Housing: %s." % hp)
+                hp = "TBD"
+            maker, desc = part(hp) if not factory else ("", "")
+            if not desc and kind in INLINE:
+                desc = "Inline %s" % kind
             c = self.conn[i] = {"id": i, "label": label, "partNumber": "" if factory or hp == "TBD" else hp,
-                                "manufacturer": "Deutsch" if hp.startswith("DT") else "",
-                                "description": {"resistor": "Inline resistor", "diode": "Inline diode"}.get(kind, ""),
-                                "gender": gender, "notes": " ".join(notes), "backshellPartNumber": "",
+                                "manufacturer": maker, "description": desc,
+                                "gender": gender_of(hp, desc), "notes": " ".join(notes), "backshellPartNumber": "",
                                 "strainReliefPartNumber": "", "pins": {}, "_kind": kind}
             if factory:
                 c["factory"] = True
+            if not factory and not BOX.match(r[s + "_id"]):
+                for x in extra.split(";"):
+                    if bare_pn(x) and bare_pn(x) != "TBD":
+                        self.extras[bare_pn(x)].append(label)
         p = r[s + "_pin"] or "1"
         pin = c["pins"].get(p)
         if pin is None:
@@ -156,17 +230,21 @@ class Car:
                                   "sealPartNumber": "", "isCavityPlug": False, "plugPartNumber": "", "notes": ""}
         tpn = r[s + "_terminal_pn"]
         if r["wire_id"]:
-            if tpn and tpn not in ("TBD", "INTEGRAL") and kind == "connector":
+            if tpn and not NOT_PN.match(tpn) and kind == "connector":
                 pin["terminalPartNumber"] = tpn
+            elif tpn and tpn not in ("TBD", "INTEGRAL"):
+                pin["notes"] = tpn
             pin["circuitText"] = pin["circuitText"] or r[s + "_desc"]
             if kind == "OEM" and r[s + "_note"]:
                 pin["notes"] = r[s + "_note"]
             elif r["oem_method"] and kind == "OEM":
                 pin["notes"] = r["oem_method"]
-        else:
+        elif tpn and not NOT_PN.match(tpn):
             pin["isCavityPlug"] = True
             pin["plugPartNumber"] = tpn
             pin["notes"] = r[s + "_desc"] or "spare cavity"
+        else:
+            pin["notes"] = r[s + "_desc"] or "spare, not used"
         return {"type": "pin", "connectorId": i, "pinId": pin["id"]}
 
     def end(self, r, s):
@@ -177,19 +255,34 @@ class Car:
             self.note_item(i, r, s)
             sp = self.spl.setdefault(i, {"id": i, "label": NAMES.get(i, i), "partNumber": ""})
             nm = (r[s + "_name"] or "").lower()
+            tp = SPLP.get(r[s + "_terminal_pn"], r[s + "_terminal_pn"])
             if bd.STUD_SPLICE.match(i):
-                sp["partNumber"] = ""
+                # a bar stud (jump bus bar): no splice part; each wire's lug is a BOM extra (as the project BOM counts it)
+                if r["wire_id"] and tp in PARTS:
+                    self.extras[tp].append("%s (%s)" % (sp["label"], r["wire_id"]))
+            elif tp in PARTS or tp in GENERIC:
+                # one part per splice; a named part (D-436-xx) wins over a crimp, a crimp over a solder splice
+                rank = lambda x: 0 if not x else 1 if x == "GENERIC SOLDER SPLICE" else 2 if x in GENERIC else 3
+                if rank(tp) > rank(sp["partNumber"]):
+                    sp["partNumber"] = tp
             if "ground" in nm or "gnd" in nm:
                 sp["symbol"] = "ground"
             elif re.search(r"\+ ?(5|8|12) ?v|switched 12|\+12", nm):
                 sp["symbol"] = "power"
             return {"type": "splice", "spliceId": i}
         if t == "terminal":
-            self.note_item(i, r, s)
             tpn = r[s + "_terminal_pn"]
             fl = tpn.startswith("flying lead")
-            fe = self.free.setdefault(i, {"id": i, "kind": "flyingLead" if fl else "ringTerminal", "label": NAMES.get(i, i),
-                                          "terminalPartNumber": "" if fl or tpn == "TBD" else tpn})
+            label = NAMES.get(i, i)
+            if TERM_WIRES[i] > 1 and i not in bd.SHARED_LUG and r["wire_id"]:
+                # several wires at one terminal point are separate ends: each wire on its own lug on a stud (the project
+                # BOM counts one lug per wire), or its own lead of a flying-lead pair (CAN H / L to the cluster and
+                # RealDash: one shared free end would join them)
+                label = "%s (%s)" % (label, r["wire_id"])
+                i = "%s (%s)" % (i, r["wire_id"])
+            self.note_item(i, r, s)
+            fe = self.free.setdefault(i, {"id": i, "kind": "flyingLead" if fl else "ringTerminal", "label": label,
+                                          "terminalPartNumber": "" if fl or NOT_PN.match(tpn) else tpn})
             nm = (r[s + "_name"] or "").lower()
             if "ground" in nm or "gnd" in nm or "neg bar" in nm:
                 fe["symbol"] = "ground"
@@ -232,6 +325,44 @@ class Car:
                     c["shieldWireId"] = w["id"]
                 else:
                     c["wireIds"].append(w["id"])
+        self.share()
+
+    def share(self):
+        """A twisted pair runs twisted only where its conductors share a route. Where they end on different splices (or
+        free ends) at one point of the tree (CAN H / L / screen splices), those sit at one layout point, side by side
+        (the fork's sharedRefIds), so the pair stays together to the end. A cable is marked twisted when its part is a
+        twisted pair and every conductor then runs between the same two layout points."""
+        lead = {}
+
+        def find(i):
+            while lead.get(i, i) != i:
+                i = lead[i]
+            return i
+        wires = {w["id"]: w for w, r in self.wires}
+
+        def item(e):
+            return e.get("connectorId") or e.get("spliceId") or e.get("freeEndId")
+        self.twisted = set()
+        for c in self.cables.values():
+            if "TWISTED" not in part(c["partNumber"])[1] or len(c["wireIds"]) < 2:
+                continue
+            at = collections.defaultdict(set)
+            for wid in c["wireIds"]:
+                for e in (wires[wid]["endA"], wires[wid]["endB"]):
+                    at[self.item_node[item(e)]].add(item(e))
+            for group in at.values():
+                group = sorted(group)
+                if len(group) > 1 and all(i not in self.conn for i in group) and \
+                        len({self.item_drop.get(i) for i in group}) == 1:
+                    for i in group[1:]:
+                        lead[find(i)] = find(group[0])
+        self.lead = {i: find(i) for i in self.item_node}
+        for c in self.cables.values():
+            if "TWISTED" not in part(c["partNumber"])[1] or len(c["wireIds"]) < 2:
+                continue
+            spans = {frozenset(self.lead[item(e)] for e in (wires[wid]["endA"], wires[wid]["endB"])) for wid in c["wireIds"]}
+            if len(spans) == 1:
+                self.twisted.add(c["id"])
 
     # ------------------------------------------------------------------ layout
     def layout(self):
@@ -279,7 +410,12 @@ class Car:
                 adj[find(b)].append(find(a))
         at = collections.defaultdict(list)
         for i, n in self.item_node.items():
-            at[find(n)].append(i)
+            if self.lead[i] == i:
+                at[find(n)].append(i)
+        shared = collections.defaultdict(list)
+        for i, ld in self.lead.items():
+            if ld != i:
+                shared[ld].append(i)
         for n, items in at.items():
             x0, y0 = xy[n]
             vx = sum(xy[m][0] - x0 for m in adj[n])
@@ -294,6 +430,8 @@ class Car:
                        "eyelet" if self.free[i]["kind"] in ("ringTerminal", "eyelet") else "flyingLead")
                 nodes.append({"id": "i:" + i, "type": typ, "refId": i,
                               "position": {"x": round(x0 + rad * math.cos(ang), 1), "y": round(y0 + rad * math.sin(ang), 1)}})
+                if shared[i]:
+                    nodes[-1]["sharedRefIds"] = sorted(shared[i])
                 segs.append({"id": "b:" + i, "nodeA": "t:" + n, "nodeB": "i:" + i,
                              "lengthMm": float(self.item_drop.get(i, L.get("end_allowance_mm", 100))),
                              "label": "", "sleevingId": "", "sleevingCoverage": "full"})
@@ -308,7 +446,7 @@ class Car:
     def schematic(self):
         """One sheet per harness. Splices, free ends, inline parts and bussed plugs sit in the middle; every other
         part goes left or right so that most wires cross the middle (the busiest part, usually the ECU or a fuse box,
-        anchors the right side), sorted to keep wires straight, columns wrapped to a landscape page."""
+        anchors the right side), sorted to keep wires straight, columns wrapped so each sheet fits one landscape page."""
         sheets = [{"id": "s%d" % k, "name": h} for k, h in enumerate(ORDER, 1)]
         sid = {h: "s%d" % k for k, h in enumerate(ORDER, 1)}
         pos = collections.defaultdict(dict)
@@ -356,56 +494,72 @@ class Car:
                     hl = sum(height(x) for x, s in side.items() if s == "L")
                     hr = sum(height(x) for x, s in side.items() if s == "R" and x != i)
                     side[i] = "L" if hl <= hr else "R"
-            left = [i for i in sides if side[i] == "L"]
-            right = [i for i in sides if side[i] == "R"]
-            total = sum(height(i) + 40 for i in items)
-            cap = max(max(height(i) for i in items) + 40, 1400, int((total * 0.9) ** 0.5 * 28))
-            ypos = {}
+            left0 = [i for i in sides if side[i] == "L"]
+            right0 = [i for i in sides if side[i] == "R"]
             y0 = 160
 
-            def columns(order):
-                cols, col, used = [], [], 0
-                for i in order:
-                    if col and used + height(i) > cap:
+            def arrange(cap):
+                """columns no taller than `cap`: {item: (x, y)}, the left edge, and the sheet's width and height"""
+                at, ypos = {}, {}
+
+                def columns(order):
+                    cols, col, used = [], [], 0
+                    for i in order:
+                        if col and used + height(i) > cap:
+                            cols.append(col)
+                            col, used = [], 0
+                        col.append(i)
+                        used += height(i) + 40
+                    if col:
                         cols.append(col)
-                        col, used = [], 0
-                    col.append(i)
-                    used += height(i) + 40
-                if col:
-                    cols.append(col)
-                return cols
+                    return cols
 
-            def place(cols, x0, step, direction):
-                for k, col in enumerate(cols):
-                    x = x0 + direction * k * step
-                    y = y0
-                    for i in col:
-                        pos[i][h] = (x, y)
-                        ypos[i] = y + height(i) / 2
-                        y += height(i) + 40
+                def place(cols, x0, step, direction):
+                    for k, col in enumerate(cols):
+                        x = x0 + direction * k * step
+                        y = y0
+                        for i in col:
+                            at[i] = (x, y)
+                            ypos[i] = y + height(i) / 2
+                            y += height(i) + 40
 
-            def bary(i):
-                ys = [ypos[o] for o in L_.get(i, {}) if o in ypos]
-                return sum(ys) / len(ys) if ys else 1e9
+                def bary(i):
+                    ys = [ypos[o] for o in L_.get(i, {}) if o in ypos]
+                    return sum(ys) / len(ys) if ys else 1e9
 
-            right.sort(key=lambda i: (-sum(L_[i].values()), i))
-            rcols = columns(right)
-            left.sort(key=lambda i: (-sum(L_[i].values()), i))
-            lcols = columns(left)
-            mcols_n = max(1, -(-sum(height(i) + 40 for i in mid) // cap))
-            mid_w = 420
-            lx_inner = 0
-            mx0 = lx_inner + WIDTH + 260
-            rx0 = mx0 + mcols_n * mid_w + 200
-            place(rcols, rx0, WIDTH + 220, 1)
-            left.sort(key=lambda i: (bary(i), i))
-            lcols = columns(left)
-            place(lcols, lx_inner, WIDTH + 220, -1)
-            mid.sort(key=lambda i: (bary(i), i))
-            place(columns(mid), mx0, mid_w, 1)
-            right.sort(key=lambda i: (bary(i), i))
-            place(columns(right), rx0, WIDTH + 220, 1)
-            xl = lx_inner - (len(lcols) - 1) * (WIDTH + 220)
+                right = sorted(right0, key=lambda i: (-sum(L_[i].values()), i))
+                left = sorted(left0, key=lambda i: (-sum(L_[i].values()), i))
+                mcols_n = max(1, -(-sum(height(i) + 40 for i in mid) // cap))
+                mid_w = 420
+                lx_inner = 0
+                mx0 = lx_inner + WIDTH + 260
+                rx0 = mx0 + mcols_n * mid_w + 200
+                place(columns(right), rx0, WIDTH + 220, 1)
+                left.sort(key=lambda i: (bary(i), i))
+                lcols = columns(left)
+                place(lcols, lx_inner, WIDTH + 220, -1)
+                mcols = columns(sorted(mid, key=lambda i: (bary(i), i)))
+                place(mcols, mx0, mid_w, 1)
+                right.sort(key=lambda i: (bary(i), i))
+                rcols = columns(right)
+                place(rcols, rx0, WIDTH + 220, 1)
+                xl = lx_inner - (len(lcols) - 1) * (WIDTH + 220)
+                xr = rx0 + (len(rcols) - 1) * (WIDTH + 220) + WIDTH if rcols else mx0 + len(mcols) * mid_w
+                bottom = max(at[i][1] + height(i) for i in at)
+                return at, xl, xr - xl, bottom
+
+            # Landscape, one harness per page (Dan 2026-12-17): the tallest columns that still leave the sheet at
+            # least as wide for its height as an 11 x 17 landscape page (17 / 11 = 1.55), never shorter than the
+            # tallest part.
+            cap = max(height(i) for i in items) + 40
+            at, xl, _, _ = arrange(cap)
+            for c in range(cap + 40, 8000, 40):
+                at2, xl2, w2, h2 = arrange(c)
+                if w2 < 1.55 * h2:
+                    break
+                at, xl = at2, xl2
+            for i, xy in at.items():
+                pos[i][h] = xy
             title = TITLES.get(h, h.upper())
             notes.append({"id": "title-" + h, "position": {"x": xl, "y": 0}, "sheet": sid[h],
                           "text": "%s  -  %s\nST185 harness set, rev A, DG. Generated from the master wire list (MASTER-wirelist.csv); "
@@ -425,21 +579,21 @@ class Car:
 
     # ------------------------------------------------------------------ library
     def library(self):
+        """the file's own parts library: every part it uses, maker and description from the master parts list."""
         wt = collections.defaultdict(set)
         for w, r in self.wires:
             if w["wireTypeId"] and w["gauge"]["system"] == "awg":
                 wt[w["wireTypeId"]].add(w["gauge"]["value"])
-        fam = {"J1128-TXL": "SAE J1128 TXL", "M22759/16": "M22759/16 (Tefzel)", "BC": "SAE J1127 SGX battery cable",
-               "SPEC55": "Raychem Spec 55 cable core"}
         wire_types = []
         for t, gs in sorted(wt.items()):
             ods = []
             for g in sorted(gs):
                 key = "1/0" if g == 0 else str(g)
-                od = bd.BC_OD.get(key) if t == "BC" else bd.OD.get(g)
+                od = bd.BC_OD.get(key) if t.startswith("BC-") else bd.OD.get(g)
                 if od:
                     ods.append({"gauge": {"system": "awg", "value": g}, "odMm": od})
-            wire_types.append({"id": t, "name": fam.get(t, t), "approximate": True, "outerDiameters": ods})
+            name = "Spec 55 cable conductor (inside a bought cable)" if t == "SPEC55" else t
+            wire_types.append({"id": t, "name": name, "approximate": True, "outerDiameters": ods})
         sleevings = []
         for pn, exp, rec in bd.DR25:
             if pn in self.sleeves:
@@ -448,12 +602,15 @@ class Car:
                                   "sizeLabel": pn.replace("DR-25-", "").replace("-0", "") + " in", "approximate": False})
         housings, pins = {}, {}
         for c in self.conn.values():
-            if not c["partNumber"] or c.get("factory") or c["_kind"] in INLINE:
+            if not c["partNumber"] or c.get("factory"):
                 continue
-            h = housings.setdefault(c["partNumber"], {"partNumber": c["partNumber"], "manufacturer": c["manufacturer"],
-                                                      "description": "", "family": "Deutsch DT" if c["partNumber"].startswith("DT") else "",
-                                                      "gender": c["gender"], "cavityLabels": [], "terminals": [],
-                                                      "seals": [], "plugs": [], "approximate": True})
+            hp = c["partNumber"]
+            fam = ("Deutsch DTM" if hp.startswith("DTM") else "Deutsch DTHD" if hp.startswith("DTHD") else
+                   "Deutsch DT" if hp.startswith("DT") else "Deutsch DRB" if hp.startswith("DRB") else
+                   "Deutsch HD30" if hp.startswith("HD3") else "")
+            h = housings.setdefault(hp, {"partNumber": hp, "manufacturer": c["manufacturer"], "description": c["description"],
+                                         "family": fam, "gender": c["gender"], "cavityLabels": [], "terminals": [],
+                                         "seals": [], "plugs": [], "approximate": True})
             labels = [p for p in sorted(c["pins"], key=bd.pin_sort)]
             if len(labels) > len(h["cavityLabels"]):
                 h["cavityLabels"] = labels
@@ -465,20 +622,47 @@ class Car:
         gauges = collections.defaultdict(list)
         for w, r in self.wires:
             for e in (w["endA"], w["endB"]):
+                t = ""
                 if e["type"] == "pin":
-                    p = next(x for x in self.conn[e["connectorId"]]["pins"].values() if x["id"] == e["pinId"])
-                    if p["terminalPartNumber"]:
-                        gauges[p["terminalPartNumber"]].append(w["gauge"]["value"])
+                    t = next(x for x in self.conn[e["connectorId"]]["pins"].values() if x["id"] == e["pinId"])["terminalPartNumber"]
+                elif e["type"] == "free":
+                    t = self.free[e["freeEndId"]]["terminalPartNumber"]
+                if t:
+                    gauges[t].append(w["gauge"]["value"])
         for t, gs in gauges.items():
-            pins[("terminal", t)] = {"kind": "terminal", "partNumber": t, "manufacturer": "Deutsch" if re.match(r"0[44]6", t) else "",
-                                     "description": "Contact", "approximate": True,
-                                     "wireMin": {"system": "awg", "value": max(gs)}, "wireMax": {"system": "awg", "value": min(gs)}}
+            maker, desc = part(t)
+            # the range a contact's description states; a lug sold by its nominal cross-section only (Klauke 2R5 / 2R8 /
+            # 3R5 / 5R8 / 6R8, sized per K4 a) gets the sizes the master puts on it, not an invented range
+            lo, hi = awg_range(desc) or (max(gs), min(gs))
+            lo_size, hi_size = {"system": "awg", "value": max(lo, hi)}, {"system": "awg", "value": min(lo, hi)}
+            pins[("terminal", t)] = {"kind": "terminal", "partNumber": t, "manufacturer": maker,
+                                     "description": desc or "Contact", "approximate": not desc,
+                                     "wireMin": lo_size, "wireMax": hi_size}
         for hsg in housings.values():
             for pl in hsg["plugs"]:
-                pins.setdefault(("plug", pl), {"kind": "plug", "partNumber": pl, "manufacturer": "", "description": "Cavity plug",
-                                               "approximate": True})
+                maker, desc = part(pl)
+                pins.setdefault(("plug", pl), {"kind": "plug", "partNumber": pl, "manufacturer": maker,
+                                               "description": desc or "Cavity plug", "approximate": not desc})
         return {"wireTypes": wire_types, "sleevings": sleevings, "connectorParts": sorted(housings.values(), key=lambda x: x["partNumber"]),
                 "pinParts": [pins[k] for k in sorted(pins)]}
+
+    def bom_extras(self):
+        """parts the fork cannot hang on a connector, splice or free end: the housing extras (wedgelocks, mating bussed
+        receptacles, flanges, TPAs, brackets) and the lugs on a bar stud, one per use; plus the fixed quantities of the master
+        parts list (moulded boots, markers, spares), as docs/sourcing/build_project_bom.py counts them."""
+        out = []
+        for pn in sorted(self.extras):
+            maker, desc = part(pn)
+            where = self.extras[pn]
+            out.append({"id": "x-" + re.sub(r"[^A-Za-z0-9]+", "-", pn), "partNumber": pn,
+                        "description": ("%s, %s" % (desc, maker)) if desc else "", "quantity": float(len(where)), "unit": "ea",
+                        "notes": "on " + ", ".join(sorted(set(where)))})
+        for pn, q in sorted(PARTS.items()):
+            if q["fixed_qty"]:
+                out.append({"id": "f-" + re.sub(r"[^A-Za-z0-9]+", "-", pn), "partNumber": pn,
+                            "description": "%s, %s" % (q["description"], q["manufacturer"]), "quantity": float(q["fixed_qty"]),
+                            "unit": "ea", "notes": "fixed quantity from the master parts list (docs/sourcing/harness-parts.csv)"})
+        return out
 
     def entries(self):
         conns = []
@@ -490,10 +674,13 @@ class Car:
         for c in self.cables.values():
             if len(c["wireIds"]) < 2:
                 continue
-            cables.append({"id": c["id"], "label": c["id"], "wireIds": c["wireIds"], "twisted": False,
+            maker, desc = part(c["partNumber"])
+            cables.append({"id": c["id"], "label": c["id"], "wireIds": c["wireIds"], "twisted": c["id"] in self.twisted,
                            "shieldWireId": c["shieldWireId"], "source": "bought" if c["partNumber"] else "built",
                            "partNumber": c["partNumber"], "jacketOdMm": bd.CABLE_OD, "shieldPartNumber": "",
-                           "notes": "Shielded cable %s; screen drain as in the master." % (c["partNumber"] or "")})
+                           "notes": ("%s %s: %s.%s Screen drain as in the master." % (
+                               maker, c["partNumber"], desc, "" if c["id"] in self.twisted or "TWISTED" not in desc else
+                               " Drawn untwisted: its conductors split to different parts inside the loom.")).strip()})
         wires = [w for w, r in self.wires]
         harness = {"name": "ST185 harness set (whole car)", "partNumber": "ST185-HARNESS-SET", "revision": "A", "author": "DG",
                    "description": "Toyota Celica GT-Four ST185 (5S-GTE), Link G4X XtremeX: every harness of the car in one file, "
@@ -508,7 +695,7 @@ class Car:
                 "harness.json": harness, "connectors.json": conns, "wires.json": wires, "cables.json": cables,
                 "splices.json": list(self.spl.values()), "freeEnds.json": list(self.free.values()),
                 "layout.json": self.layout(), "schematic.json": self.schematic(), "library.json": self.library(),
-                "bom.json": {"extras": []}}
+                "bom.json": {"extras": self.bom_extras()}}
 
 
 def pack(e):
@@ -532,6 +719,11 @@ def read_back(e, car):
     wires = {w["id"]: w for w in e["wires.json"]}
     pins = {p["id"]: p for c in e["connectors.json"] for p in c["pins"]}
     adj = collections.defaultdict(list)
+    node_of = {}
+    for n in e["layout.json"]["nodes"]:
+        for i in [n["refId"]] + n.get("sharedRefIds", []):
+            if i:
+                node_of[i] = n["id"]
     for s in e["layout.json"]["segments"]:
         adj[s["nodeA"]].append((s["nodeB"], s["lengthMm"]))
         adj[s["nodeB"]].append((s["nodeA"], s["lengthMm"]))
@@ -554,7 +746,7 @@ def read_back(e, car):
         for s, k in (("from", "endA"), ("to", "endB")):
             x = f[k]
             i = x.get("connectorId") or x.get("spliceId") or x.get("freeEndId")
-            ends.append("i:" + i)
+            ends.append(node_of.get(i))
             if x["type"] == "pin" and pins[x["pinId"]]["label"] != (r[s + "_pin"] or "1"):
                 bad.append("%s %s pin %s, master %s" % (w["id"], s, x["pinId"], r[s + "_pin"]))
         if f["gauge"] != gauge_of(r) and (r["gauge_awg"] or r["cable"]):
