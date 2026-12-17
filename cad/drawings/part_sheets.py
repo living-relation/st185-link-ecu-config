@@ -55,6 +55,11 @@ def _drop_std_captions(real_txt):
     def txt(sh, x, y, t, *a, **k):
         if isinstance(t, str) and t.startswith(STD_VIEW_CAPTIONS):
             return None                                            # standard views carry no label (Dan 2026-12-17)
+        if isinstance(t, str) and t.startswith('SECTION '):
+            # the engine puts a section caption under its own dimensions; ordinates drawn below the view reach further
+            for (x0, y0, x1, y1), floor in getattr(sh, '_ord_floors', {}).items():
+                if x0 - 1 <= x <= x1 + 1 and y0 >= y - 1:
+                    y = min(y, floor - 2.0)
         return real_txt(sh, x, y, t, *a, **k)
     return txt
 
@@ -84,6 +89,11 @@ def _ord_group(sh, P, UV, box, axis, side, origin, items, o):
     rows.sort(key=lambda r: r[0][k])
     last = -1e9
     n0 = len(sh.items)
+    if axis == 'u' and side == 'below':                            # how far the rotated text reaches (section captions go under it)
+        longest = max(dwg._tw(('%s %s' % (val, name)).strip(), o.get('h', ORD_H)) for _, val, name in rows)
+        fl = getattr(sh, '_ord_floors', {})
+        fl[tuple(box)] = min(fl.get(tuple(box), 1e9), at - 0.5 - longest)
+        sh._ord_floors = fl
     for pg, val, name in rows:
         c = pg[k]
         pos = max(c, last + ORD_STEP)
@@ -119,12 +129,13 @@ def ords(sh, views, dims):
 def detail_extras(real_body):
     """Wrap part._detail_body: a detail may carry its own ordinate groups and feature tags, in the detail's scale.
         dt['ords'] = [(axis, side, origin, [(point, name), ...], {'tier', 'origin_name'}), ...]   (model points, parent view)
-        dt['tags'] = [(text, point, (dx, dy) page mm), ...]"""
+        dt['tags'] = [(text, point, (dx, dy) page mm), ...]
+        dt['angs'] = [(vertex, p1, p2, {'r', 'text'}), ...]      (an angle dimension, as ('ang', ...) on a view)"""
     import numpy as np
 
     def body(sh, pv, dt, px, py):
         r = real_body(sh, pv, dt, px, py)
-        if not (dt.get('ords') or dt.get('tags')):
+        if not (dt.get('ords') or dt.get('tags') or dt.get('angs')):
             return r
         c = np.asarray(dt['center'], float)
         cu = pv.uv(c)
@@ -141,15 +152,40 @@ def detail_extras(real_body):
             dx, dy = t[2] if len(t) > 2 else (0.0, 0.0)
             q = P(p)
             sh.txt(q[0] + dx, q[1] + dy, text, h=2.2, ha='center', va='center')
+        for a in dt.get('angs') or []:
+            vx, p1, p2 = a[:3]
+            q = P(vx)
+            _ang(sh, q, [P(p1) - q, P(p2) - q], dict(a[3]) if len(a) > 3 else {})
         return r
     return body
+
+
+def _ang(sh, c, legs, o):
+    """One angle dimension on the page: vertex c, leg vectors legs (page mm), o = {'r', 'text', 'h'}."""
+    import math
+    import numpy as np
+    r = float(o.get('r', 12.0))
+    a1, a2 = (math.atan2(q[1], q[0]) for q in legs)
+    sweep = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi      # the short way round
+    n = max(8, int(abs(sweep) * r / 1.0))
+    arc = [c + r * np.array([math.cos(a1 + sweep * i / n), math.sin(a1 + sweep * i / n)]) for i in range(n + 1)]
+    sh.pl(arc, 'dim')
+    for end, prev in ((arc[0], arc[1]), (arc[-1], arc[-2])):
+        sh.arrow(end, end + (end - prev) / np.linalg.norm(end - prev) * 2.5, L=2.5, W=0.9)
+    for q in legs:
+        L = float(np.linalg.norm(q))
+        if r > L - 0.5:
+            u = q / L
+            sh.line(c + u * (L + 1.0), c + u * (r + 2.0), 'dim')
+    am = a1 + sweep / 2
+    t = c + (r + 3.0 + float(o.get('h', 2.8))) * np.array([math.cos(am), math.sin(am)])
+    sh.txt(t[0], t[1], o.get('text', ''), h=o.get('h', 2.8), ha='center', va='center')
 
 
 def angs(sh, views, dims):
     """Draw the spec's ('ang', view, vertex, p1, p2, {'r': paper mm, 'text': '60°'}) angle dimensions: an arc of radius r
     about the vertex between the two legs (vertex -> p1, vertex -> p2), arrowheads on the legs, extension lines where the arc
-    runs past a leg's end, the text at the arc's middle."""
-    import math
+    runs past a leg's end, the text beyond the arc's middle."""
     import numpy as np
     for d in dims:
         if not d or d[0] != 'ang':
@@ -158,23 +194,7 @@ def angs(sh, views, dims):
         o = d[5] if len(d) > 5 else {}
         v = views[vn]
         c = v.P(np.asarray(vx, float))
-        legs = [v.P(np.asarray(p, float)) - c for p in (p1, p2)]
-        r = float(o.get('r', 12.0))
-        a1, a2 = (math.atan2(q[1], q[0]) for q in legs)
-        sweep = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi      # the short way round
-        n = max(8, int(abs(sweep) * r / 1.0))
-        arc = [c + r * np.array([math.cos(a1 + sweep * i / n), math.sin(a1 + sweep * i / n)]) for i in range(n + 1)]
-        sh.pl(arc, 'dim')
-        for end, prev in ((arc[0], arc[1]), (arc[-1], arc[-2])):
-            sh.arrow(end, end + (end - prev) / np.linalg.norm(end - prev) * 2.5, L=2.5, W=0.9)
-        for q in legs:
-            L = float(np.linalg.norm(q))
-            if r > L - 0.5:
-                u = q / L
-                sh.line(c + u * (L + 1.0), c + u * (r + 2.0), 'dim')
-        am = a1 + sweep / 2
-        t = c + (r + 3.0) * np.array([math.cos(am), math.sin(am)])
-        sh.txt(t[0], t[1], o.get('text', ''), h=o.get('h', 2.8), ha='center', va='center')
+        _ang(sh, c, [v.P(np.asarray(p, float)) - c for p in (p1, p2)], o)
 
 
 def htable(sh, views, dims):
@@ -292,6 +312,8 @@ def _make_part(sp, path, png_prefix=None):
             angs(sheets[-1], views, sp.get('dims') or [])
         return real_holes(*a, **k)
     def detail(sh, *a, **k):
+        if len(a) >= 2 and a[1].get('at'):
+            return _detail_at(sh, a[0], a[1])
         hide = {id(it) for it in getattr(sh, '_ord_lines', [])}
         kept = [it for it in sh.items if id(it) in hide]
         sh.items[:] = [it for it in sh.items if id(it) not in hide]
@@ -318,6 +340,26 @@ def _make_part(sp, path, png_prefix=None):
         part.hole_callouts, part.draw_detail = real_holes, real_detail
         part._detail_body = real_body
         part.notes_block = real_notes
+
+def _detail_at(sh, pv, dt):
+    """A detail placed by the spec (dt['at'] = page centre of the enlarged view) where the engine's placer finds no clear
+    spot: the circle on the parent, a straight leader from its edge to the detail, the letter beside the circle
+    (dt['lab_off'] = page offset from the circle centre, default above-left), then the engine's own detail body."""
+    import numpy as np
+    dt = dict(dt)
+    dt['radius'] = max(dt['radius'], dt.get('min_pg_r', 5.0) / pv.scale)
+    Rp = dt['radius'] * pv.scale
+    Rd = dt['radius'] * dt['scale']
+    cpg = np.asarray(pv.uv2pg(pv.uv(np.asarray(dt['center'], float))), float)
+    c = np.asarray(dt['at'], float)
+    u = (c - cpg) / np.linalg.norm(c - cpg)
+    sh.circle(cpg, Rp, 'detail')
+    sh.pl([cpg + u * (Rp + 0.3), c - u * (Rd + 0.3)], 'thin')
+    lo = dt.get('lab_off', (-(Rp + 3.2) * 0.7, (Rp + 3.2) * 0.7))
+    sh.txt(cpg[0] + lo[0], cpg[1] + lo[1], dt['label'], h=4.5, bold=True)
+    part._detail_body(sh, pv, dt, c[0], c[1])
+    dt['_placed'] = tuple(c)
+
 
 NO_REPEAT = dict(overall=False, max_hole_groups=0, center_marks=True, notes=[], ordinates=False)
 
