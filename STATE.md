@@ -2,7 +2,7 @@
 Repo: st185-link-ecu-config
 Branch: main
 Last_Verified_SHA: a0490839
-Updated: 2026-12-16 -- fuse box thread vu5lpi (Dan's drawing review: C-strap subassembly FB-119, ISO 2768 tolerance block K9 a, SOURCE = file name; every fuse box drawing regenerated, FB-100P AJ, FB-117 E); project thread 6g157r (fork .tbh committed as an extra check, Dan 2026-12-16)
+Updated: 2026-12-17 -- fuse box thread vu5lpi (Dan's 2026-12-17 drawing rules: redline copy, triangles beside changed features, inspection dims on part drawings; FB-101 AB.02 pilot on 2 sheets; FB-101/102 approvals withdrawn)
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the fuse box closeout is the live work, in Dan's order: cross-check -> finalize models -> drawings and build material (DECISIONS "Fuse box closeout order").
@@ -13,7 +13,7 @@ Updated: 2026-12-16 -- fuse box thread vu5lpi (Dan's drawing review: C-strap sub
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box: Dan reviews every fuse box drawing one at a time, in order (FB-100P AJ, 100L AA.01, 100B T.01, 101-118, 119 A; repo copies in cad/fusebox/rev7/drawings), then file rev 8 as models folder st185_fusebox_1101\revF (AP242 STEP + .f3d + drawings; latest + 2 would retire revC, needs his yes). Work hub saved again 2026-12-16 with the C-strap subassembly ST185-FB-119 (14 copies, 0.00 mm match). Left: the M3 insert STEP (McMaster 94459A140, Dan downloads it on the work PC; build_fusion links it on the next rebuild), envelope BattRelay coil plug 282080-1. Step list: TASK.md in the DANSPC checkout.
+- [NEXT] Fuse box: Dan OKs the FB-101 AB.02 pilot style (2 sheets, inspection dims + location table, triangles beside the changed callouts, redline by cad/drawings/redline.py), then FB-102, 103 (floating triangles), 105-118, 119 and 100P/100L/100B get the same treatment via cad/drawings/specs_inspect.py, one card each, in order (log: project folder fusebox-review/APPROVALS.md). After all approvals, file rev 8 as models folder st185_fusebox_1101\revF (needs his yes; latest + 2 would retire revC). Left: the M3 insert STEP (McMaster 94459A140, Dan downloads it on the work PC), envelope BattRelay coil plug 282080-1. Step list: TASK.md in the DANSPC checkout.
 - [OPEN] Fuse box working model = work hub SparkleBots > Dan > Personal > ST185 Fuse Box, ST185_fusebox_rev7 v1 (bought-part files in its Parts folder; build_fusion.open_doc finds it by lineage id) (lineage urn:adsk.wipprod:dm.lineage:eduK3w5PQvmtjVVucnHprQ). SR Fasteners lives in the sr-drawing-pack repo (SRFastener folder, K6; sr_hardware finds it on DANSPC and the work PC). Fusion runs on the work PC again (Dan 2026-12-15, "switch back to my work pc"; built-in MCP on 127.0.0.1:27182 via Desktop Commander). C-strap 7.1 edge accepted (F8 a).
 - [OPEN] Fork .tbh (K1 a; committed, Dan 2026-12-16): docs/harness/tbh/ST185-harness-set.tbh is an extra check only; after a master / layout tree / build_drawings change, rebuild it with docs/harness/tools/gen_tbh.py in its own PR (no gate runs it). harness.design stays B6.
 - [OPEN] H2 (NEEDS-DAN): splice-end parts in the generated wire lists.
@@ -22,7 +22,7 @@ Updated: 2026-12-16 -- fuse box thread vu5lpi (Dan's drawing review: C-strap sub
 ## Pointers
 - Branch_States: generated
 - Backlog: BACKLOG.md; every CAD model: rebuild only with its original method, see repo cad/README.md "Where created" (handbuilt-cad rule 28)
-- Latest_ADR: K9 a (ISO 2768 tolerance block on metric sheets), C-strap subassembly FB-119, Fork .tbh committed (2026-12-16), K8 a (NEG bar M8 hex nut + split washer), K7 a (one shared GND stud lug), K6 (SR Fasteners in sr-drawing-pack), K4 a / K5 a (lug sizes, plain 3R5), K1 a / K2 a / K3 a (fork pilot), J6 a, J7 a, Template refresh 2026-12-14, J5 a, J4 a, J3 a, H9 a, G8 a, H6, H7 b; F1 a met (2026-12-01)
+- Latest_ADR: Drawing rules 2026-12-17 (inspection dims, triangles beside changes, redline copy), K9 a (ISO 2768 tolerance block on metric sheets), C-strap subassembly FB-119, Fork .tbh committed (2026-12-16), K8 a (NEG bar M8 hex nut + split washer), K7 a (one shared GND stud lug), K6 (SR Fasteners in sr-drawing-pack), K4 a / K5 a (lug sizes, plain 3R5), K1 a / K2 a / K3 a (fork pilot), J6 a, J7 a, Template refresh 2026-12-14, J5 a, J4 a, J3 a, H9 a, G8 a, H6, H7 b; F1 a met (2026-12-01)
 - Last_Cleanup: 2026-12-08 @ 9df79fa (docs cleanup pass, Dan B4 a)
 - Kept_Branches: none
 - Question_Counter: K9
