@@ -134,7 +134,8 @@ def detail_extras(real_body):
     import numpy as np
 
     def body(sh, pv, dt, px, py):
-        if not (dt.get('ords') or dt.get('tags') or dt.get('angs')):
+        low = [d for d in dt.get('dims') or [] if d[3] == 'h' and d[4] < 0]
+        if not (dt.get('ords') or dt.get('tags') or dt.get('angs') or low):
             return real_body(sh, pv, dt, px, py)
         c = np.asarray(dt['center'], float)
         cu = pv.uv(c)
@@ -155,6 +156,11 @@ def detail_extras(real_body):
             vx, p1, p2 = a[:3]
             q = P(vx)
             _ang(sh, q, [P(p1) - q, P(p2) - q], dict(a[3]) if len(a) > 3 else {})
+        for d in low:                            # the engine draws an 'h' detail dim above even when off < 0: draw it below
+            _, p1, p2, _, off, text = d
+            q1, q2 = P(p1), P(p2)
+            dwg.dim_lin(sh, q1, q2, 'h', min(q1[1], q2[1]) + off, text)
+        dt = dict(dt, dims=[d for d in dt.get('dims') or [] if d not in low])
         return real_body(sh, pv, dt, px, py)     # last: its caption then drops under the ordinates drawn above
     return body
 

@@ -132,7 +132,7 @@ FB101_SHEET3 = dict(
         note('front', (6.5, 88.9, 11.85), '14X LUG POCKET 12.8 WIDE\nBETWEEN THE 1.0 LEDGES', 72, -14),
     ],
     details=[
-        dict(parent='top', label='D', center=(-11.5, -58.26, 52.5), radius=16.0, scale=2, at=(360, 130),
+        dict(parent='top', label='D', center=(-11.5, -58.26, 52.5), radius=16.0, scale=2, at=(360, 142),
              ords=[('u', 'below', (-23.04, -72.02, 52.5),
                     [((-18.15, -60.67, 52.5), 'S2'), ((-15.14, -72.02, 52.5), 'V'), ((-9.37, -72.02, 52.5), 'V'),
                      ((-17.47, -50.28, 52.5), 'H'), ((-5.53, -50.28, 52.5), 'H'), ((-4.85, -60.67, 52.5), 'S1'),
@@ -166,11 +166,11 @@ FB101_SHEET4 = dict(
     details=[
         dict(parent='front', label='F', center=(4.0, -6.5, 54.6), radius=5.5, scale=4, min_pg_r=2.5, at=(215, 135),
              dims=[('lin', (-0.1, -6.5, 57.7), (4.2, -6.5, 57.7), 'h', 5, '4.3'),
-                   ('lin', (4.2, -6.5, 54.5), (8.6, -6.5, 54.5), 'h', 7, '4.4'),
+                   ('lin', (4.2, -6.5, 54.5), (8.6, -6.5, 54.5), 'h', -6, '4.4'),
                    ('lin', (8.8, -6.5, 51.5), (8.6, -6.5, 54.5), 'v', 6, '3.0')],
              angs=[((8.6, -6.5, 54.8), (8.6, -6.5, 58.6), (6.17, -6.5, 57.7), {'r': 9, 'text': '40\u00b0'})]),
         dict(parent='front', label='G', center=(101.5, -6.5, 54.6), radius=5.5, scale=4, min_pg_r=2.5, at=(305, 135),
-             dims=[('lin', (98.6, -6.5, 54.5), (102.6, -6.5, 54.5), 'h', 7, '4.0'),
+             dims=[('lin', (98.6, -6.5, 54.5), (102.6, -6.5, 54.5), 'h', -6, '4.0'),
                    ('lin', (98.6, -6.5, 51.5), (98.6, -6.5, 54.5), 'v', -6, '3.0')],
              angs=[((98.6, -6.5, 54.8), (98.6, -6.5, 58.6), (101.03, -6.5, 57.7), {'r': 9, 'text': '40\u00b0'})]),
     ])
@@ -182,7 +182,7 @@ FB101_SHEET5 = dict(
     details=[
         dict(parent='front', label='H', center=(40.0, -99.5, 47.0), radius=11.5, scale=4, at=(255, 165),
              dims=[('lin', (37.3, -99.5, 57.0), (39.5, -99.5, 57.0), 'h', 5, '2.2'),
-                   ('lin', (40.51, -99.5, 54.5), (42.9, -99.5, 54.5), 'h', 8, '2.4'),
+                   ('lin', (40.51, -99.5, 54.5), (42.9, -99.5, 54.5), 'h', -8, '2.4'),
                    ('lin', (42.9, -99.5, 48.15), (42.9, -99.5, 54.5), 'v', 8, '6.35'),
                    ('lin', (40.51, -99.5, 36.5), (40.51, -99.5, 48.15), 'v', 14, '11.65'),
                    ('lin', (36.3, -99.5, 40.0), (37.3, -99.5, 40.0), 'h', -6, '1.0')],
@@ -230,6 +230,7 @@ def _fb101(p):
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=7)]
     p['hide_views'] = ['right']                      # the right view first shows on sheet 6, where it is dimensioned
     p['iso_at'] = (335, 138)                         # 1:2 trimetric, on the display sheet only (Dan 2026-12-17)
+    p['view_at'] = {'top': (116.5, 184.2), 'front': (116.5, 100.8)}   # 6 lower than the placer: the ordinate text clears the border
     p['extra_sheets'] = [FB101_SHEET2, FB101_SHEET3, FB101_SHEET4, FB101_SHEET5, FB101_SHEET6, FB101_SHEET7]
 
 
@@ -292,7 +293,7 @@ FB102_SHEET3 = dict(
     section=dict(slot='front', origin=(0, 45.12, 0), label='B-B'),
     dims=[
         _o('right', 'u', 'below', (118.05, -86.8, 1.0), [((118.05, -45.12, 24.5), 'TAB'), ((118.05, 45.12, 24.5), 'TAB')]),
-        note('right', (119.25, -45.12, 30.0), '4X SNAP TAB, 2 EACH END,\nBOTH ENDS ALIKE', 30, -6),
+        note('right', (119.25, -45.12, 30.0), '4X SNAP TAB, 2 EACH END,\nBOTH ENDS ALIKE', 55, -20),
     ],
     details=[
         dict(parent='right', label='C', center=(119.25, 45.12, 30.0), radius=9.0, scale=2,
