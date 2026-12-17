@@ -88,7 +88,7 @@ FB101_SHEET2 = dict(
         lin('right', (6.5, 102.6, 52.5), (6.5, 102.6, 57.7), 'v', 'right', '5.2', 3),
         note('right', (6.5, -12.0, 12.4), '3X LUG SADDLE R15.8 / R18.8\n(RELAY FEED LUGS)', -60.8, -17.7),
         note('right', (6.5, 88.7, 11.85), '14X LUG POCKET 12.8 WIDE BETWEEN\nTHE 1.0 LEDGES, 3.7 HIGH', 24, -21.4),
-        note('top', (-109.7, 34.6, 60.3), 'GND STUD POCKET\n(KLAUKE 2R8)', -14, -16),
+        note('top', (-109.7, 34.6, 60.3), 'GND STUD\nPOCKET\n(KLAUKE 2R8)', -14, -16),
     ])
 
 

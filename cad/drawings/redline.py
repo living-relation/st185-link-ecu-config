@@ -9,7 +9,9 @@ Takes the old PDF (the issued drawing), compares every sheet with the new PDF an
   - a red cloud with a number round each changed area, and
   - a red banner at the top of each sheet, plus a last sheet "REDLINE - CHANGE LIST": the notes given with --note, then one line per cloud
     (sheet, zone, the words removed and added inside it).
-Sheets only in the new drawing are added after the old ones, all in red, each with its own cloud. The old and new sheets are compared as
+Sheets only in the new drawing are added after the old ones, all in red, each with its own cloud. When the views were redrawn (one
+change area over 30 % of a sheet, e.g. the part turned or rescaled), the old views stay in pink with a boxed note, and every new sheet
+follows as a clean copy with each triangle of the --mark letter clouded, so the changed features are found on the new sheets. The old and new sheets are compared as
 pictures (100 dpi), so the redline shows every visible change, whether it came from the model or the drawing; the words come from the PDFs'
 text. Needs PyMuPDF (`pip install pymupdf`). Read-only on both inputs. Claude Code, 2026-12-17.
 """
@@ -140,12 +142,28 @@ def zone(page, rect):
     return '%s%d' % (row, col)
 
 
-def redline(old_pdf, new_pdf, out_pdf, notes=(), png_prefix=None):
+RELAYOUT = 0.30      # a change area over this share of the sheet means the views were redrawn, not edited
+
+
+def _is_relayout(old, new, i):
+    if i >= old.page_count or i >= new.page_count:
+        return False
+    a, b = raster(old[i]), raster(new[i])
+    hh, ww = min(a.shape[0], b.shape[0]), min(a.shape[1], b.shape[1])
+    added, removed = change_masks(a[:hh, :ww], b[:hh, :ww])
+    return any((c[2] - c[0]) * (c[3] - c[1]) > RELAYOUT * hh * ww for c in clouds(added | removed))
+
+
+def redline(old_pdf, new_pdf, out_pdf, notes=(), png_prefix=None, mark=None):
+    """mark: the new revision letter (e.g. 'AB'); on a redrawn sheet each of its triangles is clouded on the new copy."""
     old, new = pymupdf.open(old_pdf), pymupdf.open(new_pdf)
     out = pymupdf.open()
     out.insert_pdf(old)
     rows, k = [], 0
+    relayout = [i for i in range(old.page_count) if _is_relayout(old, new, i)]
     for i in range(max(old.page_count, new.page_count)):
+        if relayout and i >= old.page_count:
+            break                         # the new sheets follow as clean copies (below)
         if i < old.page_count and i < new.page_count:
             po, pn = old[i], new[i]
             a, b = raster(po), raster(pn)
@@ -183,7 +201,21 @@ def redline(old_pdf, new_pdf, out_pdf, notes=(), png_prefix=None):
             gone_w = [w for w in words_in(wo, r) if w[4] not in sn]
             gone = [w[4] for w in gone_w]
             new_ = [w[4] for w in words_in(wn, r) if w[4] not in so]
-            if gone or new_:
+            big = i in relayout and (r[2] - r[0]) * (r[3] - r[1]) > RELAYOUT * page.rect.width * page.rect.height
+            if big:
+                # views redrawn: the old views stay in pink (removed), old words struck, and a note sends the reader to the new
+                # sheets, which follow as clean copies with the changed features clouded
+                y0, y1, x0, x1 = int(r[1] / f), int(r[3] / f) + 1, int(r[0] / f), int(r[2] / f) + 1
+                added[y0:y1, x0:x1] = False
+                for w in gone_w:
+                    ym = (w[1] + w[3]) / 2
+                    sh.draw_line(pymupdf.Point(w[0], ym), pymupdf.Point(w[2], ym))
+                    sh.finish(color=RED, width=1.0)
+                labels.append((r, 'VIEWS REDRAWN: THE OLD VIEWS (PINK) ARE REPLACED BY THE NEW SHEETS %s, WHICH FOLLOW THIS '
+                                  'REDLINE AS CLEAN COPIES WITH EACH CHANGED FEATURE CLOUDED. STRUCK TEXT IS REMOVED.'
+                               % ', '.join(str(j + 1) for j in range(new.page_count)), True))
+                new_ = []
+            elif gone or new_:
                 # text change: strike the old words, write the new words in a red box beside the cloud (red ink drawn over old
                 # text would be unreadable), and keep the picture overlay out of this cloud
                 y0, y1, x0, x1 = int(r[1] / f), int(r[3] / f) + 1, int(r[0] / f), int(r[2] / f) + 1
@@ -194,8 +226,8 @@ def redline(old_pdf, new_pdf, out_pdf, notes=(), png_prefix=None):
                     sh.draw_line(pymupdf.Point(w[0], ym), pymupdf.Point(w[2], ym))
                     sh.finish(color=RED, width=1.0)
                 if new_:
-                    labels.append((r, 'NEW: ' + ' '.join(new_)))
-            what = []
+                    labels.append((r, 'NEW: ' + ' '.join(new_), False))
+            what = ['views redrawn, see the new sheets'] if big else []
             if gone:
                 what.append('removed: ' + ' '.join(gone)[:160])
             if new_:
@@ -206,8 +238,8 @@ def redline(old_pdf, new_pdf, out_pdf, notes=(), png_prefix=None):
             rows.append('%d. Sheet %d, zone %s: %s' % (k, i + 1, zone(page, r), '; '.join(what)))
         if added.any() or removed.any():
             page.insert_image(page.rect, stream=overlay_png(added.shape, added, removed), overlay=True)
-        for r, text in labels:
-            _label(page, sh, ink_old, f, r, text, busy, texts)
+        for r, text, inside in labels:
+            _label(page, sh, ink_old, f, r, text, busy, texts, inside=inside)
         for n, r in found:
             cx, cy = r[2] + 6, r[1] - 6
             sh.draw_circle(pymupdf.Point(cx, cy), 6)
@@ -219,6 +251,35 @@ def redline(old_pdf, new_pdf, out_pdf, notes=(), png_prefix=None):
         banner = ('REDLINE OF THE OLD SHEET  -  RED = ADDED IN THE NEW DRAWING, PINK = REMOVED  -  %d CHANGE AREA(S) ON THIS SHEET, '
                   'LIST ON THE LAST SHEET' % len(found)) if found else 'REDLINE OF THE OLD SHEET  -  NO VISIBLE CHANGE ON THIS SHEET'
         page.insert_text(pymupdf.Point(40, 11), banner, fontsize=8, color=RED, fontname='hebo')
+    if relayout:
+        for j in range(new.page_count):
+            pn = new[j]
+            page = out.new_page(width=pn.rect.width, height=pn.rect.height)
+            page.show_pdf_page(page.rect, new, j)
+            sh = page.new_shape()
+            texts, n_here = [], 0
+            words = pn.get_text('words')
+            # skip the letter where it is not a triangle: the rev log's REV column and the title block
+            tb = min([w[1] for w in words if w[4] == 'COMPANY'] or [pn.rect.height])
+            revcol = [w for w in words if w[4] == 'REV' and w[1] < tb]
+            for w in (words if mark else []):
+                if w[4] != mark or w[1] >= tb - 2 or any(abs((w[0] + w[2]) / 2 - (c[0] + c[2]) / 2) < 12 and w[1] > c[1] for c in revcol):
+                    continue
+                k += 1
+                n_here += 1
+                r = (w[0] - 9, w[1] - 9, w[2] + 9, w[3] + 7)
+                cloud(sh, r, s=4.0)
+                cx, cy = r[2] + 6, r[1] - 6
+                sh.draw_circle(pymupdf.Point(cx, cy), 6)
+                sh.finish(color=RED, fill=(1, 1, 1), width=1.1)
+                texts.append((pymupdf.Point(cx - (3.4 if k < 10 else 6.2), cy + 3.2), str(k), 9, 'hebo'))
+                rows.append('%d. New sheet %d, zone %s: revision %s triangle (changed feature beside it)' % (k, j + 1, zone(page, r), mark))
+            sh.commit()
+            for pt, t, fs, fn in texts:
+                page.insert_text(pt, t, fontsize=fs, color=RED, fontname=fn)
+            page.insert_text(pymupdf.Point(40, 11), 'NEW SHEET %d OF %d (CLEAN COPY)  -  %s' % (
+                j + 1, new.page_count, ('%d CHANGED FEATURE(S) CLOUDED ON THIS SHEET' % n_here) if mark else 'VIEWS REDRAWN'),
+                fontsize=8, color=RED, fontname='hebo')
     # change list sheet
     W, H = out[0].rect.width, out[0].rect.height
     pg = out.new_page(width=W, height=H)
@@ -242,9 +303,10 @@ def redline(old_pdf, new_pdf, out_pdf, notes=(), png_prefix=None):
     return rows
 
 
-def _label(page, sh, ink, f, r, text, busy, texts, fs=7.5):
-    """A red boxed label with the new text, in the nearest empty spot round the cloud r, with a leader to the cloud."""
-    lines = _wrap(text, 48)
+def _label(page, sh, ink, f, r, text, busy, texts, fs=7.5, inside=False):
+    """A red boxed label with the new text, in the nearest empty spot round the cloud r, with a leader to the cloud (inside: the
+    emptiest spot inside a large cloud, no leader)."""
+    lines = _wrap(text, 70 if inside else 48)
     w = max(pymupdf.get_text_length(t, 'helv', fs) for t in lines) + 6
     h = 10 * len(lines) + 4
     W, H = page.rect.width, page.rect.height
@@ -255,11 +317,30 @@ def _label(page, sh, ink, f, r, text, busy, texts, fs=7.5):
             return False
         if any(not (b[2] < q[0] or b[0] > q[2] or b[3] < q[1] or b[1] > q[3]) for q in busy):
             return False
-        if not (b[2] < r[0] or b[0] > r[2] or b[3] < r[1] or b[1] > r[3]):
+        if inside:
+            if b[0] < r[0] + 8 or b[1] < r[1] + 8 or b[2] > r[2] - 8 or b[3] > r[3] - 8:
+                return False
+        elif not (b[2] < r[0] or b[0] > r[2] or b[3] < r[1] or b[1] > r[3]):
             return False
         y0, y1, x0, x1 = int(b[1] / f), int(b[3] / f) + 1, int(b[0] / f), int(b[2] / f) + 1
         return not ink[max(0, y0):y1, max(0, x0):x1].any()
     best = None
+    if inside:                            # scan the cloud for an empty box, top-left first
+        for by in range(int(r[1]) + 10, int(r[3] - h) - 8, 6):
+            for bx in range(int(r[0]) + 10, int(r[2] - w) - 8, 6):
+                if free((bx, by, bx + w, by + h)):
+                    best = (bx, by, bx + w, by + h)
+                    break
+            if best:
+                break
+        if best is None:
+            return
+        busy.append(best)
+        sh.draw_rect(pymupdf.Rect(*best))
+        sh.finish(color=RED, fill=(1, 1, 1), width=1.2)
+        for j, t in enumerate(lines):
+            texts.append((pymupdf.Point(best[0] + 3, best[1] + 10 + 10 * j), t, fs, 'hebo'))
+        return
     for d in range(8, 400, 8):
         for ox, oy in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1)):
             bx = cx + ox * ((r[2] - r[0]) / 2 + d + w / 2) - w / 2
@@ -304,8 +385,9 @@ def main():
     ap.add_argument('out')
     ap.add_argument('--note', action='append', default=[])
     ap.add_argument('--png-prefix')
+    ap.add_argument('--mark', help='new revision letter: on redrawn sheets, cloud each of its triangles on the new copy')
     a = ap.parse_args()
-    rows = redline(a.old, a.new, a.out, a.note, a.png_prefix)
+    rows = redline(a.old, a.new, a.out, a.note, a.png_prefix, a.mark)
     print('%s: %d change area(s)' % (a.out, len(rows)))
     for r in rows:
         print('  ' + r)
