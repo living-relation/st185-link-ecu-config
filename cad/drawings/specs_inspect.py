@@ -155,33 +155,35 @@ FB102_SHEET2 = dict(
              'FLOOR 2.0 UNDER EACH NOTCH', 22, -22),
     ])
 
-# Sheet 3 (Dan's review 2026-12-17): section B-B through the centres of the front snap tabs (y -45.12), looking toward the front
-# wall from inside (look 'back'), so the 9 wire exit slots show without the back wall behind them, and both tabs are cut.
+# Sheet 3 (Dan's review 2026-12-17): the part turned a further 180 deg (net -90 from the STEP; frame: x, y of sheet 1 negated), so
+# section B-B through the front snap tab centres (sheet 1 y -45.12, here y +45.12) projects off the top view's cut line like a
+# front view: the 9 wire exit slots show from inside without the back wall behind them, and both tabs are cut.
 # Detail C: one tab and its two slots, from the right view. Detail D: the cut tab profile with its catch bump, from B-B.
-# Slot centres x -2.5, 6.55, 15.55, 24.55, 33.5, 51.5, 60.55, 69.55, 78.55 (STEP faces, cyl102); inside wall face y -84.3.
+# Slot centres (sheet 1 frame) x -2.5, 6.55, 15.55, 24.55, 33.5, 51.5, 60.55, 69.55, 78.55 (STEP faces, cyl102); inside wall
+# face y -84.3. Here all negated.
 FB102_SHEET3 = dict(
-    FB102_LAYOUT, gy=26, notes=[],
-    section=dict(slot='front', look='back', origin=(0, -45.12, 0), label='B-B'),
+    FB102_LAYOUT, gy=26, notes=[], rotate=[('Z', -90)],
+    section=dict(slot='front', origin=(0, 45.12, 0), label='B-B'),
     dims=[
-        lin('front', (-118.05, -84.3, 35.5), (-2.5, -84.3, 35.5), 'h', 'above', '115.6', 1),
-        lin('front', (-2.5, -84.3, 35.5), (33.5, -84.3, 35.5), 'h', 'above', '4X 9.0', 1),
-        lin('front', (33.5, -84.3, 35.5), (51.5, -84.3, 35.5), 'h', 'above', '18.0', 2),
-        lin('front', (51.5, -84.3, 35.5), (78.55, -84.3, 35.5), 'h', 'above', '3X 9.0', 1),
-        lin('front', (-118.05, -84.3, 35.5), (-2.5, -84.3, 3.5), 'v', 'right', '32.0', 1),
-        lin('front', (-118.05, -84.3, 35.5), (-10.0, -84.3, 22.3), 'v', 'right', '13.2', 2),
-        note('front', (60.55, -84.3, 3.5), '9X WIRE EXIT SLOT, FULL ROUND\nBOTTOM AT THE INSIDE FLOOR;\n'
-             'WIDTHS IN THE FEATURE TABLE', 24, -24),
+        lin('front', (118.05, 84.3, 35.5), (2.5, 84.3, 35.5), 'h', 'above', '115.6', 1),
+        lin('front', (2.5, 84.3, 35.5), (-33.5, 84.3, 35.5), 'h', 'above', '4X 9.0', 1),
+        lin('front', (-33.5, 84.3, 35.5), (-51.5, 84.3, 35.5), 'h', 'above', '18.0', 2),
+        lin('front', (-51.5, 84.3, 35.5), (-78.55, 84.3, 35.5), 'h', 'above', '3X 9.0', 1),
+        lin('front', (118.05, 84.3, 35.5), (2.5, 84.3, 3.5), 'v', 'right', '32.0', 1),
+        lin('front', (118.05, 84.3, 35.5), (10.0, 84.3, 22.3), 'v', 'right', '13.2', 2),
+        note('front', (-60.55, 84.3, 3.5), '9X WIRE EXIT SLOT, FULL ROUND\nBOTTOM AT THE INSIDE FLOOR;\n'
+             'WIDTHS IN THE FEATURE TABLE', -24, -24),
     ],
     details=[
-        dict(parent='right', label='C', center=(119.25, -45.12, 30.0), radius=9.0, scale=2,
-             dims=[('lin', (119.25, -51.12, 35.5), (119.25, -39.12, 35.5), 'h', 5, '12.0'),
-                   ('lin', (119.25, -52.32, 35.5), (119.25, -51.12, 35.5), 'h', 11, '1.2'),
-                   ('lin', (119.25, -52.32, 24.5), (119.25, -52.32, 35.5), 'v', -5, '11.0'),
-                   ('lin', (119.25, -50.62, 33.5), (119.25, -39.62, 33.5), 'h', 19, '11.0')]),
-        dict(parent='front', label='D', center=(117.5, -45.12, 32.0), radius=5.0, scale=4, min_pg_r=2.5,
-             dims=[('lin', (115.55, -45.12, 30.0), (118.05, -45.12, 30.0), 'h', -4, '2.5'),
-                   ('lin', (118.05, -45.12, 33.5), (119.25, -45.12, 33.5), 'h', 6, '1.2'),
-                   ('lin', (119.25, -45.12, 33.5), (118.05, -45.12, 35.5), 'v', -10, '2.0')]),
+        dict(parent='right', label='C', center=(119.25, 45.12, 30.0), radius=9.0, scale=2,
+             dims=[('lin', (119.25, 39.12, 35.5), (119.25, 51.12, 35.5), 'h', 5, '12.0'),
+                   ('lin', (119.25, 51.12, 35.5), (119.25, 52.32, 35.5), 'h', 11, '1.2'),
+                   ('lin', (119.25, 52.32, 24.5), (119.25, 52.32, 35.5), 'v', 5, '11.0'),
+                   ('lin', (119.25, 39.62, 33.5), (119.25, 50.62, 33.5), 'h', 19, '11.0')]),
+        dict(parent='front', label='D', center=(-117.5, 45.12, 32.0), radius=5.0, scale=4, min_pg_r=2.5,
+             dims=[('lin', (-118.05, 45.12, 30.0), (-115.55, 45.12, 30.0), 'h', -4, '2.5'),
+                   ('lin', (-119.25, 45.12, 33.5), (-118.05, 45.12, 33.5), 'h', 6, '1.2'),
+                   ('lin', (-119.25, 45.12, 33.5), (-118.05, 45.12, 35.5), 'v', -10, '2.0')]),
     ])
 
 
@@ -196,96 +198,100 @@ def _fb102(p):
 
 
 # ---------------------------------------------------------------------------------------------------------------- FB-103
-# POWER box cover, turned 90 deg about Z (frame: x = -y, y = x of the STEP). Lip x +-127.25 / y +-96 (z 0 - 6.0); skin x +-125.75 /
-# y +-94.5 up to z 37.3, R5 round to the top z 42.3; inside x +-123.25 / y +-92; deck z 39.8 - 42.3. Ribs 3.0 wide, 1.5 proud (to the
-# lip face), z 6.0 - 36.8. Top: 24 slots 2.6 x 14.0 in 3 rows (y -59.25, -14.25, 81.75), centres x -38.5 .. 87.5 at 18.0. Left end
-# (x -127.25): 4 cable notches 15.6 wide (R7.8 top, z 30.3) and the GND cable notch (y 6.76 - 16.74, R5 top at z 25.0; rev K).
-FB103_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=20, gy=12, areaW=300, area_y0=77)
+# POWER box cover, turned 90 deg about Z on sheet 1 (frame: X = -y, Y = x of the STEP); sheet 2 is the STEP frame (x = Y, y = -X).
+# Lip X +-127.25 / Y +-96 (z 0 - 6.0); wall skin X +-125.75 / Y +-94.5 up to z 37.3, R5 round to the top z 42.3; inside X +-123.25 /
+# Y +-92; deck z 39.8 - 42.3. Plan corners (centres X +-111.5, Y +-80.25): lip R15.75, wall R14.25, inside R11.75. Ribs 3.0 wide, face
+# flush with the lip, z 6.0 - 36.8. 7 holes 3.4 THRU at z 3.5. 9 snap tabs (12.0 wide, two 1.2 slots, 11.0 high, R1.2 catch bump
+# inside at z 3.0). Cable notches 15.6 wide, R7.8 top (centre z 22.5): back face 2, left end 4; GND cable notch 10.0 wide, R5.0 top
+# (centre z 20.0; rev K). Top: 24 slots 2.6 x 14.0 in 3 rows. Values from the rev 8 STEP B-rep (cyl103 / feat103, 2026-12-17).
+#
+# Dan 2026-12-17: one dimensioning method per drawing: ordinate from each view's bottom-left 0,0, each line named (RIB, TAB, HOLE,
+# LIP, WALL, NOTCH); the 24 top slots in a hole table (tabulated, same 0,0); sizes as size dimensions or feature notes.
+FB103_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=45, gy=12, areaW=300, area_y0=77)
+_RIBS_X = (-92.5, -68.5, -20.5, 15.5, 51.5, 87.5)          # front / back face ribs (sheet 1 X)
+_RIBS_Y = (-63.75, -40.75, -17.75, 49.75, 75.25)           # end ribs (sheet 1 Y), both ends alike
+
+
+def _o(view, axis, side, origin, items, tier=1):
+    return ('ord', view, axis, side, origin, items, {'tier': tier})
+
+
+_SLOT_ROWS = (-59.25, -14.25, 81.75)
+_SLOT_X = (-38.5, -20.5, -2.5, 15.5, 33.5, 51.5, 69.5, 87.5)
+FB103_SLOTS = [('A%d' % (r * 8 + c + 1), (x, y, 42.3)) for r, y in enumerate(_SLOT_ROWS) for c, x in enumerate(_SLOT_X)]
+
 FB103_SHEET1 = [
-    lin('front', (-127.25, 0, 3.0), (127.25, 0, 3.0), 'h', 'below', '254.5', 2),
-    lin('front', (-125.75, 0, 20.0), (125.75, 0, 20.0), 'h', 'below', '251.5', 1),
-    lin('front', (-127.25, 0, 0), (-120.75, 0, 42.3), 'v', 'left', '42.3', 2),
-    lin('front', (-127.25, 0, 0), (-127.25, 0, 6.0), 'v', 'left', '6.0', 1),
-    lin('right', (127.25, -96.0, 3.0), (127.25, 96.0, 3.0), 'h', 'below', '192.0', 2),
-    lin('right', (127.25, -94.5, 20.0), (127.25, 94.5, 20.0), 'h', 'below', '189.0', 1),
-    lin('top', (-127.25, 81.75, 6.0), (-45.5, 81.75, 42.3), 'h', 'above', '81.8', 1),
-    lin('top', (-45.5, 81.75, 42.3), (80.5, 81.75, 42.3), 'h', 'above', '7X 18.0 = 126.0', 1),
-    lin('top', (80.5, 81.75, 42.3), (94.5, 81.75, 42.3), 'h', 'above', '14.0', 1),
-    lin('top', (127.25, -96.0, 6.0), (94.5, -59.25, 42.3), 'v', 'right', '36.8', 1),
-    lin('top', (127.25, -96.0, 6.0), (94.5, -14.25, 42.3), 'v', 'right', '81.8', 2),
-    lin('top', (127.25, -96.0, 6.0), (94.5, 81.75, 42.3), 'v', 'right', '177.8', 3),
-    note('top', (-38.5, -59.25, 42.3), '24X SLOT\n2.6 x 14.0\nTHRU, 3 ROWS\nOF 8', -51, 20),
+    # front view (front face): across from the left lip face, up from the bottom edge
+    _o('front', 'u', 'below', (-127.25, -96, 0), [((-125.75, -96, 6.0), 'WALL'), ((125.75, -96, 6.0), 'WALL'),
+                                                   ((127.25, -96, 0), 'LIP')]
+       + [((x, -96, 6.0), 'RIB') for x in _RIBS_X] + [((x, -96, 0), 'TAB') for x in (-2.5, 69.5)]
+       + [((x, -96, 3.5), 'HOLE') for x in (10.5, 56.5)]),
+    _o('front', 'v', 'left', (-127.25, -96, 0), [((10.5, -96, 3.5), 'HOLE'), ((-127.25, -96, 6.0), 'LIP'),
+                                                  ((-92.5, -96, 36.8), 'RIB'), ((-120.75, -96, 42.3), 'TOP')]),
+    # right view (right end): across from the front lip face
+    _o('right', 'u', 'below', (127.25, -96, 0), [((127.25, -94.5, 6.0), 'WALL'), ((127.25, 94.5, 6.0), 'WALL'),
+                                                  ((127.25, 96, 0), 'LIP')]
+       + [((127.25, y, 6.0), 'RIB') for y in _RIBS_Y] + [((127.25, y, 0), 'TAB') for y in (-45.12, 0.0, 45.12)]
+       + [((127.25, y, 3.5), 'HOLE') for y in (-32.12, -13.0, 32.12)]),
+    note('right', (127.25, 33.32, 4.7), '7X %s3.4 THRU' % U, 26, 14),
+    note('right', (127.25, 75.25, 30.0), '22X RIB 3.0 WIDE, FACE FLUSH\nWITH THE LIP; LEFT END RIBS\nAT THE SAME Y AS THE RIGHT END',
+         16, 22),
+    note('right', (127.25, 45.12, 9.0), '9X SNAP TAB: SHEET 2,\nDETAILS B AND C', 30, -2),
+    note('right', (127.25, 92.04, 40.84), 'R5.0 OUTSIDE EDGE, ALL ROUND', 12, 10),
+    # top view: the slot pattern in a hole table; corner radii
+    ('htable', 'top', (-127.25, -96, 42.3), FB103_SLOTS,
+     {'at': (196, 244), 'blocks': 1, 'tag_off': (0.0, 2.4), 'title': 'HOLE TABLE',
+      'sizes': ['A1 - A24: SLOT 2.6 x 14.0 THRU', '(X, Y: SLOT CENTRE)']}),
+    note('top', (-122.64, 91.39, 6.0), '4X R15.75 LIP', -10, 10),
+    note('top', (-124.89, 85.12, 37.3), '4X R14.25 WALL', -14, 0),
     note('top', (-112.5, 33.3, 42.3), 'LABELS\nENGRAVED\n0.5 DEEP\n(TEXT PER THE\n3D MODEL)', -14, 14),
 ]
-FB103_TABLE = '\n'.join([
-    'FEATURE LOCATIONS',
-    'X: FROM THE LEFT END LIP FACE',
-    'Y: FROM THE FRONT LIP FACE',
-    'Z: FROM THE BOTTOM EDGE',
-    '(LEFT END AND FRONT AS IN THE FRONT VIEW)',
-    '',
-    '7X %s3.4 THRU SCREW HOLES, CENTRE Z 3.5' % U,
-    '   FRONT FACE  X 137.8, 183.8',
-    '   RIGHT END   Y 63.9, 83.0, 128.1',
-    '   LEFT END    Y 116.8, 152.8',
-    '',
-    '9X SNAP TAB, SHEET 2 DETAILS B AND C',
-    '(TAB CENTRES)',
-    '   FRONT FACE  X 124.8, 196.8',
-    '   BACK FACE   X 22.8, 228.8',
-    '   RIGHT END   Y 50.9, 96.0, 141.1',
-    '   LEFT END    Y 129.8, 165.8',
-    '',
-    '6X CABLE NOTCH 15.6 WIDE, R7.8 TOP,',
-    '30.3 HIGH (CENTRES)',
-    '   BACK FACE   X 46.8, 70.8',
-    '   LEFT END    Y 20.8, 43.8, 66.8, 89.8',
-    '',
-    '22X RIB 3.0 WIDE, 1.5 PROUD, Z 6.0 - 36.8',
-    '(CENTRES)',
-    '   FRONT AND BACK  X 34.8, 58.8, 106.8,',
-    '                   142.8, 178.8, 214.8',
-    '   BOTH ENDS       Y 32.3, 55.3, 78.3,',
-    '                   145.8, 171.3'])
-# Sheet 2: section A-A at x -105 (the straight part of the side walls), looking at the inside of the left end: its cable notches,
-# the GND cable notch (rev K, K7 a), and the wall / lip / deck profile.
+# Sheet 2 (STEP frame): section A-A at y 104.5 looking +y, inside of the left end (cable notches, GND cable notch, holes, tabs) and the
+# wall / lip / deck profile; right view = the back face (from the right end); details B (a snap tab) and C (its profile in A-A).
 FB103_SHEET2 = dict(
-    FB103_LAYOUT, notes=[],
-    section=dict(slot='right', origin=(-104.5, 0, 0), label='A-A'),
-    area_y0=77,
+    FB103_LAYOUT, notes=[], rotate=[('Z', 0)],
+    section=dict(slot='front', origin=(0, 104.5, 0), label='A-A'),
     dims=[
-        ('text', 300, 262, FB103_TABLE, 2.2),
-        lin('right', (-105, 92.0, 30.0), (-105, 94.5, 30.0), 'h', 'above', '2.5', 1),
-        lin('right', (-105, 92.0, 0.0), (-105, 96.0, 0.0), 'h', 'below', '4.0', 1),
-        lin('right', (-105, 6.76, 0.0), (-105, 16.74, 0.0), 'h', 'below', '10.0', 1),
-        lin('right', (-105, 96.0, 0.0), (-105, 96.0, 6.0), 'v', 'right', '6.0', 1),
-        lin('right', (-105, 80.0, 39.8), (-105, 89.5, 42.3), 'v', 'right', '2.5', 2),
-        lin('right', (-105, 92.0, 0.0), (-105, 80.0, 39.8), 'v', 'right', '39.8', 3),
-        note('right', (-105, 93.04, 40.84), 'TOP EDGE R5.0 OUTSIDE,\nR2.5 INSIDE, ALL ROUND', 36, 16),
-        note('right', (-105, 11.75, 25.0), 'GND CABLE NOTCH 10.0 WIDE,\n25.0 HIGH, R5.0 TOP', -40, -38),
+        _o('front', 'u', 'below', (-96, 105, 0), [((x, 105, 0), 'NOTCH') for x in (-75.25, -52.25, -29.25, -6.25)]
+           + [((11.75, 105, 0), 'GND NOTCH')] + [((x, 105, 3.5), 'HOLE') for x in (20.75, 56.75)]
+           + [((x, 105, 0), 'TAB') for x in (33.75, 69.75)]),
+        _o('front', 'v', 'left', (-96, 105, 0), [((20.75, 105, 3.5), 'HOLE'), ((11.75, 105, 20.0), 'GND R CTR'),
+                                                  ((-75.25, 105, 22.5), 'NOTCH R CTR'), ((-89.5, 105, 39.8), 'DECK')]),
+        lin('front', (92.0, 105, 30.0), (94.5, 105, 30.0), 'h', 'above', '2.5', 1),
+        lin('front', (80.0, 105, 39.8), (89.5, 105, 42.3), 'v', 'right', '2.5', 1),
+        note('front', (-80.75, 105, 28.0), '6X CABLE NOTCH\n15.6 WIDE, R7.8', -14, 12),
+        note('front', (15.29, 105, 23.5), 'GND CABLE NOTCH\n10.0 WIDE, R5.0', 22, 22),
+        note('front', (93.04, 105, 40.84), 'R5.0 OUTSIDE', 18, 18),
+        note('front', (91.27, 105, 39.07), 'R2.5 INSIDE', 22, 9),
+        # right view = back face, from its bottom-left (the right end)
+        _o('right', 'u', 'below', (96, -127.25, 0), [((96, -125.75, 6.0), 'WALL'), ((96, 125.75, 6.0), 'WALL'),
+                                                      ((96, 127.25, 0), 'LIP')]
+           + [((96, -x, 6.0), 'RIB') for x in _RIBS_X] + [((96, y, 0), 'TAB') for y in (-101.5, 104.5)]
+           + [((96, y, 0), 'NOTCH') for y in (56.5, 80.5)]),
+        _o('right', 'v', 'right', (96, 127.25, 0), [((96, 80.5, 22.5), 'NOTCH R CTR')]),
     ],
     details=[
-        # B: a front snap tab from outside (tab x -8.5 .. 3.5, slots 1.2, 11.0 high, catch bump 11.0 long inside)
-        dict(parent='front', label='B', center=(-2.5, -96.0, 5.5), radius=9.0, scale=2,
-             dims=[('lin', (-8.5, -96.0, 11.0), (3.5, -96.0, 11.0), 'h', 5, '12.0'),
-                   ('lin', (-9.7, -96.0, 11.0), (-8.5, -96.0, 11.0), 'h', 11, '1.2'),
-                   ('lin', (-9.7, -96.0, 0.0), (-9.7, -96.0, 11.0), 'v', -5, '11.0')]),
-        # C: the tab profile, cut by A-A through the back tab at x -104.5: 4.0 thick at the lip, R1.2 catch bump inside at z 3.0
-        dict(parent='right', label='C', center=(-104.5, 93.0, 4.5), radius=5.5, scale=4, min_pg_r=2.5,
-             dims=[('lin', (-104.5, 92.0, 6.0), (-104.5, 96.0, 6.0), 'h', 4, '4.0'),
-                   ('lin', (-104.5, 90.8, 3.0), (-104.5, 92.0, 3.0), 'h', 9, '1.2'),
-                   ('lin', (-104.5, 90.8, 0.0), (-104.5, 90.8, 3.0), 'v', -6, '3.0')]),
+        # B: the back snap tab cut by A-A, from outside (tab y 98.5 .. 110.5, slots 1.2, 11.0 high)
+        dict(parent='right', label='B', center=(96.0, 104.5, 5.5), radius=9.0, scale=2,
+             dims=[('lin', (96.0, 98.5, 11.0), (96.0, 110.5, 11.0), 'h', 5, '12.0'),
+                   ('lin', (96.0, 97.3, 11.0), (96.0, 98.5, 11.0), 'h', 11, '1.2'),
+                   ('lin', (96.0, 97.3, 0.0), (96.0, 97.3, 11.0), 'v', -5, '11.0')]),
+        # C: its profile in A-A: 4.0 thick at the lip, R1.2 catch bump inside at z 3.0
+        dict(parent='front', label='C', center=(93.0, 104.5, 4.5), radius=5.5, scale=4, min_pg_r=2.5,
+             dims=[('lin', (92.0, 105, 6.0), (96.0, 105, 6.0), 'h', 4, '4.0'),
+                   ('lin', (90.8, 105, 3.0), (92.0, 105, 3.0), 'h', 9, '1.2'),
+                   ('lin', (90.8, 105, 0.0), (90.8, 105, 3.0), 'v', -6, '3.0')]),
     ])
 
 
 def _fb103(p):
     p.update(FB103_LAYOUT)
     p['overall'] = False
-    p['max_hole_groups'] = 0        # the 7 screw holes are in the table
+    p['max_hole_groups'] = 0        # the 7 screw holes: one callout + ordinates
     p['dims'] = list(FB103_SHEET1)
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
     p['area_y0'] = 67                               # views 10 lower so the 1:2 trimetric clears the rev log
-    p['iso_at'] = (338, 170)
+    p['iso_at'] = (338, 178)
     p['extra_sheets'] = [FB103_SHEET2]
 
 

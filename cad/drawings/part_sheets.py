@@ -20,9 +20,17 @@ Two more drawing rules from Dan's FB-102 review (2026-12-17), applied here until
   - a sheet with no notes has no NOTES block (no "SEE SHEET 1");
   - one trimetric per drawing, on sheet 1 unless spec iso_sheet names another; with spec iso_at = (x, y) (page mm,
     its centre) it is drawn at the sheet scale there (Dan: keep every view at the sheet scale where there is room);
-  - a section can look either way: section dict(slot='front', look='back', ...) cuts like slot 'front' but looks toward
-    -Y (from the inside of the far wall), so the wall nearest the viewer of the front view can be shown cut. The arrows on
-    the cutting line point the way it looks.
+  - ordinate dimensions with a name on each line (Dan 2026-12-17: "use ordinate dims ... add a note for what it is like
+    rib or lip or wall; the origin is usually standard at bottom left (0,0)"), as a spec dim
+        ('ord', view, axis, side, origin, [(point, 'RIB'), (point, ''), ...], {'tier': 1})
+    axis 'u' measures across the view (lines run to a row below or above it), 'v' up the view (lines run to a column
+    left or right of it); origin is the 3D point printed as 0 (the view's bottom-left edge); each line starts at its
+    point (the feature's centre or edge) and carries the value and the name. Values closer than one text height are
+    jogged apart. Drawn by ords() just after the engine's own dimensions.
+  - hole tables (Dan 2026-12-17: "a hole table ... for very many features in a pattern"; ASME Y14.5-2018 4.6.3 tabular
+    dimensioning): a ('htable', ...) spec dim tags each feature on the view, marks the X / Y origin at the view's
+    bottom-left and lists the tags' X / Y in a table (htable()). Slots go in it by their centres, with the size on a line
+    under the table. The rest of the features are dimensioned on the views; a hole table is for patterns only.
 
 The engine's own checks run on every sheet (layout overlaps, revision record). Sheet 1 carries the revision record: each
 full letter needs a triangle there or on a later sheet; the merged checks list what is missing across all sheets.
@@ -48,15 +56,129 @@ def _drop_std_captions(real_txt):
     return txt
 
 
+ORD_H = 2.5          # ordinate text height
+ORD_STEP = 3.6       # least spacing between two ordinate lines' text
+
+
+def _ord_val(v, p, o, axis):
+    import numpy as np
+    k = 0 if axis == 'u' else 1
+    return abs(float(v.uv(np.asarray(p, float))[k] - v.uv(np.asarray(o, float))[k]))
+
+
+def ords(sh, views, dims):
+    """Draw the spec's ('ord', ...) dimensions (see the module notes)."""
+    import numpy as np
+    for d in dims:
+        if not d or d[0] != 'ord':
+            continue
+        _, vn, axis, side, origin, items = d[:6]
+        o = d[6] if len(d) > 6 else {}
+        v = views[vn]
+        x0, y0, x1, y1 = v.bbox()
+        tier = o.get('tier', 1)
+        off = 5.0 + 9.0 * (tier - 1)
+        at = {'below': y0 - off, 'above': y1 + off, 'left': x0 - off, 'right': x1 + off}[side]
+        pts = [(origin, o.get('origin_name', ''))] + list(items)
+        rows = []
+        for p, name in pts:
+            pg = v.P(np.asarray(p, float))
+            rows.append((pg, dwg.dlen(_ord_val(v, p, origin, axis), 2), name))
+        k = 0 if axis == 'u' else 1
+        rows.sort(key=lambda r: r[0][k])
+        last = -1e9
+        for pg, val, name in rows:
+            c = pg[k]
+            pos = max(c, last + ORD_STEP)
+            last = pos
+            if axis == 'u':
+                sgn = 1 if at > pg[1] else -1
+                sh.pl([(c, pg[1] + sgn * 1.2), (c, at - sgn * 3.0), (pos, at - sgn * 0.5)], 'dim')
+                t = ('%s %s' % (val, name) if sgn > 0 else '%s %s' % (name, val)).strip()
+                sh.txt(pos, at, t, h=ORD_H, rot=90, ha='center', va='bottom' if sgn > 0 else 'top')
+            else:
+                sgn = 1 if at > pg[0] else -1
+                sh.pl([(pg[0] + sgn * 1.2, c), (at - sgn * 3.0, c), (at - sgn * 0.5, pos)], 'dim')
+                t = ('%s %s' % (val, name) if sgn > 0 else '%s %s' % (name, val)).strip()
+                sh.txt(at, pos, t, h=ORD_H, ha='left' if sgn > 0 else 'right', va='center')
+
+
+def htable(sh, views, dims):
+    """Draw the spec's ('htable', ...) hole tables: tabulated rectangular coordinates (ASME Y14.5-2018 4.6.3, tabular
+    dimensioning; laid out like a CAD hole table). Each feature gets a tag beside it on the view, the view gets the X / Y
+    origin arrows at its bottom-left, and the table lists TAG, X LOC, Y LOC; one size line per tag letter under it.
+        ('htable', view, origin, [('A1', point), ...], {'at': (x, y) top-left, 'sizes': ['A  SLOT 2.6 x 14.0 THRU'],
+                                                         'blocks': 2, 'tag_off': (dx, dy), 'title': 'HOLE TABLE'})
+    """
+    import numpy as np
+    for d in dims:
+        if not d or d[0] != 'htable':
+            continue
+        _, vn, origin, rows = d[:4]
+        o = d[4] if len(d) > 4 else {}
+        v = views[vn]
+        og = v.P(np.asarray(origin, float))
+        # origin arrows
+        for vec, lab in (((12.0, 0.0), 'X'), ((0.0, 12.0), 'Y')):
+            tip = og + np.array(vec)
+            sh.line(og, tip, 'dim')
+            sh.arrow(tip, og, L=2.5, W=0.9)
+            sh.txt(tip[0] + (2.0 if vec[0] else 0.0), tip[1] + (2.0 if vec[1] else 0.0), lab, h=2.5,
+                   ha='left' if vec[0] else 'center', va='center' if vec[0] else 'bottom')
+        sh.txt(og[0] - 1.5, og[1] - 1.5, '0,0', h=2.2, ha='right', va='top')
+        tdx, tdy = o.get('tag_off', (0.0, 2.6))
+        cells = []
+        for tag, p in rows:
+            pg = v.P(np.asarray(p, float))
+            sh.txt(pg[0] + tdx, pg[1] + tdy, tag, h=o.get('tag_h', 2.0), ha='center', va='center')
+            uv = v.uv(np.asarray(p, float)) - v.uv(np.asarray(origin, float))
+            cells.append((tag, dwg.dlen(abs(float(uv[0])), 2), dwg.dlen(abs(float(uv[1])), 2)))
+        x0, y1 = o['at']
+        h, rh = o.get('h', 2.2), o.get('row_h', 3.6)
+        cw = o.get('col_w', (10.0, 16.0, 16.0))
+        nb = max(1, int(o.get('blocks', 1)))
+        per = -(-len(cells) // nb)
+        bw = sum(cw)
+        x1 = x0 + nb * bw
+        sh.txt((x0 + x1) / 2, y1 - rh / 2, o.get('title', 'HOLE TABLE'), h=h + 0.4, bold=True)
+        top = y1 - rh
+        nrow = per + 1
+        ybot = top - nrow * rh
+        sh.pl([(x0, y1), (x1, y1), (x1, ybot), (x0, ybot)], 'thin', closed=True)
+        sh.line((x0, top), (x1, top), 'thin')
+        for b in range(nb):
+            bx = x0 + b * bw
+            xs = [bx]
+            for w in cw:
+                xs.append(xs[-1] + w)
+            for a in xs[:-1]:
+                sh.line((a, top), (a, ybot), 'thin')
+            for k, head in enumerate(('TAG', 'X LOC', 'Y LOC')):
+                sh.txt((xs[k] + xs[k + 1]) / 2, top - rh / 2, head, h=h, bold=True)
+            for r, row in enumerate(cells[b * per:(b + 1) * per]):
+                yc = top - (r + 1.5) * rh
+                for k, val in enumerate(row):
+                    sh.txt((xs[k] + xs[k + 1]) / 2, yc, val, h=h)
+        sh.line((x0, top - rh), (x1, top - rh), 'thin')
+        yy = ybot - 1.5
+        for line in o.get('sizes', []):
+            sh.txt(x0, yy, line, h=h, ha='left', va='top')
+            yy -= h * 1.6
+
+
 def _make_part(sp, path, png_prefix=None):
-    """part.make_part with this module's view rules (no standard-view captions; sections that look toward -Y)."""
-    real_txt, real_front, real_notes = dwg.Sheet.txt, dwg.VIEWDIR['front'], part.notes_block
+    """part.make_part with this module's view rules (no standard-view captions, one trimetric, empty NOTES dropped,
+    ordinate dimensions)."""
+    real_txt, real_notes = dwg.Sheet.txt, part.notes_block
     real_place, real_draw = dwg.View.place, dwg.View.draw
+    real_init, real_holes = dwg.Sheet.__init__, part.hole_callouts
+    views, sheets = {}, []
     no = int(sp.get('_sheet_no', 1))
     hide_iso = no != int(sp.get('iso_sheet', 1))
     iso_at = sp.get('iso_at')
 
     def place(v, cx, cy):
+        views.setdefault(v.view, v)
         if v.view == sp.get('iso', 'iso'):
             if hide_iso:
                 v.w = v.h = 0.0
@@ -70,19 +192,27 @@ def _make_part(sp, path, png_prefix=None):
 
     def draw(v, sh, *a, **k):
         return None if getattr(v, '_hidden', False) else real_draw(v, sh, *a, **k)
-    look_back = (sp.get('section') or {}).get('look') == 'back'
+    def init(sh, *a, **k):
+        real_init(sh, *a, **k)
+        sheets.append(sh)
+
+    def holes(*a, **k):                                            # called right after the engine's own dimensions
+        if sheets:
+            ords(sheets[-1], views, sp.get('dims') or [])
+            htable(sheets[-1], views, sp.get('dims') or [])
+        return real_holes(*a, **k)
     try:
         dwg.Sheet.txt = _drop_std_captions(real_txt)
+        dwg.Sheet.__init__ = init
         dwg.View.place, dwg.View.draw = place, draw
+        part.hole_callouts = holes
         part.notes_block = lambda sh, x, y, notes, *a, **k: real_notes(sh, x, y, notes, *a, **k) if notes else None
-        if look_back:
-            dwg.VIEWDIR['front'] = dwg.VIEWDIR['back']             # the front slot looks toward -Y on this sheet only
         part.make_part(sp, path, None, png_prefix)
     finally:
-        dwg.Sheet.txt = real_txt
+        dwg.Sheet.txt, dwg.Sheet.__init__ = real_txt, real_init
         dwg.View.place, dwg.View.draw = real_place, real_draw
+        part.hole_callouts = real_holes
         part.notes_block = real_notes
-        dwg.VIEWDIR['front'] = real_front
 
 NO_REPEAT = dict(overall=False, max_hole_groups=0, center_marks=True, notes=[], ordinates=False)
 
