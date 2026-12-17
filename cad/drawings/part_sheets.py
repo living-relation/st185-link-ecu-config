@@ -69,6 +69,38 @@ def _ord_val(v, p, o, axis):
     return abs(float(v.uv(np.asarray(p, float))[k] - v.uv(np.asarray(o, float))[k]))
 
 
+def _ord_group(sh, P, UV, box, axis, side, origin, items, o):
+    """One ordinate group: P(point) -> page xy, UV(point) -> model (u, v) of the view, box = the view's page bbox."""
+    x0, y0, x1, y1 = box
+    tier = o.get('tier', 1)
+    off = 5.0 + 9.0 * (tier - 1)
+    at = {'below': y0 - off, 'above': y1 + off, 'left': x0 - off, 'right': x1 + off}[side]
+    k = 0 if axis == 'u' else 1
+    pts = [(origin, o.get('origin_name', ''))] + list(items)
+    rows = []
+    for p, name in pts:
+        pg = P(p)
+        rows.append((pg, dwg.dlen(abs(float(UV(p)[k] - UV(origin)[k])), 2), name))
+    rows.sort(key=lambda r: r[0][k])
+    last = -1e9
+    n0 = len(sh.items)
+    for pg, val, name in rows:
+        c = pg[k]
+        pos = max(c, last + ORD_STEP)
+        last = pos
+        if axis == 'u':
+            sgn = 1 if at > pg[1] else -1
+            sh.pl([(c, pg[1] + sgn * 1.2), (c, at - sgn * 3.0), (pos, at - sgn * 0.5)], 'dim')
+            t = ('%s %s' % (val, name) if sgn > 0 else '%s %s' % (name, val)).strip()
+            sh.txt(pos, at, t, h=o.get('h', ORD_H), rot=90, ha='center', va='bottom' if sgn > 0 else 'top')
+        else:
+            sgn = 1 if at > pg[0] else -1
+            sh.pl([(pg[0] + sgn * 1.2, c), (at - sgn * 3.0, c), (at - sgn * 0.5, pos)], 'dim')
+            t = ('%s %s' % (val, name) if sgn > 0 else '%s %s' % (name, val)).strip()
+            sh.txt(at, pos, t, h=o.get('h', ORD_H), ha='left' if sgn > 0 else 'right', va='center')
+    return sh.items[n0:]
+
+
 def ords(sh, views, dims):
     """Draw the spec's ('ord', ...) dimensions (see the module notes)."""
     import numpy as np
@@ -78,35 +110,39 @@ def ords(sh, views, dims):
         _, vn, axis, side, origin, items = d[:6]
         o = d[6] if len(d) > 6 else {}
         v = views[vn]
-        x0, y0, x1, y1 = v.bbox()
-        tier = o.get('tier', 1)
-        off = 5.0 + 9.0 * (tier - 1)
-        at = {'below': y0 - off, 'above': y1 + off, 'left': x0 - off, 'right': x1 + off}[side]
-        pts = [(origin, o.get('origin_name', ''))] + list(items)
-        rows = []
-        for p, name in pts:
-            pg = v.P(np.asarray(p, float))
-            rows.append((pg, dwg.dlen(_ord_val(v, p, origin, axis), 2), name))
-        k = 0 if axis == 'u' else 1
-        rows.sort(key=lambda r: r[0][k])
-        last = -1e9
-        n0 = len(sh.items)
-        for pg, val, name in rows:
-            c = pg[k]
-            pos = max(c, last + ORD_STEP)
-            last = pos
-            if axis == 'u':
-                sgn = 1 if at > pg[1] else -1
-                sh.pl([(c, pg[1] + sgn * 1.2), (c, at - sgn * 3.0), (pos, at - sgn * 0.5)], 'dim')
-                t = ('%s %s' % (val, name) if sgn > 0 else '%s %s' % (name, val)).strip()
-                sh.txt(pos, at, t, h=ORD_H, rot=90, ha='center', va='bottom' if sgn > 0 else 'top')
-            else:
-                sgn = 1 if at > pg[0] else -1
-                sh.pl([(pg[0] + sgn * 1.2, c), (at - sgn * 3.0, c), (at - sgn * 0.5, pos)], 'dim')
-                t = ('%s %s' % (val, name) if sgn > 0 else '%s %s' % (name, val)).strip()
-                sh.txt(at, pos, t, h=ORD_H, ha='left' if sgn > 0 else 'right', va='center')
+        new = _ord_group(sh, lambda p: v.P(np.asarray(p, float)), lambda p: v.uv(np.asarray(p, float)), v.bbox(),
+                         axis, side, origin, items, o)
         # the extension lines may be crossed by a detail's leader (ASME allows it); the detail placer only avoids the text
-        sh._ord_lines = getattr(sh, '_ord_lines', []) + [it for it in sh.items[n0:] if it[0] == 'pl']
+        sh._ord_lines = getattr(sh, '_ord_lines', []) + [it for it in new if it[0] == 'pl']
+
+
+def detail_extras(real_body):
+    """Wrap part._detail_body: a detail may carry its own ordinate groups and feature tags, in the detail's scale.
+        dt['ords'] = [(axis, side, origin, [(point, name), ...], {'tier', 'origin_name'}), ...]   (model points, parent view)
+        dt['tags'] = [(text, point, (dx, dy) page mm), ...]"""
+    import numpy as np
+
+    def body(sh, pv, dt, px, py):
+        r = real_body(sh, pv, dt, px, py)
+        if not (dt.get('ords') or dt.get('tags')):
+            return r
+        c = np.asarray(dt['center'], float)
+        cu = pv.uv(c)
+        sc = dt['scale']
+        R = dt['radius'] * sc
+        UV = lambda p: pv.uv(np.asarray(p, float))
+        P = lambda p: np.array([px + (UV(p)[0] - cu[0]) * sc, py + (UV(p)[1] - cu[1]) * sc])
+        box = (px - R, py - R, px + R, py + R)
+        for g in dt.get('ords') or []:
+            axis, side, origin, items = g[:4]
+            _ord_group(sh, P, UV, box, axis, side, origin, items, dict(g[4]) if len(g) > 4 else {})
+        for t in dt.get('tags') or []:
+            text, p = t[:2]
+            dx, dy = t[2] if len(t) > 2 else (0.0, 0.0)
+            q = P(p)
+            sh.txt(q[0] + dx, q[1] + dy, text, h=2.2, ha='center', va='center')
+        return r
+    return body
 
 
 def angs(sh, views, dims):
@@ -212,6 +248,7 @@ def _make_part(sp, path, png_prefix=None):
     real_txt, real_notes = dwg.Sheet.txt, part.notes_block
     real_place, real_draw = dwg.View.place, dwg.View.draw
     real_init, real_holes, real_detail = dwg.Sheet.__init__, part.hole_callouts, part.draw_detail
+    real_body = part._detail_body
     views, sheets = {}, []
     no = int(sp.get('_sheet_no', 1))
     hide_iso = no != int(sp.get('iso_sheet', 1))
@@ -270,6 +307,7 @@ def _make_part(sp, path, png_prefix=None):
         dwg.Sheet.txt = _drop_std_captions(real_txt)
         dwg.Sheet.__init__ = init
         part.draw_detail = detail
+        part._detail_body = detail_extras(real_body)
         dwg.View.place, dwg.View.draw = place, draw
         part.hole_callouts = holes
         part.notes_block = lambda sh, x, y, notes, *a, **k: real_notes(sh, x, y, notes, *a, **k) if notes else None
@@ -278,6 +316,7 @@ def _make_part(sp, path, png_prefix=None):
         dwg.Sheet.txt, dwg.Sheet.__init__ = real_txt, real_init
         dwg.View.place, dwg.View.draw = real_place, real_draw
         part.hole_callouts, part.draw_detail = real_holes, real_detail
+        part._detail_body = real_body
         part.notes_block = real_notes
 
 NO_REPEAT = dict(overall=False, max_hole_groups=0, center_marks=True, notes=[], ordinates=False)
