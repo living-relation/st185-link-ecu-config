@@ -21,6 +21,8 @@ Two more drawing rules from Dan's FB-102 review (2026-12-17), applied here until
   - one trimetric per drawing, on sheet 1 unless spec iso_sheet names another; with spec iso_at = (x, y) (page mm,
     its centre) it is drawn at the sheet scale there (Dan: keep every view at the sheet scale where there is room), or at
     spec iso_scale where the sheet has no room; no view label, and a scale that differs from the sheet's printed under it;
+  - spec hide_views (names) leaves standard views off a sheet and spec view_at {name: (x, y)} places a view's centre,
+    so a detail sheet can carry one large view; ('ang', view, vertex, p1, p2, {'r', 'text'}) draws an angle dimension;
   - ordinate dimensions with a name on each line (Dan 2026-12-17: "use ordinate dims ... add a note for what it is like
     rib or lip or wall; the origin is usually standard at bottom left (0,0)"), as a spec dim
         ('ord', view, axis, side, origin, [(point, 'RIB'), (point, ''), ...], {'tier': 1})
@@ -107,6 +109,38 @@ def ords(sh, views, dims):
         sh._ord_lines = getattr(sh, '_ord_lines', []) + [it for it in sh.items[n0:] if it[0] == 'pl']
 
 
+def angs(sh, views, dims):
+    """Draw the spec's ('ang', view, vertex, p1, p2, {'r': paper mm, 'text': '60°'}) angle dimensions: an arc of radius r
+    about the vertex between the two legs (vertex -> p1, vertex -> p2), arrowheads on the legs, extension lines where the arc
+    runs past a leg's end, the text at the arc's middle."""
+    import math
+    import numpy as np
+    for d in dims:
+        if not d or d[0] != 'ang':
+            continue
+        _, vn, vx, p1, p2 = d[:5]
+        o = d[5] if len(d) > 5 else {}
+        v = views[vn]
+        c = v.P(np.asarray(vx, float))
+        legs = [v.P(np.asarray(p, float)) - c for p in (p1, p2)]
+        r = float(o.get('r', 12.0))
+        a1, a2 = (math.atan2(q[1], q[0]) for q in legs)
+        sweep = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi      # the short way round
+        n = max(8, int(abs(sweep) * r / 1.0))
+        arc = [c + r * np.array([math.cos(a1 + sweep * i / n), math.sin(a1 + sweep * i / n)]) for i in range(n + 1)]
+        sh.pl(arc, 'dim')
+        for end, prev in ((arc[0], arc[1]), (arc[-1], arc[-2])):
+            sh.arrow(end, end + (end - prev) / np.linalg.norm(end - prev) * 2.5, L=2.5, W=0.9)
+        for q in legs:
+            L = float(np.linalg.norm(q))
+            if r > L - 0.5:
+                u = q / L
+                sh.line(c + u * (L + 1.0), c + u * (r + 2.0), 'dim')
+        am = a1 + sweep / 2
+        t = c + (r + 3.0) * np.array([math.cos(am), math.sin(am)])
+        sh.txt(t[0], t[1], o.get('text', ''), h=o.get('h', 2.8), ha='center', va='center')
+
+
 def htable(sh, views, dims):
     """Draw the spec's ('htable', ...) hole tables: tabulated rectangular coordinates (ASME Y14.5-2018 4.6.3, tabular
     dimensioning; laid out like a CAD hole table). Each feature gets a tag beside it on the view, the view gets the X / Y
@@ -185,6 +219,12 @@ def _make_part(sp, path, png_prefix=None):
 
     def place(v, cx, cy):
         views.setdefault(v.view, v)
+        if v.view in (sp.get('hide_views') or ()):              # a detail sheet with one large view (Dan 2026-12-17)
+            v.w = v.h = 0.0
+            v._hidden = True
+            return real_place(v, -500.0, -500.0)
+        if v.view in (sp.get('view_at') or {}):
+            return real_place(v, *sp['view_at'][v.view])
         if v.view == sp.get('iso', 'iso'):
             if hide_iso:
                 v.w = v.h = 0.0
@@ -212,6 +252,7 @@ def _make_part(sp, path, png_prefix=None):
         if sheets:
             ords(sheets[-1], views, sp.get('dims') or [])
             htable(sheets[-1], views, sp.get('dims') or [])
+            angs(sheets[-1], views, sp.get('dims') or [])
         return real_holes(*a, **k)
     def detail(sh, *a, **k):
         hide = {id(it) for it in getattr(sh, '_ord_lines', [])}
