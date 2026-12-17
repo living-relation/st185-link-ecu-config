@@ -165,8 +165,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Cover_PA12_printed": "72d9365e142e70b7"
    },
-   "rev": "J.01",
-   "pdf_sha": "3d09fb253de7bd3d"
+   "rev": "K",
+   "pdf_sha": "cda9ce40d0162af3"
   },
   "ST185-FB-105": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-105.pdf",
