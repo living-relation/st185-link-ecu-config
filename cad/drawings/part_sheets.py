@@ -212,6 +212,10 @@ def _make_part(sp, path, png_prefix=None):
         sh.items[:] = [it for it in sh.items if id(it) not in hide]
         try:
             return real_detail(sh, *a, **k)
+        except RuntimeError as e:
+            if not os.environ.get('PART_SHEETS_SOFT_DETAILS'):
+                raise
+            print('WARNING (layout trial, PART_SHEETS_SOFT_DETAILS):', e)
         finally:
             sh.items.extend(kept)
     try:
