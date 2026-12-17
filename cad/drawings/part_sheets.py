@@ -18,7 +18,8 @@ Two more drawing rules from Dan's FB-102 review (2026-12-17), applied here until
   - standard views carry no label: the engine's "TRIMETRIC VIEW (SCALE ...)" caption is left off (a view scale is printed
     only where it differs from the sheet scale, and a standard view prints neither); section labels stay;
   - a sheet with no notes has no NOTES block (no "SEE SHEET 1");
-  - the trimetric is drawn on sheet 1 only (spec iso_on_sheet: True on an extra sheet that needs its own);
+  - one trimetric per drawing, on sheet 1 unless spec iso_sheet names another; with spec iso_at = (x, y) (page mm,
+    its centre) it is drawn at the sheet scale there (Dan: keep every view at the sheet scale where there is room);
   - a section can look either way: section dict(slot='front', look='back', ...) cuts like slot 'front' but looks toward
     -Y (from the inside of the far wall), so the wall nearest the viewer of the front view can be shown cut. The arrows on
     the cutting line point the way it looks.
@@ -51,13 +52,20 @@ def _make_part(sp, path, png_prefix=None):
     """part.make_part with this module's view rules (no standard-view captions; sections that look toward -Y)."""
     real_txt, real_front, real_notes = dwg.Sheet.txt, dwg.VIEWDIR['front'], part.notes_block
     real_place, real_draw = dwg.View.place, dwg.View.draw
-    hide_iso = int(sp.get('_sheet_no', 1)) > 1 and not sp.get('iso_on_sheet')
+    no = int(sp.get('_sheet_no', 1))
+    hide_iso = no != int(sp.get('iso_sheet', 1))
+    iso_at = sp.get('iso_at')
 
     def place(v, cx, cy):
-        if hide_iso and v.view == sp.get('iso', 'iso'):
-            v.w = v.h = 0.0
-            v._hidden = True                                       # one trimetric, on sheet 1 (Dan 2026-12-17)
-            return real_place(v, -500.0, -500.0)
+        if v.view == sp.get('iso', 'iso'):
+            if hide_iso:
+                v.w = v.h = 0.0
+                v._hidden = True                                   # one trimetric per drawing (Dan 2026-12-17)
+                return real_place(v, -500.0, -500.0)
+            if iso_at:                                             # at the sheet scale, where the spec found room
+                v.scale = sp['scale']
+                v.w, v.h = (v.umax - v.umin) * v.scale, (v.vmax - v.vmin) * v.scale
+                return real_place(v, *iso_at)
         return real_place(v, cx, cy)
 
     def draw(v, sh, *a, **k):

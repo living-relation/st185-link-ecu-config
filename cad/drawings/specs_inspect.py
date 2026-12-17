@@ -86,9 +86,9 @@ FB101_SHEET2 = dict(
         lin('right', (6.5, 53.6, 48.15), (6.5, 66.7, 52.5), 'v', 'right', '4.35', 1),
         lin('right', (6.5, 85.6, 0.0), (6.5, 99.0, 13.7), 'v', 'right', '13.7', 2),
         lin('right', (6.5, 102.6, 52.5), (6.5, 102.6, 57.7), 'v', 'right', '5.2', 3),
-        note('right', (6.5, -12.0, 12.4), '3X LUG SADDLE R15.8 / R18.8\n(RELAY FEED LUGS)', -60.8, -17.7),
+        note('right', (6.5, -12.0, 12.4), '3X LUG SADDLE R15.8 / R18.8', -60.8, -17.7),
         note('right', (6.5, 88.7, 11.85), '14X LUG POCKET 12.8 WIDE BETWEEN\nTHE 1.0 LEDGES, 3.7 HIGH', 24, -21.4),
-        note('top', (-109.7, 34.6, 60.3), 'GND STUD\nPOCKET\n(KLAUKE 2R8)', -14, -16),
+        note('top', (-109.7, 34.6, 60.3), 'GND STUD\nPOCKET', -14, -16),
     ])
 
 
@@ -97,7 +97,8 @@ def _fb101(p):
     p['overall'] = False            # written out below as real sizes
     p['max_hole_groups'] = 0        # ear holes called out by hand; the side holes are in the table
     p['dims'] = list(FB101_SHEET1)
-    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2), p['notes'][-1]]
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
+    p['iso_sheet'], p['iso_at'] = 2, (342, 216)     # 1:2 trimetric: no room on sheet 1 beside the tall rev log
     p['extra_sheets'] = [FB101_SHEET2]
 
 
@@ -138,12 +139,12 @@ FB102_TABLE = '\n'.join([
     '   X 196.6   6.7 WIDE',
     '',
     '4X CORNER R6.55 OUTSIDE, R4.05 INSIDE'])
-FB102_SHEET1.append(('text', 205, 258, FB102_TABLE, 2.2))
 # Sheet 2: section A-A just inside the back wall (y 80), looking at its 6 lug exit notches and the pads under them (rev M).
 FB102_SHEET2 = dict(
     FB102_LAYOUT, gy=26, notes=[],
     section=dict(slot='front', origin=(0, 80.0, 0), label='A-A'),
     dims=[
+        ('text', 300, 262, FB102_TABLE, 2.2),
         lin('front', (-118.05, 80, 35.5), (-18.18, 80, 35.5), 'h', 'above', '99.9', 1),
         lin('front', (-18.18, 80, 35.5), (71.82, 80, 35.5), 'h', 'above', '5X 18.0 = 90.0', 1),
         lin('front', (71.82, 80, 35.5), (85.18, 80, 35.5), 'h', 'above', '13.4', 1),
@@ -190,6 +191,7 @@ def _fb102(p):
     p['max_hole_groups'] = 0
     p['dims'] = list(FB102_SHEET1)
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=3)]
+    p['iso_at'] = (345, 174)                         # 1:2 trimetric where the table was (table on sheet 2)
     p['extra_sheets'] = [FB102_SHEET2, FB102_SHEET3]
 
 
@@ -245,13 +247,14 @@ FB103_TABLE = '\n'.join([
     '                   142.8, 178.8, 214.8',
     '   BOTH ENDS       Y 32.3, 55.3, 78.3,',
     '                   145.8, 171.3'])
-FB103_SHEET1.append(('text', 230, 258, FB103_TABLE, 2.2))
 # Sheet 2: section A-A at x -105 (the straight part of the side walls), looking at the inside of the left end: its cable notches,
 # the GND cable notch (rev K, K7 a), and the wall / lip / deck profile.
 FB103_SHEET2 = dict(
     FB103_LAYOUT, notes=[],
     section=dict(slot='right', origin=(-104.5, 0, 0), label='A-A'),
+    area_y0=77,
     dims=[
+        ('text', 300, 262, FB103_TABLE, 2.2),
         lin('right', (-105, 92.0, 30.0), (-105, 94.5, 30.0), 'h', 'above', '2.5', 1),
         lin('right', (-105, 92.0, 0.0), (-105, 96.0, 0.0), 'h', 'below', '4.0', 1),
         lin('right', (-105, 6.76, 0.0), (-105, 16.74, 0.0), 'h', 'below', '10.0', 1),
@@ -259,7 +262,7 @@ FB103_SHEET2 = dict(
         lin('right', (-105, 80.0, 39.8), (-105, 89.5, 42.3), 'v', 'right', '2.5', 2),
         lin('right', (-105, 92.0, 0.0), (-105, 80.0, 39.8), 'v', 'right', '39.8', 3),
         note('right', (-105, 93.04, 40.84), 'TOP EDGE R5.0 OUTSIDE,\nR2.5 INSIDE, ALL ROUND', 36, 16),
-        note('right', (-105, 11.75, 25.0), 'GND CABLE NOTCH 10.0 WIDE,\n25.0 HIGH, R5.0 TOP\n(2 x 10 AWG, ONE 2R8 LUG)', -40, -38),
+        note('right', (-105, 11.75, 25.0), 'GND CABLE NOTCH 10.0 WIDE,\n25.0 HIGH, R5.0 TOP', -40, -38),
     ],
     details=[
         # B: a front snap tab from outside (tab x -8.5 .. 3.5, slots 1.2, 11.0 high, catch bump 11.0 long inside)
@@ -281,6 +284,8 @@ def _fb103(p):
     p['max_hole_groups'] = 0        # the 7 screw holes are in the table
     p['dims'] = list(FB103_SHEET1)
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
+    p['area_y0'] = 67                               # views 10 lower so the 1:2 trimetric clears the rev log
+    p['iso_at'] = (338, 170)
     p['extra_sheets'] = [FB103_SHEET2]
 
 
