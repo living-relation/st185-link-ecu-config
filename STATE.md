@@ -2,7 +2,7 @@
 Repo: st185-link-ecu-config
 Branch: main
 Last_Verified_SHA: a0490839
-Updated: 2026-12-16 -- fuse box thread vu5lpi (Dan's drawing review: C-strap subassembly FB-119, ISO 2768 tolerance block K9 a, SOURCE = file name; every fuse box drawing regenerated, FB-100P AJ, FB-117 E); project thread 6g157r (fork .tbh committed as an extra check, Dan 2026-12-16)
+Updated: 2026-12-16 -- fuse box thread vu5lpi (Dan's drawing review: C-strap subassembly FB-119, ISO 2768 tolerance block K9 a, SOURCE = file name; every fuse box drawing regenerated, FB-100P AJ, FB-117 E); project thread 6g157r (fork .tbh: harness.design parts, Dan 2026-12-17)
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the fuse box closeout is the live work, in Dan's order: cross-check -> finalize models -> drawings and build material (DECISIONS "Fuse box closeout order").
@@ -22,7 +22,7 @@ Updated: 2026-12-16 -- fuse box thread vu5lpi (Dan's drawing review: C-strap sub
 ## Pointers
 - Branch_States: generated
 - Backlog: BACKLOG.md; every CAD model: rebuild only with its original method, see repo cad/README.md "Where created" (handbuilt-cad rule 28)
-- Latest_ADR: K9 a (ISO 2768 tolerance block on metric sheets), C-strap subassembly FB-119, Fork .tbh committed (2026-12-16), K8 a (NEG bar M8 hex nut + split washer), K7 a (one shared GND stud lug), K6 (SR Fasteners in sr-drawing-pack), K4 a / K5 a (lug sizes, plain 3R5), K1 a / K2 a / K3 a (fork pilot), J6 a, J7 a, Template refresh 2026-12-14, J5 a, J4 a, J3 a, H9 a, G8 a, H6, H7 b; F1 a met (2026-12-01)
+- Latest_ADR: Fork .tbh uses the harness.design parts (2026-12-17), K9 a (ISO 2768 tolerance block on metric sheets), C-strap subassembly FB-119, Fork .tbh committed (2026-12-16), K8 a (NEG bar M8 hex nut + split washer), K7 a (one shared GND stud lug), K6 (SR Fasteners in sr-drawing-pack), K4 a / K5 a (lug sizes, plain 3R5), K1 a / K2 a / K3 a (fork pilot), J6 a, J7 a, Template refresh 2026-12-14, J5 a, J4 a, J3 a, H9 a, G8 a, H6, H7 b; F1 a met (2026-12-01)
 - Last_Cleanup: 2026-12-08 @ 9df79fa (docs cleanup pass, Dan B4 a)
 - Kept_Branches: none
 - Question_Counter: K9
