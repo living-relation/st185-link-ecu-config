@@ -141,8 +141,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "b92b12c895489228"
    },
-   "rev": "AB.01",
-   "pdf_sha": "a1948bf8588e03a6"
+   "rev": "AB.02",
+   "pdf_sha": "b67d1b8f18309581"
   },
   "ST185-FB-102": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-102.pdf",
