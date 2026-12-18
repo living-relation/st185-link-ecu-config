@@ -487,11 +487,11 @@ FB105_SHEET2 = dict(
                     '        LOWER 5.2 x 1.2 BLADE HOLE): DETAIL C; NO CENTRE HOLE AT R2, R8']}),
     ],
     details=[
-        dict(parent='top', label='B', center=(2.7, -2.275, 60.5), radius=7.0, scale=4, min_pg_r=3.5, at=(240, 120),
-             dims=[('lin', (1.9, -8.745, 60.5), (3.5, -8.745, 60.5), 'h', -5, '1.6'),
+        dict(parent='top', label='B', center=(2.7, -2.275, 60.5), radius=7.0, scale=4, min_pg_r=3.5, at=(240, 120), lab_off=(0, -7.5),
+             dims=[('lin', (1.9, 4.195, 60.5), (3.5, 4.195, 60.5), 'h', 5, '1.6'),
                    ('lin', (3.5, -8.745, 60.5), (3.5, -3.905, 60.5), 'v', 5, '4.84'),
                    ('lin', (1.9, -6.325, 60.5), (1.9, 1.775, 60.5), 'v', -6, '8.1')]),
-        dict(parent='top', label='C', center=_c(9.85, 6.1), radius=12.5, scale=3, at=(355, 160),
+        dict(parent='top', label='C', center=_c(9.85, 6.1), radius=12.5, scale=3, at=(355, 160), lab_off=(8, -8),
              ords=[('u', 'below', _c(0, 0),
                     [(_c(1.8, 1.2), 'NOTCH'), (_c(3.4, 1.2), 'NOTCH'), (_c(5.2, 0), 'BLADE'), (_c(6.85, 4.5), 'BLADE'),
                      (_c(8.0, 1.7), 'BLADE'), (_c(9.2, 1.7), 'BLADE'), (_c(11.69, 3.8), 'NOTCH'), (_c(16.0, 1.7), 'BLADE'),
@@ -509,16 +509,15 @@ FB105_SHEET3 = dict(
     section=dict(slot='front', origin=(0, _Y3, 0), label='A-A'),
     dims=[
         _o('front', 'u', 'below', (-91.8, _Y3, 38.5), [((-x, _Y3, 10.0), 'PASS') for x in _BUS1[1:]]
-           + [((25.35, _Y3, 15.0), 'HOLE'), ((42.5, _Y3, 9.7), 'FEED'), ((-71.9, _Y3, 9.7), 'FEED')], origin_name='END FACE'),
+           + [((25.35, _Y3, 15.0), 'HOLE %s5.6 THRU' % U), ((42.5, _Y3, 9.7), 'FEED %s6.6 THRU' % U),
+              ((-71.9, _Y3, 9.7), 'FEED %s6.6 THRU' % U)], origin_name='END FACE'),
         _o('front', 'v', 'left', (-72.5, 44.4, 0.0), [((-80.0, _Y3, 4.6), 'SPINE'), ((-58.8, _Y3, 10.0), 'PASS'),
                                                        ((-58.8, _Y3, 20.6), 'PASS'), ((-71.9, _Y3, 13.0), 'FEED CTR'),
                                                        ((25.35, _Y3, 17.8), 'HOLE CTR')], origin_name='FOOT'),
-        note('front', (-58.8, _Y3, 20.6), '9X PASS SLOT 5.6 WIDE, R2.8 ENDS,\nTHRU THE 3.0 SPINE', -10, 38),
-        note('front', (23.37, _Y3, 19.78), '%s5.6 THRU THE SPINE' % U, 8, 32),
-        note('front', (40.17, _Y3, 15.33), '2X %s6.6 FEED PASS THRU THE SPINE' % U, 35, 25),
+        note('front', (-58.8, _Y3, 20.6), '9X PASS SLOT 5.6 WIDE,\nR2.8 ENDS, THRU\nTHE 3.0 SPINE', -5, 40),
     ],
     details=[
-        dict(parent='front', label='D', center=(-2.7, _Y3, 48.0), radius=13.5, scale=3, at=(330, 150),
+        dict(parent='front', label='D', center=(-2.7, _Y3, 48.0), radius=13.5, scale=3, at=(330, 150), lab_off=(0, 11.5),
              dims=[('lin', (-3.5, _Y3, 60.5), (-1.9, _Y3, 60.5), 'h', 4, '1.6'),
                    ('lin', (-5.05, _Y3, 59.5), (-0.35, _Y3, 59.5), 'h', 11, '4.7'),
                    ('lin', (-5.3, _Y3, 38.5), (-0.1, _Y3, 38.5), 'h', 4, '5.2'),
@@ -526,7 +525,7 @@ FB105_SHEET3 = dict(
                    ('lin', (-0.35, _Y3, 59.5), (-0.35, _Y3, 60.5), 'v', 4, '1.0'),
                    ('lin', (-5.05, _Y3, 41.15), (-5.05, _Y3, 60.5), 'v', -6, '19.35'),
                    ('lin', (-5.3, _Y3, 38.5), (-5.3, _Y3, 60.5), 'v', -14, '22.0'),
-                   ('lin', (0.97, _Y3, 35.0), (0.97, _Y3, 38.5), 'v', 6, '3.5')]),
+                   ('lin', (0.97, _Y3, 35.0), (0.97, _Y3, 38.5), 'v', 12, '3.5')]),
     ])
 # Sheet 4 (the STEP frame: x = sheet-1 Y, y = -sheet-1 X): the top view again, over section C-C across the box at sheet-1 X 31.2
 # (fuse sockets S8 / S19, relay seat R4, the spine, the side walls); details E (the pan rim seat and catch groove) and F (relay seat).
@@ -538,17 +537,16 @@ FB105_SHEET4 = dict(
         _o('front', 'u', 'below', (-46.075, _Y4, 38.5), [((-18.275, _Y4, 4.6), 'SPINE'), ((-15.275, _Y4, 4.6), 'SPINE')],
            origin_name='FRONT FACE'),
         _o('front', 'v', 'left', (-76.775, 60.5, 0.0), [((-18.275, _Y4, 4.6), 'SPINE')], origin_name='FOOT'),
-        note('front', (42.69, _Y4, 41.42), '4X CATCH GROOVE R1.3 x 13.0 INSIDE THE SIDE WALLS:\n'
-             'CENTRES 59.3 AND 119.3 FROM THE LEFT END FACE; DETAIL E', 20, 45),
-        note('front', (-40.0, _Y4, 42.95), 'PAN RIM SEAT 3.4 x 4.45, ALL ROUND: DETAIL E', 10, 38),
+        note('front', (42.69, _Y4, 41.42), '4X CATCH GROOVE R1.3 x 13.0 IN THE SIDE WALLS, CENTRE 2.0\n'
+             'ABOVE THE UNDERSIDE, 59.3 AND 119.3 FROM THE LEFT END: DETAIL E', 30, 0),
+        note('front', (-40.0, _Y4, 42.95), 'PAN RIM SEAT\n3.4 x 4.45, ALL\nROUND: DETAIL E', -12, 25),
     ],
     details=[
-        dict(parent='front', label='E', center=(42.6, _Y4, 41.0), radius=5.5, scale=4, min_pg_r=2.5, at=(255, 95),
+        dict(parent='front', label='E', center=(42.6, _Y4, 41.0), radius=5.5, scale=4, min_pg_r=2.5, at=(390, 215), lab_off=(3, 7),
              dims=[('lin', (38.375, _Y4, 38.5), (41.77, _Y4, 38.5), 'h', -5, '3.4'),
                    ('lin', (41.77, _Y4, 38.5), (46.075, _Y4, 38.5), 'h', -5, '4.3'),
-                   ('lin', (38.375, _Y4, 38.5), (38.375, _Y4, 42.95), 'v', -5, '4.45'),
-                   ('lin', (41.77, _Y4, 38.5), (41.77, _Y4, 40.5), 'v', -3, '2.0')]),
-        dict(parent='front', label='F', center=(14.5, _Y4, 50.0), radius=12.5, scale=3, at=(350, 135),
+                   ('lin', (38.375, _Y4, 38.5), (38.375, _Y4, 42.95), 'v', -5, '4.45')]),
+        dict(parent='front', label='F', center=(14.5, _Y4, 50.0), radius=12.5, scale=3, at=(300, 215), lab_off=(0, 10),
              dims=[('lin', (9.675, _Y4, 57.3), (9.675, _Y4, 60.5), 'v', -4, '3.2'),
                    ('lin', (15.375, _Y4, 43.5), (15.375, _Y4, 60.5), 'v', 4, '17.0'),
                    ('lin', (8.93, _Y4, 44.8), (20.625, _Y4, 44.8), 'h', -4, '11.7'),
@@ -569,7 +567,7 @@ FB105_SHEET5 = dict(
         _o('right', 'v', 'right', (60.5, 76.775, 0.0), [((91.8, 9.39, 51.0), 'HOLE CTR')],
            origin_name='FOOT'),
         note('right', (91.8, -8.0, 52.4), '4X %s4.0 %s6.0, 2 EACH END' % (U, DEPTH), -40, 22),
-        note('right', (91.8, 28.89, 50.5), '4X CATCH GROOVE R1.3 x 13.0 LONG, 2 EACH END,\nCENTRE 50.5 ABOVE THE FOOT', 25, 22),
+        note('right', (91.8, 28.89, 50.5), '4X CATCH GROOVE R1.3 x 13.0 LONG,\n2 EACH END, CENTRE 50.5\nABOVE THE FOOT', 20, 22),
         note('right', (60.5, 76.775, 5.0), '4X FOOT END R10.0,\n2.0 x 45%s TOP EDGE' % '\u00b0', 22, -20),
         ('ang', 'right', (60.5, 58.28, 19.02), (60.5, 58.28, 40.0), (60.5, 48.78, 46.5), {'r': 14, 'text': '19.1\u00b0'}),
         note('right', (60.5, -53.53, 32.76), '4X GUSSET, SAME ANGLE', -30, 8),
