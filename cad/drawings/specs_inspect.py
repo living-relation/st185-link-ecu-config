@@ -585,13 +585,13 @@ def _fb105(p):
 # ---------------------------------------------------------------------------------------------------------------- FB-106
 # LOGIC box belly pan, turned 90 deg about Z like FB-105 (frame: X = -y, Y = x of the STEP); sheet 3 the STEP frame (x = Y, y = -X of
 # sheet 1); sheet 4 turned -90 (X, Y of sheet 1 negated). Z 0 = the pan bottom. Values from the rev 8 STEP B-rep (feat106 / cyl106 /
-# prof106 / sec106 scratch sections, 2026-12-18; rev L: two wire exit notches moved 1.0 since the models folder revE). Sheet-1 frame:
+# prof106 / sec106 scratch sections, 2026-12-18; rev M: two wire exit notches moved 1.0 since the models folder revE). Sheet-1 frame:
 #   walls 2.5: X +-87.05 (ends), Y +-41.32 (sides; catch bumps to +-42.52); floor z 0 - 2.5; rim z 41.0; plan corners R6.55 outside /
 #   R4.05 inside (centres X +-80.5, Y +-34.77).
 #   wire end (X +87.05), 3 wire exit notches open to the rim: N1 R5.22 (centre Y -35.33, z 7.72; runs through the corner into the front
-#   wall from X 81.8, z 5.63) with the N2 lobe R4.1 (centre Y -29.07, z 11.5; floor z 7.4; edge Y -24.98, rev L); N3 / N4 one notch
+#   wall from X 81.8, z 5.63) with the N2 lobe R4.1 (centre Y -29.07, z 11.5; floor z 7.4; edge Y -24.98, rev M); N3 / N4 one notch
 #   Y -3.69 .. 22.35, R5.46 (1.77, 7.96) and R7.58 (14.77, 10.08); N5 R5.94 (33.27, 8.44) from Y 27.33 into the back corner.
-#   plain end (X -87.05): one U-notch Y -8.57 .. -0.38, R4.1 bottom (centre z 11.5) (rev L).
+#   plain end (X -87.05): one U-notch Y -8.57 .. -0.38, R4.1 bottom (centre z 11.5) (rev M).
 #   4 snap tabs, 2 each side, 12.0 wide between 1.2 slots (X -39.7 .. -25.3 and 20.3 .. 34.7) from z 30.0; catch bump R1.2 x 11.0 outside,
 #   centre z 39.0. Back wall: 5 relay pin reliefs 6.4 x 1.7 deep at the rim (X -59.7 + 30k).
 #   floor walls 2.0 thick: 2 at Y 6.22 .. 8.22 and 23.84 .. 25.84, 11.8 high, R2.0 roots, X -61.5 to the wire end wall; 1 at
@@ -604,7 +604,7 @@ FB106_DISPLAY = [
     _o('front', 'v', 'left', (-87.05, -41.32, 0.0), [((-87.05, -41.32, 41.0), 'RIM')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (87.05, -41.32, 0.0), [((87.05, 41.32, 0.0), 'BACK FACE')], origin_name='FRONT FACE'),
 ]
-# Sheet 2 (sheet-1 frame, 1:1): the front wall (snap tabs, detail C) and the wire end (exit notches in a hole table; rev L lobe).
+# Sheet 2 (sheet-1 frame, 1:1): the front wall (snap tabs, detail C) and the wire end (exit notches in a hole table; rev M lobe).
 _W = 87.05
 FB106_NOTCHES = [('N1', (_W, -35.33, 7.72), (0, 0)), ('N2', (_W, -29.07, 11.5), (0, 0)), ('N3', (_W, 1.77, 7.96), (0, 0)),
                  ('N4', (_W, 14.77, 10.08), (0, 0)), ('N5', (_W, 33.27, 8.44), (0, 0))]
@@ -655,7 +655,7 @@ FB106_SHEET3 = dict(
                    ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 41.0), 'v', -10, '2.0')]),
     ])
 # Sheet 4 (turned -90: X, Y of sheet 1 negated; 1:1): front view = the back wall from outside (relay pin reliefs), right view = the
-# plain end (U-notch, rev L).
+# plain end (U-notch, rev M).
 FB106_SHEET4 = dict(
     FB106_LAYOUT, notes=[], rotate=[('Z', -90)], scale=1, hide_views=['top'], view_at={'front': (120, 185), 'right': (315, 185)},
     dims=[

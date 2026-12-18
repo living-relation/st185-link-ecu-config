@@ -2,7 +2,7 @@
  "accumulate": false,
  "frame": "the drawing frame of each sheet (specs_inspect.py FB106_LAYOUT: sheet 2 turned 90 deg about Z, sheet 4 turned -90): the part centred in x / y, the pan bottom at z 0. Each mark sits beside the moved notch (Dan 2026-12-17: triangles next to the changed item, never floating).",
  "marks": [
-  {"rev": "L", "sheet": 2, "view": "right", "at": [87.05, -26.6, 17.0], "note_text": "wire end notch N2 lobe 1.0 nearer the front face (hole table N2)"},
-  {"rev": "L", "sheet": 4, "view": "right", "at": [87.05, 13.0, 30.0], "note_text": "plain end U-notch 1.0 nearer the back face"}
+  {"rev": "M", "sheet": 2, "view": "right", "at": [87.05, -26.6, 17.0], "note_text": "wire end notch N2 lobe 1.0 nearer the front face (hole table N2)"},
+  {"rev": "M", "sheet": 4, "view": "right", "at": [87.05, 13.0, 30.0], "note_text": "plain end U-notch 1.0 nearer the back face"}
  ]
 }
