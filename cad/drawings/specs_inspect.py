@@ -581,7 +581,7 @@ def _fb105(p):
     p['max_hole_groups'] = 0        # holes in the sheet 2 hole table
     p['dims'] = list(FB105_DISPLAY)
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=5)]
-    p['iso_at'] = (335, 172)                         # 1:2 trimetric, on the display sheet only (Dan 2026-12-17)
+    p['iso_at'] = (330, 160)                         # 1:2 trimetric, on the display sheet only, clear of the rev log
     p['extra_sheets'] = [FB105_SHEET2, FB105_SHEET3, FB105_SHEET4, FB105_SHEET5]
 
 
