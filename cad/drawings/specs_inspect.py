@@ -582,7 +582,103 @@ def _fb105(p):
     p['extra_sheets'] = [FB105_SHEET2, FB105_SHEET3, FB105_SHEET4, FB105_SHEET5]
 
 
-APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105}
+# ---------------------------------------------------------------------------------------------------------------- FB-106
+# LOGIC box belly pan, turned 90 deg about Z like FB-105 (frame: X = -y, Y = x of the STEP); sheet 3 the STEP frame (x = Y, y = -X of
+# sheet 1); sheet 4 turned -90 (X, Y of sheet 1 negated). Z 0 = the pan bottom. Values from the rev 8 STEP B-rep (feat106 / cyl106 /
+# prof106 / sec106 scratch sections, 2026-12-18; rev L: two wire exit notches moved 1.0 since the models folder revE). Sheet-1 frame:
+#   walls 2.5: X +-87.05 (ends), Y +-41.32 (sides; catch bumps to +-42.52); floor z 0 - 2.5; rim z 41.0; plan corners R6.55 outside /
+#   R4.05 inside (centres X +-80.5, Y +-34.77).
+#   wire end (X +87.05), 3 wire exit notches open to the rim: N1 R5.22 (centre Y -35.33, z 7.72; runs through the corner into the front
+#   wall from X 81.8, z 5.63) with the N2 lobe R4.1 (centre Y -29.07, z 11.5; floor z 7.4; edge Y -24.98, rev L); N3 / N4 one notch
+#   Y -3.69 .. 22.35, R5.46 (1.77, 7.96) and R7.58 (14.77, 10.08); N5 R5.94 (33.27, 8.44) from Y 27.33 into the back corner.
+#   plain end (X -87.05): one U-notch Y -8.57 .. -0.38, R4.1 bottom (centre z 11.5) (rev L).
+#   4 snap tabs, 2 each side, 12.0 wide between 1.2 slots (X -39.7 .. -25.3 and 20.3 .. 34.7) from z 30.0; catch bump R1.2 x 11.0 outside,
+#   centre z 39.0. Back wall: 5 relay pin reliefs 6.4 x 1.7 deep at the rim (X -59.7 + 30k).
+#   floor walls 2.0 thick: 2 at Y 6.22 .. 8.22 and 23.84 .. 25.84, 11.8 high, R2.0 roots, X -61.5 to the wire end wall; 1 at
+#   Y -32.77 .. -30.77, 14.0 high, no roots, X -34.5 .. 67.0.
+# Dan 2026-12-17, as for FB-102 (the POWER box pan): display sheet first; ordinates from each view's bottom-left with named lines; a
+# hole table for the wire end notches; sections project off their cut line; snap tabs get a detail and a sectioned profile.
+FB106_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=45, gy=12, areaW=300, area_y0=77)
+FB106_DISPLAY = [
+    _o('front', 'u', 'below', (-87.05, -41.32, 0.0), [((87.05, -41.32, 0.0), 'END FACE')], origin_name='END FACE'),
+    _o('front', 'v', 'left', (-87.05, -41.32, 0.0), [((-87.05, -41.32, 41.0), 'RIM')], origin_name='BOTTOM'),
+    _o('right', 'u', 'below', (87.05, -41.32, 0.0), [((87.05, 41.32, 0.0), 'BACK FACE')], origin_name='FRONT FACE'),
+]
+# Sheet 2 (sheet-1 frame, 1:1): the front wall (snap tabs, detail C) and the wire end (exit notches in a hole table; rev L lobe).
+_W = 87.05
+FB106_NOTCHES = [('N1', (_W, -35.33, 7.72), (0, 0)), ('N2', (_W, -29.07, 11.5), (0, 0)), ('N3', (_W, 1.77, 7.96), (0, 0)),
+                 ('N4', (_W, 14.77, 10.08), (0, 0)), ('N5', (_W, 33.27, 8.44), (0, 0))]
+FB106_SHEET2 = dict(
+    FB106_LAYOUT, notes=[], scale=1, hide_views=['top'], view_at={'front': (120, 185), 'right': (315, 185)},
+    dims=[
+        _o('front', 'u', 'above', (-87.05, -41.32, 41.0), [((-32.5, -41.32, 41.0), 'TAB'), ((27.5, -41.32, 41.0), 'TAB'),
+                                                           ((81.8, -41.32, 41.0), 'NOTCH N1')], origin_name='END FACE'),
+        note('front', (-26.5, -41.32, 33.0), '4X SNAP TAB, 2 EACH SIDE,\nBOTH SIDES ALIKE: DETAIL C;\nCATCH BUMP: DETAIL D', 30, -28),
+        _o('right', 'u', 'above', (_W, -41.32, 41.0), [((_W, -24.98, 41.0), 'NOTCH'), ((_W, -3.69, 41.0), 'NOTCH'),
+                                                       ((_W, 22.35, 41.0), 'NOTCH'), ((_W, 27.33, 41.0), 'NOTCH')],
+           origin_name='FRONT FACE'),
+        ('htable', 'right', (_W, -41.32, 0.0), FB106_NOTCHES,
+         {'at': (260, 125), 'blocks': 1, 'title': 'HOLE TABLE',
+          'datums': ['X: FROM THE FRONT FACE; Y: FROM THE BOTTOM'],
+          'sizes': ['WIRE EXIT NOTCHES, WIRE END, OPEN TO THE RIM', '(X, Y: R CENTRE)',
+                    'N1  R5.22, RUNS INTO THE FRONT WALL', 'N2  R4.1', 'N3  R5.46', 'N4  R7.58', 'N5  R5.94']}),
+    ],
+    details=[
+        dict(parent='front', label='C', center=(-32.5, -41.32, 35.5), radius=9.0, scale=2, at=(110, 105),
+             dims=[('lin', (-38.5, -41.32, 41.0), (-26.5, -41.32, 41.0), 'h', 5, '12.0'),
+                   ('lin', (-39.7, -41.32, 41.0), (-38.5, -41.32, 41.0), 'h', 11, '1.2'),
+                   ('lin', (-39.7, -41.32, 30.0), (-39.7, -41.32, 41.0), 'v', -5, '11.0')]),
+    ])
+# Sheet 3 (the STEP frame: x = sheet-1 Y, y = -sheet-1 X; 1:2): the top view over section B-B across the pan at sheet-1 X -32.5
+# (all three floor walls and both front-pair snap tabs); detail D: the tab profile and its catch bump.
+_Y6 = 32.5
+FB106_SHEET3 = dict(
+    FB106_LAYOUT, notes=[], rotate=[('Z', 0)], hide_views=['right'], view_at={'top': (110, 185), 'front': (110, 95)},
+    section=dict(slot='front', origin=(0, _Y6, 0), label='B-B'),
+    dims=[
+        _o('top', 'v', 'left', (-41.32, -87.05, 41.0), [((-32.77, -67.0, 14.0), 'WALL'), ((-32.77, 34.5, 14.0), 'WALL')],
+           origin_name='WIRE END'),
+        _o('top', 'v', 'right', (41.32, -87.05, 41.0), [((25.84, 61.5, 11.8), '2X WALL')], origin_name='WIRE END'),
+        note('top', (39.40, 85.13, 41.0), '4X R6.55 OUTSIDE', 14, 10),
+        note('top', (-37.63, 83.36, 41.0), '4X R4.05 INSIDE', -14, 10),
+        _o('front', 'u', 'above', (-41.32, _Y6, 41.0), [((x, _Y6, 14.0), 'WALL') for x in (-32.77, -30.77)]
+           + [((x, _Y6, 11.8), 'WALL') for x in (6.22, 8.22, 23.84, 25.84)], origin_name='FRONT FACE'),
+        _o('front', 'v', 'left', (-41.32, _Y6, 0.0), [((-38.82, _Y6, 2.5), 'FLOOR'), ((-32.77, _Y6, 14.0), 'WALL')],
+           origin_name='BOTTOM'),
+        _o('front', 'v', 'right', (41.32, _Y6, 0.0), [((25.84, _Y6, 11.8), 'WALLS')], origin_name='BOTTOM'),
+        note('front', (5.63, _Y6, 3.09), '4X R2.0 ROOT', -12, -14),
+    ],
+    details=[
+        dict(parent='front', label='D', center=(-41.5, _Y6, 38.0), radius=5.0, scale=4, min_pg_r=2.5, at=(250, 110),
+             dims=[('lin', (-41.32, _Y6, 36.0), (-38.82, _Y6, 36.0), 'h', -4, '2.5'),
+                   ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 39.0), 'h', 6, '1.2'),
+                   ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 41.0), 'v', -10, '2.0')]),
+    ])
+# Sheet 4 (turned -90: X, Y of sheet 1 negated; 1:1): front view = the back wall from outside (relay pin reliefs), right view = the
+# plain end (U-notch, rev L).
+FB106_SHEET4 = dict(
+    FB106_LAYOUT, notes=[], rotate=[('Z', -90)], scale=1, hide_views=['top'], view_at={'front': (120, 185), 'right': (315, 185)},
+    dims=[
+        _o('front', 'u', 'above', (-87.05, -41.32, 41.0), [((x, -41.32, 41.0), 'RELIEF') for x in (-66.7, -36.7, -6.7, 23.3, 53.3)],
+           origin_name='WIRE END'),
+        note('front', (-63.5, -41.32, 39.3), '5X RELIEF 6.4 WIDE x 1.7 DEEP\nAT THE RIM', -10, -40),
+        _o('right', 'u', 'above', (_W, -41.32, 41.0), [((_W, 0.38, 41.0), 'NOTCH'), ((_W, 8.57, 41.0), 'NOTCH')],
+           origin_name='BACK FACE'),
+        note('right', (_W, 4.475, 7.4), 'U-NOTCH R4.1 BOTTOM,\nCENTRE 11.5 ABOVE\nTHE BOTTOM', 25, -22),
+    ])
+
+
+def _fb106(p):
+    p.update(FB106_LAYOUT)
+    p['overall'] = False
+    p['max_hole_groups'] = 0
+    p['dims'] = list(FB106_DISPLAY)
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=4)]
+    p['iso_at'] = (330, 160)                         # 1:2 trimetric, on the display sheet only
+    p['extra_sheets'] = [FB106_SHEET2, FB106_SHEET3, FB106_SHEET4]
+
+
+APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106}
 
 
 def apply(key, p):
