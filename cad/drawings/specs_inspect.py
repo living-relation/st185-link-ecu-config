@@ -487,7 +487,7 @@ FB105_SHEET2 = dict(
                     '        LOWER 5.2 x 1.2 BLADE HOLE): DETAIL C; NO CENTRE HOLE AT R2, R8']}),
     ],
     details=[
-        dict(parent='top', label='B', center=(7.375, -2.275, 60.5), radius=7.0, scale=4, min_pg_r=3.5, at=(103.7, 85), lab_off=(2.0, -8.4),
+        dict(parent='top', label='B', center=(7.375, -2.275, 60.5), radius=9.0, scale=4, min_pg_r=3.5, at=(103.7, 85), lab_off=(2.0, -9.2),
              dims=[('lin', (1.9, 4.195, 60.5), (3.5, 4.195, 60.5), 'h', 5, '1.6'),
                    ('lin', (3.5, -8.745, 60.5), (3.5, -3.905, 60.5), 'v', 5, '4.84'),
                    ('lin', (1.9, -6.325, 60.5), (1.9, 1.775, 60.5), 'v', -6, '8.1')]),
@@ -542,10 +542,10 @@ FB105_SHEET4 = dict(
         note('front', (-40.0, _Y4, 42.95), 'PAN RIM SEAT\n3.4 x 4.45, ALL\nROUND: DETAIL E', -12, 25),
     ],
     details=[
-        dict(parent='front', label='E', center=(42.6, _Y4, 41.0), radius=5.5, scale=4, min_pg_r=2.5, at=(390, 130), lab_off=(3, 7),
+        dict(parent='front', label='E', center=(42.6, _Y4, 41.0), radius=5.5, scale=4, min_pg_r=2.5, at=(390, 135), lab_off=(3, 7),
              dims=[('lin', (38.375, _Y4, 38.5), (41.77, _Y4, 38.5), 'h', -5, '3.4'),
                    ('lin', (41.77, _Y4, 38.5), (46.075, _Y4, 38.5), 'h', -5, '4.3'),
-                   ('lin', (38.375, _Y4, 38.5), (38.375, _Y4, 42.95), 'v', -5, '4.45')]),
+                   ('lin', (38.375, _Y4, 38.5), (38.375, _Y4, 42.95), 'v', 4, '4.45')]),
         dict(parent='front', label='F', center=(14.5, _Y4, 50.0), radius=12.5, scale=3, at=(300, 215), lab_off=(0, 10),
              dims=[('lin', (9.675, _Y4, 57.3), (9.675, _Y4, 60.5), 'v', -4, '3.2'),
                    ('lin', (15.375, _Y4, 43.5), (15.375, _Y4, 60.5), 'v', 4, '17.0'),
@@ -569,7 +569,7 @@ FB105_SHEET5 = dict(
         note('right', (91.8, -8.0, 52.4), '4X %s4.0 %s6.0, 2 EACH END' % (U, DEPTH), -40, 22),
         note('right', (91.8, 28.89, 50.5), '4X CATCH GROOVE R1.3 x 13.0 LONG,\n2 EACH END, CENTRE 50.5\nABOVE THE FOOT', 20, 22),
         note('right', (60.5, 76.775, 5.0), '4X FOOT END R10.0,\n2.0 x 45%s TOP EDGE' % '\u00b0', 22, -20),
-        ('ang', 'right', (60.5, 58.28, 19.02), (60.5, 58.28, 40.0), (60.5, 48.78, 46.5), {'r': 14, 'text': '19.1\u00b0'}),
+        ('ang', 'right', (60.5, 58.28, 19.02), (60.5, 58.28, 40.0), (60.5, 48.78, 46.5), {'r': 9, 'text': '19.1\u00b0'}),
         note('right', (60.5, -53.53, 32.76), '4X GUSSET, SAME ANGLE', -30, 8),
     ])
 
