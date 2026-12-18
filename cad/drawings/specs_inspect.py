@@ -651,17 +651,17 @@ FB106_SHEET3 = dict(
     details=[
         dict(parent='front', label='D', center=(-41.5, _Y6, 38.0), radius=5.0, scale=4, min_pg_r=2.5, at=(35, 140),
              dims=[('lin', (-41.32, _Y6, 41.0), (-38.82, _Y6, 41.0), 'h', 4, '2.5'),
-                   ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 39.0), 'h', 16, '1.2'),
-                   ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 41.0), 'v', -10, '2.0')]),
+                   ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 39.0), 'h', 24, '1.2'),
+                   ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 41.0), 'v', -12, '2.0')]),
     ])
 # Sheet 4 (turned -90: X, Y of sheet 1 negated; 1:1): front view = the back wall from outside (relay pin reliefs), right view = the
 # plain end (U-notch, rev M).
 FB106_SHEET4 = dict(
-    FB106_LAYOUT, notes=[], rotate=[('Z', -90)], scale=1, hide_views=['top'], view_at={'front': (120, 185), 'right': (315, 185)},
+    FB106_LAYOUT, notes=[], rotate=[('Z', -90)], scale=1, hide_views=['top'], view_at={'front': (120, 185), 'right': (330, 185)},
     dims=[
         _o('front', 'u', 'above', (-87.05, -41.32, 41.0), [((x, -41.32, 41.0), 'RELIEF') for x in (-66.7, -36.7, -6.7, 23.3, 53.3)],
            origin_name='WIRE END'),
-        note('front', (56.5, -41.32, 39.3), '5X RELIEF 6.4 WIDE x 1.7 DEEP\nAT THE RIM', 30, 25),
+        note('front', (56.5, -41.32, 39.3), '5X RELIEF 6.4 WIDE\nx 1.7 DEEP AT THE RIM', 20, 25),
         _o('right', 'u', 'above', (_W, -41.32, 41.0), [((_W, 0.38, 41.0), 'NOTCH'), ((_W, 8.57, 41.0), 'NOTCH')],
            origin_name='BACK FACE'),
         note('right', (_W, 4.475, 7.4), 'U-NOTCH R4.1 BOTTOM,\nCENTRE 11.5 ABOVE\nTHE BOTTOM', 25, -22),
