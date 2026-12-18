@@ -1,1 +1,9 @@
-{"accumulate": false, "marks": [{"rev": "U", "view": "top", "at": [44.8, 90.5, 60.5], "note_text": "BUS2-12 seat, kerb gap"}, {"rev": "V", "view": "top", "at": [44.8, 90.5, 60.5], "note_text": "seats from TE crimp data (A81)"}, {"rev": "W", "view": "top", "at": [44.8, 90.5, 60.5], "note_text": "seats to TE max box, T-notch release, tab slots (C9 a, C1 a)"}]}
+{
+ "accumulate": false,
+ "frame": "the drawing frame after the 90 deg turn about Z (specs_inspect.py FB105_LAYOUT; sheet 2 the same): the part centred in x / y, the foot underside at z 0. Each mark sits beside the callout of the changed feature on sheet 2 (Dan 2026-12-17: triangles next to the changed item, never floating).",
+ "marks": [
+  {"rev": "U", "sheet": 2, "view": "top", "at": [58.8, -2.275, 60.5], "note_text": "BUS2-12 seat, kerb gap (fuse socket S21)"},
+  {"rev": "V", "sheet": 2, "view": "top", "at": [70.75, 28.4, 60.5], "note_text": "seats from TE crimp data (A81) (relay seats, detail C)"},
+  {"rev": "W", "sheet": 2, "view": "top", "at": [70.75, 28.4, 60.5], "note_text": "seats to TE max box, T-notch release, tab slots (C9 a, C1 a) (relay seats, detail C)"}
+ ]
+}

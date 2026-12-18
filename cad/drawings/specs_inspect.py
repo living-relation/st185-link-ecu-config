@@ -420,7 +420,169 @@ def _fb103(p):
     p['extra_sheets'] = [dict(FB103_LAYOUT, notes=[], area_y0=67, dims=list(FB103_SHEET1)), FB103_SHEET2]
 
 
-APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103}
+# ---------------------------------------------------------------------------------------------------------------- FB-105
+# LOGIC box base, turned 90 deg about Z like FB-101 (frame: X = -y, Y = x of the STEP); sheet 3 turned -90 (X, Y of sheet 1 negated),
+# sheet 4 the STEP frame (x = Y, y = -X of sheet 1). Z 0 = the foot underside (the mounting face). Values from the rev 8 STEP B-rep
+# (sec105 / prof105 / loop105 / cyl105 scratch sections, 2026-12-18); the model is unchanged since W. Sheet-1 frame:
+#   body X +-91.8, Y +-46.075 (92.15 wide), z 38.5 - 60.5; plan corners R11.3 (centres X +-80.5, Y +-34.775). Underside: a 3.4 wide,
+#   4.45 deep groove all round inside the 4.3 outer wall (the belly pan rim seat), the inner block's face at X +-84.1 / Y +-38.375.
+#   4 feet 6.0 thick, R10 ends with a 2.0 x 45 deg top edge, hole dia 10.2 THRU at X +-60.5, Y +-66.775; legs 24.0 wide at z 0
+#   (X +-48.5 .. +-72.5) tapering to 17.38 at z 38.5 (X +-51.81 .. +-69.19); ear gussets 19.1 deg off vertical (Y 58.28 at z 19.02 to
+#   48.78 at z 46.5).
+#   21 mini fuse sockets (BUS1 10 at X -25.35 + 9.35k, centre Y -31.275; BUS2 11 at X -34.7 + 9.35k, centre Y -2.275): two blade slots
+#   1.6 x 4.84 (X x Y) 8.1 apart in Y through a 1.0 top skin (z 59.5 - 60.5); cavity 4.7 wide to z 41.15, 5.2 to the block bottom z 38.5,
+#   7.35 wide between 2.0 stubs down to z 35.0.
+#   10 micro relay seats (X -59.1 + 30k; rows Y 9.675 and 28.175; datum = the lower-left corner of the lower 5.2 x 1.2 blade hole),
+#   blade holes through a 3.2 skin (z 57.3 - 60.5): 5.2 x 1.2 + release notch 1.6 x 2.0 (twice), 6.8 x 1.2 + notch 2.49 x 2.59 (twice),
+#   the centre 6.85 x 1.2 hole (17.0 deep) at 8 seats (not R2, R8); cavity 11.7 wide (Y) z 44.8 - 57.3, 13.6 below to z 38.5.
+#   spine wall 3.0 (Y -18.275 .. -15.275), z 4.6 - 38.5, X -50.6 .. 80.0: 9 pass slots 5.6 wide z 10.0 - 20.6 (R2.8 ends) at the BUS1
+#   fuse columns X -16.0 .. 58.8, one dia 5.6 at X -25.35 (centre z 17.8), 2 feed passes dia 6.6 at X -42.5 and 71.9 (centre z 13.0).
+#   end faces: 4X dia 4.0, 6.0 deep at Y +-9.39, z 51.0; 4X catch groove R1.3 x 13.0 (Y +-15.89 .. +-28.89, centre z 50.5).
+#   inside both side walls: 4X catch groove R1.3 x 13.0 at X -39.0 .. -26.0 and 21.0 .. 34.0, centre z 40.5 (in the pan rim seat).
+# Dan 2026-12-17 (FB-101 review), as for FB-101 / 102 / 103: display sheet first; ordinates from each view's bottom-left with named
+# lines; hole tables for the patterns; sections project off their cut line; busy part: the critical features dimensioned well
+# (fuse socket and relay seat patterns and blade holes, the pan rim seat and catch grooves, insert holes, feet), the rest by the model.
+FB105_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=45, gy=12, areaW=300, area_y0=77)
+_O5 = (-91.8, -66.775, 60.5)                                   # sheet 2 0,0: left end face (X), front ear holes (Y)
+_BUS1 = [-25.35 + 9.35 * k for k in range(10)]
+_BUS2 = [-34.7 + 9.35 * k for k in range(11)]
+_RX = [-59.1 + 30.0 * k for k in range(5)]
+_RY = (9.675, 28.175)
+FB105_HOLES = (
+    [('A1', (-60.5, -66.775, 6.0), (-7.5, 0)), ('A2', (60.5, -66.775, 6.0), (7.5, 0)), ('A3', (60.5, 66.775, 6.0), (7.5, 0)),
+     ('A4', (-60.5, 66.775, 6.0), (-7.5, 0))]
+    + [('S%d' % (k + 1), (x, -31.275, 60.5), (0, -4.6)) for k, x in enumerate(_BUS1)]
+    + [('S%d' % (k + 11), (x, -2.275, 60.5), (0, -5.4)) for k, x in enumerate(_BUS2)]
+    + [('R%d' % (r * 5 + k + 1), (x, y, 60.5), (-2.6, 0.6)) for r, y in enumerate(_RY) for k, x in enumerate(_RX)])
+FB105_DISPLAY = [
+    _o('front', 'u', 'below', (-91.8, -46.075, 38.5), [((91.8, -46.075, 38.5), 'END FACE')], origin_name='END FACE'),
+    _o('front', 'v', 'left', (-72.5, -44.4, 0.0), [((-91.8, -46.075, 38.5), 'BODY'), ((-91.8, -46.075, 60.5), 'TOP')],
+       origin_name='FOOT'),
+    _o('right', 'u', 'below', (91.8, -76.775, 0.0), [((91.8, -46.075, 38.5), 'FRONT FACE'), ((91.8, 46.075, 38.5), 'BACK FACE'),
+                                                      ((91.8, 76.775, 0.0), 'EAR')], origin_name='EAR'),
+]
+# Sheet 2: the top view: hole table (feet, fuse sockets, relay seats), the faces from the ear holes; details B (S15 and S16 blade
+# slots) and C (a relay seat's blade holes, ordinates from its datum).
+_C0 = (60.9, 9.675)                                          # relay seat R5 datum (a seat with the centre hole)
+
+
+def _c(dx, dy):
+    return (_C0[0] + dx, _C0[1] + dy, 60.5)
+
+
+FB105_SHEET2 = dict(
+    FB105_LAYOUT, notes=[], hide_views=['front', 'right'], view_at={'top': (100, 175)},
+    dims=[
+        _o('top', 'v', 'left', (-60.5, -66.775, 6.0), [((-80.5, -46.075, 60.5), 'FRONT FACE'), ((-80.5, 46.075, 60.5), 'BACK FACE')],
+           origin_name='EAR HOLES'),
+        note('top', (88.49, -42.765, 60.5), '4X R11.3', 8, -8),
+        ('htable', 'top', _O5, FB105_HOLES,
+         {'at': (196, 268), 'blocks': 3, 'tag_h': 1.6, 'title': 'HOLE TABLE',
+          'datums': ['X: FROM THE LEFT END FACE; Y: FROM EAR HOLES A1, A2'],
+          'col_w': (9.0, 14.0, 14.0),
+          'sizes': ['A1-A4  %s10.2 THRU (FEET 6.0 THICK)' % U,
+                    'S1-S21  MINI FUSE SOCKET (X, Y: CENTRE): 2 BLADE SLOTS 1.6 x 4.84,',
+                    '        8.1 APART, THRU THE 1.0 TOP SKIN: DETAIL B; CAVITY: SECTION A-A',
+                    'R1-R10  MICRO RELAY SEAT (X, Y: DATUM = LOWER-LEFT CORNER OF THE',
+                    '        LOWER 5.2 x 1.2 BLADE HOLE): DETAIL C; NO CENTRE HOLE AT R2, R8']}),
+    ],
+    details=[
+        dict(parent='top', label='B', center=(7.375, -2.275, 60.5), radius=9.0, scale=4, min_pg_r=3.5, at=(103.7, 85), lab_off=(2.0, -9.2),
+             dims=[('lin', (1.9, 4.195, 60.5), (3.5, 4.195, 60.5), 'h', 5, '1.6'),
+                   ('lin', (3.5, -8.745, 60.5), (3.5, -3.905, 60.5), 'v', 5, '4.84'),
+                   ('lin', (1.9, -6.325, 60.5), (1.9, 1.775, 60.5), 'v', -6, '8.1')]),
+        dict(parent='top', label='C', center=_c(9.85, 6.1), radius=12.5, scale=3, at=(355, 160), lab_off=(8, -8),
+             ords=[('u', 'below', _c(0, 0),
+                    [(_c(1.8, 1.2), 'NOTCH'), (_c(3.4, 1.2), 'NOTCH'), (_c(5.2, 0), 'BLADE'), (_c(6.85, 4.5), 'BLADE'),
+                     (_c(8.0, 1.7), 'BLADE'), (_c(9.2, 1.7), 'BLADE'), (_c(11.69, 3.8), 'NOTCH'), (_c(16.0, 1.7), 'BLADE'),
+                     (_c(17.2, 1.7), 'BLADE'), (_c(19.69, 3.8), 'NOTCH')], {'origin_name': 'DATUM'}),
+                   ('v', 'right', _c(0, 0),
+                    [(_c(5.2, 1.2), 'BLADE'), (_c(8.0, 1.7), 'BLADE'), (_c(3.4, 3.2), 'NOTCH'), (_c(11.69, 3.8), 'NOTCH'),
+                     (_c(6.85, 4.5), 'BLADE'), (_c(6.85, 5.7), 'BLADE'), (_c(19.69, 6.39), 'NOTCH'), (_c(17.2, 8.5), 'BLADE'),
+                     (_c(5.2, 9.0), 'BLADE'), (_c(5.2, 10.2), 'BLADE'), (_c(3.4, 12.2), 'NOTCH')], {'origin_name': 'DATUM'})]),
+    ])
+# Sheet 3 (turned -90: X, Y of sheet 1 negated): the top view again, over section A-A through the BUS2 back blade row (sheet-1
+# Y 1.775), looking at the spine: fuse socket cavities (detail D) and the spine passes.
+_Y3 = -1.775
+FB105_SHEET3 = dict(
+    FB105_LAYOUT, notes=[], rotate=[('Z', -90)], hide_views=['right'], view_at={'top': (110, 192), 'front': (110, 95)},
+    section=dict(slot='front', origin=(0, _Y3, 0), label='A-A'),
+    dims=[
+        _o('front', 'u', 'below', (-91.8, _Y3, 38.5), [((-x, _Y3, 10.0), 'PASS') for x in _BUS1[1:]]
+           + [((25.35, _Y3, 15.0), 'HOLE %s5.6 THRU' % U), ((42.5, _Y3, 9.7), 'FEED %s6.6 THRU' % U),
+              ((-71.9, _Y3, 9.7), 'FEED %s6.6 THRU' % U)], origin_name='END FACE'),
+        _o('front', 'v', 'left', (-72.5, 44.4, 0.0), [((-80.0, _Y3, 4.6), 'SPINE'), ((-58.8, _Y3, 10.0), 'PASS'),
+                                                       ((-58.8, _Y3, 20.6), 'PASS'), ((-71.9, _Y3, 13.0), 'FEED CTR'),
+                                                       ((25.35, _Y3, 17.8), 'HOLE CTR')], origin_name='FOOT'),
+        note('front', (-58.8, _Y3, 20.6), '9X PASS SLOT 5.6 WIDE,\nR2.8 ENDS, THRU\nTHE 3.0 SPINE', -5, 40),
+    ],
+    details=[
+        dict(parent='front', label='D', center=(-2.7, _Y3, 48.0), radius=13.5, scale=3, at=(330, 150), lab_off=(0, 11.5),
+             dims=[('lin', (-3.5, _Y3, 60.5), (-1.9, _Y3, 60.5), 'h', 4, '1.6'),
+                   ('lin', (-5.05, _Y3, 59.5), (-0.35, _Y3, 59.5), 'h', 15, '4.7'),
+                   ('lin', (-5.3, _Y3, 38.5), (-0.1, _Y3, 38.5), 'h', 4, '5.2'),
+                   ('lin', (-6.38, _Y3, 35.0), (0.97, _Y3, 35.0), 'h', 4, '7.35'),
+                   ('lin', (-0.35, _Y3, 59.5), (-0.35, _Y3, 60.5), 'v', 4, '1.0'),
+                   ('lin', (-5.05, _Y3, 41.15), (-5.05, _Y3, 60.5), 'v', -6, '19.35'),
+                   ('lin', (-5.3, _Y3, 38.5), (-5.3, _Y3, 60.5), 'v', -14, '22.0'),
+                   ('lin', (0.97, _Y3, 35.0), (0.97, _Y3, 38.5), 'v', 28, '3.5')]),
+    ])
+# Sheet 4 (the STEP frame: x = sheet-1 Y, y = -sheet-1 X): the top view again, over section C-C across the box at sheet-1 X 31.2
+# (fuse sockets S8 / S19, relay seat R4, the spine, the side walls); details E (the pan rim seat and catch groove) and F (relay seat).
+_Y4 = -31.2
+FB105_SHEET4 = dict(
+    FB105_LAYOUT, notes=[], rotate=[('Z', 0)], hide_views=['right'], view_at={'top': (95, 192), 'front': (95, 95)},
+    section=dict(slot='front', origin=(0, _Y4, 0), label='C-C'),
+    dims=[
+        _o('front', 'u', 'below', (-46.075, _Y4, 38.5), [((-18.275, _Y4, 4.6), 'SPINE'), ((-15.275, _Y4, 4.6), 'SPINE')],
+           origin_name='FRONT FACE'),
+        _o('front', 'v', 'left', (-76.775, 60.5, 0.0), [((-18.275, _Y4, 4.6), 'SPINE')], origin_name='FOOT'),
+        note('front', (42.69, _Y4, 41.42), '4X CATCH GROOVE R1.3 x 13.0 IN THE SIDE WALLS, CENTRE 2.0\n'
+             'ABOVE THE UNDERSIDE, 59.3 AND 119.3 FROM THE LEFT END: DETAIL E', 30, -12),
+        note('front', (-40.0, _Y4, 42.95), 'PAN RIM SEAT\n3.4 x 4.45, ALL\nROUND: DETAIL E', -12, 25),
+    ],
+    details=[
+        dict(parent='front', label='E', center=(42.6, _Y4, 41.0), radius=5.5, scale=4, min_pg_r=2.5, at=(390, 135), lab_off=(3, 7),
+             dims=[('lin', (38.375, _Y4, 38.5), (41.77, _Y4, 38.5), 'h', -5, '3.4'),
+                   ('lin', (41.77, _Y4, 38.5), (46.075, _Y4, 38.5), 'h', -5, '4.3'),
+                   ('lin', (38.375, _Y4, 38.5), (38.375, _Y4, 42.95), 'v', 4, '4.45')]),
+        dict(parent='front', label='F', center=(14.5, _Y4, 50.0), radius=12.5, scale=3, at=(300, 215), lab_off=(0, 10),
+             dims=[('lin', (9.675, _Y4, 57.3), (9.675, _Y4, 60.5), 'v', -4, '3.2'),
+                   ('lin', (15.375, _Y4, 43.5), (15.375, _Y4, 60.5), 'v', 4, '17.0'),
+                   ('lin', (8.93, _Y4, 44.8), (20.625, _Y4, 44.8), 'h', -4, '11.7'),
+                   ('lin', (7.68, _Y4, 38.5), (21.27, _Y4, 38.5), 'h', -10, '13.6'),
+                   ('lin', (7.68, _Y4, 38.5), (7.68, _Y4, 44.8), 'v', -5, '6.3')]),
+    ])
+# Sheet 5 (sheet-1 frame): front face and right end: legs and feet, end face holes and catch grooves, the ear gusset angle.
+FB105_SHEET5 = dict(
+    FB105_LAYOUT, notes=[], hide_views=['top'], view_at={'front': (115, 185), 'right': (275, 185)},
+    dims=[
+        _o('front', 'u', 'below', (-91.8, -46.075, 38.5), [((-72.5, -44.4, 0.0), 'LEG'), ((-69.19, -44.4, 38.5), 'LEG'),
+                                                          ((-51.81, -44.4, 38.5), 'LEG'), ((-48.5, -44.4, 0.0), 'LEG')],
+           origin_name='END FACE'),
+        _o('front', 'v', 'left', (-72.5, -44.4, 0.0), [((-60.5, -76.775, 6.0), 'FOOT')], origin_name='FOOT'),
+        note('front', (-70.85, -44.4, 19.25), '4X LEG, ALIKE', -30, 3),
+        _o('right', 'u', 'above', (91.8, -46.075, 60.5), [((91.8, y, 51.0), 'HOLE') for y in (-9.39, 9.39)]
+           + [((91.8, y, 51.8), 'GROOVE') for y in (-22.39, 22.39)], origin_name='FRONT FACE'),
+        note('right', (91.8, -8.0, 52.4), '4X %s4.0 %s6.0, 2 EACH END,\nCENTRE 51.0 ABOVE THE FOOT' % (U, DEPTH), -40, 22),
+        note('right', (91.8, 28.89, 50.5), '4X CATCH GROOVE R1.3 x 13.0 LONG,\n2 EACH END, CENTRE 50.5\nABOVE THE FOOT', 20, 22),
+        note('right', (60.5, 76.775, 5.0), '4X FOOT END R10.0,\n2.0 x 45%s TOP EDGE' % '\u00b0', 22, -20),
+        ('ang', 'right', (60.5, 58.28, 19.02), (60.5, 58.28, 40.0), (60.5, 48.78, 46.5), {'r': 9, 'text': '19.1\u00b0'}),
+        note('right', (60.5, -53.53, 32.76), '4X GUSSET, SAME ANGLE', -30, 8),
+    ])
+
+
+def _fb105(p):
+    p.update(FB105_LAYOUT)
+    p['overall'] = False
+    p['max_hole_groups'] = 0        # holes in the sheet 2 hole table
+    p['dims'] = list(FB105_DISPLAY)
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=5)]
+    p['iso_at'] = (330, 160)                         # 1:2 trimetric, on the display sheet only, clear of the rev log
+    p['extra_sheets'] = [FB105_SHEET2, FB105_SHEET3, FB105_SHEET4, FB105_SHEET5]
+
+
+APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105}
 
 
 def apply(key, p):

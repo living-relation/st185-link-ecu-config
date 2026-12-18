@@ -38,6 +38,10 @@ Two more drawing rules from Dan's FB-102 review (2026-12-17), applied here until
 The engine's own checks run on every sheet (layout overlaps, revision record). Sheet 1 carries the revision record: each
 full letter needs a triangle there or on a later sheet; the merged checks list what is missing across all sheets.
 Claude Code, 2026-12-17.
+
+Since HB CAD 2026-12-18 the engine does all of this itself (part.make_part with spec['extra_sheets'], drawing/partdims.py):
+make_part_sheets() then hands the spec straight to the engine (engine_draws_sheets()); the code below stays only for an
+older engine checkout.
 """
 import hashlib
 import json
@@ -383,8 +387,22 @@ def _sheet_spec(spec, ov, no, letter):
     return sp
 
 
+def engine_draws_sheets():
+    """True when the handbuilt-cad engine draws multi-sheet part drawings itself (HB CAD 2026-12-18: part.make_part takes
+    spec['extra_sheets'], and drawing/partdims.py draws the 'ord', 'htable' and 'ang' dims, DRAWING-RULES 44-73, moved there
+    from this module). This module then only hands the spec to the engine: wrapping it too would draw every sheet twice."""
+    try:
+        import partdims  # noqa: F401
+    except ImportError:
+        return False
+    return hasattr(part, '_sheet_spec')
+
+
 def make_part_sheets(spec, out_pdf, png_prefix=None):
     """Draw spec (+ spec['extra_sheets']) into out_pdf; returns the merged checks dict (also left in spec['_checks'])."""
+    if engine_draws_sheets():
+        part.make_part(spec, out_pdf, None, png_prefix)
+        return spec['_checks']
     extra = list(spec.get('extra_sheets') or [])
     if not extra:
         _make_part(spec, out_pdf, png_prefix)
