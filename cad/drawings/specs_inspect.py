@@ -461,7 +461,7 @@ FB105_DISPLAY = [
     _o('right', 'u', 'below', (91.8, -76.775, 0.0), [((91.8, -46.075, 38.5), 'FRONT FACE'), ((91.8, 46.075, 38.5), 'BACK FACE'),
                                                       ((91.8, 76.775, 0.0), 'EAR')], origin_name='EAR'),
 ]
-# Sheet 2: the top view: hole table (feet, fuse sockets, relay seats), the faces from the ear holes; details B (a fuse socket's blade
+# Sheet 2: the top view: hole table (feet, fuse sockets, relay seats), the faces from the ear holes; details B (S15 and S16 blade
 # slots) and C (a relay seat's blade holes, ordinates from its datum).
 _C0 = (60.9, 9.675)                                          # relay seat R5 datum (a seat with the centre hole)
 
@@ -487,7 +487,7 @@ FB105_SHEET2 = dict(
                     '        LOWER 5.2 x 1.2 BLADE HOLE): DETAIL C; NO CENTRE HOLE AT R2, R8']}),
     ],
     details=[
-        dict(parent='top', label='B', center=(2.7, -2.275, 60.5), radius=7.0, scale=4, min_pg_r=3.5, at=(240, 120), lab_off=(0, -7.5),
+        dict(parent='top', label='B', center=(7.375, -2.275, 60.5), radius=7.0, scale=4, min_pg_r=3.5, at=(103.7, 85), lab_off=(2.0, -8.4),
              dims=[('lin', (1.9, 4.195, 60.5), (3.5, 4.195, 60.5), 'h', 5, '1.6'),
                    ('lin', (3.5, -8.745, 60.5), (3.5, -3.905, 60.5), 'v', 5, '4.84'),
                    ('lin', (1.9, -6.325, 60.5), (1.9, 1.775, 60.5), 'v', -6, '8.1')]),
@@ -519,13 +519,13 @@ FB105_SHEET3 = dict(
     details=[
         dict(parent='front', label='D', center=(-2.7, _Y3, 48.0), radius=13.5, scale=3, at=(330, 150), lab_off=(0, 11.5),
              dims=[('lin', (-3.5, _Y3, 60.5), (-1.9, _Y3, 60.5), 'h', 4, '1.6'),
-                   ('lin', (-5.05, _Y3, 59.5), (-0.35, _Y3, 59.5), 'h', 11, '4.7'),
+                   ('lin', (-5.05, _Y3, 59.5), (-0.35, _Y3, 59.5), 'h', 15, '4.7'),
                    ('lin', (-5.3, _Y3, 38.5), (-0.1, _Y3, 38.5), 'h', 4, '5.2'),
                    ('lin', (-6.38, _Y3, 35.0), (0.97, _Y3, 35.0), 'h', 4, '7.35'),
                    ('lin', (-0.35, _Y3, 59.5), (-0.35, _Y3, 60.5), 'v', 4, '1.0'),
                    ('lin', (-5.05, _Y3, 41.15), (-5.05, _Y3, 60.5), 'v', -6, '19.35'),
                    ('lin', (-5.3, _Y3, 38.5), (-5.3, _Y3, 60.5), 'v', -14, '22.0'),
-                   ('lin', (0.97, _Y3, 35.0), (0.97, _Y3, 38.5), 'v', 12, '3.5')]),
+                   ('lin', (0.97, _Y3, 35.0), (0.97, _Y3, 38.5), 'v', 28, '3.5')]),
     ])
 # Sheet 4 (the STEP frame: x = sheet-1 Y, y = -sheet-1 X): the top view again, over section C-C across the box at sheet-1 X 31.2
 # (fuse sockets S8 / S19, relay seat R4, the spine, the side walls); details E (the pan rim seat and catch groove) and F (relay seat).
@@ -538,11 +538,11 @@ FB105_SHEET4 = dict(
            origin_name='FRONT FACE'),
         _o('front', 'v', 'left', (-76.775, 60.5, 0.0), [((-18.275, _Y4, 4.6), 'SPINE')], origin_name='FOOT'),
         note('front', (42.69, _Y4, 41.42), '4X CATCH GROOVE R1.3 x 13.0 IN THE SIDE WALLS, CENTRE 2.0\n'
-             'ABOVE THE UNDERSIDE, 59.3 AND 119.3 FROM THE LEFT END: DETAIL E', 30, 0),
+             'ABOVE THE UNDERSIDE, 59.3 AND 119.3 FROM THE LEFT END: DETAIL E', 30, -12),
         note('front', (-40.0, _Y4, 42.95), 'PAN RIM SEAT\n3.4 x 4.45, ALL\nROUND: DETAIL E', -12, 25),
     ],
     details=[
-        dict(parent='front', label='E', center=(42.6, _Y4, 41.0), radius=5.5, scale=4, min_pg_r=2.5, at=(390, 215), lab_off=(3, 7),
+        dict(parent='front', label='E', center=(42.6, _Y4, 41.0), radius=5.5, scale=4, min_pg_r=2.5, at=(390, 130), lab_off=(3, 7),
              dims=[('lin', (38.375, _Y4, 38.5), (41.77, _Y4, 38.5), 'h', -5, '3.4'),
                    ('lin', (41.77, _Y4, 38.5), (46.075, _Y4, 38.5), 'h', -5, '4.3'),
                    ('lin', (38.375, _Y4, 38.5), (38.375, _Y4, 42.95), 'v', -5, '4.45')]),
