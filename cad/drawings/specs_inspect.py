@@ -613,7 +613,7 @@ FB106_SHEET2 = dict(
     dims=[
         _o('front', 'u', 'above', (-87.05, -41.32, 41.0), [((-32.5, -41.32, 41.0), 'TAB'), ((27.5, -41.32, 41.0), 'TAB'),
                                                            ((81.8, -41.32, 41.0), 'NOTCH N1')], origin_name='END FACE'),
-        note('front', (-26.5, -41.32, 33.0), '4X SNAP TAB, 2 EACH SIDE,\nBOTH SIDES ALIKE: DETAIL C;\nCATCH BUMP: DETAIL D', 30, -28),
+        note('front', (33.5, -41.32, 35.0), '4X SNAP TAB, 2 EACH SIDE,\nBOTH SIDES ALIKE: DETAIL C;\nCATCH BUMP: DETAIL D', 30, -50),
         _o('right', 'u', 'above', (_W, -41.32, 41.0), [((_W, -24.98, 41.0), 'NOTCH'), ((_W, -3.69, 41.0), 'NOTCH'),
                                                        ((_W, 22.35, 41.0), 'NOTCH'), ((_W, 27.33, 41.0), 'NOTCH')],
            origin_name='FRONT FACE'),
@@ -624,14 +624,14 @@ FB106_SHEET2 = dict(
                     'N1  R5.22, RUNS INTO THE FRONT WALL', 'N2  R4.1', 'N3  R5.46', 'N4  R7.58', 'N5  R5.94']}),
     ],
     details=[
-        dict(parent='front', label='C', center=(-32.5, -41.32, 35.5), radius=9.0, scale=2, at=(110, 105),
-             dims=[('lin', (-38.5, -41.32, 41.0), (-26.5, -41.32, 41.0), 'h', 5, '12.0'),
-                   ('lin', (-39.7, -41.32, 41.0), (-38.5, -41.32, 41.0), 'h', 11, '1.2'),
+        dict(parent='front', label='C', center=(-32.5, -41.32, 35.5), radius=9.0, scale=2, at=(88, 118),
+             dims=[('lin', (-38.5, -41.32, 30.0), (-26.5, -41.32, 30.0), 'h', -5, '12.0'),
+                   ('lin', (-39.7, -41.32, 30.0), (-38.5, -41.32, 30.0), 'h', -11, '1.2'),
                    ('lin', (-39.7, -41.32, 30.0), (-39.7, -41.32, 41.0), 'v', -5, '11.0')]),
     ])
-# Sheet 3 (the STEP frame: x = sheet-1 Y, y = -sheet-1 X; 1:2): the top view over section B-B across the pan at sheet-1 X -32.5
-# (all three floor walls and both front-pair snap tabs); detail D: the tab profile and its catch bump.
-_Y6 = 32.5
+# Sheet 3 (the STEP frame: x = sheet-1 Y, y = -sheet-1 X; 1:2): the top view over section B-B across the pan at sheet-1 X 27.5
+# (all three floor walls and the snap tab pair at sheet-1 X 27.5); detail D: the tab profile and its catch bump.
+_Y6 = -27.5                        # clear of the floor wall ends, so the cut line labels clear their ordinates
 FB106_SHEET3 = dict(
     FB106_LAYOUT, notes=[], rotate=[('Z', 0)], hide_views=['right'], view_at={'top': (110, 185), 'front': (110, 95)},
     section=dict(slot='front', origin=(0, _Y6, 0), label='B-B'),
@@ -646,12 +646,12 @@ FB106_SHEET3 = dict(
         _o('front', 'v', 'left', (-41.32, _Y6, 0.0), [((-38.82, _Y6, 2.5), 'FLOOR'), ((-32.77, _Y6, 14.0), 'WALL')],
            origin_name='BOTTOM'),
         _o('front', 'v', 'right', (41.32, _Y6, 0.0), [((25.84, _Y6, 11.8), 'WALLS')], origin_name='BOTTOM'),
-        note('front', (5.63, _Y6, 3.09), '4X R2.0 ROOT', -12, -14),
+        note('front', (5.63, _Y6, 3.09), '4X R2.0 ROOT', 60, -12),
     ],
     details=[
-        dict(parent='front', label='D', center=(-41.5, _Y6, 38.0), radius=5.0, scale=4, min_pg_r=2.5, at=(250, 110),
-             dims=[('lin', (-41.32, _Y6, 36.0), (-38.82, _Y6, 36.0), 'h', -4, '2.5'),
-                   ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 39.0), 'h', 6, '1.2'),
+        dict(parent='front', label='D', center=(-41.5, _Y6, 38.0), radius=5.0, scale=4, min_pg_r=2.5, at=(35, 140),
+             dims=[('lin', (-41.32, _Y6, 41.0), (-38.82, _Y6, 41.0), 'h', 4, '2.5'),
+                   ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 39.0), 'h', 16, '1.2'),
                    ('lin', (-42.52, _Y6, 39.0), (-41.32, _Y6, 41.0), 'v', -10, '2.0')]),
     ])
 # Sheet 4 (turned -90: X, Y of sheet 1 negated; 1:1): front view = the back wall from outside (relay pin reliefs), right view = the
@@ -661,7 +661,7 @@ FB106_SHEET4 = dict(
     dims=[
         _o('front', 'u', 'above', (-87.05, -41.32, 41.0), [((x, -41.32, 41.0), 'RELIEF') for x in (-66.7, -36.7, -6.7, 23.3, 53.3)],
            origin_name='WIRE END'),
-        note('front', (-63.5, -41.32, 39.3), '5X RELIEF 6.4 WIDE x 1.7 DEEP\nAT THE RIM', -10, -40),
+        note('front', (56.5, -41.32, 39.3), '5X RELIEF 6.4 WIDE x 1.7 DEEP\nAT THE RIM', 30, 25),
         _o('right', 'u', 'above', (_W, -41.32, 41.0), [((_W, 0.38, 41.0), 'NOTCH'), ((_W, 8.57, 41.0), 'NOTCH')],
            origin_name='BACK FACE'),
         note('right', (_W, 4.475, 7.4), 'U-NOTCH R4.1 BOTTOM,\nCENTRE 11.5 ABOVE\nTHE BOTTOM', 25, -22),
