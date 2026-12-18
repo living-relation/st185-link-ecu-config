@@ -189,8 +189,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Pan_PA12_printed": "2f461b37d571c76f"
    },
-   "rev": "K.01",
-   "pdf_sha": "5b881f1e2eb10fe0"
+   "rev": "M",
+   "pdf_sha": "0031ec3fc936eac7"
   },
   "ST185-FB-107": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-107.pdf",
