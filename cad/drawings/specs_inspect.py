@@ -564,9 +564,7 @@ FB105_SHEET5 = dict(
         note('front', (-70.85, -44.4, 19.25), '4X LEG, ALIKE', -30, 3),
         _o('right', 'u', 'above', (91.8, -46.075, 60.5), [((91.8, y, 51.0), 'HOLE') for y in (-9.39, 9.39)]
            + [((91.8, y, 51.8), 'GROOVE') for y in (-22.39, 22.39)], origin_name='FRONT FACE'),
-        _o('right', 'v', 'right', (60.5, 76.775, 0.0), [((91.8, 9.39, 51.0), 'HOLE CTR')],
-           origin_name='FOOT'),
-        note('right', (91.8, -8.0, 52.4), '4X %s4.0 %s6.0, 2 EACH END' % (U, DEPTH), -40, 22),
+        note('right', (91.8, -8.0, 52.4), '4X %s4.0 %s6.0, 2 EACH END,\nCENTRE 51.0 ABOVE THE FOOT' % (U, DEPTH), -40, 22),
         note('right', (91.8, 28.89, 50.5), '4X CATCH GROOVE R1.3 x 13.0 LONG,\n2 EACH END, CENTRE 50.5\nABOVE THE FOOT', 20, 22),
         note('right', (60.5, 76.775, 5.0), '4X FOOT END R10.0,\n2.0 x 45%s TOP EDGE' % '\u00b0', 22, -20),
         ('ang', 'right', (60.5, 58.28, 19.02), (60.5, 58.28, 40.0), (60.5, 48.78, 46.5), {'r': 9, 'text': '19.1\u00b0'}),
