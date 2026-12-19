@@ -201,8 +201,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Cover_PA12_printed": "24f63b35a3ee2c2e"
    },
-   "rev": "M.01",
-   "pdf_sha": "8efcc34af6d87a6e"
+   "rev": "N",
+   "pdf_sha": "316f23c4873c351c"
   },
   "ST185-FB-108": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-108.pdf",
