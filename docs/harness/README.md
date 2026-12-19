@@ -175,13 +175,13 @@ Moved here 2026-11-19 from the old tracker's Current state (Dan A96 a). Each fil
 
 | Harness | Current file | Link | Note |
 |---|---|---|---|
-| AB-engine | ST185-AB-engine Rev K | https://app.harness.design/1EX0 | |
-| EngineRoom-C | ST185-EngineRoom-C Rev L | https://app.harness.design/3E49 | 2026-11-13: A35 box seat lengths |
-| AB-cabin 1 | ST185-AB-cabin 1 - sensor rails and screens Rev F | https://app.harness.design/Zv22 | A35 |
-| AB-cabin 2 | ST185-AB-cabin 2 - straight runs, power, taps and CAN Rev J | https://app.harness.design/l0Vj | 2026-12-15: K7 a, `w66` and `w_cabin_gnd` on one Klauke 2R8 lug (GND stud) |
-| Dash | ST185-Dash Rev F | https://app.harness.design/1E2G | A35; 2026-12-15 view only: cabin ground splice note (K7 a) |
-| CabinPower | ST185-CabinPower Rev H | https://app.harness.design/kgVJ | 43 wires + 24 ghost wires; 2026-12-15: K7 a, the K-ON coil 85 ground `w_k_on_85_cp` to the cabin ground splice; A35 box breakouts, LOGIC ends left, POWER / K-EPS / RLY-DRL ends right |
-| HeavyDC | ST185-HeavyDC Rev H | https://app.harness.design/m069 | 2026-12-08: H3 a alternator inline fuse (880014 + 5104) beside the jump bar |
+| AB-engine | ST185-AB-engine Rev L | https://app.harness.design/9jlY | 2026-12-19: M3 a VSS supply switched +12 V; starter S wire moved to EngineRoom-C (M5); bulkhead cavity 3 spare |
+| EngineRoom-C | ST185-EngineRoom-C Rev M | https://app.harness.design/gyrD | 2026-12-19: M5 starter S wire `w_strl` from R/B No.4 to the starter; M7 a horn feed 14 AWG; M8 a A/C pressure switch feed red |
+| AB-cabin 1 | ST185-AB-cabin 1 - sensor rails and screens Rev G | https://app.harness.design/7MjO | 2026-12-19: M3 a, the VSS supply left SP-8V (now in AB-cabin 2) |
+| AB-cabin 2 | ST185-AB-cabin 2 - straight runs, power, taps and CAN Rev K | https://app.harness.design/0M13 | 2026-12-19: M2 a ECU Hold Power `w76` on ECU-B pin 11 (Ign 7); M3 a VSS supply from SP-SW12; `w_strl_c` gone (M5); 2026-12-15: K7 a, `w66` and `w_cabin_gnd` on one Klauke 2R8 lug (GND stud) |
+| Dash | ST185-Dash Rev G | https://app.harness.design/6Mgz | 2026-12-19: `w_hl_sense_out` white, `w_opto_outc` blue (B20); 2026-12-15 view only: cabin ground splice note (K7 a) |
+| CabinPower | ST185-CabinPower Rev I | https://app.harness.design/8gkW | 43 wires + 25 ghost wires; 2026-12-19: EngineRoom-C `w_strl` (M5) and the red `w_acp_1` (M8 a) pass through; 2026-12-15: K7 a, the K-ON coil 85 ground `w_k_on_85_cp` to the cabin ground splice; A35 box breakouts, LOGIC ends left, POWER / K-EPS / RLY-DRL ends right |
+| HeavyDC | ST185-HeavyDC Rev I | https://app.harness.design/5M6A | 2026-12-19: M4 50 A breaker `CB-FP` (Blue Sea 7139) on the trunk relay block feed at the kill switch; 2026-12-08: H3 a alternator inline fuse (880014 + 5104) beside the jump bar |
 | AntiTheft | ST185-AntiTheft Rev E | https://app.harness.design/Yr2W | A35 |
 | WheelSpeed-Front | ST185-WheelSpeed-Front Rev C | https://app.harness.design/3EZ4 | |
 | WheelSpeed-Rear | ST185-WheelSpeed-Rear Rev C | https://app.harness.design/4V1g | |

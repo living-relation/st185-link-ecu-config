@@ -1,5 +1,7 @@
 """harness.design copy of ST185-AB-cabin = the ECU harness, cabin half, in two documents (100-connection plan limit):
-"ST185-AB-cabin 1 - sensor rails and screens Rev F" and "ST185-AB-cabin 2 - straight runs, power, taps and CAN Rev J".
+"ST185-AB-cabin 1 - sensor rails and screens Rev G" and "ST185-AB-cabin 2 - straight runs, power, taps and CAN Rev K"
+(Rev G / Rev K 2026-12-19: Dan M1-M8 whole-car validation answers 2026-12-19 - the VSS supply leaves SP-8V for the switched +12 V splice SP-SW12 (M3 a), w76 ECU Hold
+Power on ECU-B pin 11 Ign 7 (M2 a), the starter S wire w_strl_c gone (EngineRoom-C w_strl, M5), bulkhead cavity 3 spare).
 Split rule (README "harness.design", one device, one file; Dan 2026-11-04 V1 a): the ECU plugs A, B, C and the bulkhead
 DRB102-CABIN are drawn whole in both documents (each wires its own cavities; the others are N/C with a note); every other
 device has all its AB-cabin wires in one document. Document 1 holds every wire joined (through devices, splices and
@@ -45,7 +47,7 @@ H = B.Harness('ST185-harness')
 # layout tree; 15 lengths up) and each box seat end carries its real crimp contact; formboard labels kept clear (label gate)
 # Rev J of doc 2 (2026-12-15, Dan K7 a): w66 and w_cabin_gnd share one Klauke 2R8 lug on the POWER box NEG bar GND stud
 # (T-PWR-NEG-GND-1; were two PV10-56R rings, 1 and 3 of 3); the cabin ground splice note names CabinPower's new K-ON coil ground
-REVS, DATES = {1: 'F', 2: 'J'}, {1: '2026-11-12', 2: '2026-12-15'}
+REVS, DATES = {1: 'G', 2: 'K'}, {1: '2026-12-19', 2: '2026-12-19'}
 NAME, REV, DATE = 'AB-cabin', REVS[DOC], DATES[DOC]
 TITLES = {1: 'ST185-AB-cabin 1 - sensor rails and screens', 2: 'ST185-AB-cabin 2 - straight runs, power, taps and CAN'}
 SHORT = {1: 'AB-cabin 1', 2: 'AB-cabin 2'}
