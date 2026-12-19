@@ -718,7 +718,7 @@ FB107_SHEET2 = [
     ('htable', 'top', (-96.25, -50.525, 42.4), FB107_SLOTS,
      {'at': (196, 252), 'blocks': 1, 'tag_off': (0.0, 2.4), 'title': 'HOLE TABLE',
       'datums': ['X: FROM THE LEFT LIP FACE; Y: FROM THE FRONT LIP FACE'],
-      'sizes': ['A1 - A14: SLOT 2.6 x 14.0 THRU', '(X, Y: SLOT CENTRE)']}),
+      'size_of': {'A': 'SLOT 2.6 x 14.0 THRU'}, 'sizes': ['(X, Y: SLOT CENTRE)']}),
     note('top', (-91.64, 45.91, 6.0), '4X R15.75 LIP', -10, 10),
     note('top', (90.58, 44.85, 37.4), '4X R14.25 WALL', 10, 14),
     note('top', _SPARE, 'LABELS ENGRAVED 0.5 DEEP\n(TEXT PER THE 3D MODEL)', 30, 40),
