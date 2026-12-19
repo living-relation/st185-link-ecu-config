@@ -1178,14 +1178,14 @@ SOURCE = re.compile(r"^(LOGIC|POWER|JB\d|RB\d|BUS-|GND|ENG-GND)")   # fuse / rel
 # The From / To rule (DECISIONS B8 "S8 a", Dan 2026-11-10; wire lists T8 b, Dan 2026-11-11): From = the end nearer the
 # power or signal source, To = the device end. The one definition: check_wiring D1 holds the master to it, the wire
 # lists are written by it (wirelist_rows) and read back against it (wirelist_readback).
-S8_HUB = re.compile(r"^(ECU-|BATT-POS$|T-TRUNK-NEG$|LOGIC$|T-PWR-|K-|RLY-|BATT-RELAY-BLOCK$|KILL-SW$|JUMP-POST$|ALT-FUSE$|F-PI$"
+S8_HUB = re.compile(r"^(ECU-|BATT-POS$|T-TRUNK-NEG$|LOGIC$|T-PWR-|K-|RLY-|BATT-RELAY-BLOCK$|KILL-SW$|JUMP-POST$|ALT-FUSE$|F-PI$|CB-FP$"
                     r"|JB\d|RB\d|GND-|IE$|T-AT-GND$|T-ENG-BLOCK|T-ALT-B$)")
 S8_PASS = re.compile(r"^(DRB102-|RADLOK-|IE1$|IG2$|II1$|EA1$|I2$|I9$)")
 
 
 def s8_rank(t, i):
     """Where an end (its master type and id) stands in the S8 a order; the lower rank is From. 0 hubs (ECU plugs, battery
-    posts, POWER / LOGIC boxes and studs, relays, trunk relay block, kill switch, jump post, inline fuses (F-PI, ALT-FUSE), factory J/B /
+    posts, POWER / LOGIC boxes and studs, relays, trunk relay block, kill switch, jump post, inline fuses (F-PI, ALT-FUSE) and the breaker CB-FP, factory J/B /
     R/B, ground points and studs, alternator B+), 1 firewall bulkhead, RADLOK plugs, factory cowl plugs / cowl splices,
     2 bus plugs and splices, 3 resistors and diodes, 4 devices (a floating cable screen is a device end)."""
     if t == "splice":
