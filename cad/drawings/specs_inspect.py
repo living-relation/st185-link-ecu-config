@@ -689,7 +689,8 @@ def _fb106(p):
 #   R1.2 x 11.0 inside, centre z 3.0. 4 holes 3.4 THRU the end lips at Y +-9.39, z 3.5. 14 vent slots 2.6 x 14.0 THRU the deck, rows
 #   Y -16.77 and 24.02, X -47.5 + 18k. Labels engraved 0.5 deep.
 # Dan 2026-12-17, as for FB-103 (the POWER box cover): display sheet first; ordinates from each view's bottom-left with named lines; the
-# vent slots in a hole table; a section through the snap tabs, with a detail of a tab and of its profile.
+# vent slots in a hole table (with a SIZE column, Dan 2026-12-19); a section through the snap tabs, with a detail of a tab and
+# of its profile.
 FB107_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=45, gy=12, areaW=300, area_y0=77)
 _RIB7 = (-74.5, -49.5, -19.5, 10.5, 40.5, 70.5)
 _SLOT7 = [(-47.5 + 18 * k) for k in range(7)]
@@ -701,46 +702,64 @@ FB107_DISPLAY = [
     _o('front', 'v', 'left', (-96.25, -50.525, 0.0), [((-89.75, -50.525, 42.4), 'TOP')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (96.25, -50.525, 0.0), [((96.25, 50.525, 0.0), 'LIP')], origin_name='LIP'),
 ]
-# Sheet 2 repeats the standard views for room (like FB-103) and carries every other dimension once.
-FB107_SHEET2 = [
-    _o('front', 'u', 'below', (-96.25, -50.525, 0.0), [((-94.75, -50.525, 6.0), 'WALL'), ((94.75, -50.525, 6.0), 'WALL')]
-       + [((x, -50.525, 6.0), 'RIB') for x in _RIB7], origin_name='LIP'),
-    _o('front', 'v', 'left', (-96.25, -50.525, 0.0), [((-96.25, -50.525, 6.0), 'LIP'), ((-74.5, -50.525, 36.9), 'RIB')],
-       origin_name='BOTTOM'),
-    note('front', (40.5, -50.525, 30.0), '12X RIB 3.0 WIDE, 6 EACH SIDE AT\nTHE SAME X, FACE FLUSH WITH THE LIP', 30, 30),
-    note('front', (92.29, -50.525, 40.94), 'R5.0 OUTSIDE EDGE, ALL ROUND', 12, 14),
-    _o('right', 'u', 'below', (96.25, -50.525, 0.0), [((96.25, -49.02, 6.0), 'WALL'), ((96.25, 49.02, 6.0), 'WALL')]
-       + [((96.25, -16.77, 6.0), 'RIB')] + [((96.25, y, 0.0), 'TAB') for y in (-22.39, 22.39)]
-       + [((96.25, y, 3.5), 'HOLE') for y in (-9.39, 9.39)], origin_name='LIP'),
-    note('right', (96.25, 9.39, 5.2), '4X %s3.4 THRU, 2 EACH END,\nCENTRE 3.5 ABOVE THE BOTTOM' % U, 24, 22),
-    note('right', (96.25, 28.39, 9.0), '4X SNAP TAB, 2 EACH END,\nBOTH ENDS ALIKE: DETAIL B;\nCATCH BUMP: DETAIL C', 22, -4),
-    note('right', (96.25, -16.77, 30.0), '2X END RIB 3.0 WIDE,\nONE EACH END', -12, 30),
-    ('htable', 'top', (-96.25, -50.525, 42.4), FB107_SLOTS,
-     {'at': (196, 252), 'blocks': 1, 'tag_off': (0.0, 2.4), 'title': 'HOLE TABLE',
-      'datums': ['X: FROM THE LEFT LIP FACE; Y: FROM THE FRONT LIP FACE'],
-      'size_of': {'A': 'SLOT 2.6 x 14.0 THRU'}, 'sizes': ['(X, Y: SLOT CENTRE)']}),
-    note('top', (-91.64, 45.91, 6.0), '4X R15.75 LIP', -10, 10),
-    note('top', (90.58, 44.85, 37.4), '4X R14.25 WALL', 10, 14),
-    note('top', _SPARE, 'LABELS ENGRAVED 0.5 DEEP\n(TEXT PER THE 3D MODEL)', 30, 40),
-]
-# Sheet 3 (sheet-1 frame): section A-A along the cover through the right vent slot row (Y 24.02), cutting both snap tabs of that side;
-# detail B (a tab from the outside, right view) and C (its profile and catch bump in A-A).
-_Y7 = 24.02
-FB107_SHEET3 = dict(
-    FB107_LAYOUT, notes=[], hide_views=['right'], gy=34,
-    section=dict(slot='front', origin=(0, _Y7, 0), label='A-A'),
+# Sheets 2-4 (1:1, one standard view each, for room): the top view (vent slot hole table, plan corners, labels), the front (ribs),
+# the right end (wall, end rib, snap tabs, holes; detail B: a tab). Sheet 5: section A-A along the cover through the right vent slot
+# row (Y 24.02), cutting both snap tabs of that side, under the top view that carries the cut line; details C (tab profile and catch
+# bump) and D (deck and wall at the top edge).
+FB107_SHEET2 = dict(
+    FB107_LAYOUT, notes=[], scale=1, hide_views=['front', 'right'], view_at={'top': (125, 165)},
     dims=[
-        lin('front', (92.25, _Y7, 25.0), (94.75, _Y7, 25.0), 'h', 'above', '2.5', 1),
-        lin('front', (80.0, _Y7, 39.9), (89.75, _Y7, 42.4), 'v', 'right', '2.5', 1),
-        note('front', (93.29, _Y7, 40.94), 'R5.0 OUTSIDE', 18, 18),
-        note('front', (91.52, _Y7, 39.17), 'R2.5 INSIDE', 22, 9),
-        note('top', (-91.64, -45.91, 6.0), '4X R11.75 INSIDE (HIDDEN)', -10, -10),
+        ('htable', 'top', (-96.25, -50.525, 42.4), FB107_SLOTS,
+         {'at': (240, 262), 'blocks': 1, 'tag_off': (0.0, 3.2), 'title': 'HOLE TABLE',
+          'size_of': {'A': 'SLOT 2.6 x 14.0 THRU'},
+          'sizes': ['(X, Y: SLOT CENTRE)'], 'datums': ['X: FROM THE LEFT LIP FACE;', 'Y: FROM THE FRONT LIP FACE']}),
+        note('top', (-91.64, 45.91, 6.0), '4X R15.75 LIP', 10, 16),
+        note('top', (90.58, 44.85, 37.4), '4X R14.25 WALL', 10, 14),
+        note('top', _SPARE, 'LABELS ENGRAVED 0.5 DEEP\n(TEXT PER THE 3D MODEL)', 20, 62),
+    ])
+FB107_SHEET3 = dict(
+    FB107_LAYOUT, notes=[], scale=1, hide_views=['top', 'right'], view_at={'front': (135, 175)},
+    dims=[
+        _o('front', 'u', 'below', (-96.25, -50.525, 0.0), [((-94.75, -50.525, 6.0), 'WALL'), ((94.75, -50.525, 6.0), 'WALL')]
+           + [((x, -50.525, 6.0), 'RIB') for x in _RIB7], origin_name='LIP'),
+        _o('front', 'v', 'left', (-96.25, -50.525, 0.0), [((-96.25, -50.525, 6.0), 'LIP'), ((-74.5, -50.525, 36.9), 'RIB')],
+           origin_name='BOTTOM'),
+        note('front', (40.5, -50.525, 30.0), '12X RIB 3.0 WIDE, 6 EACH SIDE AT\nTHE SAME X, FACE FLUSH WITH THE LIP', 12, 32),
+        note('front', (-92.29, -50.525, 40.94), 'R5.0 OUTSIDE EDGE, ALL ROUND', 10, 18),
+    ])
+FB107_SHEET4 = dict(
+    FB107_LAYOUT, notes=[], scale=1, hide_views=['top', 'front'], view_at={'right': (150, 180)},
+    dims=[
+        _o('right', 'u', 'below', (96.25, -50.525, 0.0), [((96.25, -49.02, 6.0), 'WALL'), ((96.25, 49.02, 6.0), 'WALL')]
+           + [((96.25, -16.77, 6.0), 'RIB')] + [((96.25, y, 0.0), 'TAB') for y in (-22.39, 22.39)]
+           + [((96.25, y, 3.5), 'HOLE') for y in (-9.39, 9.39)], origin_name='LIP'),
+        note('right', (96.25, 9.39, 5.2), '4X %s3.4 THRU, 2 EACH END,\nCENTRE 3.5 ABOVE THE BOTTOM' % U, 70, 45),
+        note('right', (96.25, 28.39, 9.0), '4X SNAP TAB, 2 EACH END,\nBOTH ENDS ALIKE: DETAIL B;\nCATCH BUMP: DETAIL C', 60, 0),
+        note('right', (96.25, -16.77, 30.0), '2X END RIB 3.0 WIDE,\nONE EACH END', -20, 25),
     ],
     details=[
-        dict(parent='front', label='C', center=(93.5, _Y7, 4.5), radius=5.5, scale=4, min_pg_r=2.5, at=(330, 120),
+        dict(parent='right', label='B', center=(96.25, 22.39, 5.5), radius=9.0, scale=2, at=(330, 110),
+             dims=[('lin', (96.25, 16.39, 11.0), (96.25, 28.39, 11.0), 'h', 5, '12.0'),
+                   ('lin', (96.25, 15.19, 11.0), (96.25, 16.39, 11.0), 'h', 11, '1.2'),
+                   ('lin', (96.25, 15.19, 0.0), (96.25, 15.19, 11.0), 'v', -5, '11.0')]),
+    ])
+_Y7 = 24.02
+FB107_SHEET5 = dict(
+    FB107_LAYOUT, notes=['INSIDE PLAN CORNERS (UNDER THE DECK): 4X R11.75.'], scale=1, hide_views=['right'],
+    view_at={'top': (130, 200), 'front': (130, 100)},
+    section=dict(slot='front', origin=(0, _Y7, 0), label='A-A'),
+    dims=[
+        note('front', (93.29, _Y7, 40.94), 'R5.0 OUTSIDE', 18, 16),
+        note('front', (91.52, _Y7, 39.17), 'R2.5 INSIDE', 22, -12),
+    ],
+    details=[
+        dict(parent='front', label='C', center=(93.5, _Y7, 4.5), radius=5.5, scale=4, min_pg_r=2.5, at=(300, 120),
              dims=[('lin', (92.25, _Y7, 6.0), (96.25, _Y7, 6.0), 'h', 4, '4.0'),
                    ('lin', (91.05, _Y7, 3.0), (92.25, _Y7, 3.0), 'h', 9, '1.2'),
                    ('lin', (91.05, _Y7, 0.0), (91.05, _Y7, 3.0), 'v', -6, '3.0')]),
+        dict(parent='front', label='D', center=(-90.0, _Y7, 38.5), radius=6.0, scale=4, min_pg_r=2.5, at=(370, 205),
+             dims=[('lin', (-94.75, _Y7, 34.0), (-92.25, _Y7, 34.0), 'h', -5, '2.5'),
+                   ('lin', (-86.0, _Y7, 39.9), (-86.0, _Y7, 42.4), 'v', 5, '2.5')]),
     ])
 
 
@@ -749,15 +768,9 @@ def _fb107(p):
     p['overall'] = False
     p['max_hole_groups'] = 0
     p['dims'] = list(FB107_DISPLAY)
-    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=3)]
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=5)]
     p['iso_at'] = (330, 160)                         # 1:2 trimetric, on the display sheet only
-    p['extra_sheets'] = [dict(FB107_LAYOUT, notes=[], dims=list(FB107_SHEET2), details=[
-        dict(parent='right', label='B', center=(96.25, 22.39, 5.5), radius=9.0, scale=2,
-             dims=[('lin', (96.25, 16.39, 11.0), (96.25, 28.39, 11.0), 'h', 5, '12.0'),
-                   ('lin', (96.25, 15.19, 11.0), (96.25, 16.39, 11.0), 'h', 11, '1.2'),
-                   ('lin', (96.25, 15.19, 0.0), (96.25, 15.19, 11.0), 'v', -5, '11.0')])]),
-        FB107_SHEET3]
-
+    p['extra_sheets'] = [FB107_SHEET2, FB107_SHEET3, FB107_SHEET4, FB107_SHEET5]
 
 APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107}
 
