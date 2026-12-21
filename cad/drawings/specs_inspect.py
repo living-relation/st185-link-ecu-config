@@ -825,7 +825,7 @@ FB108_SHEET2 = dict(
            origin_name='FRONT FACE'),
         note('top', (89.28, -43.28, 12.0), '4X R10.3 OUTSIDE', 14, -10),
         note('top', (86.24, 40.24, 12.0), '4X R6.0 INSIDE', 16, 14),
-        note('top', (-16.38, 9.5, 10.0), '2X R9.0\nDECK END', -20, 48),
+        note('top', (-16.28, 9.5, 10.0), '2X R9.0\nDECK END', -7.5, 48),
         note('top', (70.45, -15.0, 44.5), '3X CRADLE 17.0 WIDE', 36, -15),
         ('htable', 'top', _O8, FB108_HOLES,
          {'at': (300, 262), 'blocks': 1, 'title': 'HOLE TABLE',
@@ -879,14 +879,14 @@ FB108_SHEET4 = dict(
                    ('lin', (-29.4, _Y9, 39.2), (-25.7, _Y9, 39.2), 'h', -5, '3.7'),
                    ('lin', (-25.7, _Y9, 32.85), (-25.7, _Y9, 39.2), 'v', 5, '6.35'),
                    ('lin', (-25.7, _Y9, 39.2), (-25.7, _Y9, 41.7), 'v', 6, '2.5')]),
-        dict(parent='front', label='F', center=(-42.0, _Y9, 8.0), radius=5.5, scale=4, min_pg_r=2.5, at=(40, 150), lab_off=(-6, 2),
+        dict(parent='front', label='F', center=(-42.0, _Y9, 8.0), radius=5.5, scale=4, min_pg_r=2.5, at=(40, 60), lab_off=(1, 6),
              dims=[('lin', (-46.3, _Y9, 10.0), (-40.3, _Y9, 10.0), 'h', 6, '6.0'),
                    ('lin', (-46.3, _Y9, 6.0), (-46.3, _Y9, 10.0), 'v', -5, '%s4.0' % U),
                    ('lin', (-42.0, _Y9, 4.0), (-38.0, _Y9, 4.0), 'h', -5, '4.0')]),
     ])
 # Sheet 6 (1:1): the front face (insert holes, catch grooves, ears) and the right end (the open end, the ear).
 FB108_SHEET5 = dict(
-    FB108_LAYOUT, notes=[], scale=1, hide_views=['top'], view_at={'front': (150, 185), 'right': (345, 185)},
+    FB108_LAYOUT, notes=[], scale=1, hide_views=['top'], view_at={'front': (150, 185), 'right': (362, 185)},
     dims=[
         _o('front', 'u', 'below', (-92.3, -46.3, 0.0), [((x, -46.3, 8.0), 'HOLE') for x in (-59.0, 59.0)]
            + [((x, -46.3, 9.0), 'GROOVE') for x in (-46.0, 46.0)], origin_name='END FACE'),
@@ -897,13 +897,13 @@ FB108_SHEET5 = dict(
         note('front', (59.0, -46.3, 10.0), '3X %s4.0 %s6.0: 2 IN THE FRONT\nWALL, 1 IN THE BACK WALL\nAT X 33.3: SECTION B-B' % (U, DEPTH),
              30, 30),
         note('front', (-46.0, -46.3, 10.3), '4X CATCH GROOVE R1.3 x 13.0 LONG,\n2 EACH SIDE, BOTH SIDES ALIKE', -5, 50),
-        note('front', (-113.0, -46.3, 5.0), '2X 2.0 x 45%s' % '\u00b0', -20, 20),
+        note('front', (113.0, -46.3, 5.0), '2X 2.0 x 45%s' % '\u00b0', 6, 22),
         _o('right', 'u', 'below', (92.3, -46.3, 0.0), [((92.3, -30.0, 12.0), 'OPENING'), ((92.3, 30.0, 12.0), 'OPENING'),
                                                        ((92.3, 46.3, 12.0), 'BACK FACE')], origin_name='FRONT FACE'),
         _o('right', 'u', 'above', (92.3, -46.3, 12.0), [((92.3, -23.5, 44.5), 'CRADLE'), ((92.3, -19.0, 44.5), 'SLOT'),
                                                         ((92.3, -11.0, 44.5), 'SLOT'), ((92.3, -6.5, 44.5), 'CRADLE')],
            origin_name='FRONT FACE'),
-        note('right', (92.3, -11.0, 41.2), '3X CRADLE SLOT, R1.5\nBOTTOM CORNERS', 30, 20),
+        note('right', (92.3, -11.0, 41.2), '3X CRADLE SLOT, R1.5\nBOTTOM CORNERS', 12, 24),
     ])
 
 
