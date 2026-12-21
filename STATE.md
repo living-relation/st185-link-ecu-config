@@ -9,8 +9,8 @@ Updated: 2026-12-21 -- fuse box thread vu5lpi (FB-106 M approved 2026-12-19; FB-
 - Spec_Ref: docs/harness/redesign/SPEC.md#milestones-and-done-criteria
 
 ## Active Blocker
-- Status: BLOCKED (fuse box drawings only)
-- Detail: the work PC's Git Credential Manager lost Dan's GitHub sign-in (2026-12-19); its rendered drawing commits can't push until he signs in there (card N1)
+- Status: NONE
+- Detail: none (the work PC GitHub sign-in was restored by Dan 2026-12-21, N1)
 
 ## Next Single Step
 - [NEXT] Fuse box: inspection-style drawings per Dan's 2026-12-17 reviews (sheet 1 = display sheet: standard views + trimetric at 1:2, overall sizes; detailed views on later sheets; ordinates from each view's bottom-left with named lines, hole tables for patterns, dims on the nearest side, a view repeats only for a section / detail or for room; hole tables with a SIZE column; only the new PDF per drawing, no redline (Dan 2026-12-19)). Approved: FB-101 AB.03, FB-102 M.03, FB-103 K.01, FB-105 W.02, FB-106 M; FB-107 N and the hole-table clerical revs FB-101 AB.04 / 102 M.04 / 103 K.02 / 105 W.03 / 106 M.01 go to Dan on cards (FB-107 alone, the five together). FB-108: B-rep check vs revE found no model change. Next: FB-108 to 118, 119, then 100P / 100L / 100B the same way via cad/drawings/specs_inspect.py (the engine draws the extra sheets; part_sheets.py defers to it), one card each, in order (log: project folder fusebox-review/APPROVALS.md). After all approvals, file rev 8 as models folder st185_fusebox_1101\revF (needs his yes; latest + 2 would retire revC). Left: the M3 insert STEP (McMaster 94459A140, Dan downloads it on the work PC), envelope BattRelay coil plug 282080-1. Step list: TASK.md in the DANSPC checkout.
