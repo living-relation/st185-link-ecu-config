@@ -1,7 +1,7 @@
 {
  "pn": "ST185-FB-103",
- "pdf_sha": "dcd7e87ded7a45c3",
- "engine_rules": "2026-11-30",
+ "pdf_sha": "6c728ce015abbf72",
+ "engine_rules": "2026-12-18",
  "tangent_edges_in_pictorial": true,
  "dotted_explode_lines": true,
  "notes": [
@@ -19,11 +19,22 @@
  "rev_marks_accumulate": true,
  "rev_marks_missing": [],
  "revlog_date_problems": [],
- "sheet": 1,
  "sheets": 3,
- "per_sheet_ok": [
-  false,
-  true,
-  true
- ]
+ "repeated_views": {
+  "front": [
+   1,
+   2,
+   3
+  ],
+  "top": [
+   1,
+   2,
+   3
+  ],
+  "right": [
+   1,
+   2,
+   3
+  ]
+ }
 }

@@ -141,8 +141,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "b92b12c895489228"
    },
-   "rev": "AB.03",
-   "pdf_sha": "b38171cd0a8b19d8"
+   "rev": "AB.04",
+   "pdf_sha": "723ad3acfb0db5fc"
   },
   "ST185-FB-102": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-102.pdf",
@@ -153,8 +153,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Pan_PA12_printed": "150dd06478c83bdd"
    },
-   "rev": "M.03",
-   "pdf_sha": "7ceec09061656c47"
+   "rev": "M.04",
+   "pdf_sha": "67f2790aced76cad"
   },
   "ST185-FB-103": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-103.pdf",
@@ -165,8 +165,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Cover_PA12_printed": "72d9365e142e70b7"
    },
-   "rev": "K.01",
-   "pdf_sha": "dcd7e87ded7a45c3"
+   "rev": "K.02",
+   "pdf_sha": "6c728ce015abbf72"
   },
   "ST185-FB-105": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-105.pdf",
@@ -177,8 +177,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Base_PA12_printed": "ed7390f9d87d5d4e"
    },
-   "rev": "W.02",
-   "pdf_sha": "b3d6d8063c55a558"
+   "rev": "W.03",
+   "pdf_sha": "7e259f8f28720d0c"
   },
   "ST185-FB-106": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-106.pdf",
@@ -189,8 +189,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Pan_PA12_printed": "2f461b37d571c76f"
    },
-   "rev": "M",
-   "pdf_sha": "0031ec3fc936eac7"
+   "rev": "M.01",
+   "pdf_sha": "37ad157b817dcf49"
   },
   "ST185-FB-107": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-107.pdf",
