@@ -794,7 +794,7 @@ def _fb107(p):
 # a SIZE column; sections project off their cut line; dims on the side nearest the feature.
 FB108_LAYOUT = dict(scale=0.5, gx=45, gy=12, areaW=300, area_y0=77)
 _O8 = (-106.0, -46.3, 6.0)                                   # hole table 0,0: ear hole A1 (X), front face (Y)
-FB108_HOLES = [('A1', (-106.0, 21.0, 6.0), (-8.0, 0)), ('A2', (106.0, 21.0, 6.0), (8.0, 0)),
+FB108_HOLES = [('A1', (-106.0, 21.0, 6.0), (0, 7.0)), ('A2', (106.0, 21.0, 6.0), (0, 7.0)),
                ('B1', (-7.5, 7.5, 10.0), (0, 8.0)), ('B2', (76.5, 7.5, 10.0), (0, 8.0)),
                ('H1', (-72.0, -15.0, 32.85), (0, -8.0)), ('H2', (-54.0, -15.0, 32.85), (0, -8.0)),
                ('H3', (-24.0, -15.0, 36.0), (0, -8.0))]
@@ -820,13 +820,13 @@ FB108_SHEET2 = dict(
         _o('top', 'v', 'left', (-92.3, -46.3, 12.0), [((-92.3, -42.0, 12.0), 'WALL'), ((-114.0, 11.0, 4.0), 'EAR'),
                                                       ((-114.0, 31.0, 4.0), 'EAR'), ((-92.3, 42.0, 12.0), 'WALL'),
                                                       ((-92.3, 46.3, 12.0), 'BACK FACE')], origin_name='FRONT FACE'),
-        _o('top', 'v', 'right', (92.3, -46.3, 12.0), [((70.45, -23.5, 44.5), 'CRADLE'), ((70.45, -6.5, 44.5), 'CRADLE'),
-                                                      ((84.5, -6.0, 10.0), 'DECK'), ((84.5, 39.0, 10.0), 'DECK')],
+        _o('top', 'v', 'right', (92.3, -46.3, 12.0), [((70.45, -23.5, 44.5), 'CRADLE'), ((84.5, -6.0, 10.0), 'DECK'),
+                                                      ((84.5, 39.0, 10.0), 'DECK')],
            origin_name='FRONT FACE'),
         note('top', (89.28, -43.28, 12.0), '4X R10.3 OUTSIDE', 14, -10),
         note('top', (86.24, 40.24, 12.0), '4X R6.0 INSIDE', 16, 14),
-        note('top', (-16.5, 7.5, 10.0), '2X R9.0 DECK END', -20, 30),
-        note('top', (67.0, -11.0, 44.5), '3X CRADLE SLOT 8.0\nWIDE, R1.5 BOTTOM\nCORNERS: SECTION A-A', 40, -30),
+        note('top', (-16.38, 9.5, 10.0), '2X R9.0\nDECK END', -20, 48),
+        note('top', (70.45, -15.0, 44.5), '3X CRADLE 17.0 WIDE', 36, -15),
         ('htable', 'top', _O8, FB108_HOLES,
          {'at': (300, 262), 'blocks': 1, 'title': 'HOLE TABLE',
           'size_of': {'A': '%s10.2 THRU' % U, 'B': '%s10.6 %s4.0, SLOT 6.2 x 10.8 THRU' % (U, DEPTH),
@@ -834,8 +834,7 @@ FB108_SHEET2 = dict(
           'sizes': ['A: EARS 6.0 THICK.  B: FROM THE DECK TOP.', 'H: FROM THE PEDESTAL TOP; FLATS PARALLEL TO X.'],
           'datums': ['X: FROM EAR HOLE A1;', 'Y: FROM THE FRONT FACE']}),
     ])
-# Sheet 3 (1:1): the top view over section A-A along the box through the cradles and the hex pockets (Y -15.0); detail D: the
-# pedestal step and the middle cradle.
+# Sheet 3 (1:1): the top view over section A-A along the box through the cradles and the hex pockets (Y -15.0).
 _Y8 = -15.0
 FB108_SHEET3 = dict(
     FB108_LAYOUT, notes=[], scale=1, hide_views=['right'], view_at={'top': (150, 205), 'front': (150, 110)},
@@ -847,37 +846,45 @@ FB108_SHEET3 = dict(
                                                      ((70.45, _Y8, 44.5), 'CRADLE')], origin_name='BOTTOM'),
         _o('front', 'u', 'below', (-92.3, _Y8, 0.0), [((-85.0, _Y8, 4.0), 'PEDESTAL'), ((-31.5, _Y8, 32.85), 'STEP'),
                                                       ((-14.0, _Y8, 4.0), 'PEDESTAL')], origin_name='END FACE'),
-    ],
-    details=[
-        dict(parent='front', label='D', center=(-40.0, _Y8, 34.0), radius=11.0, scale=2, at=(360, 120), lab_off=(0, 9),
-             dims=[('lin', (-45.0, _Y8, 4.0), (-45.0, _Y8, 32.85), 'v', -6, '28.85'),
-                   ('lin', (-31.5, _Y8, 32.85), (-31.5, _Y8, 36.0), 'v', 5, '3.15')]),
     ])
-# Sheet 4 (turned -90: X = sheet-1 Y, Y = -sheet-1 X; 1:2): the top view over section B-B across the box through the left snap
+# Sheet 4 (1:1): the top view over section C-C along the box behind the cradles (Y -2.0): the pedestal tops and the deck, with
+# no cradle in the way of the leaders.
+_Y10 = -2.0
+FB108_SHEETC = dict(
+    FB108_LAYOUT, notes=[], scale=1, hide_views=['right'], view_at={'top': (150, 205), 'front': (150, 110)},
+    section=dict(slot='front', origin=(0, _Y10, 0), label='C-C'),
+    dims=[
+        _o('front', 'v', 'left', (-92.3, _Y10, 0.0), [((-85.0, _Y10, 32.85), 'PEDESTAL'), ((-69.0, _Y10, 41.7), 'POST')],
+           origin_name='BOTTOM'),
+        _o('front', 'v', 'right', (92.3, _Y10, 0.0), [((84.5, _Y10, 10.0), 'DECK'), ((-14.0, _Y10, 36.0), 'PEDESTAL')],
+           origin_name='BOTTOM'),
+    ])
+# Sheet 5 (turned -90: X = sheet-1 Y, Y = -sheet-1 X; 1:2): the top view over section B-B across the box through the left snap
 # posts and the insert holes (sheet-1 X -59.0); details E (a snap post hook) and F (an insert hole).
 _Y9 = 59.0
 FB108_SHEET4 = dict(
-    FB108_LAYOUT, notes=[], rotate=[('Z', -90)], hide_views=['right'], view_at={'top': (95, 175), 'front': (95, 55)},
+    FB108_LAYOUT, notes=[], rotate=[('Z', -90)], hide_views=['right'], view_at={'top': (95, 180), 'front': (95, 95)},
     section=dict(slot='front', origin=(0, _Y9, 0), label='B-B'),
     dims=[
         _o('front', 'u', 'below', (-46.3, _Y9, 0.0), [((-33.4, _Y9, 41.7), 'POST'), ((3.4, _Y9, 41.7), 'POST'),
                                                       ((46.3, _Y9, 12.0), 'BACK FACE')], origin_name='FRONT FACE'),
-        _o('front', 'v', 'left', (-46.3, _Y9, 0.0), [((-46.3, _Y9, 8.0), 'HOLE CTR'), ((-46.3, _Y9, 12.0), 'WALL'),
-                                                     ((-33.4, _Y9, 41.7), 'POST')], origin_name='BOTTOM'),
-        note('front', (3.4, _Y9, 30.0), '4X SNAP POST 12.0 WIDE\n(TOP VIEW), ALIKE: DETAIL E', 30, 20),
+        _o('front', 'v', 'left', (-46.3, _Y9, 0.0), [((-46.3, _Y9, 8.0), 'HOLE CTR'), ((-46.3, _Y9, 12.0), 'WALL')],
+           origin_name='BOTTOM'),
+        _o('front', 'v', 'right', (46.3, _Y9, 0.0), [((3.4, _Y9, 41.7), 'POST')], origin_name='BOTTOM'),
+        note('front', (3.4, _Y9, 30.0), '4X SNAP POST 12.0 WIDE\n(TOP VIEW), ALIKE: DETAIL E', 40, -5),
     ],
     details=[
-        dict(parent='front', label='E', center=(-29.5, _Y9, 37.5), radius=6.0, scale=4, min_pg_r=2.5, at=(330, 200), lab_off=(0, 8),
+        dict(parent='front', label='E', center=(-29.5, _Y9, 37.5), radius=6.0, scale=4, min_pg_r=2.5, at=(200, 150), lab_off=(-4, 6),
              dims=[('lin', (-33.4, _Y9, 41.7), (-29.4, _Y9, 41.7), 'h', 5, '4.0'),
                    ('lin', (-29.4, _Y9, 39.2), (-25.7, _Y9, 39.2), 'h', -5, '3.7'),
                    ('lin', (-25.7, _Y9, 32.85), (-25.7, _Y9, 39.2), 'v', 5, '6.35'),
-                   ('lin', (-25.7, _Y9, 39.2), (-25.7, _Y9, 41.7), 'v', 12, '2.5')]),
-        dict(parent='front', label='F', center=(-42.0, _Y9, 8.0), radius=5.5, scale=4, min_pg_r=2.5, at=(330, 110), lab_off=(0, 8),
+                   ('lin', (-25.7, _Y9, 39.2), (-25.7, _Y9, 41.7), 'v', 6, '2.5')]),
+        dict(parent='front', label='F', center=(-42.0, _Y9, 8.0), radius=5.5, scale=4, min_pg_r=2.5, at=(40, 150), lab_off=(-6, 2),
              dims=[('lin', (-46.3, _Y9, 10.0), (-40.3, _Y9, 10.0), 'h', 6, '6.0'),
                    ('lin', (-46.3, _Y9, 6.0), (-46.3, _Y9, 10.0), 'v', -5, '%s4.0' % U),
                    ('lin', (-42.0, _Y9, 4.0), (-38.0, _Y9, 4.0), 'h', -5, '4.0')]),
     ])
-# Sheet 5 (1:1): the front face (insert holes, catch grooves, ears) and the right end (the open end, the ear).
+# Sheet 6 (1:1): the front face (insert holes, catch grooves, ears) and the right end (the open end, the ear).
 FB108_SHEET5 = dict(
     FB108_LAYOUT, notes=[], scale=1, hide_views=['top'], view_at={'front': (150, 185), 'right': (345, 185)},
     dims=[
@@ -889,10 +896,14 @@ FB108_SHEET5 = dict(
            origin_name='BOTTOM'),
         note('front', (59.0, -46.3, 10.0), '3X %s4.0 %s6.0: 2 IN THE FRONT\nWALL, 1 IN THE BACK WALL\nAT X 33.3: SECTION B-B' % (U, DEPTH),
              30, 30),
-        note('front', (-46.0, -46.3, 10.3), '4X CATCH GROOVE R1.3 x 13.0 LONG,\n2 EACH SIDE, BOTH SIDES ALIKE', -20, 32),
-        note('front', (113.0, -46.3, 5.0), '2X 2.0 x 45%s' % '\u00b0', 14, 14),
+        note('front', (-46.0, -46.3, 10.3), '4X CATCH GROOVE R1.3 x 13.0 LONG,\n2 EACH SIDE, BOTH SIDES ALIKE', -5, 50),
+        note('front', (-113.0, -46.3, 5.0), '2X 2.0 x 45%s' % '\u00b0', -20, 20),
         _o('right', 'u', 'below', (92.3, -46.3, 0.0), [((92.3, -30.0, 12.0), 'OPENING'), ((92.3, 30.0, 12.0), 'OPENING'),
                                                        ((92.3, 46.3, 12.0), 'BACK FACE')], origin_name='FRONT FACE'),
+        _o('right', 'u', 'above', (92.3, -46.3, 12.0), [((92.3, -23.5, 44.5), 'CRADLE'), ((92.3, -19.0, 44.5), 'SLOT'),
+                                                        ((92.3, -11.0, 44.5), 'SLOT'), ((92.3, -6.5, 44.5), 'CRADLE')],
+           origin_name='FRONT FACE'),
+        note('right', (92.3, -11.0, 41.2), '3X CRADLE SLOT, R1.5\nBOTTOM CORNERS', 30, 20),
     ])
 
 
@@ -901,9 +912,9 @@ def _fb108(p):
     p['overall'] = False
     p['max_hole_groups'] = 0
     p['dims'] = list(FB108_DISPLAY)
-    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=5)]
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=6)]
     p['iso_at'] = (330, 160)
-    p['extra_sheets'] = [FB108_SHEET2, FB108_SHEET3, FB108_SHEET4, FB108_SHEET5]
+    p['extra_sheets'] = [FB108_SHEET2, FB108_SHEET3, FB108_SHEETC, FB108_SHEET4, FB108_SHEET5]
 
 APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108}
 
