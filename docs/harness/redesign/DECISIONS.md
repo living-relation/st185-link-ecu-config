@@ -1602,3 +1602,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: four separate ECU ground wires (M1 a); keeping Aux 6 with the coil fed from the relay output side (a box wire change); a big main fuse at the battery (M4: must pass cranking current); two size-12 cavities for S (M5).
   - Supersedes: the B10 +8 V / VSS line (2026-11-01); the starter S cavity 3 placement (2026-10-27, B20 a); the channels.csv Aux 6 Hold Power row.
   - Reopen if: Link support answers differently on the power grounds; a measured starter S pull-in is far from 40 A; the trunk block feed changes size.
+
+- **M9 a: the gearbox speed sensor ground stays on ECU sensor ground (Dan, 2026-12-21)**
+  - Status: accepted (Dan on the card in the thread "Validate harness end to end with TBH file", 2026-12-21). ID M9 follows M1-M8 of the same validation, outside the Question_Counter.
+  - Context: since M3 a the VSS is fed from switched 12 V (`SP-SW12`), but its ground `w_vss_gnd` still returns on ECU Gnd Out B22 (`SP-GNDOUT-B-ENG3`). The rule "Gnd Out takes only the return of a sensor the ECU powers (+5 V / +8 V); anything fed from a fuse box or the SW12 bus grounds on the battery-negative bus" (Dan 2026-10-31) says it should move; the PCLink G4X help "Sensor Ground" says "it is ESSENTIAL that these wires are used for all sensors that require a ground ... Do NOT be tempted to ground sensors to the engine block". The validation rerun of 2026-12-19 flagged it (B10 Gnd Out check).
+  - Decision: keep `w_vss_gnd` on Gnd Out B22, a named exception to the 2026-10-31 rule. The VSS is a sensor drawing a few mA, and its square wave stays on the ECU's own ground reference. No master change.
+  - Rejected: moving the VSS ground to the cabin ground splice (battery-negative bus).
+  - Supersedes: nothing; the 2026-10-31 rule stands for every other fuse-fed device.
+  - Reopen if: the VSS is replaced by a part with a real load, or speed readings are unstable.
