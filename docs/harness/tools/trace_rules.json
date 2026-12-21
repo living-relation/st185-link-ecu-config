@@ -1644,6 +1644,15 @@
         }
       }
     },
+    "CB-FP": {
+      "kind": "fuse",
+      "pins": [
+        "LINE",
+        "LOAD"
+      ],
+      "label": "Trunk relay block breaker 50 A (CB-FP)",
+      "src": "master: 'Trunk relay block breaker 50 A (at the kill switch)' (Blue Sea 7139, manual reset); Dan M4 2026-12-19; a breaker trips like a fuse"
+    },
     "ALT-FUSE": {
       "kind": "fuse",
       "pins": [
@@ -1679,11 +1688,11 @@
     "pullup_ref": "ECU-A:5",
     "pullup_src": "DECISIONS 'Relays (B15)': Aux 1-10 carry a 1.5 kOhm pull-up to regulated 12 V (Link forum 17727); assumed: that regulated rail hangs on the supply pin A5 (the inside of the ECU is not in the repo)",
     "outputs": {
-      "Aux 6": {
+      "Ign 7": {
         "drive": "low",
         "when": "hot('ECU-B:28')",
-        "pclink": "EFI main relay (ECU hold power), active low: on while DI 9 (ignition switch) is on, and through the hold time after key-off",
-        "src": "circuit-plan 'ETB hold power': Aux 6 (A28) holds K-EFI; DI 9 (B28) senses IG2"
+        "pclink": "EFI main relay (ECU hold power) on a spare ignition output set up as an auxiliary output, active low: on while DI 9 (ignition switch) is on, and through the hold time after key-off",
+        "src": "circuit-plan 'ETB hold power': Ign 7 (B11) holds K-EFI (Dan M2 a 2026-12-16, was Aux 6 A28: G4X help Method 2 needs an Ign or Inj drive with a battery-fed coil); DI 9 (B28) senses IG2"
       },
       "Aux 2": {
         "drive": "low",
