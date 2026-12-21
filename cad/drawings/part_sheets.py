@@ -387,6 +387,81 @@ def _sheet_spec(spec, ov, no, letter):
     return sp
 
 
+def _size_of(tag, row, o):
+    """A hole table row's SIZE cell: the row's own 4th item, else o['size_of'][tag], else o['size_of'][the tag's letters]."""
+    if len(row) > 3 and row[3]:
+        return row[3]
+    m = o.get('size_of') or {}
+    if tag in m:
+        return m[tag]
+    return m.get(tag.rstrip('0123456789'), '')
+
+
+def htable_sized(sh, views, dims):
+    """The engine's hole table (drawing/partdims.htable, handbuilt-cad f9d9899) with a SIZE column after X LOC / Y LOC
+    (Dan 2026-12-19: "hole tables are missing data, they need more than just location"; ASME Y14.5-2018 4.6.3 tabulates
+    the size with the location). Rows: ('A1', point[, (dx, dy)[, 'SIZE']]) or o['size_of'] by tag or tag letters.
+    Project-side stand-in until the engine has the column (HB CAD handoff 2026-12-19, rule 39); returns the page boxes."""
+    import numpy as np
+    boxes = []
+    for d in dims:
+        if not d or d[0] != 'htable':
+            continue
+        _, vn, origin, rows = d[:4]
+        o = d[4] if len(d) > 4 else {}
+        v = views[vn]
+        og = v.P(np.asarray(origin, float))
+        for vec, lab in (((12.0, 0.0), 'X'), ((0.0, 12.0), 'Y')):       # origin arrows
+            tip = og + np.array(vec)
+            sh.line(og, tip, 'dim')
+            sh.arrow(tip, og, L=2.5, W=0.9)
+            sh.txt(tip[0] + (2.0 if vec[0] else 0.0), tip[1] + (2.0 if vec[1] else 0.0), lab, h=2.5,
+                   ha='left' if vec[0] else 'center', va='center' if vec[0] else 'bottom')
+        sh.txt(og[0] - 1.5, og[1] - 1.5, '0,0', h=2.2, ha='right', va='top')
+        tdx, tdy = o.get('tag_off', (0.0, 2.6))
+        cells = []
+        for row in rows:
+            tag, p = row[:2]
+            dx, dy = row[2] if len(row) > 2 and row[2] is not None else (tdx, tdy)
+            pg = v.P(np.asarray(p, float))
+            sh.txt(pg[0] + dx, pg[1] + dy, tag, h=o.get('tag_h', 2.0), ha='center', va='center')
+            uv = v.uv(np.asarray(p, float)) - v.uv(np.asarray(origin, float))
+            cells.append((tag, dwg.dlen(abs(float(uv[0])), 2), dwg.dlen(abs(float(uv[1])), 2), _size_of(tag, row, o)))
+        x0, y1 = o['at']
+        h, rh = o.get('h', 2.2), o.get('row_h', 3.6)
+        cw = list(o.get('col_w', (10.0, 16.0, 16.0)))[:3]
+        cw.append(o.get('size_w') or max([dwg._tw('SIZE', h)] + [dwg._tw(c[3], h) for c in cells]) + 4.0)
+        nb = max(1, int(o.get('blocks', 1)))
+        per = -(-len(cells) // nb)
+        bw = sum(cw)
+        x1 = x0 + nb * bw
+        sh.txt((x0 + x1) / 2, y1 - rh / 2, o.get('title', 'HOLE TABLE'), h=h + 0.4, bold=True)
+        top = y1 - rh
+        ybot = top - (per + 1) * rh
+        sh.pl([(x0, y1), (x1, y1), (x1, ybot), (x0, ybot)], 'thin', closed=True)
+        sh.line((x0, top), (x1, top), 'thin')
+        for b in range(nb):
+            xs = [x0 + b * bw]
+            for w in cw:
+                xs.append(xs[-1] + w)
+            for a in xs[:-1]:
+                sh.line((a, top), (a, ybot), 'thin')
+            for k, head in enumerate(('TAG', 'X LOC', 'Y LOC', 'SIZE')):
+                sh.txt((xs[k] + xs[k + 1]) / 2, top - rh / 2, head, h=h, bold=True)
+            for r, row in enumerate(cells[b * per:(b + 1) * per]):
+                yc = top - (r + 1.5) * rh
+                for k, val in enumerate(row[:3]):
+                    sh.txt((xs[k] + xs[k + 1]) / 2, yc, val, h=h)
+                sh.txt(xs[3] + 1.5, yc, row[3], h=h, ha='left', va='center')
+        sh.line((x0, top - rh), (x1, top - rh), 'thin')
+        yy = ybot - 1.5
+        for line in list(o.get('sizes', [])) + list(o.get('datums', [])):
+            sh.txt(x0, yy, line, h=h, ha='left', va='top')
+            yy -= h * 1.6
+        boxes.append((x0, yy, x1, y1))
+    return boxes
+
+
 def engine_draws_sheets():
     """True when the handbuilt-cad engine draws multi-sheet part drawings itself (HB CAD 2026-12-18: part.make_part takes
     spec['extra_sheets'], and drawing/partdims.py draws the 'ord', 'htable' and 'ang' dims, DRAWING-RULES 44-73, moved there
@@ -401,7 +476,13 @@ def engine_draws_sheets():
 def make_part_sheets(spec, out_pdf, png_prefix=None):
     """Draw spec (+ spec['extra_sheets']) into out_pdf; returns the merged checks dict (also left in spec['_checks'])."""
     if engine_draws_sheets():
-        part.make_part(spec, out_pdf, None, png_prefix)
+        import partdims
+        real_ht = partdims.htable
+        partdims.htable = htable_sized                         # SIZE column (Dan 2026-12-19) until the engine has it
+        try:
+            part.make_part(spec, out_pdf, None, png_prefix)
+        finally:
+            partdims.htable = real_ht
         return spec['_checks']
     extra = list(spec.get('extra_sheets') or [])
     if not extra:

@@ -1,1 +1,17 @@
-{"accumulate": false, "marks": [{"rev": "M", "view": "top", "at": [44.8, 90.5, 89.9], "note_text": "rev 8 etched labels"}]}
+{
+ "accumulate": false,
+ "frame": "the drawing frame after the 90 deg turn about Z (specs_inspect.py FB107_LAYOUT; every sheet the same): the part centred in x / y, the lip underside at z 0. The mark sits beside the label note whose leader touches the changed SPARE label on sheet 2 (Dan 2026-12-17: triangles next to the changed item, never floating).",
+ "marks": [
+  {
+   "rev": "N",
+   "sheet": 2,
+   "view": "top",
+   "at": [
+    -64.6,
+    65.4,
+    42.4
+   ],
+   "note_text": "BUS2-12 seat label etched SPARE (was SP), E3 a"
+  }
+ ]
+}
