@@ -903,7 +903,7 @@ FB108_SHEET5 = dict(
         _o('right', 'u', 'above', (92.3, -46.3, 12.0), [((92.3, -23.5, 44.5), 'CRADLE'), ((92.3, -19.0, 44.5), 'SLOT'),
                                                         ((92.3, -11.0, 44.5), 'SLOT'), ((92.3, -6.5, 44.5), 'CRADLE')],
            origin_name='FRONT FACE'),
-        note('right', (92.3, -19.0, 41.2), '3X CRADLE SLOT, R1.5\nBOTTOM CORNERS', -35, 18),
+        note('right', (92.3, -11.0, 41.2), '3X SLOT R1.5\nBOTTOM CORNERS', 25, 25),
     ])
 
 
