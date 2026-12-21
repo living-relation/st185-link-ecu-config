@@ -1,4 +1,4 @@
-"""harness.design copy of ST185-EngineRoom-C = harness C, file "ST185-EngineRoom-C Rev L" (Rev L 2026-11-13: Dan A35 - every box seat wire reaches its rev 8 seat or stud: glove-box breakouts GB_LOGIC / GB_POWER / GB_PBAR / GB_KEPS / GB_DRL in the layout tree (box_breakouts), the master lengths from --write-lengths; each box seat end carries its real crimp contact (master terminal PN, library 5LO8); formboard labels kept clear (label gate); Rev K 2026-11-13: the DRL cut relay RLY-DRL in a GEP FRH-A12 relay holder on its FRH-A12-MB-B2 flat bracket, Dan A30 a (library 5LO8 part); Rev J 2026-11-12: the A/C pressure switch signal splice, whose only other leg is AB-cabin 2's, is a Loose end with its R10 note like the A/C sensor common, no one-wire splice (DECISIONS T3; build_drawings.one_leg_splices); Rev I 2026-11-12: EngineRoom-C's editor-turn lengths of 2026-11-12 (the A/C pressure switch on Dan's spot; the alternator wires behind the engine on the engine harness trunk start, A6 b), the A/C pressure switch signal to the switch's own plug (A5 fix), the kill switch lead after A1 b, the one mm cabin model (#662), library sync (#664 / #665); Rev H 2026-11-11: splice ends on 25 mm stubs, Dan T7 b, and ghost pass-through wires, Dan T4 a; Rev G 2026-11-10: outside air temp sensor wires owned here, U4 a; trunk start, belt-end drop and block ground leg follow Dan's 2026-11-10 AB-engine routes; Rev F 2026-11-09: Dan's 2026-11-01 device spots restored, route redraw, Dan Z10 b; viewer only; the master is the source).
+"""harness.design copy of ST185-EngineRoom-C = harness C, file "ST185-EngineRoom-C Rev M" (Rev M 2026-12-19: Dan M1-M8 whole-car validation answers 2026-12-19 - the starter S wire w_strl now runs from R/B No.4 straight to the starter (M5), the A/C pressure switch feed w_acp_1 red (M8 a), the horn feed w_pmu_horn_cp 14 AWG (M7 a); Rev L 2026-11-13: Dan A35 - every box seat wire reaches its rev 8 seat or stud: glove-box breakouts GB_LOGIC / GB_POWER / GB_PBAR / GB_KEPS / GB_DRL in the layout tree (box_breakouts), the master lengths from --write-lengths; each box seat end carries its real crimp contact (master terminal PN, library 5LO8); formboard labels kept clear (label gate); Rev K 2026-11-13: the DRL cut relay RLY-DRL in a GEP FRH-A12 relay holder on its FRH-A12-MB-B2 flat bracket, Dan A30 a (library 5LO8 part); Rev J 2026-11-12: the A/C pressure switch signal splice, whose only other leg is AB-cabin 2's, is a Loose end with its R10 note like the A/C sensor common, no one-wire splice (DECISIONS T3; build_drawings.one_leg_splices); Rev I 2026-11-12: EngineRoom-C's editor-turn lengths of 2026-11-12 (the A/C pressure switch on Dan's spot; the alternator wires behind the engine on the engine harness trunk start, A6 b), the A/C pressure switch signal to the switch's own plug (A5 fix), the kill switch lead after A1 b, the one mm cabin model (#662), library sync (#664 / #665); Rev H 2026-11-11: splice ends on 25 mm stubs, Dan T7 b, and ghost pass-through wires, Dan T4 a; Rev G 2026-11-10: outside air temp sensor wires owned here, U4 a; trunk start, belt-end drop and block ground leg follow Dan's 2026-11-10 AB-engine routes; Rev F 2026-11-09: Dan's 2026-11-01 device spots restored, route redraw, Dan Z10 b; viewer only; the master is the source).
 Usage: python gen_engc.py <repo> <out_dir>   (needs <out>/lib_engc.json = a dump of part library 5LO8, get_part_library)
 Writes <out>/ld37.json (whole document, wires not yet routed) and <out>/ld37_lib_ops.json (part-library add ops); then
 route it: python genroute.py <out>/ld37.json <out>/ld37_final.json. Same rules as gen_cabin.py (README "harness.design"):
@@ -11,7 +11,7 @@ REPO, OUT = sys.argv[1], sys.argv[2]
 sys.path.insert(0, os.path.join(REPO, 'docs/harness/tools'))
 import build_drawings as B
 H = B.Harness('ST185-harness')
-NAME, TITLE, REV, DATE = 'EngineRoom-C', 'ST185-EngineRoom-C', 'L', '2026-11-13'
+NAME, TITLE, REV, DATE = 'EngineRoom-C', 'ST185-EngineRoom-C', 'M', '2026-12-19'
 ALL = H.rows
 ROWS = [r for r in ALL if r['harness'] == NAME]
 W = [r for r in ROWS if r['wire_id']]
@@ -30,7 +30,8 @@ STRIPE = {'RTM': ('White', 'retract motor feeds'), 'HHI': ('Blue', 'high beam'),
           'WSH': ('Orange', 'washer'), 'HZ': ('Brown', 'horns'), 'ACC': ('Gray', 'A/C clutch'), 'FAN': ('Pink', 'radiator fan'),
           'FAN2': ('Light Green', 'condenser fan'), 'HL': ('Tan', 'low beams (K-HL)'), 'HR': ('Maroon', 'RH headlight feed'),
           'EPS': ('Light Yellow', 'steering pump'), 'DRL': ('Light Gray', 'DRL feed (K-DRL, RLY-DRL)'),
-          'ALTIG': ('Yellow', 'alternator IG')}
+          'ALTIG': ('Yellow', 'alternator IG'), 'STR': ('Maroon', 'starter S'), 'ACPS': ('Green', 'A/C pressure switch feed')}
+# a colour may serve two circuits that never meet in this file (HR / STR, HLO / ACPS); checked below on the circuits in use
 
 # ------------------------------------------------------------------ parts (library wins; new = from harness-parts.csv)
 doc_parts, lib_add, missing = collections.defaultdict(dict), [], set()
@@ -52,7 +53,7 @@ NEW = {'52-45780': {"id": "cp_longacre_52_45780", "hasShell": False, "numberOfCa
        '4-1904124-3': {"id": "cp_rly_micro_co_res", "hasShell": False, "numberOfCavities": 5}}
 def part_id(kind, pn):
     """library part id for this part number (a NEW part is added from harness-parts.csv); None for TBD / factory / unknown."""
-    if not pn or pn.upper().startswith('TBD') or pn.startswith('factory'): return None
+    if not pn or pn.upper().startswith('TBD') or pn.startswith(('factory', 'in kit')): return None   # a contact in a kit (the starter S plug kit) is the kit's, as gen_abeng.py
     p = next((p for p in LIB[kind] if p.get('partNumber') == pn), None)
     if p: return use_lib(kind, p)
     if pn not in NEW or pn not in PARTS_CSV: missing.add((kind, pn)); return None
@@ -210,12 +211,12 @@ for c, pins in spares.items():
 def node_of(nm): return conns.get(nm) or terms.get(nm)
 LEFT = [['LOGIC', 'K-EPS', 'K-ACC', 'K-FAN', 'K-FAN2', 'K-HL', 'K-HR', 'K-HORN', 'K-DRL', 'RLY-DRL', 'KILL-SW'],
         ['IE1-6', 'IE1-13', 'IE1-20', 'JB1-1H-5', 'IE1-7', 'IE1-8', 'IE1-9', 'IE1-14', 'IE1-15', 'IE1-16', 'IE1-18',
-         'JB1-1H-4', 'JB1-1H-6', 'JB1-1H-8', 'RB4-AC-2', 'IG2-16', 'W1-1 cowl', 'W1-2 cowl', 'A32-6', 'SP-AC-SG', 'SP-AC-PSW']]
+         'JB1-1H-4', 'JB1-1H-6', 'JB1-1H-8', 'RB4-AC-2', 'RB4-ST-4', 'IG2-16', 'W1-1 cowl', 'W1-2 cowl', 'A32-6', 'SP-AC-SG', 'SP-AC-PSW']]
 # a factory tap's key is '<locator>-<pin id>' with the master's own pin id (R/B No.4 'AC-2', J/B No.1 '1H-5'; phase 2)
 # front devices by side of the car, driver (LH) side up: a ground stud sits with the side its wires go to (EB LH, EA RH)
 RIGHT = [['H1-1', 'H1-2', 'H1-3', 'H1-DRL', 'H1-TURN', 'R2-1', 'R2-2', 'R2-3', 'R2-4', 'R2-5', 'F7-1', 'F7-2', 'F7-3', 'F5-1', 'F5-2', 'GND-EB', 'GND-EB-2'],
          ['F9-1', 'F9-2', 'F9-3', 'F9-4', 'HORN-LH', 'HORN-RH', 'FAN-RAD', 'FAN-RAD-GND', 'FAN-COND', 'FAN-COND-GND', 'A4-4', 'A5-1', 'A5-4',
-          'ALT-PLUG', 'MRS-A', 'MRS-B', 'MRS-C', 'T-ENG-BLOCK-2', 'A1-1', 'A1-2'],
+          'ALT-PLUG', 'MRS-A', 'MRS-B', 'MRS-C', 'T-ENG-BLOCK-2', 'STARTER-TRIGGER', 'A1-1', 'A1-2'],
          ['GND-EA', 'H2-1', 'H2-2', 'H2-3', 'H2-DRL', 'H2-TURN', 'R3-1', 'R3-2', 'R3-3', 'R3-4', 'R3-5', 'F8-1', 'F8-2', 'F8-3', 'F6-1', 'F6-2', 'W1-1', 'W1-2']]
 LEFT = [[n for n in g if node_of(n)] for g in LEFT]
 RIGHT = [[n for n in g if node_of(n)] for g in RIGHT]
@@ -351,6 +352,7 @@ notes.append({"id": "n_title", "width": 360, "schematicPosition": {"x": XO - 390
                       "front of car RIGHT, rear LEFT, driver side UP; straight orthogonal bundles, formboard mode off, ordered like the layout-editor maps (each branch leaves its node the way it runs on the map); drawn length is not to scale; each part on a 100 mm "
                       "end-allowance stub (a splice on a 25 mm stub, Dan T7 b); bundle lengths = the master est_length_mm."})
 used_st = sorted({r['circuit_id'] for r in W if r['colour'] == 'Red'}, key=list(STRIPE).index)
+assert len({STRIPE[k][0] for k in used_st}) == len(used_st), 'two +12 V circuits share a display stripe: %s' % used_st
 notes.append({"id": "n_stripes", "width": 360, "schematicPosition": {"x": XO - 810, "y": -390},
               "text": "DISPLAY STRIPES ON +12 V WIRES ARE FOR TRACING ONLY (Dan 2026-11-01). Every +12 V wire is plain RED insulation, as in "
                       "the master wire list and BOM. Stripe per circuit: " + '; '.join('%s = %s' % (STRIPE[k][1], STRIPE[k][0]) for k in used_st) + "."})

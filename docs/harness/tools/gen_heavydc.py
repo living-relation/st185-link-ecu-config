@@ -1,4 +1,4 @@
-"""harness.design copy of ST185-HeavyDC (battery cables), file "ST185-HeavyDC Rev H" (Rev H 2026-12-08: Dan H3 a - the alternator inline fuse ALT-FUSE (Littelfuse 880014 MEGA-SN holder, library part added here, its 5104 fuse named in the pin text) replaces the MRBF block on bar stud 3, lead w_alt_fuse_in from stud 3; Rev G 2026-11-13: Dan A35 - every box seat wire reaches its rev 8 seat or stud: glove-box breakouts GB_LOGIC / GB_POWER / GB_PBAR / GB_KEPS / GB_DRL in the layout tree (box_breakouts), the master lengths from --write-lengths; each box seat end carries its real crimp contact (master terminal PN, library 5LO8); formboard labels kept clear (label gate); Rev F 2026-11-12: HeavyDC's editor-turn lengths of 2026-11-11 / 11-12 (jump post on Dan's driver-side spot; battery, kill switch and trunk relay block on Dan's Z4 b save; kill switch 100 mm forward of the relay block, A1 b), the alternator B+ stud on the alternator (A4 b / A6 b) and the 300 mm alternator / starter drops (A9 a), the trunk relay block on its own part ST185-FB-BATT rev 7 (A11, #665), library sync (#664); Rev E 2026-11-09: labels #569, POWER box ends #594; viewer only; the master is the source).
+"""harness.design copy of ST185-HeavyDC (battery cables), file "ST185-HeavyDC Rev I" (Rev I 2026-12-19: Dan M1-M8 whole-car validation answers 2026-12-19 - the trunk relay block feed w_fp_feed now leaves the 50 A breaker CB-FP (Blue Sea 7139) by the kill switch, fed from the kill switch by w_fp_cb_in (M4); Rev H 2026-12-08: Dan H3 a - the alternator inline fuse ALT-FUSE (Littelfuse 880014 MEGA-SN holder, library part added here, its 5104 fuse named in the pin text) replaces the MRBF block on bar stud 3, lead w_alt_fuse_in from stud 3; Rev G 2026-11-13: Dan A35 - every box seat wire reaches its rev 8 seat or stud: glove-box breakouts GB_LOGIC / GB_POWER / GB_PBAR / GB_KEPS / GB_DRL in the layout tree (box_breakouts), the master lengths from --write-lengths; each box seat end carries its real crimp contact (master terminal PN, library 5LO8); formboard labels kept clear (label gate); Rev F 2026-11-12: HeavyDC's editor-turn lengths of 2026-11-11 / 11-12 (jump post on Dan's driver-side spot; battery, kill switch and trunk relay block on Dan's Z4 b save; kill switch 100 mm forward of the relay block, A1 b), the alternator B+ stud on the alternator (A4 b / A6 b) and the 300 mm alternator / starter drops (A9 a), the trunk relay block on its own part ST185-FB-BATT rev 7 (A11, #665), library sync (#664); Rev E 2026-11-09: labels #569, POWER box ends #594; viewer only; the master is the source).
 Usage: python gen_heavydc.py <repo> <out_dir>   (needs <out>/lib_hdc.json = a dump of part library 5LO8, get_part_library)
 Writes <out>/hdc.json (whole document, wires routed with genroute.py) and <out>/hdc_lib_ops.json (part-library add ops).
 Built on the gen_engc.py pattern (README "harness.design"): connectors 240 wide, each pin its own master end text, bundle
@@ -19,7 +19,7 @@ REPO, OUT = sys.argv[1], sys.argv[2]
 sys.path.insert(0, os.path.join(REPO, 'docs/harness/tools'))
 import build_drawings as B
 H = B.Harness('ST185-harness')
-NAME, TITLE, REV, DATE = 'HeavyDC', 'ST185-HeavyDC', 'H', '2026-12-08'
+NAME, TITLE, REV, DATE = 'HeavyDC', 'ST185-HeavyDC', 'I', '2026-12-19'
 ALL = H.rows
 ROWS = [r for r in ALL if r['harness'] == NAME]
 # the RADLOK pass-through (Dan D2 2026-11-04): a blank-length row joining the two halves of one firewall connector is the
@@ -60,6 +60,10 @@ NEW = {   # library 5LO8 parts this generator added (manufacturer / description 
     '880014': {"id": "cp_littelfuse_880014", "hasShell": False, "numberOfCavities": 2,
                "url": "https://www.littelfuse.com/products/fuse-blocks-fuseholders-and-fuse-accessories/automotive-and-commercial-vehicle-fuse-holders/mega-sn.aspx",
                "configurations": [{"id": "cfg", "accessories": [{"id": "cfg-1", "type": "ContactPart", "partId": "ct_lug_stud"}]}]},
+    # Blue Sea 187-Series 50 A breaker on the trunk relay block feed (Dan M4 2026-12-19): 2 studs LINE / LOAD like the master
+    # pins, a lug per stud (the master's PV10-56R rings are counted from the master in PROJECT-BOM, as the 880014 lugs)
+    '7139': {"id": "cp_bluesea_7139", "url": "https://www.bluesea.com/products/7139", "hasShell": False, "numberOfCavities": 2,
+             "configurations": [{"id": "cfg", "accessories": [{"id": "cfg-1", "type": "ContactPart", "partId": "ct_lug_stud"}]}]},
 }
 def part_id(kind, pn):
     """library part id for this part number (a NEW part is added from harness-parts.csv); None for TBD / factory / unknown."""
@@ -213,11 +217,11 @@ for c, pins in spares.items():
 
 # ================================================================== schematic: trunk / cabin ends left, engine bay right
 def node_of(nm): return conns.get(nm) or terms.get(nm)
-# trunk and glove-box ends left (outer column: kill switch, trunk relay block, fuel pump relay, POWER box studs; inner column:
+# trunk and glove-box ends left (outer column: kill switch, fuel pump breaker, trunk relay block, fuel pump relay, POWER box studs; inner column:
 # battery posts, ground points), the RADLOK firewall pairs in the middle (cabin plug, mated to its engine plug: Dan 2026-11-05,
 # a mate, not a wire), engine-bay ends right
 BOX_T = sorted({tkey(r, s) for r in W for s in ('from', 'to') if r[s + '_type'] == 'terminal' and B.BOX_RING.match(r[s + '_id'])})
-LEFT = [['KILL-SW', 'BATT-RELAY-BLOCK', 'K-FP'] + BOX_T,
+LEFT = [['KILL-SW', 'CB-FP', 'BATT-RELAY-BLOCK', 'K-FP'] + BOX_T,
         ['BATT-POS', 'T-TRUNK-NEG', 'GND-IG', 'GND-ID']]
 MID = [(r['from_id'], r['to_id']) for r in PT]          # (cabin plug, engine plug), POS before NEG
 MID.sort(key=lambda m: ('NEG' in m[0], m[0]))
