@@ -2,7 +2,7 @@
 Repo: st185-link-ecu-config
 Branch: claude/integration
 Last_Verified_SHA: c6132191
-Updated: 2026-12-22 -- Claude, .tbh thread
+Updated: 2026-12-22 -- Claude, thread "Lock original harness files"
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the live work is the fuse box closeout in Dan's order (DECISIONS "Fuse box closeout order").
@@ -22,4 +22,4 @@ Updated: 2026-12-22 -- Claude, .tbh thread
 - Latest_ADR: Originals locked 2026-12-22; Integration mode 2026-12-22; H2 (2026-12-22)
 - Last_Cleanup: 2026-12-22 @ ed9a1116
 - Kept_Branches: claude/integration (never deleted)
-- Question_Counter: O2
+- Question_Counter: P2

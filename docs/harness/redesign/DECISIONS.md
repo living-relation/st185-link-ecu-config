@@ -1670,3 +1670,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: a second copy of the build tools for the .tbh (two versions to keep in step); failing a check on a .tbh difference (Dan: soft warning); letting a changed original flow into the .tbh by itself.
   - Supersedes: the standing yes to change or rebuild harness.design files without asking (Y3 a 2026-11-09; 2026-11-15; A48 a in part); "Fork .tbh committed as an extra check" for what the .tbh reads.
   - Reopen if: Dan approves the .tbh as final, wants a group unlocked for longer, or drops the .tbh.
+
+- **P1 b: no watcher on Dan's PC; an app save is logged when the file comes into the repo (Dan, 2026-12-22)**
+  - Status: current
+  - Context: card P1 asked whether to install `tbh_data.py --watch` on DansPC so the difference log updates seconds after each save in the Harness Designer app. Dan tapped b) "No, log when the file comes in" (23:16 UTC).
+  - Decision: nothing runs on the PC. A .tbh saved in the app is logged when it is brought into the repo with `tbh_data.py --save <file>`; the pull request check still fails a .tbh change without its updated log. `--watch` stays in the tool, unused.
+  - Rejected: a) the watcher started at sign-in.
+  - Supersedes: none
+  - Reopen if: Dan wants the log to follow app saves live.
