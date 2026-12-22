@@ -8,7 +8,7 @@ written out so the engine does not bracket it as a reference size (it brackets e
 Extra sheets go through part_sheets.make_part_sheets. Claude Code, 2026-12-17.
 """
 
-INSPECT_NOTE = ("INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-{n} (TOLERANCES: ISO 2768-c UNLESS SHOWN). FEATURES "
+INSPECT_NOTE = ("INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-{n} (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES "
                 "WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN.")
 PRINT_NOTE = "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL."
 U = '\u2300'     # diameter
@@ -1040,14 +1040,15 @@ def _fb109(p):
 # Battery relay bar (C110 copper, machined), the STEP frame as drawn: X along the bar (+-18.25), Y +-12.7, Z 0 - 6.35. Values from
 # the rev 8 STEP B-rep (feat111 scratch, 2026-12-22; no model change since the models folder revE). Holes: dia 6.6 THRU at X -6.25,
 # dia 5.5 THRU at X 11.75 (Y 0), each with a 0.3 x 45 deg chamfer both ends (dia 7.2 / 6.1); every outside edge 0.3 x 45 deg (F10 / D6).
-INSPECT_NOTE_M = INSPECT_NOTE.replace('2768-c', '2768-m')
+INSPECT_NOTE_M = INSPECT_NOTE      # one note for printed and machined parts: the tolerance block carries the values
 
 
 def _part_only(n):
     """A copper part's base note, naming only this part (Dan 2026-12-17 / 2026-12-22): no other bar or strip, faces by their
     place, not their use."""
     return (n.replace(', THE SPARE BAR OF THE LOGIC STRIP PAIR', '').replace(', SAME STOCK AS POWER BAR', '')
-            .replace('THE CONTACT FACES', 'THE TOP AND BOTTOM FACES').replace('TIN ON CONTACT FACES', 'TIN ON THE TOP AND BOTTOM FACES'))
+            .replace('THE CONTACT FACES', 'THE TOP AND BOTTOM FACES').replace('TIN ON CONTACT FACES', 'TIN ON THE TOP AND BOTTOM FACES')
+            .replace(' DEBURR EVERY HOLE AND EDGE.', ''))   # the template drops a whole note that names deburring (DRAWING-RULES 19)
 CSK = '\u2335'
 FB111_LAYOUT = dict(scale=3)
 FB111_DISPLAY = [
@@ -1196,6 +1197,7 @@ FB114_SMALL_X = tuple(-28.0 + 18 * k for k in range(7))
 # (5:1, the engine's largest at a 1:1 sheet): a hole rim chamfer.
 FB114_SHEET2 = dict(
     FB114_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (175, 185), 'front': (175, 110)},
+    chamfers=False,                 # the edge chamfer is sized once: the note on the top view and detail B
     section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
     dims=[
         _o('top', 'u', 'below', (-113.0, -12.4, 3.2), [((x, 0.0, 6.35), 'HOLE') for x in FB114_BIG_X]
@@ -1209,7 +1211,7 @@ FB114_SHEET2 = dict(
     ],
     details=[
         dict(parent='front', label='B', center=(112.3, 0.0, 5.75), radius=2.5, scale=5, min_pg_r=2.5, at=(335, 105),
-             dims=[('lin', (112.7, 0.0, 6.35), (113.0, 0.0, 6.35), 'h', 11, '0.3'),     # outside edge chamfer at the end, open
+             dims=[('lin', (112.7, 0.0, 6.35), (113.0, 0.0, 6.35), 'h', 17, '0.3'),     # outside edge chamfer at the end, open
                    ('lin', (113.0, 0.0, 6.05), (113.0, 0.0, 6.35), 'v', 11, '0.3')]),   # space right of the section
     ])
 
@@ -1220,6 +1222,7 @@ def _fb114(p):
     p['max_hole_groups'] = 0
     p['ordinates'] = False
     p['hole_callouts'] = False
+    p['chamfers'] = False                            # display sheet: overall sizes only; the chamfer is sized on sheet 2
     p['view_at'] = {'top': (165, 165), 'front': (165, 100), 'right': (310, 100)}   # the front ordinates clear the border
     p['iso_at'] = (345, 200)                         # trimetric at 1:2: at the sheet scale (about 220 x 100) there is no room
     p['iso_scale'] = 0.5

@@ -43,34 +43,9 @@ import check_drawings_current as CDC  # noqa: E402
 REG = CDC.register()                   # the current rev of every drawing (cad/DRAWING-REVS.md): model letter or clerical X.0n
 
 
-# Tolerance block (Dan 2026-12-16, card "ISO 2768 for mm, tiers for inch"): a metric sheet cites ISO 2768-1 general tolerances, class m for
-# machined parts and assemblies, class c for printed PA12 (HP MJF holds about +-0.3 mm); no surface finish line (MJF PA12 is rougher than
-# Ra 3.2 as printed). Dan 2026-12-17 (card "Print the ISO 2768-c size-range rows?" -> yes): the block also prints the class's rows, so the
-# reader needs no copy of the standard: linear sizes, angles (by the shorter leg) and external radii / chamfer heights, mm.
-# Values: ISO 2768-1:1989 tables 1-3 (classes m and c). Until the HB CAD template does this itself (handoff given), every fuse box
-# drawing gets it here.
-ISO2768 = {
-    'm': dict(lin=('0.5-3 \u00b10.1', '>3-6 \u00b10.1', '>6-30 \u00b10.2', '>30-120 \u00b10.3', '>120-400 \u00b10.5', '>400-1000 \u00b10.8'),
-              ang=("\u226410 \u00b11\u00b0", ">10-50 \u00b130'", ">50-120 \u00b120'", ">120-400 \u00b110'", ">400 \u00b15'"),
-              rad=('0.5-3 \u00b10.2', '>3-6 \u00b10.5', '>6 \u00b11.0')),
-    'c': dict(lin=('0.5-3 \u00b10.2', '>3-6 \u00b10.3', '>6-30 \u00b10.5', '>30-120 \u00b10.8', '>120-400 \u00b11.2', '>400-1000 \u00b12.0'),
-              ang=("\u226410 \u00b11\u00b030'", ">10-50 \u00b11\u00b0", ">50-120 \u00b130'", ">120-400 \u00b115'", ">400 \u00b110'"),
-              rad=('0.5-3 \u00b10.4', '>3-6 \u00b11.0', '>6 \u00b12.0')),
-}
-
-
-def iso_tol(process):
-    cls = 'c' if process == 'printed' else 'm'
-    t = ISO2768[cls]
-    return '\n'.join([
-        'DIMENSIONS ARE IN MILLIMETERS',
-        'GENERAL TOLERANCES ISO 2768-%s:' % cls,
-        '  ' + '  '.join(t['lin'][:3]),
-        '  ' + '  '.join(t['lin'][3:]),
-        'ANGLES: ' + '  '.join(t['ang'][:3]),
-        '  ' + '  '.join(t['ang'][3:]),
-        'RADII, CHAMFERS: ' + '  '.join(t['rad']),
-        'INTERPRET PER ASME Y14.5-2018'])
+# Tolerance block (Dan 2026-12-22, card O2, replaces K9 a's printed ISO 2768 rows): every fuse box drawing prints the handbuilt-cad
+# template's one simple block for its process (DRAWING-RULES 58: TOLERANCES, X.X / X.XX rows, ANGLES, the ASME line). No block is
+# typed here: finish() drops any 'tol' a spec carries, so the engine fills it from the sheet's units and the part's process.
 
 
 def finish(p):
@@ -79,9 +54,11 @@ def finish(p):
     p['rev'] = REG.get(p['pn'], p.get('rev'))
     p.setdefault('rev_marks_exempt_through', EXEMPT.get(p['pn']))
     p['units'] = 'mm'
-    p['tol'] = iso_tol(p.get('process'))
+    p.pop('tol', None)                 # the template's block, by units and process (Dan 2026-12-22)
     p.setdefault('project', PARTS['fb_power_base']['project'])
     p.setdefault('company', PARTS['fb_power_base']['company'])
+    p.setdefault('customer', p['company'])   # Dan's own project, not a work design: the template then prints this name (N4), never the
+                                             # PC's company logo (DRAWING-RULES 43 locks that row to the PC's company without it)
     p['source'] = os.path.basename(str(p.get('source', '')).replace('\\', '/').split(' ')[0]) or os.path.basename(p['file'])
 
 

@@ -13,7 +13,7 @@ Updated: 2026-12-22 -- Claude, thread "Lock original harness files"
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-113 are approved (N9, O1); FB-114 B.04 is drawn (2 sheets) and goes to Dan on card O2; then FB-115 to FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
+- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-113 are approved (N9, O1); FB-114 B.05 (the template's simple tolerance block, Dan O2) goes to Dan on card O3; then FB-115 to FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
 - [NEXT] Side work, .tbh only: originals locked (.claude/rules/locked-originals.md); .tbh builds from its own copies. Shield fix merged in Harness Designer, 2026-12-22 installer and dated .tbh on DansPC; waits on Dan's review; daily watch reports new differences only.
 
 ## Pointers
