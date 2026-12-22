@@ -400,7 +400,7 @@ FB103_SHEET2 = dict(
                    ('lin', (96.0, 97.3, 11.0), (96.0, 98.5, 11.0), 'h', 11, '1.2'),
                    ('lin', (96.0, 97.3, 0.0), (96.0, 97.3, 11.0), 'v', -5, '11.0')]),
         # C: its profile in A-A: 4.0 thick at the lip, R1.2 bump inside at z 3.0
-        dict(parent='front', label='C', center=(93.0, 104.5, 4.5), radius=5.5, scale=4, min_pg_r=2.5, at=(205, 50),   # below-right: its leader crosses no other leader
+        dict(parent='front', label='C', center=(93.0, 104.5, 4.5), radius=5.5, scale=4, min_pg_r=2.5, at=(265, 60),   # right of section A-A, under the right view: caption clears the title block, leader crosses nothing
              dims=[('lin', (92.0, 105, 6.0), (96.0, 105, 6.0), 'h', 4, '4.0'),
                    ('lin', (90.8, 105, 3.0), (92.0, 105, 3.0), 'h', 9, '1.2'),
                    ('lin', (90.8, 105, 0.0), (90.8, 105, 3.0), 'v', -6, '3.0')]),
