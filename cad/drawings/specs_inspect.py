@@ -1208,9 +1208,9 @@ FB114_SHEET2 = dict(
         note('top', (112.85, -12.55, 6.35), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, -15),
     ],
     details=[
-        dict(parent='front', label='B', center=(-107.5, 0.0, 5.75), radius=2.0, scale=5, min_pg_r=2.5, at=(40, 135),
-             dims=[('lin', (-107.8, 0.0, 6.35), (-107.5, 0.0, 6.35), 'h', 5, '0.3'),
-                   ('lin', (-107.5, 0.0, 6.05), (-107.5, 0.0, 6.35), 'v', 5, '0.3')]),
+        dict(parent='front', label='B', center=(112.3, 0.0, 5.75), radius=2.5, scale=5, min_pg_r=2.5, at=(335, 105),
+             dims=[('lin', (112.7, 0.0, 6.35), (113.0, 0.0, 6.35), 'h', 7, '0.3'),     # outside edge chamfer at the end, open
+                   ('lin', (113.0, 0.0, 6.05), (113.0, 0.0, 6.35), 'v', 5, '0.3')]),   # space right of the section
     ])
 
 
