@@ -1090,8 +1090,8 @@ FB112_DISPLAY = [
     _o('front', 'v', 'left', (-7.75, -12.7, 0.0), [((-7.75, -12.7, 3.2), 'TOP')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (7.75, -12.7, 0.0), [((7.75, 12.7, 0.0), 'END')], origin_name='END'),
 ]
-# Sheet 2 (4:1): the top view (hole position and callout, chamfers) over section A-A through the hole (Y 0); detail B: the hole
-# rim chamfer.
+# Sheet 2 (4:1): the top view (hole position and callout, chamfers) over section A-A through the hole (Y 0); detail B (20:1): the
+# hole rim chamfer.
 FB112_SHEET2 = dict(
     FB112_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (150, 185), 'front': (150, 95)},
     section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
@@ -1099,14 +1099,14 @@ FB112_SHEET2 = dict(
         _o('top', 'u', 'below', (-7.75, -12.7, 3.2), [((-1.25, 0.0, 3.2), 'HOLE'), ((7.75, -12.7, 3.2), 'SIDE')],
            origin_name='SIDE'),
         _o('top', 'v', 'left', (-7.75, -12.7, 3.2), [((-1.25, 0.0, 3.2), 'HOLE'), ((-7.75, 12.7, 3.2), 'END')],
-           origin_name='END'),
+           tier=2, origin_name='END'),                  # tier 2: the labels clear the end of the A-A cut line
         note('top', (0.69, -1.94, 3.2), '%s5.5 THRU\n%s %s6.1 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 35, -5),
         note('top', (7.6, 12.55, 3.2), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, 15),
     ],
     details=[
-        dict(parent='front', label='B', center=(-4.0, 0.0, 2.85), radius=1.5, scale=10, min_pg_r=3.0, at=(55, 130),
-             dims=[('lin', (-4.3, 0.0, 3.2), (-4.0, 0.0, 3.2), 'h', 5, '0.3'),
-                   ('lin', (-4.0, 0.0, 2.9), (-4.0, 0.0, 3.2), 'v', 5, '0.3')]),
+        dict(parent='front', label='B', center=(-4.0, 0.0, 2.9), radius=1.2, scale=20, min_pg_r=3.0, at=(60, 135),
+             dims=[('lin', (-4.3, 0.0, 3.2), (-4.0, 0.0, 3.2), 'h', 8, '0.3'),
+                   ('lin', (-4.0, 0.0, 2.9), (-4.0, 0.0, 3.2), 'v', 9, '0.3')]),
     ])
 
 
