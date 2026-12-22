@@ -1098,7 +1098,7 @@ FB112_DISPLAY = [
     _o('front', 'v', 'left', (-7.75, -12.7, 0.0), [((-7.75, -12.7, 3.2), 'TOP')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (7.75, -12.7, 0.0), [((7.75, 12.7, 0.0), 'END')], origin_name='END'),
 ]
-# Sheet 2 (4:1): the top view (hole position and callout, chamfers) over section A-A through the hole (Y 0); detail B (20:1): the
+# Sheet 2 (4:1): the top view (hole position and callout, chamfers) over section A-A through the hole (Y 0); detail B (10:1, the engine's largest at a 2:1 sheet): the
 # hole rim chamfer.
 FB112_SHEET2 = dict(
     FB112_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (150, 185), 'front': (150, 95)},
@@ -1142,7 +1142,7 @@ FB113_DISPLAY = [
     _o('front', 'v', 'left', (-52.5, -12.7, 0.0), [((-52.5, -12.7, 6.35), 'TOP')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (52.5, -12.7, 0.0), [((52.5, 12.7, 0.0), 'SIDE')], origin_name='SIDE'),
 ]
-# Sheet 2 (2:1): the top view (hole positions and callout, chamfers) over section A-A through the holes (Y 0); detail B (20:1):
+# Sheet 2 (2:1): the top view (hole positions and callout, chamfers) over section A-A through the holes (Y 0); detail B (10:1, the engine's largest at a 2:1 sheet):
 # a hole rim chamfer.
 FB113_HOLES_X = (-42.5, -19.5, 3.5, 26.5, 44.5)
 FB113_SHEET2 = dict(
@@ -1157,9 +1157,9 @@ FB113_SHEET2 = dict(
         note('top', (52.35, 12.55, 6.35), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, 15),
     ],
     details=[
-        dict(parent='front', label='B', center=(-47.0, 0.0, 6.05), radius=1.0, scale=20, min_pg_r=2.5, at=(60, 135),
-             dims=[('lin', (-47.3, 0.0, 6.35), (-47.0, 0.0, 6.35), 'h', 8, '0.3'),
-                   ('lin', (-47.0, 0.0, 6.05), (-47.0, 0.0, 6.35), 'v', 9, '0.3')]),
+        dict(parent='front', label='B', center=(-47.0, 0.0, 6.05), radius=1.5, scale=10, min_pg_r=3.0, at=(55, 135),
+             dims=[('lin', (-47.3, 0.0, 6.35), (-47.0, 0.0, 6.35), 'h', 6, '0.3'),
+                   ('lin', (-47.0, 0.0, 6.05), (-47.0, 0.0, 6.35), 'v', 6, '0.3')]),
     ])
 
 
