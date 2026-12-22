@@ -199,7 +199,7 @@ FB101_SHEET6 = dict(
            origin_name='EAR BASE'),
         ('ang', 'front', (135.0, -44.9, 16.45), (135.0, -44.9, 34.0), (125.5, -44.9, 38.5), {'r': 22, 'text': '23.3\u00b0'}),
         note('front', (11.6, -76.2, 44.1), '7X %s4.0 %s6.0' % (U, DEPTH), 85, -25),
-        note('front', (68.2, -76.2, 42.5), '9X CATCH GROOVE R1.3 x 13.0', 60, -40),
+        note('front', (68.2, -76.2, 42.5), '9X GROOVE R1.3 x 13.0', 60, -40),
         note('front', (130.25, -44.9, 27.5), '4X EAR GUSSET, SAME ANGLE', 22, -6),
         _o('right', 'u', 'above', (122.8, -76.2, 52.5), [((122.8, y, 43.0), 'HOLE') for y in (-16.78, 2.35, 47.47)]
            + [((122.8, y, 42.5), 'GROOVE') for y in (-29.8, 15.3, 60.5)], origin_name='FRONT FACE'),
@@ -506,13 +506,13 @@ FB105_SHEET3 = dict(
     FB105_LAYOUT, notes=[], rotate=[('Z', -90)], hide_views=['right'], view_at={'top': (110, 192), 'front': (110, 95)},
     section=dict(slot='front', origin=(0, _Y3, 0), label='A-A'),
     dims=[
-        _o('front', 'u', 'below', (-91.8, _Y3, 38.5), [((-x, _Y3, 10.0), 'PASS') for x in _BUS1[1:]]
-           + [((25.35, _Y3, 15.0), 'HOLE %s5.6 THRU' % U), ((42.5, _Y3, 9.7), 'FEED %s6.6 THRU' % U),
-              ((-71.9, _Y3, 9.7), 'FEED %s6.6 THRU' % U)], origin_name='END FACE'),
-        _o('front', 'v', 'left', (-72.5, 44.4, 0.0), [((-80.0, _Y3, 4.6), 'SPINE'), ((-58.8, _Y3, 10.0), 'PASS'),
-                                                       ((-58.8, _Y3, 20.6), 'PASS'), ((-71.9, _Y3, 13.0), 'FEED CTR'),
-                                                       ((25.35, _Y3, 17.8), 'HOLE CTR')], origin_name='FOOT'),
-        note('front', (-58.8, _Y3, 20.6), '9X PASS SLOT 5.6 WIDE,\nR2.8 ENDS, THRU\nTHE 3.0 SPINE', -5, 40),
+        _o('front', 'u', 'below', (-91.8, _Y3, 38.5), [((-x, _Y3, 10.0), 'SLOT') for x in _BUS1[1:]]
+           + [((25.35, _Y3, 15.0), 'HOLE %s5.6 THRU' % U), ((42.5, _Y3, 9.7), 'HOLE %s6.6 THRU' % U),
+              ((-71.9, _Y3, 9.7), 'HOLE %s6.6 THRU' % U)], origin_name='END FACE'),
+        _o('front', 'v', 'left', (-72.5, 44.4, 0.0), [((-80.0, _Y3, 4.6), 'SPINE'), ((-58.8, _Y3, 10.0), 'SLOT'),
+                                                       ((-58.8, _Y3, 20.6), 'SLOT'), ((-71.9, _Y3, 13.0), '%s6.6 CTR' % U),
+                                                       ((25.35, _Y3, 17.8), '%s5.6 CTR' % U)], origin_name='FOOT'),
+        note('front', (-58.8, _Y3, 20.6), '9X SLOT 5.6 WIDE,\nR2.8 ENDS, THRU\nTHE 3.0 SPINE', -5, 40),
     ],
     details=[
         dict(parent='front', label='D', center=(-2.7, _Y3, 48.0), radius=13.5, scale=3, at=(330, 150), lab_off=(0, 11.5),
@@ -535,7 +535,7 @@ FB105_SHEET4 = dict(
         _o('front', 'u', 'below', (-46.075, _Y4, 38.5), [((-18.275, _Y4, 4.6), 'SPINE'), ((-15.275, _Y4, 4.6), 'SPINE')],
            origin_name='FRONT FACE'),
         _o('front', 'v', 'left', (-76.775, 60.5, 0.0), [((-18.275, _Y4, 4.6), 'SPINE')], origin_name='FOOT'),
-        note('front', (42.69, _Y4, 41.42), '4X CATCH GROOVE R1.3 x 13.0 IN THE SIDE WALLS, CENTRE 2.0\n'
+        note('front', (42.69, _Y4, 41.42), '4X GROOVE R1.3 x 13.0 IN THE SIDE WALLS, CENTRE 2.0\n'
              'ABOVE THE UNDERSIDE, 59.3 AND 119.3 FROM THE LEFT END: DETAIL E', 30, -12),
         note('front', (-40.0, _Y4, 42.95), 'RECESS\n3.4 x 4.45, ALL\nROUND: DETAIL E', -12, 25),
     ],
@@ -563,7 +563,7 @@ FB105_SHEET5 = dict(
         _o('right', 'u', 'above', (91.8, -46.075, 60.5), [((91.8, y, 51.0), 'HOLE') for y in (-9.39, 9.39)]
            + [((91.8, y, 51.8), 'GROOVE') for y in (-22.39, 22.39)], origin_name='FRONT FACE'),
         note('right', (91.8, -8.0, 52.4), '4X %s4.0 %s6.0, 2 EACH END,\nCENTRE 51.0 ABOVE THE FOOT' % (U, DEPTH), -40, 22),
-        note('right', (91.8, 28.89, 50.5), '4X CATCH GROOVE R1.3 x 13.0 LONG,\n2 EACH END, CENTRE 50.5\nABOVE THE FOOT', 20, 22),
+        note('right', (91.8, 28.89, 50.5), '4X GROOVE R1.3 x 13.0 LONG,\n2 EACH END, CENTRE 50.5\nABOVE THE FOOT', 20, 22),
         note('right', (60.5, 76.775, 5.0), '4X FOOT END R10.0,\n2.0 x 45%s TOP EDGE' % '\u00b0', 22, -20),
         ('ang', 'right', (60.5, 58.28, 19.02), (60.5, 58.28, 40.0), (60.5, 48.78, 46.5), {'r': 9, 'text': '19.1\u00b0'}),
         note('right', (60.5, -53.53, 32.76), '4X GUSSET, SAME ANGLE', -30, 8),
@@ -611,7 +611,7 @@ FB106_SHEET2 = dict(
     dims=[
         _o('front', 'u', 'above', (-87.05, -41.32, 41.0), [((-32.5, -41.32, 41.0), 'TAB'), ((27.5, -41.32, 41.0), 'TAB'),
                                                            ((81.8, -41.32, 41.0), 'NOTCH N1')], origin_name='END FACE'),
-        note('front', (33.5, -41.32, 35.0), '4X SNAP TAB, 2 EACH SIDE,\nBOTH SIDES ALIKE: DETAIL C;\nCATCH BUMP: DETAIL D', 30, -50),
+        note('front', (33.5, -41.32, 35.0), '4X SNAP TAB, 2 EACH SIDE,\nBOTH SIDES ALIKE: DETAIL C;\nBUMP: DETAIL D', 30, -50),
         _o('right', 'u', 'above', (_W, -41.32, 41.0), [((_W, -24.98, 41.0), 'NOTCH'), ((_W, -3.69, 41.0), 'NOTCH'),
                                                        ((_W, 22.35, 41.0), 'NOTCH'), ((_W, 27.33, 41.0), 'NOTCH')],
            origin_name='FRONT FACE'),
@@ -734,7 +734,7 @@ FB107_SHEET4 = dict(
            + [((96.25, -16.77, 6.0), 'RIB')] + [((96.25, y, 0.0), 'TAB') for y in (-22.39, 22.39)]
            + [((96.25, y, 3.5), 'HOLE') for y in (-9.39, 9.39)], origin_name='LIP'),
         note('right', (96.25, 9.39, 5.2), '4X %s3.4 THRU, 2 EACH END,\nCENTRE 3.5 ABOVE THE BOTTOM' % U, 3, 50),
-        note('right', (96.25, 28.39, 9.0), '4X SNAP TAB, 2 EACH END,\nBOTH ENDS ALIKE: DETAIL B;\nCATCH BUMP: DETAIL C', 60, 0),
+        note('right', (96.25, 28.39, 9.0), '4X SNAP TAB, 2 EACH END,\nBOTH ENDS ALIKE: DETAIL B;\nBUMP: DETAIL C', 60, 0),
         note('right', (96.25, -16.77, 30.0), '2X END RIB 3.0 WIDE,\nONE EACH END', -20, 25),
     ],
     details=[
@@ -897,7 +897,7 @@ FB108_SHEET5 = dict(
            origin_name='BOTTOM'),
         note('front', (59.0, -46.3, 10.0), '3X %s4.0 %s6.0: 2 IN THE FRONT\nWALL, 1 IN THE BACK WALL\nAT X 33.3: SECTION B-B' % (U, DEPTH),
              30, 30),
-        note('front', (-46.0, -46.3, 10.3), '4X CATCH GROOVE R1.3 x 13.0 LONG,\n2 EACH SIDE, BOTH SIDES ALIKE', -5, 50),
+        note('front', (-46.0, -46.3, 10.3), '4X GROOVE R1.3 x 13.0 LONG,\n2 EACH SIDE, BOTH SIDES ALIKE', -5, 50),
         note('front', (113.0, -46.3, 5.0), '2X 2.0 x 45%s' % '\u00b0', 6, 22),
         _o('right', 'u', 'below', (92.3, -46.3, 0.0), [((92.3, -30.0, 12.0), 'OPENING'), ((92.3, 30.0, 12.0), 'OPENING'),
                                                        ((92.3, 46.3, 12.0), 'BACK FACE')], origin_name='FRONT FACE'),
@@ -951,7 +951,7 @@ FB109_SHEET2 = dict(
 # through both lips), rib and tab ordinates; detail B: a snap tab (leader down through the gap in the ordinate labels).
 FB109_HOLES = FB109_SLOTS + [('B1', (-59.0, -50.75, 1.5), (0, -5.0)), ('B2', (59.0, -50.75, 1.5), (0, -5.0))]
 FB109_SHEET3 = dict(
-    FB109_LAYOUT, notes=['4X SNAP TAB, 2 EACH SIDE, BOTH SIDES ALIKE (DETAIL B); CATCH BUMP: SECTION B-B, DETAIL C.'],
+    FB109_LAYOUT, notes=['4X SNAP TAB, 2 EACH SIDE, BOTH SIDES ALIKE (DETAIL B); BUMP: SECTION B-B, DETAIL C.'],
     scale=1, hide_views=['top', 'right'], view_at={'front': (165, 170)},
     dims=[
         ('htable', 'front', (-96.75, -50.75, 0.0), FB109_HOLES,
