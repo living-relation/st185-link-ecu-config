@@ -1,20 +1,181 @@
 {
  "pn": "ST185-FB-114",
- "pdf_sha": "4a551ec084045abb",
- "engine_rules": "2026-11-30",
+ "pdf_sha": "7a4e4ebcea854208",
+ "engine_rules": "2026-12-22",
  "tangent_edges_in_pictorial": true,
+ "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
  "notes": [
   "C110 COPPER, TINNED. CUT FROM 1\" x 1/4\" TINNED C110 FLAT BAR (MECCANIXITY B0CGJBRNJX).",
-  "SAW TO LENGTH, DRILL. DEBURR EVERY HOLE AND EDGE. DO NOT REMOVE THE TIN FROM THE CONTACT FACES."
+  "SAW TO LENGTH, DRILL. DEBURR EVERY HOLE AND EDGE. DO NOT REMOVE THE TIN FROM THE TOP AND BOTTOM FACES.",
+  "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-2 (TOLERANCES: ISO 2768-m UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-m\n(LINEAR AND ANGULAR, BY SIZE)\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-m:\n  0.5-3 \u00b10.1  >3-6 \u00b10.1  >6-30 \u00b10.2\n  >30-120 \u00b10.3  >120-400 \u00b10.5  >400-1000 \u00b10.8\nANGLES: \u226410 \u00b11\u00b0  >10-50 \u00b130'  >50-120 \u00b120'\n  >120-400 \u00b110'  >400 \u00b15'\nRADII, CHAMFERS: 0.5-3 \u00b10.2  >3-6 \u00b10.5  >6 \u00b11.0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
+ "process_kind": "machined",
+ "process_route": "machined",
+ "process_confirmed": false,
  "tangent_lines_trimetric": 0,
+ "layout_overlaps": [],
+ "detail_scale_changed": [],
+ "htable_problems": [],
+ "naming_warnings": [],
+ "unclear_dims": [
+  {
+   "view": "front",
+   "dim": "END",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    -113.0,
+    -12.4,
+    3.2
+   ],
+   "gap_mm": 0.3,
+   "depth_mm": 25.1,
+   "fix": "another edge 0.30 mm away on the page, 25.1 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "front",
+   "dim": "BOTTOM",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    -112.7,
+    -12.4,
+    0.0
+   ],
+   "gap_mm": 0.3,
+   "depth_mm": 25.1,
+   "fix": "another edge 0.30 mm away on the page, 25.1 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "right",
+   "dim": "SIDE",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    112.7,
+    -12.7,
+    3.2
+   ],
+   "gap_mm": 0.3,
+   "depth_mm": 225.7,
+   "fix": "another edge 0.30 mm away on the page, 225.7 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "right",
+   "dim": "SIDE",
+   "kind": "ord",
+   "value": "25.4",
+   "problem": "behind",
+   "point": [
+    112.7,
+    12.7,
+    3.2
+   ],
+   "gap_mm": 0.3,
+   "depth_mm": 225.7,
+   "fix": "another edge 0.30 mm away on the page, 225.7 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "top",
+   "dim": "END",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    -113.0,
+    -12.4,
+    3.2
+   ],
+   "gap_mm": 0.3,
+   "depth_mm": 3.2,
+   "fix": "another edge 0.30 mm away on the page, 3.2 mm behind: dimension each where it can be told apart",
+   "sheet": 2
+  },
+  {
+   "view": "top",
+   "dim": "END",
+   "kind": "ord",
+   "value": "226.0",
+   "problem": "behind",
+   "point": [
+    113.0,
+    -12.4,
+    3.2
+   ],
+   "gap_mm": 0.3,
+   "depth_mm": 3.15,
+   "fix": "another edge 0.30 mm away on the page, 3.1 mm in front: dimension each where it can be told apart",
+   "sheet": 2
+  },
+  {
+   "view": "top",
+   "dim": "SIDE",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    -112.7,
+    -12.7,
+    3.2
+   ],
+   "gap_mm": 0.3,
+   "depth_mm": 3.2,
+   "fix": "another edge 0.30 mm away on the page, 3.2 mm behind: dimension each where it can be told apart",
+   "sheet": 2
+  },
+  {
+   "view": "top",
+   "dim": "SIDE",
+   "kind": "ord",
+   "value": "25.4",
+   "problem": "behind",
+   "point": [
+    -112.7,
+    12.7,
+    3.2
+   ],
+   "gap_mm": 0.3,
+   "depth_mm": 3.2,
+   "fix": "another edge 0.30 mm away on the page, 3.2 mm behind: dimension each where it can be told apart",
+   "sheet": 2
+  }
+ ],
  "rev_marks": {},
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
  "rev_marks_missing": [],
- "revlog_date_problems": []
+ "revlog_date_problems": [],
+ "note_flags": 0,
+ "note_flag_problems": [],
+ "sheets": 2,
+ "units_source": "step",
+ "units_warnings": [],
+ "projection": "third",
+ "view_modes": {
+  "front": "hlr",
+  "top": "hlr",
+  "right": "hlr",
+  "iso": "hlr"
+ },
+ "repeated_views": {
+  "front": [
+   1,
+   2
+  ],
+  "top": [
+   1,
+   2
+  ]
+ }
 }

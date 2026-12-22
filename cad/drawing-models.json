@@ -273,8 +273,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Bar_Power_CuC110_25x6p35_POS_bus_L226": "32d258988577cf3d"
    },
-   "rev": "B.03",
-   "pdf_sha": "4a551ec084045abb"
+   "rev": "B.04",
+   "pdf_sha": "7a4e4ebcea854208"
   },
   "ST185-FB-115": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-115.pdf",
