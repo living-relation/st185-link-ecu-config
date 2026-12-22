@@ -968,7 +968,7 @@ FB109_SHEET3 = dict(
         note('front', (93.49, -50.75, 45.74), 'R6.0 OUTSIDE EDGE, ALL ROUND', -30, 22),
     ],
     details=[
-        dict(parent='front', label='B', center=(-46.0, -50.75, 5.5), radius=9.0, scale=2, at=(150, 84),
+        dict(parent='front', label='B', center=(-46.0, -50.75, 5.5), radius=9.0, scale=2, at=(178, 88),
              dims=[('lin', (-52.0, -50.75, 0.0), (-40.0, -50.75, 0.0), 'h', -5, '12.0'),
                    ('lin', (-53.2, -50.75, 0.0), (-52.0, -50.75, 0.0), 'h', -11, '1.2'),
                    ('lin', (-53.2, -50.75, 0.0), (-53.2, -50.75, 11.0), 'v', -5, '11.0')]),
@@ -1005,8 +1005,8 @@ FB109_SHEET5 = dict(
 # (sheet-1 X 46.0); details C (a tab profile and its catch bump) and D (the lid and wall at the top edge).
 _Y9T = 46.0
 FB109_SHEET6 = dict(
-    FB109_LAYOUT, notes=['INSIDE TOP EDGE R3.5, ALL ROUND (DETAIL D).'], rotate=[('Z', 90)], hide_views=['right'],
-    view_at={'top': (95, 180), 'front': (95, 95)},
+    FB109_LAYOUT, notes=['INSIDE TOP EDGE R3.5 (DETAIL D).'], rotate=[('Z', 90)], hide_views=['right'],
+    view_at={'top': (110, 190), 'front': (110, 110)},
     section=dict(slot='front', origin=(0, _Y9T, 0), label='B-B'),
     dims=[
         _o('front', 'u', 'below', (-50.75, _Y9T, 0.0), [((-46.75, _Y9T, 6.0), 'INSIDE'), ((46.75, _Y9T, 6.0), 'INSIDE'),
@@ -1015,11 +1015,11 @@ FB109_SHEET6 = dict(
            origin_name='BOTTOM'),
     ],
     details=[
-        dict(parent='front', label='C', center=(47.0, _Y9T, 4.0), radius=7.0, scale=4, min_pg_r=2.5, at=(220, 95),
-             dims=[('lin', (46.75, _Y9T, 6.0), (50.75, _Y9T, 6.0), 'h', 3, '4.0'),
-                   ('lin', (45.55, _Y9T, 2.5), (46.75, _Y9T, 2.5), 'h', 5, '1.2'),
-                   ('lin', (45.55, _Y9T, 0.0), (45.55, _Y9T, 2.5), 'v', -3, '2.5')]),
-        dict(parent='front', label='D', center=(-45.0, _Y9T, 43.0), radius=7.0, scale=4, min_pg_r=2.5, at=(220, 175),
+        dict(parent='front', label='C', center=(47.0, _Y9T, 4.5), radius=8.0, scale=4, min_pg_r=2.5, at=(240, 85),
+             dims=[('lin', (46.75, _Y9T, 6.0), (50.75, _Y9T, 6.0), 'h', 5, '4.0'),
+                   ('lin', (45.55, _Y9T, 2.5), (46.75, _Y9T, 2.5), 'h', 5.5, '1.2'),
+                   ('lin', (45.55, _Y9T, 0.0), (45.55, _Y9T, 2.5), 'v', -5, '2.5')]),
+        dict(parent='front', label='D', center=(-43.0, _Y9T, 44.0), radius=7.0, scale=4, min_pg_r=2.5, at=(240, 170),
              dims=[('lin', (-49.25, _Y9T, 38.5), (-46.75, _Y9T, 38.5), 'h', -1, '2.5'),
                    ('lin', (-41.0, _Y9T, 45.0), (-41.0, _Y9T, 47.5), 'v', 1.5, '2.5')]),
     ])
