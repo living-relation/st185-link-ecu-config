@@ -81,6 +81,7 @@ def finish(p):
     p['units'] = 'mm'
     p['tol'] = iso_tol(p.get('process'))
     p.setdefault('project', PARTS['fb_power_base']['project'])
+    p.setdefault('company', PARTS['fb_power_base']['company'])
     p['source'] = os.path.basename(str(p.get('source', '')).replace('\\', '/').split(' ')[0]) or os.path.basename(p['file'])
 
 
