@@ -13,7 +13,7 @@ Updated: 2026-12-22 -- Claude, thread "Lock original harness files"
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-112 are approved (N9); FB-113 C.04 is drawn (2 sheets) and goes to Dan on card O1; then FB-114 to FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
+- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-113 are approved (N9, O1); FB-114 B.04 is drawn (2 sheets) and goes to Dan on card O2; then FB-115 to FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
 - [NEXT] Side work, .tbh only: the originals are locked (.claude/rules/locked-originals.md) and the .tbh builds from its own copies (docs/harness/tbh/README.md); merge Harness Designer PR 2, then the new installer and a dated .tbh copy to DansPC.
 
 ## Pointers
@@ -22,4 +22,4 @@ Updated: 2026-12-22 -- Claude, thread "Lock original harness files"
 - Latest_ADR: Originals locked 2026-12-22; Integration mode 2026-12-22; H2 (2026-12-22)
 - Last_Cleanup: 2026-12-22 @ ed9a1116
 - Kept_Branches: claude/integration (never deleted)
-- Question_Counter: O1
+- Question_Counter: O2

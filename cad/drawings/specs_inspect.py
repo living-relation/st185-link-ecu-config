@@ -1178,7 +1178,58 @@ def _fb113(p):
     p['extra_sheets'] = [FB113_SHEET2]
 
 
-APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108, 'fb_br_cover': _fb109, 'fb_bar_br': _fb111, 'fb_pad': _fb112, 'fb_barneg': _fb113}
+# ---------------------------------------------------------------------------------------------------------------- FB-114
+# Power positive bus bar (C110 copper, machined). The STEP runs along Y (226 long); drawn turned Z 90 so the part frame is
+# X +-113, Y +-12.7, Z 0 - 6.35. Values from the rev 8 STEP B-rep (feat114 scratch, 2026-12-22; no model change since the models
+# folder revE). Holes (part frame): 3X dia 9.0 THRU on Y 0 at X -103, -79, -55 (10, 34, 58 from the left end); 14X dia 5.5 THRU
+# in two rows at Y -6.25 / 6.25 (6.45 / 18.95 from the lower side), X -28 to 80 on an 18 pitch (85 to 193 from the left end);
+# each hole a 0.3 x 45 deg chamfer both ends (dia 9.6 / 6.1; hole wall 5.75 long); every outside edge 0.3 x 45 deg.
+FB114_LAYOUT = dict(rotate=[('Z', 90)], scale=1)
+FB114_DISPLAY = [      # anchor points sit on real edges beside the 0.3 chamfers (a sharp corner point reads as hidden at 1:1)
+    _o('front', 'u', 'below', (-113.0, -12.4, 3.2), [((113.0, -12.4, 3.2), 'END')], origin_name='END'),
+    _o('front', 'v', 'left', (-112.7, -12.4, 0.0), [((-112.7, -12.4, 6.35), 'TOP')], origin_name='BOTTOM'),
+    _o('right', 'u', 'below', (112.7, -12.7, 3.2), [((112.7, 12.7, 3.2), 'SIDE')], origin_name='SIDE'),
+]
+FB114_BIG_X = (-103.0, -79.0, -55.0)
+FB114_SMALL_X = tuple(-28.0 + 18 * k for k in range(7))
+# Sheet 2 (1:1): the top view (hole ordinates, callouts, chamfer note) over section A-A through the 9.0 holes (Y 0); detail B
+# (5:1, the engine's largest at a 1:1 sheet): a hole rim chamfer.
+FB114_SHEET2 = dict(
+    FB114_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (175, 185), 'front': (175, 110)},
+    section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
+    dims=[
+        _o('top', 'u', 'below', (-113.0, -12.4, 3.2), [((x, 0.0, 6.35), 'HOLE') for x in FB114_BIG_X]
+           + [((x, -6.25, 6.35), 'HOLE') for x in FB114_SMALL_X] + [((113.0, -12.4, 3.2), 'END')], origin_name='END'),
+        _o('top', 'v', 'left', (-112.7, -12.7, 3.2), [((-28.0, -6.25, 6.35), 'HOLE'), ((-103.0, 0.0, 6.35), 'HOLE'),
+                                                     ((-28.0, 6.25, 6.35), 'HOLE'), ((-112.7, 12.7, 3.2), 'SIDE')],
+           tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
+        note('top', (-106.18, 3.18, 6.35), '3X %s9.0 THRU\n%s %s9.6 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 10, 25),
+        note('top', (81.94, 8.19, 6.35), '14X %s5.5 THRU\n%s %s6.1 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 35, 15),
+        note('top', (112.85, -12.55, 6.35), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, -15),
+    ],
+    details=[
+        dict(parent='front', label='B', center=(112.3, 0.0, 5.75), radius=2.5, scale=5, min_pg_r=2.5, at=(335, 105),
+             dims=[('lin', (112.7, 0.0, 6.35), (113.0, 0.0, 6.35), 'h', 11, '0.3'),     # outside edge chamfer at the end, open
+                   ('lin', (113.0, 0.0, 6.05), (113.0, 0.0, 6.35), 'v', 11, '0.3')]),   # space right of the section
+    ])
+
+
+def _fb114(p):
+    p.update(FB114_LAYOUT)
+    p['overall'] = False
+    p['max_hole_groups'] = 0
+    p['ordinates'] = False
+    p['hole_callouts'] = False
+    p['view_at'] = {'top': (165, 165), 'front': (165, 100), 'right': (310, 100)}   # the front ordinates clear the border
+    p['iso_at'] = (345, 200)                         # trimetric at 1:2: at the sheet scale (about 220 x 100) there is no room
+    p['iso_scale'] = 0.5
+    p['dims'] = list(FB114_DISPLAY)
+    # Notes name only this part (Dan 2026-12-17 / 2026-12-22): faces by their place, not their use.
+    p['notes'] = [_part_only(n) for n in p['notes']] + [INSPECT_NOTE_M.format(n=2)]
+    p['extra_sheets'] = [FB114_SHEET2]
+
+
+APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108, 'fb_br_cover': _fb109, 'fb_bar_br': _fb111, 'fb_pad': _fb112, 'fb_barneg': _fb113, 'fb_barpos': _fb114}
 
 
 def apply(key, p):
