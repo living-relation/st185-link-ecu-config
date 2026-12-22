@@ -1,16 +1,18 @@
 {
  "pn": "ST185-FB-107",
- "pdf_sha": "316f23c4873c351c",
- "engine_rules": "2026-12-18",
+ "pdf_sha": "79f4b75cf2a76e6f",
+ "engine_rules": "2026-12-21",
  "tangent_edges_in_pictorial": true,
+ "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
  "notes": [
   "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL.",
-  "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-5 (TOLERANCES: ISO 2768-c UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN OR BY FITTING THE MATING PART."
+  "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-5 (TOLERANCES: ISO 2768-c UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN."
  ],
  "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-c:\n  0.5-3 \u00b10.2  >3-6 \u00b10.3  >6-30 \u00b10.5\n  >30-120 \u00b10.8  >120-400 \u00b11.2  >400-1000 \u00b12.0\nANGLES: \u226410 \u00b11\u00b030'  >10-50 \u00b11\u00b0  >50-120 \u00b130'\n  >120-400 \u00b115'  >400 \u00b110'\nRADII, CHAMFERS: 0.5-3 \u00b10.4  >3-6 \u00b11.0  >6 \u00b12.0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
+ "process_kind": "printed",
  "tangent_lines_trimetric": 919,
  "rev_marks": {
   "N": 1
@@ -19,7 +21,18 @@
  "rev_marks_accumulate": false,
  "rev_marks_missing": [],
  "revlog_date_problems": [],
+ "note_flags": 0,
+ "note_flag_problems": [],
  "sheets": 5,
+ "units_source": "step",
+ "units_warnings": [],
+ "projection": "third",
+ "view_modes": {
+  "front": "hlr",
+  "top": "hlr",
+  "right": "hlr",
+  "iso": "hlr"
+ },
  "repeated_views": {
   "front": [
    1,

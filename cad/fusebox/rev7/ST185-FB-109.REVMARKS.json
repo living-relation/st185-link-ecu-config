@@ -2,7 +2,38 @@
  "accumulate": false,
  "frame": "the STEP frame as drawn (specs_inspect.py FB109_LAYOUT; no turn on sheets 2-4): the part centred in x / y, the lip underside at z 0. Each mark sits beside the note whose leader touches the changed item (Dan 2026-12-17: triangles next to the changed item, never floating): sheet 2 the label note (K-FP), sheet 4 the wire notch note.",
  "marks": [
-  {"rev": "M", "sheet": 2, "view": "top", "at": [-48.0, 70.0, 47.5], "note_text": "lid label K-FP, was K_FP (E3 a)"},
-  {"rev": "M", "sheet": 4, "view": "right", "at": [96.75, 95.0, -68.0], "note_text": "wire notches 0.75 deeper for the Klauke 1R6 lug (K4 a)"}
+  {
+   "rev": "M",
+   "sheet": 2,
+   "view": "top",
+   "at": [
+    -48.0,
+    70.0,
+    47.5
+   ],
+   "note_text": "lid label K-FP, was K_FP (E3 a)"
+  },
+  {
+   "rev": "M",
+   "sheet": 5,
+   "view": "front",
+   "at": [
+    125.5,
+    -15.0,
+    39.5
+   ],
+   "note_text": "notch tops 0.75 higher, 41.3 / 42.1 in section A-A (K4 a)"
+  },
+  {
+   "rev": "M",
+   "sheet": 5,
+   "view": "front",
+   "at": [
+    -130.0,
+    -15.0,
+    38.5
+   ],
+   "note_text": "notch tops 0.75 higher, 41.3 / 42.1 in section A-A (K4 a)"
+  }
  ]
 }
