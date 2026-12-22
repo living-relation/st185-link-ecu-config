@@ -59,3 +59,6 @@ TASK.md
 
 # local Claude settings (machine-only, may hold secrets; Dan H6 -> Claude 2026-12-01)
 .claude/settings.local.json
+
+# Pinned gitleaks download (scripts/fetch-gitleaks.sh)
+.tools/

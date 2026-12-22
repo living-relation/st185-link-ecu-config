@@ -49,6 +49,33 @@ automations:
     auto_commit: false
     enabled: true
     owner: dan
+  - id: wf-secret-scan
+    script: .github/workflows/secret-scan.yml
+    trigger: pr-check
+    reads: [.gitleaks.toml, .gitleaks-version]
+    writes: []
+    committed: no
+    auto_commit: false
+    enabled: true
+    owner: dan
+  - id: fetch-gitleaks
+    script: scripts/fetch-gitleaks.sh
+    trigger: pr-check
+    reads: [.gitleaks-version]
+    writes: []   # downloads into .tools/ (git-ignored)
+    committed: no
+    auto_commit: false
+    enabled: true
+    owner: dan
+  - id: run-gitleaks
+    script: scripts/run-gitleaks.sh
+    trigger: manual
+    reads: [.gitleaks-version]
+    writes: []
+    committed: no
+    auto_commit: false
+    enabled: true
+    owner: dan
   - id: check-all
     script: tools/check_all.py
     trigger: pr-check
