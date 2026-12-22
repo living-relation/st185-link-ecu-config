@@ -114,7 +114,7 @@ A/C: both factory A/C amps stay (Dan 2026-10-20). D16 (Dan 2026-10-25): A15 driv
 ### Shipping
 
 - **B28 Shipping a change.** From `origin/main`; `check_all.py`, `check_parity.py` green; touched rows updated; PR with `Rows:`;
-  pr-closeout, then squash-merge when Repo checks pass. Detail: "Shipping (B28)" below.
+  pr-closeout, then squash-merge when Repo checks pass (**squash and one-branch-per-change superseded 2026-12-22**: entry "Integration mode"). Detail: "Shipping (B28)" below.
 - **B29 Tracker, generated files.** `docs/OPEN-ITEMS.md` is the one tracker (open rows, Needs Dan, history), kept
   short. The drawings and BOM are generated, never hand-edited. **Status: partly superseded by A92 a: the tracker is retired (open rows: store BACKLOG; Needs Dan: `docs/NEEDS-DAN.md`; history: store archives).**
 - **B30 Past decisions.** Old R1-R226, S1-S40 and audit rows resolve through the retire map below (full text in git
@@ -1035,7 +1035,7 @@ Shop-drawing rules. Rev letters live in `cad/DRAWING-REVS.md`. Gates: `cad/check
 Moved here from rule B28 on 2026-11-02 (Dan L3 = a); binding as part of B28.
 
 - Never merge `main` into a conflicting PR: stop, tell Dan on its own line ("PR #n now conflicts with main on <file>"); only after
-  his answer, cut a new branch from `origin/main`, carry the files over, close the old PR; no rebase, no force-push (Dan 2026-11-01).
+  his answer, cut a new branch from `origin/main`, carry the files over, close the old PR; no rebase, no force-push (Dan 2026-11-01). **Status: superseded 2026-12-22 for `claude/integration`** (entry "Integration mode": the branch is refreshed from `main` by a merge, and the session that hits a conflict fixes it); no rebase and no force-push still stand.
 - Never remove your own worktree.
 - `git pull --ff-only` at session start and after every merge, then session-start unless work stops (Dan 2026-10-31 / 11-01).
 - Tracker History trim (Dan Z7 a, 2026-11-11 21:18; replaces his "no trim" of earlier that day; B29 "kept short"): `docs/OPEN-ITEMS.md` History keeps the lines of the last 7 days; older lines become one line naming git history (`git log -p -- docs/OPEN-ITEMS.md`) and the `main` commit before the trim. A pointer to a removed line names git history instead. **Status: superseded by A92 a (the History moved to store archives/OPEN-ITEMS-history.md).**
@@ -1630,3 +1630,22 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: inventing corridor-following paths in the .tbh (the formboard routes are the record); moving the six front-end parts that sit past the car front in the EngineRoom-C seed without Dan (question L5).
   - Supersedes: "engine-bay points placed roughly" in the .tbh layout (2026-12-17 entry above).
   - Reopen if: Dan answers L5, or the manual gives the bumper overhangs.
+
+- **Integration mode; agents merge, Dan is never asked (Dan, 2026-12-22)**
+  - Status: current
+  - Context: Dan in the project chat, 2026-12-22 13:14 UTC: "You merge all when green. Never ask me to merge. Cleanup as needed. Use integration mode". Several threads work this repo at once, and each small PR left a merged branch to delete and could conflict with the next one on STATE.md. The mode is workstation-core D-2026-12-08-branch-modes.
+  - Decision: `repo-profile.json` says `integration`, branch `claude/integration`, base `main` (agent pick for the name: the PR base watch covers `claude/` branches). Every session commits there and pushes only finished work that passes the gates. One batched PR into `main`; the session that pushed last merges it with a merge commit once every check has passed on the current head and base, then refreshes the branch from `main` by a merge. The branch is never deleted; `tools/hygiene.ps1` keeps it. No branch state file: each session edits its own `[NEXT]` line in `STATE.md`. Autopilot trust rung 3 (workstation D-2026-12-18-merge-without-asking). GitHub settings already allow merge commits, and "Protect main" needs only the Repo checks, so no setting changed.
+  - Also: `00-state-protocol.md` takes the new template lines on short STATE files; `repo-profile.json` stamped.
+  - Rejected: one branch and PR per change; squash-merging the batch (the branch could then only be refreshed by a force-push); a shared `STATE-claude-integration.md` (two threads would overwrite each other).
+  - Supersedes: B28 "squash-merge" and "never merge `main` into a conflicting PR"; J7 a (squash merges stay allowed on GitHub but are not used for the batch); the short-lived mode and rung 2 of the 2026-12-14 template refresh.
+  - Reopen if: Dan goes back to short-lived branches, or batches grow too big to check.
+
+- **H2: splice-end parts are fixed only in the .tbh; the old harness files stay as they are (Dan, 2026-12-22)**
+  - Status: current
+  - Context: card H2 asked whether `build_drawings.py` should print the master's real splice-end parts in the wire lists. Dan tapped a) "Fix the wire lists", and in the project chat the same minute: "Only perform those changes in the new TB harness. Leave all old harness designs and sot alone. All this work is side work unless i say otherwise". The written answer wins.
+  - Decision: no change to `build_drawings.py`, the generated wire lists, the harness.design files or the master for H2. The .tbh (`docs/harness/tbh/ST185-harness-set.tbh`) already names these parts, checked 2026-12-22: D-436-37 on SP-GNDOUT-ENG, D-436-38 on SP-HORN, two 6R10 and two 5R10 lugs on the jump-bar studs. So nothing is left to do.
+  - Known and left: the printed wire lists say "solder splice" for those parts; for the real part read the master or the .tbh.
+  - Rule: work on the .tbh is side work until Dan says otherwise. It never changes the old harness designs, the master, the layout data or another source of truth.
+  - Rejected: card option a) (regenerate the wire lists and rebuild the harness.design files).
+  - Supersedes: none
+  - Reopen if: Dan asks for the printed wire lists to name these parts.

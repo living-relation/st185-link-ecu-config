@@ -22,7 +22,8 @@ Tag every live note with one of the seven tags, then move it to its home:
 | `[SOT]` | raw values: numbers, pins, IDs, sizes, tolerances | the data file or SPEC, only after Dan's yes; until then a BACKLOG line marked `needs owner yes` |
 | `[BKLG]` | out of scope now | appended to `BACKLOG.md` at the repo root with the date and where it came from |
 
-Only `[NEXT]` may stay in a STATE file. STATE is 30 lines at most and is overwritten, never appended.
+Only `[NEXT]` may stay in a STATE file. STATE is 30 lines at most and is overwritten, never appended. Each line stays under 300 characters, Next Single Step holds at most 2 entries, and Latest_ADR at most 3 ids. Open or waiting items go to BACKLOG.md or the owner's question list, never under Next Single Step (workstation D-2026-12-22-state-lint-short; `state_lint.py` warns, `--strict` fails).
+Integration mode here (Dan 2026-12-22): on `claude/integration` the live state is `STATE.md` itself, with no branch state file; the archive step below is only for another branch that has one.
 A PR's last commit archives its state file (`state_manager.py archive-branch`:
 `git mv STATE-<slug>.md archives/STATE-<slug>-<YYYYMMDD>.md`) and rewrites the trunk `STATE.md` from it,
 so the trunk's state moves with every merge. No `HANDOFF` or `handoffs/` files; never a handoff file in the repo.
