@@ -1118,7 +1118,9 @@ def _fb112(p):
     p['hole_callouts'] = False
     p['iso_at'] = (350, 170)                         # trimetric at the sheet scale (4:1)
     p['dims'] = list(FB112_DISPLAY)
-    p['notes'] = list(p['notes']) + [INSPECT_NOTE_M.format(n=2)]
+    # Notes name only this part (Dan 2026-12-17 / 2026-12-22): no mating strip, faces by their place, not their use.
+    p['notes'] = [n.replace(', THE SPARE BAR OF THE LOGIC STRIP PAIR', '').replace('THE CONTACT FACES', 'THE TOP AND BOTTOM FACES')
+                  for n in p['notes']] + [INSPECT_NOTE_M.format(n=2)]
     p['extra_sheets'] = [FB112_SHEET2]
 
 
