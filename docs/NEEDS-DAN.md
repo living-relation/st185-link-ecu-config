@@ -6,6 +6,5 @@ Open questions for Dan, the ONLY place they live (DECISIONS R119); `docs/needs_d
 
 | ID | Topic | Question | Options | Recommended |
 |---|---|---|---|---|
-| L5 | Front-end parts past the car front | In the layout data (EngineRoom-C seed, wiring-diagram page points at 5.3 mm each), six front-end parts sit ahead of the car's front even with the bumper covers drawn: LH / RH pop-up motors (x 1030 / 955), LH / RH turn lamps (1028 / 1024), LH side marker (712, y -806) and the washer pump (696, y 846). Asked on a card in the thread "Improve .tbh harness drawings" (2026-12-22). | a) re-spot them inside the car from the repair manual (seed change; their branch lengths change, every changed cell listed); b) leave the data, pull them inside in the .tbh picture only; c) other | a |
 
 This file holds only that table (Dan A96 a, 2026-11-19): `docs/needs_dan.py` reads it for `.github/scripts/test_docs_gates.py` and the fuse box clearance waivers (`cad/fusebox/src/check_clearance.py`). Question IDs: `.claude/rules/questions.md`.

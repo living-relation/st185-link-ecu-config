@@ -14,7 +14,7 @@ Updated: 2026-12-22 -- Claude, repo clean-up thread
 
 ## Next Single Step
 - [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-112 are approved (N9); FB-113 next, then FB-114 to FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
-- [NEXT] Side work, .tbh only (thread "Improve .tbh harness drawings"): merge Harness Designer PR 2, make the new installer, then L5 (six front-end parts) in the .tbh picture.
+- [NEXT] Side work, .tbh only (thread "Improve .tbh harness drawings"): L5 a done in the .tbh picture (six front parts drawn inside the car); merge Harness Designer PR 2, then the new installer and a dated .tbh copy to DansPC.
 
 ## Pointers
 - Branch_States: generated

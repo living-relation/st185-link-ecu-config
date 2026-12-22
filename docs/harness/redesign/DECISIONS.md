@@ -1649,3 +1649,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: card option a) (regenerate the wire lists and rebuild the harness.design files).
   - Supersedes: none
   - Reopen if: Dan asks for the printed wire lists to name these parts.
+
+- **Fork .tbh: six front-end parts drawn inside the car (Dan L5 a, 2026-12-22)**
+  - Status: accepted (Dan picked "Re-spot them from the manual" on the L5 card, 13:15 UTC, then narrowed it at 13:16 UTC: "Only perform those changes in the new TB harness. Leave all old harness designs and sot alone. All this work is side work unless i say otherwise").
+  - Context: in the EngineRoom-C seed (wiring-diagram page points, 5.3 mm each) the pop-up motors R2 / R3, the front turn / clearance lamps F7 / F8, the LH side marker F5 and the washer motor W1 sit ahead of the car's front, even with the bumper covers drawn.
+  - Decision: `gen_tbh.py` `TBH_SPOTS` draws those six in the .tbh where the repair manual puts them (EWD "Position of Parts in Engine Compartment", 3S-GTE: R2 / R3 under the pop-up headlights, F7 / F8 at the front bumper corners, F5 opposite F6, W1 at the RH front corner), inside the car outline. Drawing only: branch lengths stay the master's (the .tbh read-back still checks every cut length against it).
+  - Rejected: moving the spots in the EngineRoom-C seed, the master lengths or the harness.design files (Dan: leave the old harness designs and SOT alone; the .tbh work is side work).
+  - Supersedes: the L5 row in NEEDS-DAN.
+  - Reopen if: Dan asks for the seed itself to move, or the manual gives measured spots.

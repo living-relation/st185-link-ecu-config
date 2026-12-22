@@ -167,6 +167,15 @@ VIA = L.get("tree_mm", {}).get("via", {})
 # files' own line shapes, the seeds' lines): the runs follow the approved corridors (check_corridors)
 SPOTS, ROUTE = bd.car_frame(L)
 BODY = outline.outline()       # the car from above, bumper covers included (car mm)
+# .tbh-only spots (Dan L5 a, 2026-12-22, narrowed the same day: "Only perform those changes in the new TB harness.
+# Leave all old harness designs and sot alone"): six front-end parts whose EngineRoom-C seed spots (wiring-diagram
+# page points, 5.3 mm each) fall ahead of the car's front. Drawn here instead where the repair manual puts them (EWD
+# "Position of Parts in Engine Compartment", 3S-GTE, p.28: retract motors R2 / R3 under the pop-up headlights, front
+# turn / clearance lamps F7 / F8 at the front bumper corners, side marker F5 at the LH front corner opposite F6, washer
+# motor W1 at the RH front corner), inside the car outline. Drawing only: branch lengths stay the master's, and the
+# seed, master and harness.design files are not changed.
+TBH_SPOTS = {"RTR_LH": (735.0, -545.0), "RTR_RH": (735.0, 545.0), "TURN_LH": (845.0, -590.0),
+             "TURN_RH": (845.0, 590.0), "MARK_LH": (766.0, -709.0), "WASH": (660.0, 700.0)}
 
 
 def in_body(p, margin=40.0):
@@ -193,7 +202,7 @@ def car_mm():
     for k, v in pts.items():
         # the drawings' car frame (build_drawings.car_frame: the tree's mm, the route files' car spots, seed devices,
         # drop nodes), else one its label gives
-        spot = SPOTS.get(k) or v.get("mm") or v.get("car")
+        spot = TBH_SPOTS.get(k) or SPOTS.get(k) or v.get("mm") or v.get("car")
         if not spot:
             m = re.search(r"car mm \((-?[\d.]+), (-?[\d.]+)\)", v.get("label", ""))
             spot = m and (float(m.group(1)), float(m.group(2)))
@@ -458,7 +467,7 @@ class Car:
                 self.sleeves.add(sl)
             # a segment that bends (tree_mm "via") gets a branch point at each bend, so it runs where the car has it;
             # its pieces share the stored length in proportion to the drawn pieces
-            way = ROUTE(a, b, float(mm)) if a in SPOTS and b in SPOTS else None
+            way = ROUTE(a, b, float(mm)) if a in SPOTS and b in SPOTS and not {a, b} & set(TBH_SPOTS) else None
             via = way[1:-1] if way else (VIA.get("%s|%s" % (a, b)) or list(reversed(VIA.get("%s|%s" % (b, a), []))))
             chain = ["t:" + find(a)] + ["v:%s-%s:%d" % (a, b, j) for j in range(len(via))] + ["t:" + find(b)]
             spots = [xy[a]] + [(float(x), float(y)) for x, y in via] + [xy[b]]
