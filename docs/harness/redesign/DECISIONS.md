@@ -1678,3 +1678,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: a) the watcher started at sign-in.
   - Supersedes: none
   - Reopen if: Dan wants the log to follow app saves live.
+
+- **O2: fuse box drawings print the drawing template's one simple tolerance block (Dan, 2026-12-22)**
+  - Status: current
+  - Context: card O2 (FB-114 B.04). Dan, 23:18 UTC: "You weren't using the latest drawing tolerance block from the drawing template. It's a simpler tolerance block. Once you update that then I will approve it". The handbuilt-cad template dropped its ISO 2768 tables the same day (DRAWING-RULES 58: `TOLERANCES:`, `X.X` / `X.XX` rows by process, `ANGLES`, the ASME line); `cad/drawings/run_fb_rev8.py` still typed K9 a's ISO rows over it.
+  - Decision: no tolerance block is typed in this repo. `run_fb_rev8.py` drops any `tol` a spec carries, so the template fills the block from the sheet's units and the part's process (machined copper: X.X +-0.25, X.XX +-0.13; printed PA12: the template's printed rows). The inspection note points to the block and names no standard. The company row keeps Dan's name (N4) through the template's `customer` field, because the template now locks that row to the PC's own company logo. FB-114 B.05 is the first drawing with it; each later drawing gets it when it is drawn. The approved FB-101 to FB-113 keep their printed ISO rows until Dan asks for them to change.
+  - Rejected: keeping the ISO rows on the fuse box set only; redrawing the approved drawings unasked.
+  - Supersedes: K9 a (2026-12-16) and the 2026-12-17 card "Print the ISO 2768-c size-range rows?" for metric sheets.
+  - Reopen if: a part needs its own tighter block (the template takes a spec `tol`).
