@@ -261,8 +261,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_BarNeg_CuC110_25x6p35_L105": "2d260a611cf2195a"
    },
-   "rev": "C.03",
-   "pdf_sha": "9118dc4dd1d3df5d"
+   "rev": "C.04",
+   "pdf_sha": "79cc026d667d6f2a"
   },
   "ST185-FB-114": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-114.pdf",
