@@ -1209,8 +1209,8 @@ FB114_SHEET2 = dict(
     ],
     details=[
         dict(parent='front', label='B', center=(112.3, 0.0, 5.75), radius=2.5, scale=5, min_pg_r=2.5, at=(335, 105),
-             dims=[('lin', (112.7, 0.0, 6.35), (113.0, 0.0, 6.35), 'h', 7, '0.3'),     # outside edge chamfer at the end, open
-                   ('lin', (113.0, 0.0, 6.05), (113.0, 0.0, 6.35), 'v', 5, '0.3')]),   # space right of the section
+             dims=[('lin', (112.7, 0.0, 6.35), (113.0, 0.0, 6.35), 'h', 11, '0.3'),     # outside edge chamfer at the end, open
+                   ('lin', (113.0, 0.0, 6.05), (113.0, 0.0, 6.35), 'v', 11, '0.3')]),   # space right of the section
     ])
 
 
