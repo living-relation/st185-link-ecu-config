@@ -1621,3 +1621,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: the template's `no-claude-md` check (it would fail on the one-line `CLAUDE.md` kept by B2 a); changing the autopilot trust rung (2 stays, entry of 2026-12-14).
   - Supersedes: the "gitleaks scripts" part of Rejected in the 2026-12-14 template refresh.
   - Reopen if: the template ships a new copy, or the secret scan flags values that are not secrets.
+
+- **Fork .tbh: views fixed after Dan's review (2026-12-22)**
+  - Status: accepted (Dan's review of the high-res views, thread "Improve .tbh harness drawings", 2026-12-22 11:29 UTC: runs outside the approved corridors, the front end past the bumper, shields drawn as one-ended wires).
+  - Context: `gen_tbh.py` placed engine-bay points by estimate and drew each layout segment straight, so trunk runs crossed the bay outside the corridors; the car outline left the bumper covers off; the fork drew a cable shield as its own dotted wire to a bare end.
+  - Decision: the .tbh layout takes each point's spot and each run's shape from `build_drawings.car_frame` (the formboard drawings' car frame: tree `mm`, route files' car spots, tree_mm vias, the route files' own lines), so the runs follow the routes `check_corridors` passes; only the approved device branches (Y7 a) leave a band. `draw_car_outline.py` draws the bumper covers dashed and approximate (front to +960, rear to -3470: 4430 overall from the spec sheet; the manual gives no split); parts fan inward to stay inside the outline where they can. Fork PR 2 (Dan merges): a shield wired at one end and trimmed back at the other is drawn as part of its cable. No master, SOT, seed, corridor or wire-list change.
+  - Rejected: inventing corridor-following paths in the .tbh (the formboard routes are the record); moving the six front-end parts that sit past the car front in the EngineRoom-C seed without Dan (question L5).
+  - Supersedes: "engine-bay points placed roughly" in the .tbh layout (2026-12-17 entry above).
+  - Reopen if: Dan answers L5, or the manual gives the bumper overhangs.
