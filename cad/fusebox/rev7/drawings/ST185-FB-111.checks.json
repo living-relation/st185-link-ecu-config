@@ -1,20 +1,45 @@
 {
  "pn": "ST185-FB-111",
- "pdf_sha": "6a752136f6c67e9c",
- "engine_rules": "2026-11-30",
+ "pdf_sha": "38df86d1f515957b",
+ "engine_rules": "2026-12-21",
  "tangent_edges_in_pictorial": true,
+ "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
  "notes": [
   "C110 COPPER, TINNED. CUT FROM 1\" x 1/4\" TINNED C110 FLAT BAR (MECCANIXITY B0CGJBRNJX), SAME STOCK AS POWER BAR.",
-  "SAW TO LENGTH, DRILL. DEBURR EVERY HOLE AND EDGE. DO NOT REMOVE THE TIN FROM THE CONTACT FACES."
+  "SAW TO LENGTH, DRILL. DEBURR EVERY HOLE AND EDGE. DO NOT REMOVE THE TIN FROM THE CONTACT FACES.",
+  "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-2 (TOLERANCES: ISO 2768-m UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN OR BY FITTING THE MATING PART."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-m\n(LINEAR AND ANGULAR, BY SIZE)\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-m:\n  0.5-3 \u00b10.1  >3-6 \u00b10.1  >6-30 \u00b10.2\n  >30-120 \u00b10.3  >120-400 \u00b10.5  >400-1000 \u00b10.8\nANGLES: \u226410 \u00b11\u00b0  >10-50 \u00b130'  >50-120 \u00b120'\n  >120-400 \u00b110'  >400 \u00b15'\nRADII, CHAMFERS: 0.5-3 \u00b10.2  >3-6 \u00b10.5  >6 \u00b11.0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
+ "process_kind": "machined",
  "tangent_lines_trimetric": 0,
  "rev_marks": {},
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
  "rev_marks_missing": [],
- "revlog_date_problems": []
+ "revlog_date_problems": [],
+ "note_flags": 0,
+ "note_flag_problems": [],
+ "sheets": 2,
+ "units_source": "step",
+ "units_warnings": [],
+ "projection": "third",
+ "view_modes": {
+  "front": "hlr",
+  "top": "hlr",
+  "right": "hlr",
+  "iso": "hlr"
+ },
+ "repeated_views": {
+  "front": [
+   1,
+   2
+  ],
+  "top": [
+   1,
+   2
+  ]
+ }
 }
