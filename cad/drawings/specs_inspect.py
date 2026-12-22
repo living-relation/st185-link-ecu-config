@@ -372,6 +372,7 @@ FB103_SHEET1 = [
 # wall / lip / deck profile; right view = the back face (from the right end); details B (a snap tab) and C (its profile in A-A).
 FB103_SHEET2 = dict(
     FB103_LAYOUT, notes=[], rotate=[('Z', 0)], gy=34,
+    view_at={'top': (105, 200), 'front': (105, 95), 'right': (255, 95)},   # the one-strip template: keep the top view inside the frame
     section=dict(slot='front', origin=(0, 104.5, 0), label='A-A'),
     dims=[
         _o('front', 'u', 'below', (-96, 105, 0), [((x, 105, 0), 'NOTCH') for x in (-75.25, -52.25, -29.25, -6.25)]
