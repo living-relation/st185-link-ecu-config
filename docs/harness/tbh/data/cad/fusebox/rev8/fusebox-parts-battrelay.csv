@@ -1,0 +1,22 @@
+box,group,item,part_number,description,material,qty,unit,note
+BATTRELAY,Printed,Battery relay box base,ST185-FB-108,"Battery relay box base, 3D printed PA12, HP Multi Jet Fusion","PA12, HP Multi Jet Fusion",1,ea,
+BATTRELAY,Printed,Battery relay box cover,ST185-FB-109,"Battery relay box cover, 3D printed PA12, HP Multi Jet Fusion","PA12, HP Multi Jet Fusion",1,ea,
+BATTRELAY,Copper,Battery relay bar,ST185-FB-111,"Battery relay bar, machined from tinned C110 copper flat bar","C110 copper, tinned",1,ea,
+BATTRELAY,Copper,Battery block pad,ST185-FB-112,"Battery block pad, machined from tinned C110 copper flat bar","C110 copper, tinned",1,ea,
+BATTRELAY,Fuses,"AMI bolt-down fuse 40 A, 32 VDC, M5 ears",AMI-40,"Eaton Bussmann AMI-40, AMI bolt-down fuse 40 A, 32 VDC, M5 ears",,1,ea,Bolt-down fuse: 4 N.m max on the M5 ears (Bussmann AMI sheet).
+BATTRELAY,Relays,"High Current Relay 150 (V23132-A2001-B200), M6 load studs, Superseal 1.5 coil plug",1416010-1,"TE Connectivity 1416010-1, High Current Relay 150 (V23132-A2001-B200), M6 load studs, Superseal 1.5 coil plug",,1,ea,
+BATTRELAY,Relays,"AMP Superseal 1.5 receptacle housing, 2 way (HCR150 coil plug)",282080-1,"TE Connectivity 282080-1, AMP Superseal 1.5 receptacle housing, 2 way (HCR150 coil plug)",,1,ea,
+BATTRELAY,Terminals,Coil plug wire seal (inside the coil plug),281934-2,"TE Connectivity 281934-2, Superseal 1.5 single wire seal",,2,ea,Inside the coil plug stand-in body: not a model component yet (TASK step 3).
+BATTRELAY,Terminals,Coil plug contact (inside the coil plug),282110-1,"TE Connectivity 282110-1, Superseal 1.5 receptacle contact (per the HCR150 sheet)",,2,ea,Inside the coil plug stand-in body: not a model component yet (TASK step 3).
+BATTRELAY,Lugs,"Tubular ring lug, tinned copper, 6 mm2, M6 (hole 6.5)",1R6,"Klauke 1R6, Tubular ring lug, tinned copper, 6 mm2, M6 (hole 6.5)",,3,ea,
+BATTRELAY,Lugs,"Tubular ring lug, tinned copper, 10 mm2, M5 (hole 5.3)",2R5,"Klauke 2R5, Tubular ring lug, tinned copper, 10 mm2, M5 (hole 5.3)",,1,ea,
+BATTRELAY,Fasteners,M3 brass heat-set insert in each cover screw boss,94459A140,"McMaster-Carr 94459A140, heat-set insert for plastic, brass, M3 x 0.5, 5.7 mm installed length, 4.0 mm hole",Brass,3,ea,R122: pressed in with a soldering iron. The model has the seats (report inserts_pending); the insert itself links once its McMaster STEP is in (TASK step 3).
+BATTRELAY,Fasteners,AMI output stud (M5 x 12),HHB-M5-0.8 x 12 18-8 SS,"Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",Stainless Steel,1,ea,"AMI ear: 4 N.m max (Bussmann AMI sheet). Through the Nord-Lock pair, the ear and the strap top leg into the DIN 934 nut (J3 a)."
+BATTRELAY,Fasteners,AMI input stud (M5 x 16),HHB-M5-0.8 x 16 18-8 SS,"Hex Head Bolt, Fully Threaded, M5 x 0.8, 18-8 Stainless Steel",Stainless Steel,1,ea,
+BATTRELAY,Fasteners,feed stud (M6) + HCR150 flange bolt,HHB-M6-1 x 16 18-8 SS,"Hex Head Bolt, Fully Threaded, M6 x 1, 18-8 Stainless Steel",Stainless Steel,3,ea,
+BATTRELAY,Fasteners,"nuts on the feed stud, flange bolts and AMI studs",NHX-M5-0.8 18-8 SS,"Hex Nut, M5 x 0.8, 18-8 Stainless Steel",Stainless Steel,2,ea,
+BATTRELAY,Fasteners,"nuts on the feed stud, flange bolts and AMI studs",NHX-M6-1 18-8 SS,"Hex Nut, M6 x 1, 18-8 Stainless Steel",Stainless Steel,3,ea,
+BATTRELAY,Fasteners,"cover screw, into the M3 heat-set insert",SSH-M3-0.5 x 10 18-8 SS,"Socket Head Screw, M3 x 0.5, 18-8 Stainless Steel",Stainless Steel,3,ea,
+BATTRELAY,Mounting,"Knurled solid compression limiter, M6, ID 6.80, OD 9.8, L 4 mm, zinc-plated steel",10S00052,"EFC International 10S00052, Knurled solid compression limiter, M6, ID 6.80, OD 9.8, L 4 mm, zinc-plated steel",,2,ea,"Under the HCR150 flange, over the captured M6 nut."
+BATTRELAY,Mounting,"Knurled solid compression limiter, M6, ID 6.80, OD 9.8, L 6 mm, zinc-plated steel",10S00056,"EFC International 10S00056, Knurled solid compression limiter, M6, ID 6.80, OD 9.8, L 6 mm, zinc-plated steel",,2,ea,C1 (Dan): M6 limiters in every mount point. Mount bolts and nuts are not part of the box (C3).
+BATTRELAY,Box wiring,"Box wire TXL 10 AWG red, 1 pieces, 150 mm in all",J1128-TXL-10-RED,"Wire, 10 AWG, red, TXL thin-wall XLPE, SAE J1128, -50 to 125 C",,1,ft,Cut from the wire plan (Dan R1 a): w_fp_30; + 20 mm a end (est.); a box-to-box cable is cut at the fit.

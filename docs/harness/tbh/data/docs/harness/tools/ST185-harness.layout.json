@@ -1,0 +1,2382 @@
+{
+ "_doc": "Physical layout of the ST185-harness drawing set (every harness of the master in one drawing set) for build_drawings.py: the trunk and branches as a tree, top view (front of the car to the RIGHT, driver side UP; DECISIONS R140 / R153), with segment lengths in mm. Whole-car frame: x -20 (rear bumper) .. 90 (firewall) .. 140 (front bumper), y 0 passenger edge .. 100 driver edge. Lengths come from the approved routes (AB-cabin and every other cabin / trunk harness: the one mm model `tree_mm` (DECISIONS B8 \"One mm model\", 2026-11-12): each node's `mm` is its placement-editor seed spot, each segment the seed line between them (`via`) plus `extra` (e.g. the 6 in glove-box breakout GB_T-GB, Dan T2 a), written by build_drawings.py --write-tree-mm; AB-engine: built at run time from Route 16 by `route_trees`, DECISIONS B8: map length x 5.3 mm per EWD point + 300 mm drop for a low part; each bulkhead-to-device path = the master est_length_mm; EngineRoom-C (harness C): built the same way from Route 17, rooted at RFG (run 10, RH fender exit: every front device, ending at ground stud EB) and LFP (run 11, driver kick: wiper), riding Route 16 line 1 (the engine harness trunk along the back, intake side, of the block) from its start to the alternator at the belt end, a low part with a 300 mm drop (SW20 position; Dan A6 b 2026-11-12; his EngineRoom-C save 2026-11-12: the A/C pressure switch on run 10 by the RH rear corner, no harness C wire on the belt-end drop line 6), its own copies of those nodes (prefix C_), and ground studs EA / EB on their factory bolts (Dan 2026-11-01; the EB strap lug GND-EB-2 is the same bolt drawn twice; the block strap hangs on Route 16's driver-side lower branch N3 by a link no wire uses (Dan's 2026-11-12 AB-engine save)); routes redrawn 2026-11-09 (Dan Z10 b: device spots are his, the routes are the agent's)) and the old A-cabin / B-cabin bundle lengths (2026-10-19); the other harnesses from the old Routes 1, 2 and 7-15 (2026-10-20; Routes 2-7 and 15 since deleted, each harness gets a placement pass, DECISIONS B8). HeavyDC (Dan B6 b, 2026-11-02): its own Route 1 tree, the segments from the old Route 1 page (trunk battery up the RH sill to the glove box, the RADLOK pair through the RH firewall (FW_STR-RL_ENG, 0 mm), then the starter, alternator, block stud and jump post); its Route 16 ends are marked moved_to in Route 16, so no HeavyDC segment reaches the Route 16 tree (OPEN-ITEMS row 179 loops gone); these segments are its placement-editor layout, approved as is by Dan 2026-11-04 22:32 (editor db `layouts/HeavyDC` v1, `unchangedSeed`: every editor line length equal to its segment here, the glove-box run to ground ID riding the AB-cabin dash segments from GB_T; OPEN-ITEMS row 180); its engine-bay segments are the corridor routes with the jump post on Dan's 2026-11-11 save (`layouts/HeavyDC` v4, seed `HeavyDC-jp-1`): the firewall and LH apron run to the jump post, the starter and block-ground legs off it; its trunk end is Dan's Z4 b save (`layouts/HeavyDC` v5, seed `HeavyDC-z4b-1`): the kill switch and the relay block on the trunk's RH side run (RHSILL-KILLSW-RLYBLK-TRK_RC; kill switch 100 mm forward of the relay block, Dan A1 b 2026-11-12), the battery 135 mm inboard of its rear end (TRK_RC-BATT). RearFuel: its editor layout (seed `RearFuel.json` RearFuel-z4b-1, approved by Dan 2026-11-11 20:23 with no save since the N120 reset; segments = its line lengths): the RH sill run shared with AB-cabin's, the trunk relay block on Dan's Z4 b save (R2) on the trunk's RH side run, the kill switch 100 mm forward of it (Dan A1 b, 2026-11-12; KILLSW-RLYBLK, also the HeavyDC fuel pump feed), the pump feed back to the run's rear end and round the back panel (RLYBLK-TRK_RC-TRK_BP) and forward to the pump plug at the factory floor service hole beside the fuel sender (Dan Z8 b, 2026-11-12), the pump ground back to the back panel and along it to BL; back panel run inside the back wall (Z5 a, x -3135), BL on the back panel centre; AB-cabin's turn (Dan's save 2026-11-12 03:14Z, seed ABcabin-z8-1): the fuel sender leg JB1-TANK on the factory LH floor route to Dan's sender spot; the A/C amplifiers on their factory spots (A15 node ACAMP, A32 node ACAMP32), each branch set so the ECU-to-amp tree length equals its seed route in car mm (the cabin tree's other legacy lengths wait for the one mm model, OPEN-ITEMS Current state step 2). CabinPower's turn (Dan approved its seed CabinPower-z8-1 as is, 2026-11-12): the dash run to J/B No.1 split at the DRL switch branch BP_DRL and the pop-up relay branch BP_R8 (the seed's COL and R8 lines), R8 its own node, so every CabinPower length is its seed route. WheelSpeed-Front / -Rear: the wheel speed editor layout (seed `WheelSpeed.json` WheelSpeed-y2-1, approved by Dan 2026-11-11 with no save; segments = its line lengths, + 300 mm drop at each sensor): conditioners in the console behind the ECU (AB-cabin output plugs on the BP_WS spurs), front cables to the sensor plug at each wheel (Y3 a), rear cables on the factory route across under the dash to the LH kick (IF1) and back along the LH floor, RR crossing under the front edge of the rear seat (Y2 a). Each harness is its own bundle and the layout must stay a tree, so a place reached two ways is drawn twice (the starter: S post on the engine tree, through bulkhead cavity 3, B+ stud on the heavy-cable tree); they are estimates until measured at the car (OPEN-ITEMS row 143). Positions (`xy`, a 0-100 frame: x toward the front, y toward the driver side) are drawing positions only, not to scale; `short` is the name drawn on the sheet. The AB-engine bulkhead splices SP-GNDOUT-ENG / SP-SW12-ENG are placed at J_BH_ENG_drop (the trunk junction 16 in below the bulkhead), where Dan approved them (N2 a / N4 a, #499; README engine harness rule: splices near the bulkhead, never mid-run). Every wire end of the wire list is placed on a node by `place` (the master end ID) or `place_oem` (text in the factory end's name); build_drawings.py --check fails on an end it cannot place. `lab` (left / below / above) moves a node name off its segments.",
+ "nodes": {
+  "ECU": {
+   "xy": [
+    52,
+    46
+   ],
+   "label": "ECU plugs A / B (centre dash, factory ECM spot)",
+   "end": true,
+   "short": "ECU plugs A / B",
+   "lab": "left",
+   "mm": [
+    -677.2,
+    -92.8
+   ]
+  },
+  "SP": {
+   "xy": [
+    52,
+    41
+   ],
+   "label": "ECU splice point (bussed DT plugs + soldered splices), right at the ECU plugs (Dan A10 b by rule, 2026-11-12: DECISIONS B8 \"Splice and bussed-plug spots\", the ECU power, ground and shield bussed plugs as close to the ECU plugs as possible), car mm (-677.2, -92.8)",
+   "end": true,
+   "short": "ECU splice point",
+   "lab": "left",
+   "mm": [
+    -677.2,
+    -92.8
+   ]
+  },
+  "BP_ECU": {
+   "xy": [
+    56,
+    36
+   ],
+   "label": "ECU stub junction: where the ECU's 97 mm stub meets the dash run, car mm (-580, -92.8) (AB-cabin seed ECU line)",
+   "short": "ECU stub junction",
+   "lab": "left",
+   "mm": [
+    -580,
+    -92.8
+   ]
+  },
+  "BP_AC": {
+   "xy": [
+    55,
+    19
+   ],
+   "label": "A/C branch on the dash run, car mm (-580, 400), between the bulkhead branch and the glove box: the A/C amplifier A15 40 mm forward of it (AB-cabin seed AC line)",
+   "short": "A/C branch point",
+   "lab": "left",
+   "mm": [
+    -580,
+    400
+   ]
+  },
+  "BP_GB": {
+   "xy": [
+    60,
+    25
+   ],
+   "label": "Bulkhead branch on the dash run, car mm (-580, 330): the DRB102 cabin half 100 mm forward of it (AB-cabin seed BH line)",
+   "short": "bulkhead branch point",
+   "lab": "left",
+   "mm": [
+    -580,
+    330
+   ]
+  },
+  "BH": {
+   "xy": [
+    90,
+    26
+   ],
+   "label": "DRB102 bulkhead, cabin half (RH firewall)",
+   "end": true,
+   "short": "Bulkhead (DRB102, RH firewall)",
+   "lab": "left",
+   "mm": [
+    -480,
+    330
+   ]
+  },
+  "GB": {
+   "xy": [
+    44,
+    12
+   ],
+   "label": "Glove box: POWER + LOGIC boxes (every cabin fuse and relay), NEG bar, SW12 bus, blower lead",
+   "end": true,
+   "short": "Glove box: POWER + LOGIC boxes, NEG bar",
+   "mm": [
+    -580,
+    480
+   ]
+  },
+  "RHKICK": {
+   "xy": [
+    30,
+    4
+   ],
+   "label": "RH kick panel (old R/B No.4 spot): ST1 / heater taps, ground IG",
+   "short": "RH kick panel (old R/B4, ground IG)",
+   "lab": "below",
+   "end": true,
+   "mm": [
+    -660,
+    650
+   ]
+  },
+  "RHSILL": {
+   "xy": [
+    8,
+    4
+   ],
+   "label": "RH sill, rear end (the run turns across the trunk)",
+   "short": "RH sill, rear",
+   "lab": "below",
+   "mm": [
+    -2260,
+    650
+   ]
+  },
+  "ACAMP": {
+   "xy": [
+    84,
+    31
+   ],
+   "label": "A/C amplifier A15 taps: behind the glove box on the bottom of the evaporator case (1993 Mitchell component locator; 1993 EWD p.32), car mm (-540, 400), a 40 mm stub forward off the dash run",
+   "end": true,
+   "short": "A/C amplifier taps",
+   "mm": [
+    -540,
+    400
+   ]
+  },
+  "ACAMP32": {
+   "xy": [
+    64,
+    50
+   ],
+   "label": "Auto A/C amplifier A32 and the A/C sensor common splice: behind the centre of the dash, bottom left of the heater unit (1993 Mitchell component locator; 1993 EWD p.32), car mm (-540, -130), a 40 mm stub forward off the dash run toward the LH kick",
+   "end": true,
+   "short": "Auto A/C amplifier",
+   "lab": "left",
+   "mm": [
+    -540,
+    -130
+   ]
+  },
+  "BP_DASH": {
+   "xy": [
+    56,
+    54
+   ],
+   "label": "Dash branch on the dash run, car mm (-580, -130): the auto A/C amplifier A32 40 mm forward of it; the dash run goes on toward the driver side (AB-cabin seed AC2 line)",
+   "short": "dash branch point",
+   "lab": "left",
+   "mm": [
+    -580,
+    -130
+   ]
+  },
+  "BP_AL": {
+   "xy": [
+    58,
+    62
+   ],
+   "label": "alarm branch (on the dash run, 129 mm past the dash branch toward the column branch; agent-drawn, Dan Z10 b 2026-11-09)",
+   "short": "alarm branch point",
+   "lab": "left",
+   "mm": [
+    -580,
+    -159
+   ]
+  },
+  "BP_DRL": {
+   "xy": [
+    56,
+    76
+   ],
+   "label": "DRL switch branch on the dash run to J/B No.1, car mm (-580, -420), 40 mm past the pedal branch BP_PED; the steering column run (Dash seed COL line) leaves here too (CabinPower seed COL line, approved 2026-11-12)",
+   "short": "DRL switch branch point",
+   "lab": "left",
+   "mm": [
+    -580,
+    -420
+   ]
+  },
+  "BP_R8": {
+   "xy": [
+    50,
+    84
+   ],
+   "label": "Pop-up relay branch on the dash run to J/B No.1, car mm (-580, -560), 140 mm past the DRL switch branch (CabinPower seed R8 line, approved 2026-11-12)",
+   "short": "pop-up relay branch point",
+   "lab": "left",
+   "mm": [
+    -580,
+    -560
+   ]
+  },
+  "R8": {
+   "xy": [
+    44,
+    88
+   ],
+   "label": "Pop-up relay R8 behind the LH dash, car mm (-700, -560), 120 mm off the dash run: pop-up diodes D1 / D2, the R8 UP splice and the cut R-Y lead's I2 side (CabinPower seed, approved by Dan 2026-11-12)",
+   "end": true,
+   "short": "Pop-up relay R8",
+   "lab": "left",
+   "mm": [
+    -700,
+    -560
+   ]
+  },
+  "PEDAL": {
+   "xy": [
+    90,
+    80
+   ],
+   "label": "Accelerator pedal (driver footwell)",
+   "end": true,
+   "short": "Accelerator pedal",
+   "mm": [
+    -430,
+    -380
+   ]
+  },
+  "JB1": {
+   "xy": [
+    40,
+    96
+   ],
+   "label": "J/B No.1 + cowl plug IE1, LH kick panel: IG2 / tail / turn taps, door switch lead, ground ID (Routes 2, 7, 15)",
+   "end": true,
+   "short": "J/B No.1 + IE1, LH kick",
+   "mm": [
+    -830,
+    -650
+   ]
+  },
+  "ALARM": {
+   "xy": [
+    44,
+    62
+   ],
+   "label": "Alarm spot (under the dash, driver side of the ECU, 223 mm straight back from the dash run; Dan's 2026-11-08 placement): the alarm-ready tap points AL-*, no alarm fitted yet (Dan 2026-11-06)",
+   "end": true,
+   "short": "Alarm spot (tap points)",
+   "mm": [
+    -803,
+    -159
+   ]
+  },
+  "AT_GND": {
+   "xy": [
+    44,
+    56
+   ],
+   "label": "Alarm ground ring T-AT-GND: chassis point 139 mm from the alarm spot toward the car centre (Dan's 2026-11-08 placement)",
+   "end": true,
+   "short": "Alarm ground ring",
+   "mm": [
+    -807,
+    -20
+   ]
+  },
+  "CSB3": {
+   "xy": [
+    22,
+    38
+   ],
+   "label": "Centre console: CSB3 under the centre cluster, its switch inputs and opto board, car mm (-950, 0): 366 mm along the console run from the ECU, the opto board 30 mm beside it on the same node (Dash seed Dash-z10b-1, approved by Dan 2026-11-12)",
+   "end": true,
+   "short": "Centre console: CSB3",
+   "mm": [
+    -950,
+    0
+   ]
+  },
+  "CANJ": {
+   "xy": [
+    38,
+    52
+   ],
+   "label": "By ECU plug C: the CAN trunk leaves ECU plug C here and runs out past the switch board, cluster and Pi taps, then on to the bulkhead (Dan P1 / T1 a, 2026-11-09)",
+   "end": true,
+   "short": "CAN trunk start (ECU plug C)",
+   "mm": [
+    -727.2,
+    -92.8
+   ]
+  },
+  "BH_ENG": {
+   "xy": [
+    94,
+    26
+   ],
+   "label": "DRB102 bulkhead, engine half (RH firewall); the engine tree is built from Route 16 (route_trees)",
+   "end": true,
+   "short": "Bulkhead (DRB102, engine half)",
+   "lab": "below"
+  },
+  "FW_STR": {
+   "xy": [
+    91,
+    8
+   ],
+   "label": "RH firewall: RADLOK pair, cabin side - spot TBD (Route 1 point 1)",
+   "short": "RADLOK pair (cabin side)",
+   "lab": "below",
+   "end": true,
+   "mm": [
+    -440,
+    220
+   ]
+  },
+  "CLUSTER": {
+   "xy": [
+    24,
+    80
+   ],
+   "label": "Centre cluster (old meter spot): LED board on the meter plugs C13 (B) / C14 (C), cluster CAN board + buck, J/B No.3 behind it, car mm (-720, -330): 170 mm off the dash run at BP_CLU, the LED board 30 mm nearer on the same node (Dash seed Dash-z10b-1, approved by Dan 2026-11-12)",
+   "end": true,
+   "short": "Centre cluster (old meter spot)",
+   "lab": "left",
+   "mm": [
+    -720,
+    -330
+   ]
+  },
+  "PI": {
+   "xy": [
+    32,
+    68
+   ],
+   "label": "RealDash Pi + USB-CAN adapter, centre dash, and the dash 12 V split, car mm (-860, -40), 53 mm off the console run at BP_PI; cowl plug II1 30 mm away on the same node (Dash seed Dash-z10b-1, approved by Dan 2026-11-12)",
+   "end": true,
+   "short": "RealDash Pi (centre dash)",
+   "lab": "left",
+   "mm": [
+    -860,
+    -40
+   ]
+  },
+  "COLUMN": {
+   "xy": [
+    76,
+    94
+   ],
+   "label": "Steering column: combination switch plug C16 (B), cruise control switch pins 5 / 15 / 17 (1993 EWD grid 59), car mm (-810, -420): 230 mm straight back from the dash run at BP_DRL; the dimmer R10 sits 30 mm nearer, on the same node (Dash seed Dash-z10b-1, approved by Dan 2026-11-12)",
+   "end": true,
+   "short": "Steering column: cruise stalk",
+   "lab": "above",
+   "mm": [
+    -810,
+    -420
+   ]
+  },
+  "DRL_SW": {
+   "xy": [
+    64,
+    90
+   ],
+   "label": "DRL switch, lower dash left of the steering wheel (Dan 2026-11-08), car mm (-760, -420): 180 mm straight back from the dash run at BP_DRL (CabinPower seed CabinPower-z8-1, approved by Dan 2026-11-12)",
+   "end": true,
+   "short": "DRL switch (left of wheel)",
+   "lab": "above",
+   "mm": [
+    -760,
+    -420
+   ]
+  },
+  "RFG": {
+   "xy": [
+    84,
+    3
+   ],
+   "label": "Harness C out of the cabin into the RH fender by the hood hinge (Route 17 run 10 start; the harness C tree is built from Route 17 by route_trees)",
+   "end": true,
+   "short": "RH fender exit (harness C)",
+   "lab": "below",
+   "mm": [
+    -400,
+    600
+   ]
+  },
+  "LFP": {
+   "xy": [
+    84,
+    99
+   ],
+   "label": "LH fender pass-through by the strut tower, driver kick: FL wheel-speed plug; wiper feed out to the cowl (Routes 2, 9)",
+   "end": true,
+   "short": "LH fender pass-through: FL sensor",
+   "lab": "above",
+   "mm": [
+    -530,
+    -650
+   ]
+  },
+  "RPANEL": {
+   "xy": [
+    -18,
+    52
+   ],
+   "label": "Rear panel centre: factory ground point BL (fuel pump ground ring, Dan N97 a; 1993 EWD p.234, location view p.46), car mm (-3200, 0) on the back panel; 250 mm along the back panel run from the pump leg, then 65 mm out to the panel (Z5 a)",
+   "end": true,
+   "short": "Ground point BL (back panel)",
+   "lab": "left",
+   "mm": [
+    -3200,
+    0
+   ]
+  },
+  "WSRL": {
+   "xy": [
+    2,
+    92
+   ],
+   "label": "RL wheel speed sensor plug on the RL knuckle ((-2555, -615) mm), low part: +300 mm drop; its cable runs along the LH floor to the LH kick (factory route, Dan Y2 a 2026-11-11)",
+   "end": true,
+   "short": "RL wheel-speed sensor",
+   "lab": "left",
+   "mm": [
+    -2555,
+    -615
+   ]
+  },
+  "WSRR": {
+   "xy": [
+    0,
+    24
+   ],
+   "label": "RR wheel speed sensor plug on the RR knuckle ((-2555, 615) mm), low part: +300 mm drop; its cable crosses under the front edge of the rear seat to the LH floor run (Dan Y2 a 2026-11-11)",
+   "end": true,
+   "short": "RR wheel-speed sensor",
+   "lab": "left",
+   "mm": [
+    -2555,
+    615
+   ]
+  },
+  "TANK": {
+   "xy": [
+    -8,
+    68
+   ],
+   "label": "Fuel level sender at the floor service hole (DT 2-way), Dan's spot (AB-cabin save 2026-11-12 03:14Z), car mm (-2973, -319); its leg leaves the dash run at the LH kick and runs back along the LH floor and the trunk's LH side (factory floor wire and luggage room wire route, Z6 a) to x -2973, then 331 mm inboard; the pump has its own node PUMP",
+   "end": true,
+   "short": "Fuel level sender",
+   "lab": "left",
+   "mm": [
+    -2973,
+    -319
+   ]
+  },
+  "PUMP": {
+   "xy": [
+    -10,
+    66
+   ],
+   "label": "Fuel pump plug at the factory floor service hole, beside the fuel sender (Dan Z8 b, 2026-11-12; FSM FI-139 / 140: pump and sender connectors under the same luggage-floor service hole cover), car mm (-2973, -250), 69 mm RH of the sender; its +12 V feed runs straight from the fuel pump relay in the trunk RH relay block (Dan 2026-11-08: relay wires go directly to the pump), both run round the trunk's RH side and back panel (corridor 8) and forward 162 mm to the pump; its ground back to the back panel and on to BL",
+   "end": true,
+   "short": "Fuel pump",
+   "lab": "left",
+   "mm": [
+    -2973,
+    -250
+   ]
+  },
+  "BATT": {
+   "xy": [
+    -18,
+    12
+   ],
+   "label": "Trunk battery (+ and - posts): Dan's spot (Z4 b save 2026-11-11, dragged inboard), car mm (-3080, 515); one 135 mm leg out to the trunk's RH side run at its rear end (TRK_RC) (Route 1 point 1)",
+   "end": true,
+   "short": "Trunk battery",
+   "lab": "left",
+   "mm": [
+    -3080,
+    515
+   ]
+  },
+  "RLYBLK": {
+   "xy": [
+    -15,
+    4
+   ],
+   "label": "Trunk battery relay block (FP 40 A fuse + fuel pump relay K-FP): Dan's spot (Z4 b save 2026-11-11; R2: just right of the battery, about 8 in forward of the trunk's back wall at about x -3210), car mm (-2992, 647), on the trunk's RH side run 88 mm forward of its rear end, 100 mm behind the kill switch (A1 b)",
+   "end": true,
+   "short": "Trunk relay block (K-FP)",
+   "lab": "below",
+   "mm": [
+    -2992,
+    650
+   ]
+  },
+  "KILLSW": {
+   "xy": [
+    -12,
+    4
+   ],
+   "label": "Battery kill switch: car mm (-2892, 647), on the trunk's RH side run 100 mm forward of the relay block (Dan A1 b, 2026-11-12: about 100 mm apart; was his 2026-11-12 03:14Z save, 5 mm) (Route 1 point 4)",
+   "end": true,
+   "short": "Kill switch",
+   "lab": "above",
+   "mm": [
+    -2892,
+    650
+   ]
+  },
+  "TRK_RC": {
+   "xy": [
+    -18,
+    4
+   ],
+   "label": "Trunk RH side run, rear end, car mm (-3080, 650): the battery leg goes 135 mm inboard; the pump feed runs on back to the back panel (corridor 8)",
+   "short": "Trunk RH, battery leg",
+   "lab": "left",
+   "mm": [
+    -3080,
+    650
+   ]
+  },
+  "TRK_BP": {
+   "xy": [
+    -19,
+    60
+   ],
+   "label": "Trunk back panel run, RH-of-centre point (car mm (-3135, -250), inside the back wall, Z5 a): the pump feed (round the trunk's RH side and back panel, corridor 8) and the pump ground part here; the pump leg runs forward 162 mm (Z8 b), the ground on 315 mm along the back panel to BL",
+   "short": "Back panel (pump leg)",
+   "lab": "left",
+   "mm": [
+    -3135,
+    -250
+   ]
+  },
+  "C_FEND": {
+   "xy": [
+    118,
+    1
+   ],
+   "label": "Old Route 2 RH inner fender point: kept only for the hood pin pull-wire and the heavy-cable path to the engine tree (ground studs EA / EB sit on Route 17 devices 24 / 25)",
+   "short": "old RH inner fender point"
+  },
+  "C_RHC": {
+   "xy": [
+    140,
+    4
+   ],
+   "label": "Old Route 2 RH front corner: no wire uses it now (the hood pin lead runs down the LH side, Dan Z13 b 2026-11-09)",
+   "end": true,
+   "short": "old RH front corner",
+   "lab": "left"
+  },
+  "C_FRONT": {
+   "xy": [
+    140,
+    50
+   ],
+   "label": "Front centre: the hood pin pull-wire end AL-HOOD-BAY (Dan's 2026-11-08 placement), 670 mm from the LH front corner; the lead shares the LH pass-through with the siren leads (Dan Z13 b 2026-11-09)",
+   "short": "hood pin pull-wire end (front centre)",
+   "lab": "left",
+   "end": true,
+   "mm": [
+    652,
+    20
+   ]
+  },
+  "C_LHC": {
+   "xy": [
+    140,
+    98
+   ],
+   "label": "LH front corner: the hood pin lead turns here toward the front centre (1052 mm forward of the LH firewall corner)",
+   "short": "LH front corner (hood pin lead)",
+   "lab": "left",
+   "mm": [
+    652,
+    -650
+   ]
+  },
+  "SIREN": {
+   "xy": [
+    92,
+    50
+   ],
+   "label": "Siren pull-wire ends (AL-SIREN-BAY, AL-SIREN-GND-BAY): centre of the firewall behind the engine, reached through the LH kick / fender pass-through (Dan B19, N101 b 2026-11-08); 130 mm forward to the LH firewall corner, then 650 mm along the firewall, agent-drawn (Dan Z10 b 2026-11-09)",
+   "end": true,
+   "short": "Siren pull-wire ends",
+   "lab": "left",
+   "mm": [
+    -400,
+    0
+   ]
+  },
+  "BP_LFW": {
+   "xy": [
+    90,
+    96
+   ],
+   "label": "LH firewall corner, engine side of the LH kick / fender pass-through: the siren leads turn along the firewall, the hood pin lead runs on forward (agent-drawn, Dan Z10 b / Z13 b 2026-11-09)",
+   "short": "LH firewall corner branch point",
+   "lab": "left",
+   "mm": [
+    -400,
+    -650
+   ]
+  },
+  "RL_ENG": {
+   "xy": [
+    93,
+    12
+   ],
+   "label": "RADLOK + / - pair, engine side (RH firewall) (Route 1 point 1); the RADLOK pair is one firewall pass-through, so FW_STR-RL_ENG is 0 mm",
+   "end": true,
+   "short": "RADLOK pair (engine side)",
+   "lab": "below"
+  },
+  "ALT_B": {
+   "xy": [
+    116.6,
+    37.3
+   ],
+   "label": "Alternator B+ stud, on the alternator beside its plug: the belt (RH) end of the block, on its rear face low under the intake (SW20 position, Hux Racing bracket), car mm (-80, 260) (Dan A4 b, A6 b 2026-11-12); its cable runs along the intake side of the block, round the transaxle end and joins the block-ground leg to the jump post; low-mounted, 300 mm drop (Dan A9 a, 2026-11-12)",
+   "end": true,
+   "short": "Alternator B+ stud",
+   "lab": "below",
+   "drop_mm": 300
+  },
+  "STARTER_B": {
+   "xy": [
+    112,
+    64
+   ],
+   "label": "Starter B+ stud, one lug, on the starter's factory spot (1993 EWD p.29 S3, under the battery on the transaxle), car mm (451.6, -394) (Dan A6 b, 2026-11-12); its cable leaves the jump post forward, then inboard; low-mounted, 300 mm drop (Dan A9 a, 2026-11-12)",
+   "end": true,
+   "short": "Starter B+ stud",
+   "drop_mm": 300
+  },
+  "JUMP": {
+   "xy": [
+    126,
+    86
+   ],
+   "label": "Jump post with the jump bus bar and the alternator fuse block beside it: LH front of the bay by the LH apron, the old battery spot (Dan's 2026-11-11 HeavyDC editor save)",
+   "end": true,
+   "short": "Jump bar + post"
+  },
+  "GB_T": {
+   "xy": [
+    47,
+    13
+   ],
+   "label": "glove-box breakout: POWER / LOGIC boxes leave the glove-box run 6 in (152 mm) off it (DECISIONS 6 in breakout rule; Dan T2 a 2026-11-03)",
+   "short": "glove-box breakout",
+   "lab": "left",
+   "mm": [
+    -580,
+    480
+   ]
+  },
+  "ENG_BLOCK": {
+   "xy": [
+    128,
+    72
+   ],
+   "label": "Engine block ground stud, lug 1 (Route 1 point 5)",
+   "end": true,
+   "short": "Engine block ground stud",
+   "lab": "below"
+  },
+  "TAP_CSB": {
+   "xy": [
+    26.0,
+    41.5
+   ],
+   "label": "CAN trunk switch board tap: CAN H / L and shield splices; the switch board drop cable leaves here (80 mm to the switch board) (Dan P1, 2026-11-09, DECISIONS \"CAN wiring (B17)\")",
+   "short": "switch board CAN tap",
+   "mm": [
+    -950,
+    -79.6
+   ]
+  },
+  "TAP_CLU": {
+   "xy": [
+    42,
+    74
+   ],
+   "label": "CAN trunk cluster tap: CAN H / L and shield splices; the cluster drop cable leaves here (80 mm to the cluster) (Dan P1, 2026-11-09, DECISIONS \"CAN wiring (B17)\")",
+   "short": "cluster CAN tap",
+   "mm": [
+    -670,
+    -300
+   ]
+  },
+  "TAP_RD": {
+   "xy": [
+    33.9,
+    62.9
+   ],
+   "label": "CAN trunk RealDash Pi tap: CAN H / L and shield splices; the RealDash Pi drop cable leaves here (80 mm to the RealDash Pi) (Dan P1, 2026-11-09, DECISIONS \"CAN wiring (B17)\")",
+   "short": "RealDash Pi CAN tap",
+   "mm": [
+    -833.2,
+    -92.8
+   ]
+  },
+  "BP_WS": {
+   "xy": [
+    48,
+    42
+   ],
+   "label": "Wheel speed conditioner branch: the AB-cabin output-plug spurs leave the console run 23 mm behind the ECU (AB-cabin seed lines WSF / WSR)",
+   "short": "conditioner branch point",
+   "lab": "left",
+   "mm": [
+    -700,
+    -92.8
+   ]
+  },
+  "VRC_F": {
+   "xy": [
+    44,
+    38
+   ],
+   "label": "Front VR conditioner, centre console just behind the ECU ((-800, -40) mm): IN plug (WheelSpeed-Front), OUT plug (AB-cabin, 152 mm breakout + 150 mm drop), sensor shield splice; Wheel speed editor (seed WheelSpeed-y2-1, approved by Dan 2026-11-11; Y2 a / Y3 a)",
+   "end": true,
+   "short": "Front VR conditioner (console)",
+   "lab": "left",
+   "mm": [
+    -800,
+    -40
+   ]
+  },
+  "VRC_R": {
+   "xy": [
+    40,
+    46
+   ],
+   "label": "Rear VR conditioner, centre console just behind the ECU ((-800, -145) mm): IN plug (WheelSpeed-Rear), OUT plug (AB-cabin, 152 mm breakout + 150 mm drop), sensor shield splice; Wheel speed editor (seed WheelSpeed-y2-1, approved by Dan 2026-11-11; Y2 a / Y3 a)",
+   "end": true,
+   "short": "Rear VR conditioner (console)",
+   "lab": "left",
+   "mm": [
+    -800,
+    -145
+   ]
+  },
+  "WSF_J": {
+   "xy": [
+    64,
+    40
+   ],
+   "label": "Front wheel speed cables part under the dash ((-740, -40) mm): FL to the LH kick, FR to the RH kick",
+   "short": "front WS split (under dash)",
+   "lab": "left",
+   "mm": [
+    -740,
+    -40
+   ]
+  },
+  "WSF_LP": {
+   "xy": [
+    86,
+    96
+   ],
+   "label": "LH fender pass-through, front wheel speed harness's own copy (the tree reaches LFP another way)",
+   "short": "LH pass-through (FL cable)",
+   "lab": "above",
+   "mm": [
+    -530,
+    -650
+   ]
+  },
+  "WSFL": {
+   "xy": [
+    120,
+    96
+   ],
+   "label": "FL wheel speed sensor plug on the FL knuckle ((-80, -620) mm), low part: +300 mm drop (Dan Y3 a: the cable ends at the sensor plug)",
+   "end": true,
+   "short": "FL wheel speed sensor",
+   "lab": "above",
+   "mm": [
+    -80,
+    -620
+   ]
+  },
+  "WSF_RX": {
+   "xy": [
+    88,
+    5
+   ],
+   "label": "RH fender exit, front wheel speed harness's own copy ((-400, 600) mm, with the front harness)",
+   "short": "RH fender exit (FR cable)",
+   "lab": "below",
+   "mm": [
+    -400,
+    600
+   ]
+  },
+  "WSFR": {
+   "xy": [
+    120,
+    6
+   ],
+   "label": "FR wheel speed sensor plug on the FR knuckle ((-80, 620) mm), low part: +300 mm drop (Dan Y3 a)",
+   "end": true,
+   "short": "FR wheel speed sensor",
+   "lab": "below",
+   "mm": [
+    -80,
+    620
+   ]
+  },
+  "WSR_K": {
+   "xy": [
+    36,
+    92
+   ],
+   "label": "LH kick panel, factory floor-wire joint IF1 (1993 EWD p.43 / p.44): the rear wheel speed cables cross under the dash to here, then run back along the LH floor (Dan Y2 a, 2026-11-11)",
+   "short": "LH kick (factory joint IF1)",
+   "lab": "above",
+   "mm": [
+    -800,
+    -615
+   ]
+  },
+  "WSR_S": {
+   "xy": [
+    14,
+    92
+   ],
+   "label": "LH floor at the front edge of the rear seat ((-1780, -615) mm): the RR cable leaves the LH floor run and crosses under the seat edge to the RH side (Dan Y2 a)",
+   "short": "rear seat edge (RR split)",
+   "lab": "above",
+   "mm": [
+    -1780,
+    -615
+   ]
+  },
+  "BP_CLU": {
+   "xy": [
+    60,
+    68
+   ],
+   "label": "Cluster branch on the dash run, car mm (-580, -300): the Dash cluster run leaves here, 140 mm straight back then 30 mm to the cluster; 141 mm past the alarm branch (Dash seed Dash-z10b-1 CLU line, approved by Dan 2026-11-12)",
+   "short": "cluster branch point",
+   "lab": "left",
+   "mm": [
+    -580,
+    -300
+   ]
+  },
+  "BP_PED": {
+   "xy": [
+    58,
+    72
+   ],
+   "label": "Pedal branch on the dash run, car mm (-580, -380), 80 mm past the cluster branch: the pedal sensor and the clutch / stop lamp switches, 150 mm forward + 360 mm drop (Dash seed PED line, AB-cabin seed PED line)",
+   "short": "pedal branch point",
+   "lab": "left",
+   "mm": [
+    -580,
+    -380
+   ]
+  },
+  "BP_PI": {
+   "xy": [
+    30,
+    57
+   ],
+   "label": "RealDash Pi branch on the console run, car mm (-860, -92.8), 183 mm back from the ECU: the Pi and cowl plug II1 sit 53 mm toward the driver side (Dash seed CON line, approved by Dan 2026-11-12)",
+   "short": "Pi branch point",
+   "lab": "left",
+   "mm": [
+    -860,
+    -92.8
+   ]
+  },
+  "BLK_J": {
+   "xy": [
+    127,
+    72
+   ],
+   "label": "Corner of the jump post to engine block ground leg, where the alternator B+ cable joins it (A4 b, 2026-11-12)",
+   "short": ""
+  },
+  "BP_IG2": {
+   "xy": [
+    58,
+    31
+   ],
+   "label": "IG2 branch on the dash run, car mm (-580, 0): cowl plug IG2 40 mm forward off it (AB-cabin / CabinPower seed IG2 stub)",
+   "short": "IG2 branch point",
+   "mm": [
+    -580,
+    0
+   ]
+  },
+  "IG2C": {
+   "xy": [
+    66,
+    31
+   ],
+   "label": "Cowl plug IG2 (under the ECU), car mm (-540, 0): 40 mm forward off the dash run at BP_IG2 (AB-cabin / CabinPower seed spot; was drawn on the ECU node)",
+   "end": true,
+   "short": "Cowl plug IG2",
+   "mm": [
+    -540,
+    0
+   ]
+  },
+  "GB_LOGIC": {
+   "xy": [
+    44,
+    8
+   ],
+   "label": "LOGIC box breakout (glove box, rev 8 seats; Dan A35)",
+   "end": true,
+   "short": "LOGIC box breakout"
+  },
+  "GB_POWER": {
+   "xy": [
+    44,
+    16
+   ],
+   "label": "POWER box breakout (relays) (glove box, rev 8 seats; Dan A35)",
+   "end": true,
+   "short": "POWER box breakout (relays)"
+  },
+  "GB_PBAR": {
+   "xy": [
+    44,
+    20
+   ],
+   "label": "POWER box bar studs (glove box, rev 8 seats; Dan A35)",
+   "end": true,
+   "short": "POWER box bar studs"
+  },
+  "GB_KEPS": {
+   "xy": [
+    48,
+    16
+   ],
+   "label": "K-EPS relay breakout (glove box, rev 8 seats; Dan A35)",
+   "end": true,
+   "short": "K-EPS relay breakout"
+  },
+  "GB_DRL": {
+   "xy": [
+    48,
+    20
+   ],
+   "label": "DRL cut relay breakout (glove box, rev 8 seats; Dan A35)",
+   "end": true,
+   "short": "DRL cut relay breakout"
+  }
+ },
+ "segments": [
+  [
+   "ECU",
+   "SP",
+   0
+  ],
+  [
+   "SP",
+   "BP_ECU",
+   97
+  ],
+  [
+   "BP_ECU",
+   "BP_IG2",
+   93
+  ],
+  [
+   "BP_IG2",
+   "IG2C",
+   40
+  ],
+  [
+   "BP_IG2",
+   "BP_GB",
+   330
+  ],
+  [
+   "BP_GB",
+   "BP_AC",
+   70
+  ],
+  [
+   "BP_AC",
+   "GB_T",
+   80
+  ],
+  [
+   "BP_ECU",
+   "BP_DASH",
+   37
+  ],
+  [
+   "BP_GB",
+   "BH",
+   100
+  ],
+  [
+   "GB_T",
+   "GB",
+   152
+  ],
+  [
+   "GB_T",
+   "RHKICK",
+   250
+  ],
+  [
+   "RHKICK",
+   "RHSILL",
+   1600
+  ],
+  [
+   "BP_AC",
+   "ACAMP",
+   40
+  ],
+  [
+   "BP_DASH",
+   "ACAMP32",
+   40
+  ],
+  [
+   "BP_DASH",
+   "BP_AL",
+   29
+  ],
+  [
+   "BP_DRL",
+   "BP_R8",
+   140
+  ],
+  [
+   "BP_R8",
+   "JB1",
+   340
+  ],
+  [
+   "BP_R8",
+   "R8",
+   120
+  ],
+  [
+   "BP_AL",
+   "ALARM",
+   223
+  ],
+  [
+   "ALARM",
+   "AT_GND",
+   139
+  ],
+  [
+   "TAP_CSB",
+   "CSB3",
+   80
+  ],
+  [
+   "ECU",
+   "CANJ",
+   50
+  ],
+  [
+   "GB_T",
+   "FW_STR",
+   400
+  ],
+  [
+   "TAP_CLU",
+   "CLUSTER",
+   80
+  ],
+  [
+   "TAP_RD",
+   "PI",
+   80
+  ],
+  [
+   "GB_T",
+   "RFG",
+   300
+  ],
+  [
+   "RFG",
+   "C_FEND",
+   600
+  ],
+  [
+   "C_FEND",
+   "MRS",
+   400
+  ],
+  [
+   "C_FEND",
+   "C_RHC",
+   500
+  ],
+  [
+   "C_LHC",
+   "C_FRONT",
+   670
+  ],
+  [
+   "LFP",
+   "BP_LFW",
+   130
+  ],
+  [
+   "BP_LFW",
+   "SIREN",
+   650
+  ],
+  [
+   "BP_LFW",
+   "C_LHC",
+   1052
+  ],
+  [
+   "BP_DRL",
+   "DRL_SW",
+   180
+  ],
+  [
+   "JB1",
+   "LFP",
+   300
+  ],
+  [
+   "JB1",
+   "TANK",
+   2474
+  ],
+  [
+   "RHSILL",
+   "KILLSW",
+   632
+  ],
+  [
+   "KILLSW",
+   "RLYBLK",
+   100
+  ],
+  [
+   "RLYBLK",
+   "TRK_RC",
+   88
+  ],
+  [
+   "TRK_RC",
+   "BATT",
+   135
+  ],
+  [
+   "TRK_RC",
+   "TRK_BP",
+   955
+  ],
+  [
+   "TRK_BP",
+   "PUMP",
+   162
+  ],
+  [
+   "FW_STR",
+   "RL_ENG",
+   0
+  ],
+  [
+   "JUMP",
+   "BLK_J",
+   127
+  ],
+  [
+   "BLK_J",
+   "ENG_BLOCK",
+   7
+  ],
+  [
+   "RL_ENG",
+   "JUMP",
+   1620
+  ],
+  [
+   "BLK_J",
+   "ALT_B",
+   1030
+  ],
+  [
+   "JUMP",
+   "STARTER_B",
+   298
+  ],
+  [
+   "TRK_BP",
+   "RPANEL",
+   315
+  ],
+  [
+   "ECU",
+   "BP_WS",
+   23
+  ],
+  [
+   "BP_WS",
+   "VRC_F",
+   303
+  ],
+  [
+   "BP_WS",
+   "VRC_R",
+   302
+  ],
+  [
+   "VRC_F",
+   "WSF_J",
+   60
+  ],
+  [
+   "WSF_J",
+   "WSF_LP",
+   820
+  ],
+  [
+   "WSF_LP",
+   "WSFL",
+   780
+  ],
+  [
+   "WSF_J",
+   "WSF_RX",
+   980
+  ],
+  [
+   "WSF_RX",
+   "WSFR",
+   640
+  ],
+  [
+   "VRC_R",
+   "WSR_K",
+   470
+  ],
+  [
+   "WSR_K",
+   "WSR_S",
+   980
+  ],
+  [
+   "WSR_S",
+   "WSRL",
+   1075
+  ],
+  [
+   "WSR_S",
+   "WSRR",
+   2305
+  ],
+  [
+   "BP_AL",
+   "BP_CLU",
+   141
+  ],
+  [
+   "BP_CLU",
+   "BP_PED",
+   80
+  ],
+  [
+   "BP_PED",
+   "BP_DRL",
+   40
+  ],
+  [
+   "BP_PED",
+   "PEDAL",
+   510
+  ],
+  [
+   "BP_DRL",
+   "COLUMN",
+   230
+  ],
+  [
+   "BP_CLU",
+   "TAP_CLU",
+   90
+  ],
+  [
+   "CANJ",
+   "TAP_RD",
+   106
+  ],
+  [
+   "TAP_RD",
+   "BP_PI",
+   27
+  ],
+  [
+   "BP_PI",
+   "PI",
+   53
+  ],
+  [
+   "BP_PI",
+   "TAP_CSB",
+   103
+  ],
+  [
+   "GB",
+   "GB_LOGIC",
+   240
+  ],
+  [
+   "GB",
+   "GB_POWER",
+   210
+  ],
+  [
+   "GB_POWER",
+   "GB_PBAR",
+   380
+  ],
+  [
+   "GB_POWER",
+   "GB_KEPS",
+   410
+  ],
+  [
+   "GB_KEPS",
+   "GB_DRL",
+   190
+  ]
+ ],
+ "tree_mm": {
+  "about": "One mm model of the cabin, trunk and car-mm hand-off legs of the tree (DECISIONS B8 \"One mm model\", 2026-11-12): each node with \"mm\" sits on its car-mm spot from the placement-editor seeds (x fore-aft, front +; y side to side, LH / driver -; the DI-7 under-body plan frame). A segment whose two nodes both carry \"mm\" is the polyline node -> via points -> node, plus \"extra\" (a drop or breakout the top view does not draw), rounded to the mm. Its stored length is written by `build_drawings.py --write-tree-mm`, never by hand; `--check` fails when a stored length differs. Engine-bay segments (EWD-point routes, Route 1 engine legs) carry no mm.",
+  "via": {
+   "GB_T|RHKICK": [
+    [
+     -580,
+     650
+    ]
+   ],
+   "BP_R8|JB1": [
+    [
+     -580,
+     -650
+    ]
+   ],
+   "GB_T|FW_STR": [
+    [
+     -440,
+     480
+    ]
+   ],
+   "TAP_CLU|CLUSTER": [
+    [
+     -720,
+     -300
+    ]
+   ],
+   "GB_T|RFG": [
+    [
+     -400,
+     480
+    ]
+   ],
+   "JB1|TANK": [
+    [
+     -2973,
+     -650
+    ]
+   ],
+   "TRK_RC|TRK_BP": [
+    [
+     -3135,
+     650
+    ]
+   ],
+   "TRK_BP|RPANEL": [
+    [
+     -3135,
+     0
+    ]
+   ],
+   "BP_WS|VRC_F": [
+    [
+     -700,
+     -40
+    ]
+   ],
+   "BP_WS|VRC_R": [
+    [
+     -700,
+     -145
+    ]
+   ],
+   "WSF_J|WSF_LP": [
+    [
+     -740,
+     -650
+    ]
+   ],
+   "WSF_LP|WSFL": [
+    [
+     -80,
+     -650
+    ]
+   ],
+   "WSF_J|WSF_RX": [
+    [
+     -740,
+     600
+    ]
+   ],
+   "WSF_RX|WSFR": [
+    [
+     -80,
+     600
+    ]
+   ],
+   "WSR_S|WSRR": [
+    [
+     -1780,
+     615
+    ]
+   ],
+   "BP_PI|TAP_CSB": [
+    [
+     -950,
+     -92.8
+    ]
+   ],
+   "TAP_RD|PI": [
+    [
+     -860,
+     -92.8
+    ]
+   ]
+  },
+  "extra": {
+   "GB_T|GB": 152,
+   "BP_WS|VRC_F": 150,
+   "BP_WS|VRC_R": 150,
+   "WSF_LP|WSFL": 300,
+   "WSF_RX|WSFR": 300,
+   "WSR_S|WSRL": 300,
+   "WSR_S|WSRR": 300,
+   "BP_PED|PEDAL": 360
+  },
+  "extra_why": {
+   "GB_T|GB": "6 in breakout of the POWER / LOGIC boxes off the dash run (Dan T2 a)",
+   "BP_WS|VRC_F": "conditioner output plug drop",
+   "BP_WS|VRC_R": "conditioner output plug drop",
+   "WSF_LP|WSFL": "low part, sensor on the knuckle",
+   "WSF_RX|WSFR": "low part, sensor on the knuckle",
+   "WSR_S|WSRL": "low part, sensor on the knuckle",
+   "WSR_S|WSRR": "low part, sensor on the knuckle",
+   "BP_PED|PEDAL": "pedal drop (Dan's AB-cabin / Dash editor drop)"
+  }
+ },
+ "route_trees": [
+  {
+   "route": "ROUTE-16-ENGINE-MAIN.html",
+   "root": "BH_ENG",
+   "harness": "AB-engine",
+   "root_drop_mm": 406
+  },
+  {
+   "route": "ROUTE-17-FRONT.html",
+   "harness": "EngineRoom-C",
+   "prefix": "C_",
+   "roots": {
+    "10": "RFG",
+    "11": "LFP"
+   },
+   "with": [
+    "ROUTE-16-ENGINE-MAIN.html"
+   ],
+   "line_from": {
+    "RH": "10",
+    "L6": "RH",
+    "L1": "RH",
+    "FEB": "N3",
+    "SBG": "FEB",
+    "F24": "10",
+    "SMA": "F24"
+   },
+   "devices": {
+    "1": "HL_RH",
+    "2": "RTR_RH",
+    "3": "WASH",
+    "4": "TURN_RH",
+    "8": "ACC",
+    "9": "FANC",
+    "10": "AMB",
+    "12": "HORNS",
+    "13": "FANR",
+    "14": "HL_LH",
+    "15": "RTR_LH",
+    "16": "TURN_LH",
+    "18": "ACPSW",
+    "19": "WIPER",
+    "24": "GND_EA",
+    "25": "GND_EB",
+    "5": "MARK_RH",
+    "6": "MARK_LH",
+    "H1": "ALT",
+    "BG": "BLOCK_C",
+    "MA": "MRS_A",
+    "EBS": "GND_EB_S"
+   }
+  }
+ ],
+ "end_allowance_mm": 100,
+ "splice_allowance_mm": 25,
+ "place": {
+  "ECU-A": "ECU",
+  "ECU-B": "ECU",
+  "BUS-SHIELD-A": "ECU",
+  "SP-SHIELD-B": "ECU",
+  "BUS-5V": "SP",
+  "BUS-5V-2": "SP",
+  "BUS-GNDOUT-A": "SP",
+  "BUS-GNDOUT-B": "SP",
+  "SP-8V": "SP",
+  "SP-SW12": "SP",
+  "SP-A5": "SP",
+  "SP-GND-ECU": "SP",
+  "D-IG2-WAKE": "SP",
+  "SP-CAM": "SP",
+  "R-CAM-PULLUP": "SP",
+  "SP-FUEL-LVL": "SP",
+  "R-FUELLVL": "SP",
+  "SP-REV": "SP",
+  "DRB102-CABIN": "BH",
+  "T-PWR-NEG-BAT": "GB_PBAR",
+  "T-PWR-NEG-RADLOK": "GB_PBAR",
+  "T-PWR-NEG-ID": "GB_PBAR",
+  "T-PWR-NEG-IG": "GB_PBAR",
+  "T-PWR-NEG-GND-1": "GB_PBAR",
+  "T-PWR-NEG-GND-2": "GB",
+  "T-PWR-NEG-GND-3": "GB_PBAR",
+  "T-PWR-POS-BAT": "GB_PBAR",
+  "T-PWR-POS-RADLOK": "GB_PBAR",
+  "T-PWR-AMI-IN-1": "GB_PBAR",
+  "T-PWR-AMI-IN-2": "GB",
+  "T-PWR-AMI-IN-4": "GB",
+  "T-PWR-AMI-IN-5": "GB",
+  "T-PWR-AMI-OUT-1": "GB",
+  "T-PWR-AMI-OUT-2": "GB_PBAR",
+  "T-PWR-AMI-OUT-3": "GB_PBAR",
+  "T-PWR-AMI-OUT-4": "GB_PBAR",
+  "T-PWR-AMI-OUT-5": "GB_PBAR",
+  "T-PWR-AMI-OUT-6": "GB_PBAR",
+  "T-LOG-BUS1": "GB",
+  "T-LOG-BUS2": "GB",
+  "SP-CABIN-GND": "GB",
+  "K-EFI": "GB_POWER",
+  "K-FAN": "GB_POWER",
+  "K-FAN2": "GB_POWER",
+  "K-EPS": "GB_KEPS",
+  "K-ETB": "GB_LOGIC",
+  "K-ACC": "GB_LOGIC",
+  "K-EPS-EN": "GB_LOGIC",
+  "K-ON": "GB_LOGIC",
+  "LOGIC": "GB_LOGIC",
+  "BUS-SW12": "GB",
+  "K-FP": "RLYBLK",
+  "SP-AC-PSW": "ACAMP",
+  "SP-TACH": "ACAMP",
+  "R-LOCK": "ACAMP",
+  "APS-PEDAL": "PEDAL",
+  "CAB-APS1": "PEDAL",
+  "CAB-APS2": "PEDAL",
+  "AL-12V": "ALARM",
+  "AL-12V-SHK": "ALARM",
+  "AL-IGN": "ALARM",
+  "AL-DOOR": "ALARM",
+  "AL-HOOD": "ALARM",
+  "AL-IMMOB": "ALARM",
+  "AL-GND": "ALARM",
+  "AL-SIREN": "ALARM",
+  "AL-HAZ": "ALARM",
+  "R-CRUISE": "CSB3",
+  "SP-CSB-GND": "CSB3",
+  "SP-CSB-5V": "CSB3",
+  "SP-CSB-SGND": "CSB3",
+  "OPTO-8": "CSB3",
+  "F-PI": "PI",
+  "DRB102-ENGINE": "BH_ENG",
+  "CRANK": "CRANK",
+  "CAB-CRANK": "CRANK",
+  "MRS-B": "MRS",
+  "MRS-C": "MRS",
+  "MAP": "MAP",
+  "IAT": "IAT",
+  "ETB": "ETB",
+  "CAB-ETBS": "ETB",
+  "CAB-ETBM-AE": "ETB",
+  "FLEX": "FLEX",
+  "CAM": "CAM",
+  "CAB-CAM": "CAM",
+  "INJ-1": "INJ1",
+  "INJ-2": "INJ2",
+  "INJ-3": "INJ3",
+  "INJ-4": "INJ4",
+  "COIL-1": "COIL1",
+  "COIL-2": "COIL2",
+  "COIL-3": "COIL3",
+  "COIL-4": "COIL4",
+  "TURBO-SPD": "TURBO",
+  "CAB-TURBO": "TURBO",
+  "BOOST-SOL": "BOOST",
+  "ECT": "ECT",
+  "CAN-LAMBDA": "LAMBDA",
+  "R-TERM-END": "LAMBDA",
+  "OIL-T": "OILT",
+  "KNOCK-1": "KNOCK",
+  "CAB-KNOCK1": "KNOCK",
+  "FUEL-P": "FUELP",
+  "OIL-P": "OILP",
+  "CLNT-P": "CLNTP",
+  "CHARGE-IAT": "CHIAT",
+  "VSS": "VSS",
+  "REV-SW": "REVSW",
+  "STARTER-TRIGGER": "STARTER",
+  "K-HL": "GB_LOGIC",
+  "K-HR": "GB_LOGIC",
+  "K-HORN": "GB_LOGIC",
+  "SP-HL": "GB",
+  "SP-HR": "GB",
+  "SP-HZ": "GB",
+  "SP-HEAD-COIL": "GB",
+  "K-DRL": "GB_LOGIC",
+  "K-POD": "GB_LOGIC",
+  "RLY-DRL": "GB_DRL",
+  "SP-HL-ON": "GB",
+  "SP-HR-HI": "GB",
+  "SP-DRL12": "GB",
+  "SP-HORN-GND": "HORNS",
+  "SP-R8-UP": "R8",
+  "D-R8-1": "R8",
+  "D-R8-2": "R8",
+  "DRL-SW": "DRL_SW",
+  "SP-DRL-SW": "GB",
+  "MRS-A": "MRS_A",
+  "ALT-PLUG": "ALT",
+  "FAN-COND": "FANC",
+  "FAN-COND-GND": "FANC",
+  "FAN-RAD": "FANR",
+  "FAN-RAD-GND": "FANR",
+  "GND-EA": "GND_EA",
+  "GND-EB": "GND_EB",
+  "GND-ID": "JB1",
+  "GND-IG": "RHKICK",
+  "HORN-LH": "HORNS",
+  "HORN-RH": "HORNS",
+  "T-ENG-BLOCK-2": "BLOCK_C",
+  "SP-RTR-R3-4": "RTR_RH",
+  "SP-RTR-GND-R3": "RTR_RH",
+  "SP-RTR-R2-4": "RTR_LH",
+  "SP-RTR-GND-R2": "RTR_LH",
+  "BATT-RELAY-BLOCK": "RLYBLK",
+  "KILL-SW": "KILLSW",
+  "CB-FP": "KILLSW",
+  "BATT-POS": "BATT",
+  "T-TRUNK-NEG": "BATT",
+  "RADLOK-POS-CAB": "FW_STR",
+  "RADLOK-NEG-CAB": "FW_STR",
+  "RADLOK-POS-ENG": "RL_ENG",
+  "RADLOK-NEG-ENG": "RL_ENG",
+  "T-ENG-BLOCK": "ENG_BLOCK",
+  "T-STARTER-B": "STARTER_B",
+  "T-ALT-B": "ALT_B",
+  "SP-JUMP-1": "JUMP",
+  "SP-JUMP-2": "JUMP",
+  "SP-JUMP-3": "JUMP",
+  "SP-JUMP-4": "JUMP",
+  "ALT-FUSE": "JUMP",
+  "JUMP-POST": "JUMP",
+  "CSB3": "CSB3",
+  "SP-CRUISE-LADDER": "CSB3",
+  "ECU-C": "ECU",
+  "CAB-CAN-ECU": "ECU",
+  "SP-CAN-SH-CLU": "TAP_CLU",
+  "CAB-CAN-CLU": "CLUSTER",
+  "T-CLUSTER-CAN": "CLUSTER",
+  "T-CLUSTER-PWR": "CLUSTER",
+  "T-CLUSTER-GND-LEAD": "CLUSTER",
+  "T-REALDASH-CAN": "PI",
+  "T-REALDASH-PWR": "PI",
+  "T-REALDASH-GND-LEAD": "PI",
+  "SP-CAN-SH-RD": "TAP_RD",
+  "CAB-CAN-RD": "PI",
+  "SP-CAN-SH-CSB": "TAP_CSB",
+  "CAB-CAN-CSB-CSB": "CSB3",
+  "T-AT-GND": "AT_GND",
+  "AL-SIREN-BAY": "SIREN",
+  "AL-SIREN-GND-BAY": "SIREN",
+  "T-AT-DOOR": "JB1",
+  "AL-HOOD-BAY": "C_FRONT",
+  "D-TL": "CLUSTER",
+  "D-TR": "CLUSTER",
+  "D-HB": "CLUSTER",
+  "D-CHG": "CLUSTER",
+  "D-OIL": "CLUSTER",
+  "D-PK": "CLUSTER",
+  "SP-LED-12V": "CLUSTER",
+  "SP-LED-GND": "CLUSTER",
+  "VRC-R-IN": "VRC_R",
+  "VRC-R-OUT": "VRC_R",
+  "SP-WS-R-SHIELD": "VRC_R",
+  "CAB-RL": "VRC_R",
+  "CAB-RR": "VRC_R",
+  "WSS-RL": "WSRL",
+  "WSS-RR": "WSRR",
+  "VRC-F-IN": "VRC_F",
+  "VRC-F-OUT": "VRC_F",
+  "SP-WS-F-SHIELD": "VRC_F",
+  "CAB-FL": "VRC_F",
+  "CAB-FR": "VRC_F",
+  "WSS-FL": "WSFL",
+  "WSS-FR": "WSFR",
+  "FUEL-PUMP": "PUMP",
+  "GND-BL": "RPANEL",
+  "FUEL-LEVEL": "TANK",
+  "SP-ACC12": "GB",
+  "SP-AC-SG": "ACAMP32",
+  "T-CLUSTER-HL": "CLUSTER",
+  "GND-EB-2": "GND_EB_S",
+  "SP-GNDOUT-ENG": "J_BH_ENG_drop",
+  "SP-SW12-ENG": "J_BH_ENG_drop",
+  "SP-CANH-CSB": "TAP_CSB",
+  "SP-CANL-CSB": "TAP_CSB",
+  "SP-CANH-CLU": "TAP_CLU",
+  "SP-CANL-CLU": "TAP_CLU",
+  "SP-CANH-RD": "TAP_RD",
+  "SP-CANL-RD": "TAP_RD"
+ },
+ "place_oem": [
+  [
+   "Cowl plug II1",
+   "PI"
+  ],
+  [
+   "cruise control clutch switch",
+   "PEDAL"
+  ],
+  [
+   "stop lamp switch S9",
+   "PEDAL"
+  ],
+  [
+   "combination switch plug C16",
+   "COLUMN"
+  ],
+  [
+   "Cluster plug C1",
+   "CLUSTER"
+  ],
+  [
+   "A/C pressure switch A5",
+   "ACPSW"
+  ],
+  [
+   "A/C compressor A4",
+   "ACC"
+  ],
+  [
+   "cowl lead (firewall, cabin side)",
+   "RFG"
+  ],
+  [
+   "Washer motor W1",
+   "WASH"
+  ],
+  [
+   "LH headlamp H1",
+   "HL_LH"
+  ],
+  [
+   "LH front turn",
+   "TURN_LH"
+  ],
+  [
+   "LH pop-up motor",
+   "RTR_LH"
+  ],
+  [
+   "RH headlamp H2",
+   "HL_RH"
+  ],
+  [
+   "RH front turn",
+   "TURN_RH"
+  ],
+  [
+   "RH pop-up motor",
+   "RTR_RH"
+  ],
+  [
+   "Front wiper motor F9",
+   "WIPER"
+  ],
+  [
+   "Cowl plug IG2",
+   "IG2C"
+  ],
+  [
+   "RB4 ",
+   "RHKICK"
+  ],
+  [
+   "IE1 ",
+   "JB1"
+  ],
+  [
+   "J/B No.1",
+   "JB1"
+  ],
+  [
+   "A15",
+   "ACAMP"
+  ],
+  [
+   "R/B No.4",
+   "RHKICK"
+  ],
+  [
+   "R10 ",
+   "COLUMN"
+  ],
+  [
+   "A1 ",
+   "AMB"
+  ],
+  [
+   "A32",
+   "ACAMP32"
+  ],
+  [
+   "RH side marker lamp",
+   "MARK_RH"
+  ],
+  [
+   "LH side marker lamp",
+   "MARK_LH"
+  ],
+  [
+   "Pop-up relay R8",
+   "R8"
+  ]
+ ],
+ "wirelists": [
+  "AB-cabin",
+  "AB-engine",
+  "HeavyDC",
+  "Dash",
+  "AntiTheft",
+  "EngineRoom-C",
+  "CabinPower",
+  "WheelSpeed-Front",
+  "WheelSpeed-Rear",
+  "RearFuel"
+ ],
+ "harnesses": [
+  "AB-cabin",
+  "AB-engine",
+  "CabinPower",
+  "EngineRoom-C",
+  "HeavyDC",
+  "Dash",
+  "AntiTheft",
+  "WheelSpeed-Front",
+  "WheelSpeed-Rear",
+  "RearFuel"
+ ],
+ "panel_titles": {
+  "AB-engine": "ENGINE BAY - DRB102 ENGINE HALF TO EVERY ENGINE DEVICE (ECU HARNESS)",
+  "CabinPower": "CABIN POWER - POWER + LOGIC BOXES TO EVERY CABIN FEED, RELAY COIL AND OEM TAP",
+  "EngineRoom-C": "HARNESS C - GLOVE BOX OUT THROUGH THE RH FENDER: FANS, HORNS, LIGHTS, RETRACTS, A/C, EPS",
+  "HeavyDC": "HEAVY DC - BATTERY, KILL SWITCH, RADLOK PAIR, STARTER, ALTERNATOR, FUEL PUMP RELAY BLOCK",
+  "Dash": "DASH - CAN TRUNK (ECU PLUG C, CLUSTER, REALDASH PI, CSB3, BULKHEAD), CSB3 SWITCH INPUTS, CRUISE LADDER, OPTO BOARD, CLUSTER LEDS",
+  "AntiTheft": "ANTI-THEFT - ALARM-READY TAP POINTS (NO ALARM FITTED): FEEDS, TRIGGERS, IMMOBILISER, GROUND, SIREN AND HOOD PULL-WIRES",
+  "WheelSpeed-Front": "FRONT WHEEL SPEED - FL / FR SENSORS TO THE FRONT VRC",
+  "WheelSpeed-Rear": "REAR WHEEL SPEED - RL / RR SENSORS TO THE REAR VRC",
+  "RearFuel": "REAR FUEL - FUEL PUMP AND LEVEL SENDER"
+ },
+ "box_breakouts": {
+  "about": "Fuse box breakouts in the glove box (Dan A35, 2026-11-13: every harness wire into a box must be long enough to reach its seat or stud; estimates, nothing placed in the car, orientation unknown; longer is fine). Each node below is a branch off GB at its box's harness entry; build_drawings.box_breakout_lengths writes its segment length (--write-tree-mm; --check fails on a difference): the right-angle distance from its parent + what its farthest seat needs beyond end_allowance_mm, rounded up to 10 mm. seats: [end, pin, wire, reach mm from the node].",
+  "frame": "rev 8 glove-box frame, mm: x along the boxes inboard -> outboard, y firewall (0) -> rearward; LOGIC box origin (-55, 0) (render_wired_rev7 LX), POWER (160, 0) (spec PLACE), K-EPS HCR150 at (505.5, 40), RLY-DRL FRH-A12 holder at (505.5, 101) (spec A22_HOLDERS); GB = the breakout in front of the boxes (78, -30).",
+  "source": "cad/fusebox/src/spec.py rev 8 and cad/fusebox/rev8/wiring_plan.json (branch fusebox-rev8b, 2026-11-13): LOGIC / POWER relay seats = the wiring plan's in-box path to the box exit (box_paths); POWER bar studs from spec AMI / REV7 neg_studs / render BATpos, RADpos; K-EPS terminals from spec HCR; RLY-DRL = the holder's far corner.",
+  "at": {
+   "GB": [
+    78.0,
+    -30.0
+   ]
+  },
+  "nodes": {
+   "GB_LOGIC": {
+    "parent": "GB",
+    "at": [
+     -10.0,
+     -30.0
+    ],
+    "seats": [
+     [
+      "K-ACC",
+      "85",
+      "w_acc_trig",
+      225.2
+     ],
+     [
+      "K-ACC",
+      "87",
+      "w_acc_clutch",
+      220.3
+     ],
+     [
+      "K-DRL",
+      "85",
+      "w_drl_85_cp",
+      182.2
+     ],
+     [
+      "K-DRL",
+      "87",
+      "w_drl_87_cp",
+      178.2
+     ],
+     [
+      "K-EPS-EN",
+      "85",
+      "w_eps_trig",
+      116.6
+     ],
+     [
+      "K-EPS-EN",
+      "86",
+      "w_k_eps_en_86_cp",
+      122.2
+     ],
+     [
+      "K-EPS-EN",
+      "87",
+      "w_fb_mrs_en",
+      111.4
+     ],
+     [
+      "K-ETB",
+      "85",
+      "w81",
+      190.3
+     ],
+     [
+      "K-ETB",
+      "86",
+      "w_k_etb_86_cp",
+      193.8
+     ],
+     [
+      "K-ETB",
+      "87",
+      "w82_ac",
+      186.2
+     ],
+     [
+      "K-HL",
+      "30",
+      "w_hl_30_cp",
+      83.0
+     ],
+     [
+      "K-HL",
+      "85",
+      "w_hl_85_cp",
+      101.0
+     ],
+     [
+      "K-HL",
+      "86",
+      "w_hl_86_cp",
+      102.8
+     ],
+     [
+      "K-HL",
+      "87",
+      "w_hl_on_cp",
+      87.9
+     ],
+     [
+      "K-HORN",
+      "30",
+      "w_horn_30_cp",
+      149.7
+     ],
+     [
+      "K-HORN",
+      "85",
+      "w_horn_85_cp",
+      168.0
+     ],
+     [
+      "K-HORN",
+      "86",
+      "w_horn_86_cp",
+      163.6
+     ],
+     [
+      "K-HORN",
+      "87",
+      "w_pmu_horn_cp",
+      153.1
+     ],
+     [
+      "K-HR",
+      "85",
+      "w_hl_low",
+      125.9
+     ],
+     [
+      "K-HR",
+      "86",
+      "w_hr_86_cp",
+      130.7
+     ],
+     [
+      "K-HR",
+      "87",
+      "w_hr_on_cp",
+      120.9
+     ],
+     [
+      "K-ON",
+      "86",
+      "w_k_on_86_cp",
+      149.5
+     ],
+     [
+      "K-ON",
+      "87",
+      "w_lam12_cp",
+      144.6
+     ],
+     [
+      "K-POD",
+      "30",
+      "w_r8_d2_k_cp",
+      227.1
+     ],
+     [
+      "K-POD",
+      "85",
+      "w_pod_85_cp",
+      244.0
+     ],
+     [
+      "K-POD",
+      "87",
+      "w_pod_87_cp",
+      238.6
+     ],
+     [
+      "LOGIC",
+      "BUS1-2",
+      "w_hl_cp",
+      135.1
+     ],
+     [
+      "LOGIC",
+      "BUS1-4",
+      "w_hz_cp",
+      153.2
+     ],
+     [
+      "LOGIC",
+      "BUS1-5",
+      "w_pmu_dome",
+      166.1
+     ],
+     [
+      "LOGIC",
+      "BUS1-7",
+      "w_at_12v",
+      184.3
+     ],
+     [
+      "LOGIC",
+      "BUS1-8",
+      "w_at_12v_shk",
+      197.2
+     ],
+     [
+      "LOGIC",
+      "BUS1-9",
+      "w_alt_s_c",
+      205.4
+     ],
+     [
+      "LOGIC",
+      "BUS2-13",
+      "w_start",
+      190.1
+     ],
+     [
+      "LOGIC",
+      "BUS2-13 IN",
+      "w_start_in_cp",
+      193.9
+     ],
+     [
+      "LOGIC",
+      "BUS2-2",
+      "w_cp_sw12_in",
+      101.3
+     ],
+     [
+      "LOGIC",
+      "BUS2-3",
+      "w_cop_pwr_ac",
+      113.3
+     ],
+     [
+      "LOGIC",
+      "BUS2-4",
+      "w_inj_pwr_ac",
+      121.8
+     ],
+     [
+      "LOGIC",
+      "BUS2-5",
+      "w_csb12",
+      135.2
+     ],
+     [
+      "LOGIC",
+      "BUS2-6",
+      "w_dev_clu",
+      141.7
+     ],
+     [
+      "LOGIC",
+      "BUS2-9",
+      "w_at_ig",
+      169.5
+     ]
+    ]
+   },
+   "GB_POWER": {
+    "parent": "GB",
+    "at": [
+     130.0,
+     -30.0
+    ],
+    "seats": [
+     [
+      "K-EFI",
+      "85",
+      "w76",
+      157.0
+     ],
+     [
+      "K-FAN",
+      "30",
+      "w_fan_pwr",
+      191.6
+     ],
+     [
+      "K-FAN",
+      "85",
+      "w_fan85",
+      193.0
+     ],
+     [
+      "K-FAN",
+      "86",
+      "w_k_fan_86_cp",
+      210.5
+     ],
+     [
+      "K-FAN2",
+      "30",
+      "w_fan2_pwr",
+      238.6
+     ],
+     [
+      "K-FAN2",
+      "85",
+      "w_fan285",
+      240.0
+     ],
+     [
+      "K-FAN2",
+      "86",
+      "w_k_fan2_86_cp",
+      258.0
+     ]
+    ]
+   },
+   "GB_PBAR": {
+    "parent": "GB_POWER",
+    "at": [
+     130.0,
+     -30.0
+    ],
+    "seats": [
+     [
+      "T-PWR-AMI-IN-1",
+      "",
+      "w_rb4_feed",
+      195.2
+     ],
+     [
+      "T-PWR-AMI-OUT-2",
+      "",
+      "w_pmu_rtr",
+      285.8
+     ],
+     [
+      "T-PWR-AMI-OUT-3",
+      "",
+      "w_pdb_am1",
+      303.8
+     ],
+     [
+      "T-PWR-AMI-OUT-4",
+      "",
+      "w_pdb_am2",
+      321.8
+     ],
+     [
+      "T-PWR-AMI-OUT-5",
+      "",
+      "w_pdb_jb1",
+      339.8
+     ],
+     [
+      "T-PWR-AMI-OUT-6",
+      "",
+      "w_fb_k_eps_30_ac",
+      357.8
+     ],
+     [
+      "T-PWR-NEG-BAT",
+      "",
+      "w_trunk_neg",
+      280.0
+     ],
+     [
+      "T-PWR-NEG-GND-1",
+      "",
+      "w66",
+      365.5
+     ],
+     [
+      "T-PWR-NEG-GND-3",
+      "",
+      "w_cabin_gnd",
+      365.5
+     ],
+     [
+      "T-PWR-NEG-ID",
+      "",
+      "w_gnd_id",
+      326.0
+     ],
+     [
+      "T-PWR-NEG-IG",
+      "",
+      "w_gnd_ig",
+      349.0
+     ],
+     [
+      "T-PWR-NEG-RADLOK",
+      "",
+      "w_h6a_radlok_neg",
+      303.0
+     ],
+     [
+      "T-PWR-POS-BAT",
+      "",
+      "w_ks_h1",
+      448.5
+     ],
+     [
+      "T-PWR-POS-RADLOK",
+      "",
+      "w_h3_radlok_pos",
+      472.5
+     ]
+    ]
+   },
+   "GB_KEPS": {
+    "parent": "GB_POWER",
+    "at": [
+     505.5,
+     -30.0
+    ],
+    "seats": [
+     [
+      "K-EPS",
+      "30",
+      "w_fb_k_eps_30_ac",
+      112.5
+     ],
+     [
+      "K-EPS",
+      "85",
+      "w_eps_rly",
+      80.0
+     ],
+     [
+      "K-EPS",
+      "86",
+      "w_k_eps_86_cp",
+      99.2
+     ],
+     [
+      "K-EPS",
+      "87",
+      "w_eps_pwr_bc",
+      129.5
+     ]
+    ]
+   },
+   "GB_DRL": {
+    "parent": "GB_KEPS",
+    "at": [
+     505.5,
+     -30.0
+    ],
+    "seats": [
+     [
+      "RLY-DRL",
+      "30",
+      "w_drl_87_cp",
+      281.5
+     ],
+     [
+      "RLY-DRL",
+      "85",
+      "w_drlc_85_cp",
+      281.5
+     ],
+     [
+      "RLY-DRL",
+      "86",
+      "w_drlc_86_cp",
+      281.5
+     ],
+     [
+      "RLY-DRL",
+      "87a",
+      "w_pmu_drl",
+      281.5
+     ]
+    ]
+   }
+  }
+ },
+ "tbh_spots": {
+  "RTR_LH": [735.0, -545.0],
+  "RTR_RH": [735.0, 545.0],
+  "TURN_LH": [845.0, -590.0],
+  "TURN_RH": [845.0, 590.0],
+  "MARK_LH": [766.0, -709.0],
+  "WASH": [660.0, 700.0]
+ }
+}

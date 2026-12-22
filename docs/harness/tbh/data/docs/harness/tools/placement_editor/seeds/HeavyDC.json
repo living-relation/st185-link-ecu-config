@@ -1,0 +1,337 @@
+{
+ "harness": "HeavyDC",
+ "doc": "layouts/HeavyDC",
+ "seedVersion": "HeavyDC-a9a-1",
+ "note": "Routes drawn by Claude (Dan Z10 b, 2026-11-09): straight runs, square corners, no double-backs; move devices only. Device spots are Dan's 2026-11-04 save; the jump post is on his 2026-11-11 save (moved 515 mm to the driver side, the old battery spot; an aftermarket part he moved, so his spot wins, DECISIONS B8 X5 rule), with the jump bus bar and the alternator fuse block beside it. Engine block ground stud on the factory strap bolt at the LH engine mounting stay (Dan Y1 a, 2026-11-11). Main trunks redrawn into the approved wireway corridors (Dan 2026-11-11 12:19, DECISIONS B8 \"Wireway corridors\", corridors.json); device spots unchanged. The main run goes along the firewall and the LH apron (inner perimeter of the bay) to the jump post; the starter cable and the block-ground cable each leave the jump post on one short square leg, so no cable doubles back. Trunk relay block on Dan's R2 spot (Z3 b, 2026-11-11): just right of the battery, 8 in (203 mm) forward of the trunk's back wall; its fuel pump feed runs back along the RH side from the battery corner. Trunk end on Dan's Z4 b save (2026-11-11 21:58): the battery dragged inboard, 135 mm in from the trunk's RH side run, on one square leg out to it; the relay block (R2: just right of the battery, about 8 in forward of the back wall) and the kill switch on his spots on that run, so every trunk cable runs straight forward or back along it. Kill switch 100 mm forward of the relay block on the same run (Dan A1 b, 2026-11-12: about 100 mm apart, the relay block stays on his spot; was his 2026-11-12 03:14Z save, 5 mm). Alternator B+ stud on the alternator, beside its plug at the belt (RH) end of the block, on its rear face under the intake (SW20 position; Dan A4 b and A6 b, 2026-11-12): its cable runs along the intake side of the block (wireway corridor 12), round the transaxle end and out to the corner of the block-ground leg, then with it to the jump post; nothing crosses the engine. Starter B+ stud on the starter's factory spot (Dan A6 b, X5 rule: 1993 EWD p.29 S3), under the battery on the transaxle; its cable leaves the jump post forward, then inboard to the starter. Alternator and starter B+ studs are low-mounted: 300 mm drop each (Dan A9 a, 2026-11-12).",
+ "warnMm": 300,
+ "bg": {
+  "rect": [
+   -3455.6,
+   -809.1,
+   4262.1,
+   1664.1
+  ]
+ },
+ "lines": [
+  {
+   "id": "SILL",
+   "name": "Trunk RH side run, past the relay block and the kill switch, along the RH sill to the RH kick panel",
+   "short": "RH sill",
+   "color": "#e65100",
+   "dash": false,
+   "pts": [
+    [
+     -3080,
+     650
+    ],
+    [
+     -660,
+     650
+    ]
+   ]
+  },
+  {
+   "id": "BAT",
+   "name": "Battery straight out to the trunk's RH side run",
+   "color": "#c62828",
+   "dash": false,
+   "pts": [
+    [
+     -3080,
+     515
+    ],
+    [
+     -3080,
+     650
+    ]
+   ]
+  },
+  {
+   "id": "KICK",
+   "name": "RH kick panel up to the POWER box (glove box)",
+   "color": "#d10f14",
+   "dash": false,
+   "pts": [
+    [
+     -660,
+     650
+    ],
+    [
+     -580,
+     650
+    ],
+    [
+     -580,
+     480
+    ]
+   ]
+  },
+  {
+   "id": "ID",
+   "name": "POWER box across the dash to ground stud ID, LH kick",
+   "short": "To ground ID",
+   "color": "#1a47d1",
+   "dash": false,
+   "pts": [
+    [
+     -580,
+     480
+    ],
+    [
+     -580,
+     -650
+    ],
+    [
+     -830,
+     -650
+    ]
+   ]
+  },
+  {
+   "id": "FW",
+   "name": "POWER box to the firewall battery connectors, RH firewall",
+   "color": "#d10f14",
+   "dash": false,
+   "pts": [
+    [
+     -580,
+     480
+    ],
+    [
+     -440,
+     480
+    ],
+    [
+     -440,
+     220
+    ]
+   ]
+  },
+  {
+   "id": "ENG",
+   "name": "Firewall connectors along the firewall to the LH corner, then forward along the LH apron to the jump post",
+   "short": "To jump post",
+   "color": "#7a1f9e",
+   "dash": false,
+   "pts": [
+    [
+     -440,
+     220
+    ],
+    [
+     -440,
+     -600
+    ],
+    [
+     289,
+     -600
+    ],
+    [
+     289,
+     -529
+    ]
+   ]
+  },
+  {
+   "id": "STR",
+   "name": "Jump post straight forward, then inboard to the starter B+ stud",
+   "short": "To starter",
+   "color": "#00838f",
+   "dash": false,
+   "pts": [
+    [
+     289,
+     -529
+    ],
+    [
+     451.6,
+     -529
+    ],
+    [
+     451.6,
+     -394.0
+    ]
+   ]
+  },
+  {
+   "id": "BLK",
+   "name": "Jump post straight inboard to the engine block ground stud (LH engine mounting stay)",
+   "color": "#2e7d32",
+   "dash": false,
+   "pts": [
+    [
+     289,
+     -529
+    ],
+    [
+     289,
+     -401.4
+    ],
+    [
+     295.8,
+     -401.4
+    ]
+   ]
+  },
+  {
+   "id": "ALT",
+   "name": "Alternator B+ stud (belt end, behind the block) along the intake side of the block, round the transaxle end, out to the block-ground leg and with it to the jump post (alternator fuse)",
+   "color": "#c79400",
+   "dash": false,
+   "pts": [
+    [
+     -80.0,
+     260.0
+    ],
+    [
+     -59.8,
+     260.0
+    ],
+    [
+     -59.8,
+     -288
+    ],
+    [
+     289,
+     -288
+    ],
+    [
+     289,
+     -401.4
+    ]
+   ],
+   "short": "To jump post"
+  }
+ ],
+ "devices": [
+  {
+   "n": "1",
+   "id": "BATT",
+   "name": "Trunk battery (+ and - posts)",
+   "group": "Trunk",
+   "note": "",
+   "x": -3080,
+   "y": 515,
+   "line": "BAT",
+   "drop": null,
+   "short": "Battery"
+  },
+  {
+   "n": "2",
+   "id": "KILL-SW",
+   "name": "Battery kill switch (trunk)",
+   "group": "Trunk",
+   "note": "",
+   "x": -2892,
+   "y": 647,
+   "line": "SILL",
+   "drop": null,
+   "short": "Kill switch"
+  },
+  {
+   "n": "3",
+   "id": "BATT-RELAY-BLOCK",
+   "name": "Trunk relay block (fuel pump relay and fuse)",
+   "group": "Trunk",
+   "note": "",
+   "x": -2992,
+   "y": 647,
+   "line": "SILL",
+   "drop": null,
+   "short": "Relay block"
+  },
+  {
+   "n": "4",
+   "id": "GND-IG",
+   "name": "Ground bolt IG, RH kick panel (R/B No.4 set bolt)",
+   "group": "Grounds",
+   "note": "",
+   "x": -660,
+   "y": 650,
+   "line": "KICK",
+   "drop": null,
+   "short": "Ground IG"
+  },
+  {
+   "n": "5",
+   "id": "GND-ID",
+   "name": "Ground stud ID, LH kick panel",
+   "group": "Grounds",
+   "note": "",
+   "x": -830,
+   "y": -650,
+   "line": "ID",
+   "drop": null,
+   "short": "Ground ID"
+  },
+  {
+   "n": "6",
+   "id": "RADLOK",
+   "name": "Firewall battery connectors, + and - (cabin and engine sides)",
+   "group": "Firewall",
+   "note": "RH firewall; one pass-through",
+   "x": -440,
+   "y": 220,
+   "line": "FW",
+   "drop": null,
+   "short": "Firewall connectors"
+  },
+  {
+   "n": "7",
+   "id": "T-ALT-B",
+   "name": "Alternator B+ stud",
+   "group": "Engine bay",
+   "note": "On the alternator, 30 mm from its plug. Dan A6 b (2026-11-12): SW20 MR2 position (Hux Racing bracket): belt (RH) end of the block, on its rear (intake) face, low under the intake; terminals on the alternator's rear cover; low-mounted, 300 mm drop (Dan A9 a, 2026-11-12)",
+   "x": -80.0,
+   "y": 260.0,
+   "line": "ALT",
+   "drop": 300,
+   "short": "Alternator B+"
+  },
+  {
+   "n": "8",
+   "id": "T-STARTER-B",
+   "name": "Starter B+ stud",
+   "group": "Engine bay",
+   "note": "On the starter. FSM spot (X5 rule, Dan A6 b 2026-11-12): 1993 EWD book p.29 'Position of Parts in Engine Compartment' (Component_Location.pdf p.2), starter connectors S2 (S plug) and S3 (B terminal), mapped onto p.36; starter under the battery on the transaxle (Toyota repair manual RM305U1, starter removal); low-mounted, 300 mm drop (Dan A9 a, 2026-11-12)",
+   "x": 451.6,
+   "y": -394.0,
+   "line": "STR",
+   "drop": 300,
+   "short": "Starter B+"
+  },
+  {
+   "n": "9",
+   "id": "T-ENG-BLOCK",
+   "name": "Engine block ground stud, main lug",
+   "group": "Engine bay",
+   "note": "Factory engine ground: the engine-to-body ground strap bolt on the transaxle at the LH engine mounting stay (FSM Cylinder Block 3S-GTE pages 231 step 47 and 259 step 5), Dan Y1 a",
+   "x": 295.8,
+   "y": -401.4,
+   "line": "BLK",
+   "drop": null,
+   "short": "Block ground"
+  },
+  {
+   "n": "10",
+   "id": "JUMP-POST",
+   "name": "Jump start post",
+   "group": "Engine bay",
+   "note": "With the jump bus bar and the alternator fuse block beside it",
+   "x": 289,
+   "y": -529,
+   "line": "ENG",
+   "drop": null,
+   "short": "Jump post"
+  }
+ ],
+ "refs": [
+  {
+   "id": "POWER",
+   "label": "POWER box",
+   "name": "POWER fuse box: battery studs and ground bar (glove box)",
+   "x": -580,
+   "y": 480
+  }
+ ]
+}

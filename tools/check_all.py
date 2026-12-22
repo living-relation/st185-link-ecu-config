@@ -5,6 +5,7 @@
 Every gate runs read-only (--check mode): it rebuilds in memory and fails if a committed file is stale, but never
 writes, so the tree is untouched and CI can trust it.
 
+  tools/check_locks.py                     the originals are locked (Dan 2026-12-22): a change needs his words in VERIFIED.lock
   docs/harness/tools/check_wiring.py       the ONE wiring check (DECISIONS R221): the master wire list, sot/channels.csv
                                            (ECU settings), the IO table, the route drawings
   docs/harness/tools/build_drawings.py     layout tree, lengths, wire lists and the DRB102 map are current against the master
@@ -24,7 +25,10 @@ writes, so the tree is untouched and CI can trust it.
                                            trace_rules.json "exceptions" entry per violation, its src naming Dan's question ID
                                            and date; the tracer fails a stale one or one covering more than one finding (EX)
 
-After a wiring change: edit docs/harness/MASTER-wirelist.csv, then
+Soft (warns, never fails):
+  docs/harness/tools/tbh_data.py           the .tbh's own copies against the originals, and its one difference log
+
+After a wiring change (each file below is locked: .claude/rules/locked-originals.md first): edit docs/harness/MASTER-wirelist.csv, then
     python docs/harness/tools/check_wiring.py
     python docs/harness/tools/build_drawings.py <set>
     python docs/harness/tools/build_bundle_map.py
@@ -36,7 +40,8 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HARD = [["docs/harness/tools/check_wiring.py"],
+HARD = [["tools/check_locks.py"],
+        ["docs/harness/tools/check_wiring.py"],
         ["docs/harness/tools/build_drawings.py", "--check"],
         ["docs/harness/tools/build_bundle_map.py", "--check"],
         ["docs/harness/tools/check_corridors.py"],
@@ -50,6 +55,7 @@ HARD = [["docs/harness/tools/check_wiring.py"],
         ["cad/check_drawing_rules.py"],
         ["tools/check_doc_claims.py"],
         ["docs/harness/tools/trace_circuits.py", "--check"]]
+SOFT = [["docs/harness/tools/tbh_data.py"]]      # Dan 2026-12-22: a .tbh difference is a warning, never a failure
 
 
 def run(cmd):
@@ -63,6 +69,9 @@ def run(cmd):
 
 
 fails = [c[0] for c in HARD if run(c)]
+for c in SOFT:
+    if run(c):
+        print("WARN (soft, never fails): %s did not finish" % c[0])
 if fails:
     print("FAILED: " + ", ".join(fails))
     sys.exit(1)

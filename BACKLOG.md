@@ -154,5 +154,5 @@ goal 1-4 (then it gets its `[Gn]` tag and moves back up).
 
 - 2026-12-22 [BKLG] Fuse box, after every rev 8 drawing is approved: file rev 8 as models folder st185_fusebox_1101\revF (STEP, .f3d, drawings, parts lists) and re-render the fuse box trimetrics. needs owner yes: latest + 2 would retire revC.
 - 2026-12-22 [BKLG] Dan downloads the M3 insert STEP (McMaster 94459A140, login needed) on the work PC; cad/vendor/INDEX.md row 9. The BattRelay coil plug 282080-1 is still an envelope (2026-12-15 step 5 line, item 1).
-- 2026-12-22 [BKLG] Fork .tbh: after a master / layout tree / build_drawings change, rebuild docs/harness/tbh/ST185-harness-set.tbh with docs/harness/tools/gen_tbh.py in its own PR (no gate runs it; daily watch in the thread "Improve .tbh harness drawings"). DECISIONS "Fork .tbh committed".
+- 2026-12-22 [BKLG] When Dan says the .tbh is final and approved: go through docs/harness/tbh/TBH-DIFFERENCES.csv with him, row by row, for what (if anything) goes into the locked originals; or keep the .tbh as a separate mirror. Until then the .tbh is rebuilt from its own copies only (docs/harness/tools/tbh_data.py --build). DECISIONS "Originals locked; the .tbh has its own copies".
 - 2026-12-22 [BKLG] Sanitation sweep 14 waits until the other chat is up to speed (Dan B9, 2026-11-20).

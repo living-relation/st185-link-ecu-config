@@ -55,12 +55,17 @@ jobs:
           fi
           CHANGED="$(git diff --name-only "$RANGE")"
           echo "Changed files:"; echo "$CHANGED"
-          if echo "$CHANGED" | grep -qE '^(sot/|docs/harness/|bench/|apps/|tune/|docs/intercooler-turbo-study/model/inputs\.yaml$|XTREMEX-IO-TABLE\.html$|link_g4x_can_setup\.(json|lcs)$|link_g4x_realdash\.xml$|switchboard_frames\.json$|CAN-BUS-ID-ALLOCATION-TABLE\.md$|docs/sourcing/|tools/check_all\.py$|tools/check_doc_claims\.py$|\.github/workflows/checks\.yml$)'; then
+          if echo "$CHANGED" | grep -qE '^(sot/|docs/harness/|bench/|apps/|tune/|docs/intercooler-turbo-study/model/inputs\.yaml$|XTREMEX-IO-TABLE\.html$|link_g4x_can_setup\.(json|lcs)$|link_g4x_realdash\.xml$|switchboard_frames\.json$|CAN-BUS-ID-ALLOCATION-TABLE\.md$|docs/sourcing/|tools/check_all\.py$|tools/check_doc_claims\.py$|tools/check_locks\.py$|VERIFIED\.lock$|cad/fusebox/src/spec\.py$|cad/fusebox/rev8/fusebox-parts-|docs/enclosures/|\.github/workflows/checks\.yml$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "No checked files changed - skipping the checks (reported as passed)."
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
+      # The originals are locked (Dan 2026-12-22): runs on every change, whatever files it touched.
+      - name: Locked originals (a change needs Dan's words in VERIFIED.lock)
+        run: python3 tools/check_locks.py
+      - name: Lock check self-test
+        run: python3 tools/check_locks.py --self-test
       # Doc hygiene runs on every change (Markdown edits skip the heavy steps above).
       # WARN-ONLY: shows warning annotations, never fails the check.
       - name: Doc hygiene - passages duplicated across .md files (warn-only)
@@ -87,6 +92,9 @@ jobs:
       - name: Tree unchanged after check_all
         if: steps.scope.outputs.run == 'true'
         run: git diff --exit-code
+      - name: TBH copies self-test (differences are logged and only warn)
+        if: steps.scope.outputs.run == 'true'
+        run: python docs/harness/tools/tbh_data.py --self-test
       - name: Wiring check self-test (every check fails on a broken copy)
         if: steps.scope.outputs.run == 'true'
         run: python docs/harness/tools/check_wiring.py --self-test

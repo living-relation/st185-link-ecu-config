@@ -1,0 +1,772 @@
+{
+  "CAN-BUS-ID-ALLOCATION-TABLE.md": "8722d218f8ecb948dcb87ca77d12f87c012b7f09b1cb04a61d18130da12ba07b",
+  "CAN-BUS-MASTER-DESIGN.md": "432b4ca99aba4fa3bb87dd234f23936d42b973452e68e720f73ce66512dcc271",
+  "ECUMASTER_SWITCHBOARD_SETUP.md": "06dc7b8b65b2dcaeff8acd54a98dc968a8d7a6f903cb89a927a3a9effcd31b52",
+  "FUEL-SYSTEM.md": "331bc8da2789e68eba7cd7f4a5bb292c18a025e2837a37d010cf5c2596b57c7a",
+  "XTREMEX-IO-TABLE.html": "86ece740310dd22a6d58df5f5e51d723cf17ba019e4cc608007fecd9b22898e1",
+  "bench/frames.py": "77a3591c6a20dd77eab516ef75b95a9568184f243692140e4b6d1eaee2c00398",
+  "cad/fusebox/rev8/fusebox-parts-battrelay.csv": "060bf155f1122634b0d4017d013123204c470d96d1262311cebcbccb7a3fd6a8",
+  "cad/fusebox/rev8/fusebox-parts-logic.csv": "5779aa86cdfb93e0ba28589015558c2081bfddaaccec2c0a75bf9f45f92617c6",
+  "cad/fusebox/rev8/fusebox-parts-power.csv": "560fea86467216bb87ecdd90870df82e1537fb4da7611765e997d368983e6a96",
+  "cad/fusebox/src/spec.py": "3aa75f37f36c360b758ce3300bd1e360f535dc9fd69f4226bc669a88b5becdc1",
+  "docs/devices/SENSOR-AND-ACTUATOR-REFERENCE.md": "9cde4ad8e9514ec7175c1e6e9e731e3852bf1b1235048864b8c6b95ecd85db6f",
+  "docs/devices/VR-WHEEL-SPEED-CONDITIONER.md": "eb15366c11f6b8c7111fec8a4276b86b8774e64f30d78d94d1f461a6b0f37890",
+  "docs/enclosures/csb3-bom.csv": "e72cf1588ac123abacb2d023f45b57840e9b9271ee03443a61e8f9302ed180fe",
+  "docs/enclosures/csb3-hd34-pinmap.csv": "cb42ab46171bc1080efe393936fa4bc576e65a8286efa3b0a061f5c244d8591b",
+  "docs/enclosures/vr-conditioner-bom.csv": "042b5853069a16f1e0369b995b3287fa0918238da6bfaa5c26c5c8eec5c6c8c9",
+  "docs/harness/BUNDLE-MAP.html": "f561025540df630abd6125d3eb8e56105a84d25b83696e2c026c0b5c9b7a95f2",
+  "docs/harness/CIRCUIT-TRACE.html": "e6a984924db49a4c138c7670809cc158109e16f6e719798f48278daf6b8b8a11",
+  "docs/harness/MASTER-wirelist.csv": "f75ec75a428c29dce9ccffb1d99201bb937e6b961748c889d86283c806018268",
+  "docs/harness/circuit-plan.md": "e5038e1122f52d8b4b5e70ef3f0ce50d6a7d5f7f3d29192323193e0ed57b51aa",
+  "docs/harness/drawings/DRB102-bulkhead-map.png": "2b8fb64360a2d228593fa4b72ac54fe68720f41079194f694934563dc757155c",
+  "docs/harness/drawings/ST185-pin-chart.pdf": "6ccd5b48d96cfa126b22be239568689979e404cd677da882d761f33890dbb10e",
+  "docs/harness/harness-design-files.csv": "f57bafce3f9a6cda95e523835aceca357752e05d8c7a7fd34a25849adbbc6599",
+  "docs/harness/redesign/SPEC.md": "e3aaaedcd2f93eec7059c84e78666e71154fdb1346501c0d5e24709e7272c062",
+  "docs/harness/routes/ROUTE-16-ENGINE-MAIN.html": "e9cd0972081f0d7a1b3003a20cffd0e25afe0fbea80871924fff994251b18c4a",
+  "docs/harness/routes/ROUTE-17-FRONT.html": "7dde36ce2c3b54f782912e0fb9993583293f4695df55062f551a997f26f5f40f",
+  "docs/harness/splice-map/README.md": "130b24f5f5769f5ed1ed305441a49686eb6fc81ff4d58c66e1586170a8a81cdc",
+  "docs/harness/splice-map/img/p18_bay.png": "b7e120b74af43af921b66b1df476a4fd3bfcd6c6f482d640140e77555d96b0eb",
+  "docs/harness/splice-map/img/p18_ip.png": "3a233c80e03d640516ae7f5edb0885d15e2251864baedc2a314503f4b7b4ee35",
+  "docs/harness/splice-map/img/p20_jb1.png": "1c3143598da04b0a45e1d5b2b39ebffe2b75a9bb6f633b019b218450013dfdcf",
+  "docs/harness/splice-map/img/p23_jb2.png": "bbce1e02eb416132f1dab859530ea51b1f608023083037ed2c2057c2e3767e76",
+  "docs/harness/splice-map/img/p26_rb23.png": "0076435b68488ca0ca68fd60be03c4589c2e9288eb79e6e9f9e35db5441e4686",
+  "docs/harness/splice-map/img/p27_rb4.png": "2fb2b9007d7c0103087affac31a945a8a59538ae49105a0e317950ff18f1df7c",
+  "docs/harness/splice-map/img/p27_rb5.png": "41e602092fba1d1840cf4d0a76456f1867f3ccb148e8529ae1bd48520396b509",
+  "docs/harness/splice-map/img/p28_bay.png": "79b487f01a1568590f6a3f858c788a73419793b7c4afca829912ce1c64852f23",
+  "docs/harness/splice-map/img/p29_bay.png": "85f62524f184e7baf1ebd6e3789600c3b16bc7a845cd65de71eb3eb7a01acaf4",
+  "docs/harness/splice-map/img/p32_ip.png": "4eaf7dfd2d777fcb565f5fa78996559a0d8a0f7e55ceb3326e1ee56e978da3f5",
+  "docs/harness/splice-map/img/p33_ip.png": "66f833ce68c7d6505b4cfb7493a87229cd7397fc1d405b9cce1d1b8749a15e95",
+  "docs/harness/splice-map/img/p42_joints.png": "a62448013af6ed32a05224d86b725a9b4d0ec65527e28613489d9599e011aa57",
+  "docs/harness/splice-map/img/p44_joints.png": "89bce4fcb1b55ca024061e7ff36997ec34f8f64ab525143729407c281b8635ac",
+  "docs/harness/splice-map/img/p62_power.png": "a0bd3a9fe954f911508d55a32b522ad37c3e8d4630ef369fcfe5200d5705a331",
+  "docs/harness/splice-map/index.html": "b747a3c425f45be73592728c99d168482be03de85eb371f55bfde1c2e4571878",
+  "docs/harness/tools/ST185-harness.layout.json": "b22a74b68c774a075e4c8b6697e0f02a00dbf6ce641bfc4f03438adec3457d9a",
+  "docs/harness/tools/corridors.json": "b7c1c27e657be4a5628078620785e796b9f8e9f948f98f06fc3c18e681b65ad3",
+  "docs/harness/tools/gen_abeng.py": "244f7af67315bdb78c0ec85ddba4f37a5e8db172b51be42a4a26d38c68f155e9",
+  "docs/harness/tools/gen_antitheft.py": "960bbf775e9e4d42c620017d5083032142a7affc30a617d9dd4aa9330f95e307",
+  "docs/harness/tools/gen_cabin.py": "6c4949d040ce13deaedb914e965d34af48cdaca0ef13c16942ff7a2eab31ee01",
+  "docs/harness/tools/gen_cabinpower.py": "32e5cb094a2ad4023110374a36b23154f6bf661a2cd90c9c105a43fd62bdc6dd",
+  "docs/harness/tools/gen_dash.py": "dfd3f5de3f2ab0b3a8d3da09cd37eb3baea453a40617bdc92e660fbda1182293",
+  "docs/harness/tools/gen_engc.py": "7d0bb4e65ec50576402180a1a36bab5678f57c53b5ee2f85656983aead8fe143",
+  "docs/harness/tools/gen_heavydc.py": "937179478b94424a94211794e8247de18df22e5dfa81e52975e5cd5826593f3c",
+  "docs/harness/tools/gen_rearfuel.py": "c1c919f954aae1f24a477943e2fc9a47aae7950daa2d99b587b31f04897a1048",
+  "docs/harness/tools/gen_wheelspeed.py": "34ca08d419d46bcc2268df86bae3268dcec2ac0fb1d24ae2ee4c4deab3497363",
+  "docs/harness/tools/pin_chart/faces.json": "b666f6853990a336f01a2d967d5824d59da7f3cda1d2b8ff714415955603939f",
+  "docs/harness/tools/pin_chart/faces2.json": "231eb829fe8c137a9ddfa97681c4ab49cd60cb6b90c4066e51aa38907816b623",
+  "docs/harness/tools/placement_editor/seeds/AB-cabin.json": "c75b0c4652784356fe23ae6fd5309d1f22eaaffbe7d2e70a93c08aefcfe612e5",
+  "docs/harness/tools/placement_editor/seeds/AB-engine.json": "a598a65737b18d321e27b15961e79529dc7045770c3c9644ef728fb965954e04",
+  "docs/harness/tools/placement_editor/seeds/AntiTheft.json": "c7d6d5e2a08d5369b799061e2135473c02188a41b9d51fd885e02aee819bbfa5",
+  "docs/harness/tools/placement_editor/seeds/CabinPower.json": "29b66f060822ab7ed7c2de9ca697884fa44a7af196f980de8a38503b049ac5a8",
+  "docs/harness/tools/placement_editor/seeds/Dash.json": "4e1cca5d406db51a725505cd66334ffe57cccb7de71f72717a29760f0f9682c9",
+  "docs/harness/tools/placement_editor/seeds/EngineRoom-C.json": "3e73913bb5c541a381d3e9362df80c60514f1f48f43b3a62e6c64c53af4c7d13",
+  "docs/harness/tools/placement_editor/seeds/HeavyDC.json": "efbc0f76ef752c824de0a7282ae97fc2f240eb6cd7a9d4b5d290fc7174d3a024",
+  "docs/harness/tools/placement_editor/seeds/RearFuel.json": "76ad363f16fc4aae653fb9b304fb9888f34f389f7df7f9aa4b658fa609712335",
+  "docs/harness/tools/placement_editor/seeds/WheelSpeed.json": "772c193f3e6ab71c581cacf0e5c772972822ace6397f334b8bdad4933533b270",
+  "docs/harness/tools/trace_rules.json": "d4f467581a3270f61f8f070b80c2b2e5dea5eee374fc446615af066a454f3b06",
+  "docs/harness/wirelists/ST185-AB-cabin-wirelist.csv": "1963b885ac21078ba223e5097055816e1d8c3958cd00ac232163b1bff1fab632",
+  "docs/harness/wirelists/ST185-AB-cabin-wirelist.xlsx": "0a6d5e002ce8ae3cc3144b6dcb0720adad9c5402239c0e1124f3c327d605ae6e",
+  "docs/harness/wirelists/ST185-AB-engine-wirelist.csv": "a01165cbb2efb85b83a8245b70e57c10dab9c6b1bc9cb5adfebed62f2fcf9571",
+  "docs/harness/wirelists/ST185-AB-engine-wirelist.xlsx": "ffed0b344368d077ec4c2a267a607942fa502e4806d7b230092943cad594282c",
+  "docs/harness/wirelists/ST185-AntiTheft-wirelist.csv": "5ff109bea527c2bae51833a32fe0a0edcd1c13907fc8aaad9a04f0e194460cfc",
+  "docs/harness/wirelists/ST185-AntiTheft-wirelist.xlsx": "85bbf95679258bff3ad946c295dd1b72d1a0084f1dae34eda81c6fea4fcc2075",
+  "docs/harness/wirelists/ST185-CabinPower-wirelist.csv": "9fe558069301226d763700714b0bef8d031eebfd654c25813309142eed332e08",
+  "docs/harness/wirelists/ST185-CabinPower-wirelist.xlsx": "dffb232126fdd27e8257a82b362209f8fdcc8cd70d9c3ff9d29bdc76ac80f79b",
+  "docs/harness/wirelists/ST185-Dash-wirelist.csv": "6f3c45d1818425c65a74801e4171de53d7390c83561eddccb6567176fe97faea",
+  "docs/harness/wirelists/ST185-Dash-wirelist.xlsx": "d3915a57093d3e1d156813997d6597268897375c5dd950e1c4db7f521231053d",
+  "docs/harness/wirelists/ST185-EngineRoom-C-wirelist.csv": "6c1c1306fdc41c0ee6704129066c13db864ab00c59c90f0dfc7fe5757fbe157e",
+  "docs/harness/wirelists/ST185-EngineRoom-C-wirelist.xlsx": "da0f298e8adbe38a03c9a7e04f7c7b176e2037d793c0dc64bae1ad6c2f463bbf",
+  "docs/harness/wirelists/ST185-HeavyDC-wirelist.csv": "dc2d9d64bea697e45a2031ea49354681b41726c7a0e8cce5eb6ca44c44db2822",
+  "docs/harness/wirelists/ST185-HeavyDC-wirelist.xlsx": "2ac0e3f6bfcc2665aa07fc7c83d10499ae77a8bb3b64af41bd69f0fa61535186",
+  "docs/harness/wirelists/ST185-RearFuel-wirelist.csv": "5354ebf014e3ef6d60be5ff6a4ac1c6805beb71ef81169017044bd4c5384dd85",
+  "docs/harness/wirelists/ST185-RearFuel-wirelist.xlsx": "2754a691f266b9b63e50e943d29d6346f0074377fee612234688782f70d22686",
+  "docs/harness/wirelists/ST185-WheelSpeed-Front-wirelist.csv": "3949f846f0450c3e9aed8f4880b6f4d26ce8380a83a06068efc5d54a5fbb9dcb",
+  "docs/harness/wirelists/ST185-WheelSpeed-Front-wirelist.xlsx": "746e2b1b3946f27c7dc0f2727355ae28252f5fc0e2c96a5d85a44a1586fb8050",
+  "docs/harness/wirelists/ST185-WheelSpeed-Rear-wirelist.csv": "0a94619a652422aa360696f4b124d32e900f7cf1a97d95505809127f104e6d23",
+  "docs/harness/wirelists/ST185-WheelSpeed-Rear-wirelist.xlsx": "f4c2a1949c20081a3864c8ff1dc7f348dfb0b21a33d04861e5e665fe15c560ac",
+  "docs/harness/wirelists/option-a-examples.html": "68d4d874ed232fe588ea056b4ca891e317dcb65509a5ec45c84a76ad5ab44b0b",
+  "docs/sourcing/PROJECT-BOM.csv": "fe0eab0bf3e5e7c48a425d8390804ae593e3f038379f9953721b670e1376c016",
+  "docs/sourcing/PROJECT-BOM.xlsx": "650025b09ba4f3f9cabe680fd6c796103f236dcf52e9e994479a45f953e4bded",
+  "docs/sourcing/bom-links.csv": "01a34c8bab81114745d62975f18619eb3b2b823197ac27577f1a70d4443c4fd1",
+  "docs/sourcing/harness-parts.csv": "dab2e54685cf309abbb5f4276b05fd2fd1c85982db69324a27fdd57d08c5ab52",
+  "docs/sourcing/mech-extra.csv": "f486d22631124babeaa0910e4361b74badaba949c9890a34a8d507f512047975",
+  "docs/sourcing/reference-parts.csv": "132e8156c8c788c439caff10d6377c8258b52f1ea1b23f1b54bb2c166b4f6adb",
+  "docs/sourcing/te-on-hand-bom.csv": "fb74b2ac0ffaa81ae24d22ba342b0b77eb9fbd69b9422cae96cfc79d987a809c",
+  "link_g4x_can_setup.json": "ea42f4b96438660482b9722b746de28321d9484d43590f8ce427a9222fb81a73",
+  "link_g4x_can_setup.lcs": "d0a697fe7940e7dec6fa211120fae3e23b75093698367aa867cd099f5b3fd732",
+  "link_g4x_realdash.xml": "8603e4e4d60319f03314752019559c3c03641382522ca6676e714574a00f77eb",
+  "sot/channels.csv": "18ab23fe4f866e44c5677f3a9ad3127d5f9981dc412b725b418cbce3bf02838c",
+  "sot/fuse-relay-map.csv": "96db23cc5b4966eee711681b6668665bdb58f83fdff03cd465448a67b6a6f692",
+  "switchboard_frames.json": "541bea8ac3d73f47e4c572dc54ba30e0ba91e3bd7fa4464c4efafdcc10853cf1",
+  "tune/docs/5SGTE_QUICK_CARD.md": "58fdaab00ac94412355f3f50ccadd3c308a756b2b9027ec16a177fb3dbe02681",
+  "tune/docs/5SGTE_TIMING_BELT_GUIDE.md": "d10e541b611d5aa825955c46dfe357dceb0de26b33ec7b0a8927b64262f9a20f",
+  "tune/docs/BASE_MAP_APPLY_GUIDE.md": "87b4f5b2461face52b5858d92daeb92ef1783eaf9cb260208e0e721e2eadb823",
+  "tune/docs/DRIVEABILITY_TUNING.md": "186633d9ede133a7f4e5340f89edc27a96ebc1a5a08373665b8dbe76dd56fd55",
+  "tune/docs/ENGINE_SPEC.md": "8932f1ae7b59959ae32b23bbcc6d470d5040e029c4f7f9ec31a710cf0681891d",
+  "tune/docs/FEATURES_AC_IDLE_CRUISE_TC.md": "68406a4dbd8ffb674fc71d03a2b82cfde82aedaff232768f3072ea572297c6b6",
+  "tune/docs/LIMITS_PROTECTION_TRACKER.xlsx": "95e44f168397c3a7f8f32d4881df9bcb6c901ab3de5c71e12bc23ba55407a4f9",
+  "tune/docs/LIMITS_STARTUP_VS_TUNED.md": "971303d92d7eabfed64d039aebf474c21b74367c5d24ea93562ad8da4e827343",
+  "tune/docs/OPERATOR_FIRST_START.md": "130e5411e502d41d3331c8b8d0d6d496a57a910d15d281a3fbed6703b5fd8c03",
+  "tune/docs/PROTECTION_AND_WARNINGS.md": "dbc97c672b82dc69a61f86d2eb1ebbe61212c6127fb5e81e79c08bc4b67ffe13",
+  "tune/docs/RESEARCH.md": "f3c1f4a9429633f6b7f20922e9a9a4d7c67b1358b3ea8557e2699ae935d91333",
+  "tune/docs/STREET_DRIVE_LIMITS.md": "d4ecd47013b2d8087e976172f77f7ec302afccb93d837ed4a44d087c76537d70",
+  "tune/docs/TRIGGER_COP_SETUP.md": "1d84d4a570704412b2a340c50ea254facf95cf86bff537bb4f086691988a3c3b",
+  "tune/docs/boost_plan.png": "640cd0b8200389f57bab655d506eccc45e6b668162130a15c0ac80bd35b40205",
+  "tune/engine_constants.yaml": "3ba68e43c6a7a54c861d78615c16c77d4f8fcb07226aeb6e9c3cc386b74cca1a",
+  "tune/limits.yaml": "fa074190ef235c9a7138e9af0b92ca1d86dfdd71024700e8c88edc66d35181e0",
+  "tune/tables/boost_duty_base_pct.csv": "e2b5e0b3e7b3049138e8f7c8b6ba5bcab5cc4f61b6460a4628883b01560f0345",
+  "tune/tables/boost_shakedown_stages.csv": "c7c31141df72ca9a22523e030a9defd2b50dc363cbf45ab098d03dddde798d1a",
+  "tune/tables/boost_target_ethanol_mult.csv": "b867aa1d8ddcd62401bcd5129e500cd9ed8c4e48ad4d434297318b39b92355ec",
+  "tune/tables/boost_target_full_detail.csv": "e8057e00c9dc657cf9e3f107a51210587a92f1dc28d878144eb8ccd6e9e1eae5",
+  "tune/tables/boost_target_full_psi.csv": "c097934de23a1fd2b98184c8ca0762aff216f456823f707404f2613563258e59",
+  "tune/tables/boost_target_psi.csv": "eb7cff6a2dfa47ddd4965b21f845778e84b1564c7f3e3ee6255b02789df6d197",
+  "tune/tables/fuel_temp_density_comp.csv": "c1731f8cad4d5fca991d7d64ccb6fcf8e12802228640de469b080d7b3a8d36bd",
+  "tune/tables/ignition_base_deg.csv": "24d4431cfd16b59dfb1c04a33e08349b7815b285666c6409dc4e21eda9de4c95",
+  "tune/tables/injector_dead_time_ms.csv": "71ce99f4ef89a1749392c399c502d64a95c1ac4642776bd40d7478cef95767ac",
+  "tune/tables/lambda_target.csv": "e06e4f6b54daa84d9021a1b3e348a54eeb31050bee721e720a8ade3a30058196",
+  "tune/tables/multi_fuel_blend.csv": "d841a5a3301eeca54e7a5c456ee4111cd3be6e69d6b9dcd8a37bd6e4a486f487",
+  "tune/tables/ve_base_pct.csv": "1a5844452b4471097d6ea0544db8f0c7ca3932a801230497bc296dc1fd73233c",
+  "tune/tables/ve_e85_pct.csv": "79bc2d2a3936d7e247989cd956fa54a7bffe463816e8b7ef59a5400f48823f3f",
+  "tune/tables/warmup_fuel_temp_trim.csv": "3eeda68282c35e63dfc65dc3b26dfd1e73dc0147a8e8fe13874eb13c1eb72fbd",
+  "_history": [
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "CAN-BUS-ID-ALLOCATION-TABLE.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "CAN-BUS-MASTER-DESIGN.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "ECUMASTER_SWITCHBOARD_SETUP.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "FUEL-SYSTEM.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "XTREMEX-IO-TABLE.html"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "bench/frames.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "cad/fusebox/rev8/fusebox-parts-battrelay.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "cad/fusebox/rev8/fusebox-parts-logic.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "cad/fusebox/rev8/fusebox-parts-power.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "cad/fusebox/src/spec.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/devices/SENSOR-AND-ACTUATOR-REFERENCE.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/devices/VR-WHEEL-SPEED-CONDITIONER.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/enclosures/csb3-bom.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/enclosures/csb3-hd34-pinmap.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/enclosures/vr-conditioner-bom.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/BUNDLE-MAP.html"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/CIRCUIT-TRACE.html"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/MASTER-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/circuit-plan.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/drawings/DRB102-bulkhead-map.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/drawings/ST185-pin-chart.pdf"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/harness-design-files.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/redesign/SPEC.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/routes/ROUTE-16-ENGINE-MAIN.html"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/routes/ROUTE-17-FRONT.html"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/README.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p18_bay.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p18_ip.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p20_jb1.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p23_jb2.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p26_rb23.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p27_rb4.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p27_rb5.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p28_bay.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p29_bay.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p32_ip.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p33_ip.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p42_joints.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p44_joints.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/img/p62_power.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/splice-map/index.html"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/ST185-harness.layout.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/corridors.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/gen_abeng.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/gen_antitheft.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/gen_cabin.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/gen_cabinpower.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/gen_dash.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/gen_engc.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/gen_heavydc.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/gen_rearfuel.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/gen_wheelspeed.py"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/pin_chart/faces.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/pin_chart/faces2.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/placement_editor/seeds/AB-cabin.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/placement_editor/seeds/AB-engine.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/placement_editor/seeds/AntiTheft.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/placement_editor/seeds/CabinPower.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/placement_editor/seeds/Dash.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/placement_editor/seeds/EngineRoom-C.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/placement_editor/seeds/HeavyDC.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/placement_editor/seeds/RearFuel.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/placement_editor/seeds/WheelSpeed.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/tools/trace_rules.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-AB-cabin-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-AB-cabin-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-AB-engine-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-AB-engine-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-AntiTheft-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-AntiTheft-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-CabinPower-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-CabinPower-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-Dash-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-Dash-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-EngineRoom-C-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-EngineRoom-C-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-HeavyDC-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-HeavyDC-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-RearFuel-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-RearFuel-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-WheelSpeed-Front-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-WheelSpeed-Front-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-WheelSpeed-Rear-wirelist.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/ST185-WheelSpeed-Rear-wirelist.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/harness/wirelists/option-a-examples.html"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/sourcing/PROJECT-BOM.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/sourcing/PROJECT-BOM.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/sourcing/bom-links.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/sourcing/harness-parts.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/sourcing/mech-extra.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/sourcing/reference-parts.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "docs/sourcing/te-on-hand-bom.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "link_g4x_can_setup.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "link_g4x_can_setup.lcs"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "link_g4x_realdash.xml"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "sot/channels.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "sot/fuse-relay-map.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "switchboard_frames.json"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/5SGTE_QUICK_CARD.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/5SGTE_TIMING_BELT_GUIDE.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/BASE_MAP_APPLY_GUIDE.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/DRIVEABILITY_TUNING.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/ENGINE_SPEC.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/FEATURES_AC_IDLE_CRUISE_TC.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/LIMITS_PROTECTION_TRACKER.xlsx"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/LIMITS_STARTUP_VS_TUNED.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/OPERATOR_FIRST_START.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/PROTECTION_AND_WARNINGS.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/RESEARCH.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/STREET_DRIVE_LIMITS.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/TRIGGER_COP_SETUP.md"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/docs/boost_plan.png"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/engine_constants.yaml"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/limits.yaml"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/boost_duty_base_pct.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/boost_shakedown_stages.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/boost_target_ethanol_mult.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/boost_target_full_detail.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/boost_target_full_psi.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/boost_target_psi.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/fuel_temp_density_comp.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/ignition_base_deg.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/injector_dead_time_ms.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/lambda_target.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/multi_fuel_blend.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/ve_base_pct.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/ve_e85_pct.csv"
+    },
+    {
+      "date": "2026-12-22T13:59:11Z",
+      "action": "lock",
+      "path": "tune/tables/warmup_fuel_temp_trim.csv"
+    }
+  ]
+}

@@ -30,6 +30,7 @@ The store is `<Projects>\_claude\Claude Projects\Working Memory\memory\st185-lin
 
 
 ## Before any wiring or CAN change
+0. **The originals are LOCKED (Dan 2026-12-22):** every harness.design file, wire list, spec, BOM, buy list, layout map, CAN setup, tune table and other source of truth. Ask Dan to lift the lock for each change, then lock again: `.claude/rules/locked-originals.md`. The .tbh works only from its own copies in `docs/harness/tbh/data/`.
 1. **Wiring:** ONE source of truth, `docs/harness/MASTER-wirelist.csv`. `sot/channels.csv` is ECU settings only; `XTREMEX-IO-TABLE.html` is its visual face. The wire lists, pin chart, DRB102 map and BOM are generated from the master; no script writes the master, except `build_drawings.py --write-lengths` for the lengths of placed harnesses (DECISIONS "Placement and lengths (B8)"). A change is done only when every wiring surface agrees (DECISIONS Rule 1).
 2. **CAN:** reconcile across Link ECU, center cluster, RealDash, ECUMaster CSB3 (DECISIONS Rule 2). Frozen cluster wins. Write the repo CAN files now; `bench/check_parity.py` green.
 3. **ECU harness:** loom A and B are ONE harness, `AB` (`AB-cabin`, `AB-engine`); ECU pins move only per DECISIONS B19. One layout tree, `ST185-harness.layout.json`; one harness.design file per harness (B6).
@@ -51,6 +52,8 @@ CAN bus: one bus, CAN 1 (DECISIONS B17).
 Python 3.14. The gates, run before every commit:
 ```bash
 python tools/check_all.py
+python tools/check_locks.py --self-test
+python docs/harness/tools/tbh_data.py --self-test
 python docs/harness/tools/check_wiring.py
 python docs/harness/tools/build_drawings.py --check
 python docs/harness/tools/check_corridors.py
@@ -72,7 +75,7 @@ Pin chart: `uv run --no-project --python 3.14 --with playwright --with openpyxl 
 - Keep local `main` in sync with `origin/main` (`git pull --ff-only` at session start and after every merge; DECISIONS B28, Dan 2026-10-31).
 - `main` is protected: PRs only, every check green. Every PR body has a `Rows: <n>, <n>` line (BACKLOG row IDs, kept from the old tracker) or `Rows: none` (A96 a), and a `State:` line (pr-closeout). Run the pr-closeout skill right after a PR opens (A96 a; B28). Never force-push.
 - Always clean up after yourself: your own worktrees, branches and scratch files, deleted by name (Dan 2026-11-03; DECISIONS "Where data lives (B3)"); the worktree your session is running in stays for `tools/hygiene.ps1` (B28 "Never remove your own worktree").
-- Standing yes (Dan Y2 a, Y3 a, 2026-11-09): delete leftovers Dan has already approved without asking again; start the next harness.design rebuild on the STATE / BACKLOG list without asking. harness.design files are changed or created without showing Dan first, and every report gives each changed or new file's https://app.harness.design/<documentId> link (Dan 2026-11-15; DECISIONS B6 "harness.design changes and links"), but only while the master and layout are unchanged: a master / SOT change (master, `sot/*`, layout tree or seeds, `corridors.json`, `spec.py`, DECISIONS rules) or any work outside harness files is asked first, and the report lists every master / SOT cell changed (Dan A48 a).
+- Standing yes (Dan Y2 a, Y3 a, 2026-11-09): delete leftovers Dan has already approved without asking again; never for a locked original. The old standing yes to rebuild or change harness.design files without asking ended 2026-12-22 (Dan: every change to a locked file asks for the lock to be lifted). Every report still gives each changed or new harness.design file's https://app.harness.design/<documentId> link and lists every master / SOT cell changed (Dan A48 a).
 - Worktrees live inside the project folder at `.claude/worktrees/<name>` (git-excluded), never as sibling folders (Dan 2026-11-08).
 - Bad data, stale files or drift found: fix it with the cleanup / consolidation / drift tools and skills (repo-cleanup, git-checker, session-sweep, the drift checks in `tools/check_all.py`) (Dan 2026-11-03).
 - Sanitation sweep (Dan W1 2026-11-09): after every 3 merged PRs, the main session starts a read-only subagent that lists stale files, conflicts, broken pointers and STATE / BACKLOG drift against `origin/main` and reports to the main session; the main session fixes the findings in a normal PR (deletions still need Dan's yes).
