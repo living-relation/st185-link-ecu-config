@@ -249,8 +249,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Pad_Out_CuC110_25p4x3p2": "80b8062fef2cf5ac"
    },
-   "rev": "C.03",
-   "pdf_sha": "3439f842c2c12d36"
+   "rev": "C.04",
+   "pdf_sha": "c08499f92d778a49"
   },
   "ST185-FB-113": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-113.pdf",
