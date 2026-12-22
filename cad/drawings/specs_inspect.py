@@ -1072,6 +1072,9 @@ def _fb111(p):
     p.update(FB111_LAYOUT)
     p['overall'] = False
     p['max_hole_groups'] = 0
+    p['ordinates'] = False
+    p['hole_callouts'] = False
+    p['iso_at'] = (350, 170)                         # trimetric at the sheet scale (3:1)
     p['dims'] = list(FB111_DISPLAY)
     p['notes'] = list(p['notes']) + [INSPECT_NOTE_M.format(n=2)]
     p['extra_sheets'] = [FB111_SHEET2]
