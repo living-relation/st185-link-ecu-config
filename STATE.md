@@ -13,7 +13,7 @@ Updated: 2026-12-22 -- Claude, fuse box drawings thread
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-112 are approved (N9); FB-113 C.04 is drawn (2 sheets) and goes to Dan on card N10; then FB-114 to FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
+- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-112 are approved (N9); FB-113 C.04 is drawn (2 sheets) and goes to Dan on card O1; then FB-114 to FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
 - [NEXT] Side work, .tbh only (thread "Improve .tbh harness drawings"): L5 a done in the .tbh picture (six front parts drawn inside the car); merge Harness Designer PR 2, then the new installer and a dated .tbh copy to DansPC.
 
 ## Pointers
@@ -22,4 +22,4 @@ Updated: 2026-12-22 -- Claude, fuse box drawings thread
 - Latest_ADR: Integration mode 2026-12-22; H2 (2026-12-22); Template refresh 2026-12-22
 - Last_Cleanup: 2026-12-22 @ ed9a1116
 - Kept_Branches: claude/integration (never deleted)
-- Question_Counter: N10
+- Question_Counter: O1
