@@ -130,7 +130,7 @@ goal 1-4 (then it gets its `[Gn]` tag and moves back up).
 
 - 2026-12-08 [BKLG] H9 a: 6 AWG TXL `w_pdb_jb1` has no maker OD (TXL data sheets stop at 8 AWG, e.g. Prestolite TXL PD362474), so `build_drawings.od()` still counts it as 1.6 mm; find a maker sheet for the bought 6 AWG wire (or confirm the part is GXL / SGX) and add it.
 - 2026-12-08 [BKLG] H9 a: the glove-box bundle GB -> GB_T (54 wires + 6 x 1/0, about 44.7 mm est.) is at the top of the DR-25 range (DR-25-2, 51 mm expanded, under the 15 % margin); Dan named expandable sleeving as the other option for big bundles.
-- 2026-12-08 [BKLG] Delete "ST185-HeavyDC Rev G" (Zv38) in the harness.design desktop app under the lock, now that Rev H (m069) passed its checks.
+- [closed 2026-12-22] 2026-12-08 line (delete the old "ST185-HeavyDC Rev G" harness.design file): not to be done. Dan 2026-12-15: no harness.design file is deleted without his fresh yes naming it.
 
 ## 2026-12-08 -- docs cleanup pass (Dan B4 a; plan: claude.ai doc "ST185 docs cleanup plan")
 
@@ -145,7 +145,14 @@ goal 1-4 (then it gets its `[Gn]` tag and moves back up).
 ## 2026-12-19 -- whole-car harness validation answers (thread "Validate harness end to end with TBH file", Dan M1-M8)
 
 - 2026-12-19 [BKLG] Buy (agents never order): Blue Sea 7139 breaker x1; Panduit PV10-56R x2 (breaker studs); more M22759/16-12-2 (starter S is now 4.36 m), M22759/16-14-2 (horn feed), M22759/16-20-2 and J1128-TXL-20-RED (VSS +12 V); PROJECT-BOM has the counts.
-- 2026-12-19 [BKLG] The harness.design files and the fork .tbh carry M1-M8 (README "Current harness.design files"). The old revisions (AB-cabin 1 Rev F, AB-cabin 2 Rev J, AB-engine Rev K, EngineRoom-C Rev L, HeavyDC Rev H, Dash Rev F, CabinPower Rev H) stay in the app until Dan says to delete them.
+- 2026-12-19 [BKLG] The harness.design files and the fork .tbh carry M1-M8 (README "Current harness.design files"). The old revisions (AB-cabin 1 Rev F, AB-cabin 2 Rev J, AB-engine Rev K, EngineRoom-C Rev L, HeavyDC Rev H, Dash Rev F, CabinPower Rev H) stay in the app until Dan says to delete them. 2026-12-22: all 7 are kept, the delete card was withdrawn; nothing to do unless Dan asks.
 - 2026-12-19 [BKLG] Check with a maker document, then fix the parts list: 3-1447221-4 insulation range (validation read 1.6-1.9 mm on the TE drawing; the parts list says 1.6-2.2) and the Blue Sea 5104 rating (parts list 32 V / 2000 A; a search snippet of bluesea.com said 70 V / 2500 A).
 - 2026-12-19 [BKLG] needs owner yes: w_cabin_gnd by the N60 a fuse-sum is 47.5 A with the K-ON coil return (K7 a) against 45 A for 10 AWG; the real load is about 15 A. Ask whether coil and sense returns count in the fuse-sum.
 - 2026-12-19 [BKLG] Seal and lug fit from maker drawings (validation 2026-12-15): about 40 thin wires in DT standard-seal plugs, 10 ECU wires under the Superseal 1.6 mm minimum, 5 wires under the DRB size-12 minimum, 4 fan wires under the DTHD 8 AWG seal, the CSB3 HD30 and ETB MQS seals, Klauke 10 mm2 lugs on 10 AWG. Pick thin-wall (E-seal) parts or check with parts in hand.
+
+## 2026-12-22 -- state cleanup (thread "Confirm repo state and clean up"; lines moved out of STATE.md)
+
+- 2026-12-22 [BKLG] Fuse box, after every rev 8 drawing is approved: file rev 8 as models folder st185_fusebox_1101\revF (STEP, .f3d, drawings, parts lists) and re-render the fuse box trimetrics. needs owner yes: latest + 2 would retire revC.
+- 2026-12-22 [BKLG] Dan downloads the M3 insert STEP (McMaster 94459A140, login needed) on the work PC; cad/vendor/INDEX.md row 9. The BattRelay coil plug 282080-1 is still an envelope (2026-12-15 step 5 line, item 1).
+- 2026-12-22 [BKLG] Fork .tbh: after a master / layout tree / build_drawings change, rebuild docs/harness/tbh/ST185-harness-set.tbh with docs/harness/tools/gen_tbh.py in its own PR (no gate runs it; daily watch in the thread "Improve .tbh harness drawings"). DECISIONS "Fork .tbh committed".
+- 2026-12-22 [BKLG] Sanitation sweep 14 waits until the other chat is up to speed (Dan B9, 2026-11-20).
