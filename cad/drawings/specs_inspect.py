@@ -1169,7 +1169,7 @@ def _fb113(p):
     p['max_hole_groups'] = 0
     p['ordinates'] = False
     p['hole_callouts'] = False
-    p['iso_at'] = (330, 175)                         # trimetric at the sheet scale (2:1)
+    p['iso_at'] = (300, 130)                         # trimetric at the sheet scale (2:1), clear of the border and rev log
     p['dims'] = list(FB113_DISPLAY)
     # Notes name only this part (Dan 2026-12-17 / 2026-12-22): faces by their place, not their use.
     p['notes'] = [_part_only(n) for n in p['notes']] + [INSPECT_NOTE_M.format(n=2)]
