@@ -213,8 +213,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#BattRelay_Base_PA12_printed": "c3c4bd01fa659983"
    },
-   "rev": "J.03",
-   "pdf_sha": "7a7fce8e9d93700a"
+   "rev": "J.04",
+   "pdf_sha": "f6bf89b83d14de84"
   },
   "ST185-FB-109": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-109.pdf",
