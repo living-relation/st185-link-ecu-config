@@ -237,8 +237,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Bar_Power_CuC110_25x6p35": "fa3969d8f63fc4a5"
    },
-   "rev": "C.03",
-   "pdf_sha": "6a752136f6c67e9c"
+   "rev": "C.04",
+   "pdf_sha": "38df86d1f515957b"
   },
   "ST185-FB-112": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-112.pdf",
