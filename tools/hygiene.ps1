@@ -91,6 +91,12 @@ if ($mainTree.Branch -ne 'main') {
 [void](Run-Git $main worktree prune)
 $gh = Get-Command gh -ErrorAction SilentlyContinue
 $kept = @()
+# The integration branch (repo-profile.json) is never deleted (DECISIONS "Integration mode", Dan 2026-12-22).
+$integration = $null
+$profilePath = Join-Path $main 'repo-profile.json'
+if (Test-Path -LiteralPath $profilePath) {
+  $integration = (Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json).integration_branch
+}
 foreach ($t in $trees | Select-Object -Skip 1) {
   if (-not (Test-Path -LiteralPath $t.Path)) { continue }
   if (-not ($t.Path -like "$wtRoot\*")) { continue }          # only .claude\worktrees\
@@ -99,6 +105,7 @@ foreach ($t in $trees | Select-Object -Skip 1) {
   $skip = $null
 
   if (-not $b) { $skip = 'detached HEAD' }
+  elseif ($integration -and $b -eq $integration) { $skip = 'integration branch, never deleted' }
   elseif ($t.Locked) { $skip = 'worktree is locked (git worktree lock)' }
   elseif (Same-Path $t.Path $here) { $skip = 'this is the current directory' }
   elseif ((Run-Git $t.Path status --porcelain).Out) { $skip = 'uncommitted or untracked files' }
