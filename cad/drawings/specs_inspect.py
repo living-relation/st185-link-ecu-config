@@ -916,7 +916,126 @@ def _fb108(p):
     p['iso_at'] = (330, 160)
     p['extra_sheets'] = [FB108_SHEET2, FB108_SHEET3, FB108_SHEETC, FB108_SHEET4, FB108_SHEET5]
 
-APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108}
+# ---------------------------------------------------------------------------------------------------------------- FB-109
+# Battery relay box cover, the STEP frame as drawn (no turn; X along the box, Y front -50.75 .. back 50.75), except sheet 6 (turned
+# 90: X = -y, Y = x). Z 0 = the lip underside. Values from the rev 8 STEP B-rep (feat109 / cyl109 scratch, 2026-12-22; rev M: the
+# lid label K-FP, was K_FP (E3 a), and both wire notches 0.75 deeper for the Klauke 1R6 lug barrel (K4 a), found by the B-rep check
+# against the models folder revE). Sheet-1 frame:
+#   lip X +-96.75 / Y +-50.75, z 0 - 6.0; wall skin X +-95.25 / Y +-49.25 up to z 41.5, R6.0 round to the top z 47.5; inside X +-92.75
+#   / Y +-46.75 up to z 41.5, R3.5 round to the lid underside z 45.0. Plan corners (centres X +-82.0, Y +-36.0): lip R14.75, wall
+#   R13.25, inside R10.75. 4 side ribs 3.0 wide (centres X +-70.0, both sides), 4 end ribs 3.0 wide (centres Y 4.0 and 34.0, both
+#   ends), faces flush with the lip, z 6.0 - 41.0. 4 snap tabs 12.0 wide (X +-40.0 .. +-52.0, both sides) between 1.2 slots up to
+#   z 11.0; catch bump R1.2 x 11.0 inside, centre z 2.5. 3 lip holes dia 3.4 THRU, centre z 1.5 (open at the bottom): front X -59.0
+#   and 59.0, back X -59.0. 16 vent slots 2.6 x 14.0 THRU both side walls, X -26.0 + 18k, z 19.75 and 27.75. Wire notches 9.0 wide
+#   (Y -19.5 .. -10.5), one each end, up from the bottom, R4.5 top: right end top z 42.1, left end 41.3. Coil notch 5.0 wide
+#   (Y -42.5 .. -37.5), right end, R2.5 top z 26.33. Labels engraved 0.5 deep.
+FB109_LAYOUT = dict(scale=0.5, gx=45, gy=12, areaW=300, area_y0=77)
+_VX9 = (-26.0, -8.0, 10.0, 28.0)
+FB109_SLOTS = [('A%d' % (k + 1), (x, -50.75, z)) for k, (z, x) in enumerate([(z, x) for z in (27.75, 19.75) for x in _VX9])]
+_LBL9 = (7.0, 20.0, 47.5)                                    # the K-FP label (rev M)
+FB109_DISPLAY = [
+    _o('front', 'u', 'below', (-96.75, -50.75, 0.0), [((96.75, -50.75, 0.0), 'LIP')], origin_name='LIP'),
+    _o('front', 'v', 'left', (-96.75, -50.75, 0.0), [((-82.0, -50.75, 47.5), 'TOP')], origin_name='BOTTOM'),
+    _o('right', 'u', 'below', (96.75, -50.75, 0.0), [((96.75, 50.75, 0.0), 'LIP')], origin_name='LIP'),
+]
+# Sheet 2 (1:1): the top view: plan corners, labels.
+FB109_SHEET2 = dict(
+    FB109_LAYOUT, notes=[], scale=1, hide_views=['front', 'right'], view_at={'top': (150, 170)},
+    dims=[
+        note('top', (92.43, -46.43, 6.0), '4X R14.75 LIP', 12, -14),
+        note('top', (91.37, 45.37, 41.5), '4X R13.25 WALL', 12, 14),
+        note('top', _LBL9, 'LABELS ENGRAVED\n0.5 DEEP; TEXT\nPER THE 3D MODEL', -60, 45),
+    ])
+# Sheet 3 (1:1): the front: the vent slots and the lip holes in a hole table (the slots go through both side walls; hole B1
+# through both lips), rib and tab ordinates; detail B: a snap tab (leader down through the gap in the ordinate labels).
+FB109_HOLES = FB109_SLOTS + [('B1', (-59.0, -50.75, 1.5), (0, -5.0)), ('B2', (59.0, -50.75, 1.5), (0, -5.0))]
+FB109_SHEET3 = dict(
+    FB109_LAYOUT, notes=['4X SNAP TAB, 2 EACH SIDE, BOTH SIDES ALIKE (DETAIL B); CATCH BUMP: SECTION B-B, DETAIL C.'],
+    scale=1, hide_views=['top', 'right'], view_at={'front': (165, 170)},
+    dims=[
+        ('htable', 'front', (-96.75, -50.75, 0.0), FB109_HOLES,
+         {'at': (300, 262), 'blocks': 1, 'tag_off': (0.0, 3.2), 'title': 'HOLE TABLE',
+          'size_of': {'A': 'SLOT 2.6 x 14.0 THRU BOTH WALLS', 'B1': '%s3.4 THRU BOTH LIPS' % U, 'B2': '%s3.4 THRU THE FRONT LIP' % U},
+          'sizes': ['A: (X, Y) = SLOT CENTRE, LONG AXIS ALONG X.', 'B: OPEN AT THE BOTTOM.'],
+          'datums': ['X: FROM THE LEFT LIP FACE;', 'Y: FROM THE BOTTOM']}),
+        _o('front', 'u', 'below', (-96.75, -50.75, 0.0), [((-95.25, -50.75, 6.0), 'WALL'), ((-70.0, -50.75, 6.0), 'RIB'),
+                                                          ((-46.0, -50.75, 0.0), 'TAB'), ((46.0, -50.75, 0.0), 'TAB'),
+                                                          ((70.0, -50.75, 6.0), 'RIB'), ((95.25, -50.75, 6.0), 'WALL'),
+                                                          ((96.75, -50.75, 0.0), 'LIP')], origin_name='LIP'),
+        _o('front', 'v', 'left', (-96.75, -50.75, 0.0), [((-96.75, -50.75, 6.0), 'LIP'), ((-70.0, -50.75, 41.0), 'RIB')],
+           origin_name='BOTTOM'),
+        note('front', (-70.0, -50.75, 30.0), '4X SIDE RIB 3.0 WIDE, 2 EACH\nSIDE AT THE SAME X, FACE\nFLUSH WITH THE LIP', -10, 40),
+        note('front', (93.49, -50.75, 45.74), 'R6.0 OUTSIDE EDGE, ALL ROUND', -30, 22),
+    ],
+    details=[
+        dict(parent='front', label='B', center=(-46.0, -50.75, 5.5), radius=9.0, scale=2, at=(178, 88),
+             dims=[('lin', (-52.0, -50.75, 0.0), (-40.0, -50.75, 0.0), 'h', -5, '12.0'),
+                   ('lin', (-53.2, -50.75, 0.0), (-52.0, -50.75, 0.0), 'h', -11, '1.2'),
+                   ('lin', (-53.2, -50.75, 0.0), (-53.2, -50.75, 11.0), 'v', -5, '11.0')]),
+    ])
+# Sheet 4 (1:1): the right end: the wire notch and the coil notch (rev M: the wire notch 0.75 deeper), end ribs. Leaders run down
+# through the gaps in the ordinate labels.
+FB109_SHEET4 = dict(
+    FB109_LAYOUT, notes=[], scale=1, hide_views=['top', 'front'], view_at={'right': (150, 170)},
+    dims=[
+        _o('right', 'u', 'below', (96.75, -50.75, 0.0), [((96.75, -42.5, 0.0), 'COIL'), ((96.75, -37.5, 0.0), 'COIL'),
+                                                         ((96.75, -19.5, 0.0), 'NOTCH'), ((96.75, -10.5, 0.0), 'NOTCH'),
+                                                         ((96.75, 4.0, 6.0), 'RIB'), ((96.75, 34.0, 6.0), 'RIB'),
+                                                         ((96.75, 50.75, 0.0), 'LIP')], origin_name='LIP'),
+        _o('right', 'v', 'left', (96.75, -50.75, 0.0), [((96.75, -40.0, 26.33), 'COIL'), ((96.75, -15.0, 42.1), 'NOTCH')],
+           origin_name='BOTTOM'),
+        note('right', (96.75, -10.5, 8.0), '2X WIRE NOTCH 9.0 WIDE, R4.5 TOP,\nONE EACH END; LEFT END TOP 41.3:\nSECTION A-A', 23, -80),
+        note('right', (96.75, -42.5, 15.0), 'COIL NOTCH 5.0 WIDE, R2.5 TOP', -15, 0),
+        note('right', (96.75, 34.0, 25.0), '4X END RIB 3.0 WIDE, 2 EACH END,\nFACE FLUSH WITH THE LIP', 16, -71),
+    ])
+# Sheet 5 (1:1): the top view over section A-A along the cover through both wire notches (Y -15.0).
+_Y9C = -15.0
+FB109_SHEET5 = dict(
+    FB109_LAYOUT, notes=['INSIDE PLAN CORNERS (UNDER THE LID): 4X R10.75.'], scale=1, hide_views=['right'],
+    view_at={'top': (150, 215), 'front': (150, 100)},
+    section=dict(slot='front', origin=(0, _Y9C, 0), label='A-A'),
+    dims=[
+        _o('front', 'v', 'left', (-95.25, _Y9C, 0.0), [((-95.25, _Y9C, 41.3), 'NOTCH'), ((-92.75, _Y9C, 45.0), 'LID'),
+                                                       ((-89.25, _Y9C, 47.5), 'TOP')], origin_name='BOTTOM'),
+        _o('front', 'v', 'right', (95.25, _Y9C, 0.0), [((95.25, _Y9C, 42.1), 'NOTCH')], origin_name='BOTTOM'),
+        _o('front', 'u', 'above', (-95.25, _Y9C, 47.5), [((-92.75, _Y9C, 45.0), 'WALL'), ((92.75, _Y9C, 45.0), 'WALL'),
+                                                         ((95.25, _Y9C, 47.5), 'WALL')], origin_name='WALL'),
+    ])
+# Sheet 6 (turned 90: X = -y of sheet 1, Y = x; 1:2): the top view over section B-B across the cover through the right snap tabs
+# (sheet-1 X 46.0); details C (a tab profile and its catch bump) and D (the lid and wall at the top edge).
+_Y9T = 46.0
+FB109_SHEET6 = dict(
+    FB109_LAYOUT, notes=['INSIDE TOP EDGE R3.5 (DETAIL D).'], rotate=[('Z', 90)], hide_views=['right'],
+    view_at={'top': (110, 190), 'front': (110, 110)},
+    section=dict(slot='front', origin=(0, _Y9T, 0), label='B-B'),
+    dims=[
+        _o('front', 'u', 'below', (-50.75, _Y9T, 0.0), [((-46.75, _Y9T, 6.0), 'INSIDE'), ((46.75, _Y9T, 6.0), 'INSIDE'),
+                                                        ((50.75, _Y9T, 0.0), 'LIP')], origin_name='LIP'),
+        _o('front', 'v', 'left', (-50.75, _Y9T, 0.0), [((-50.75, _Y9T, 6.0), 'LIP'), ((-46.75, _Y9T, 45.0), 'LID')],
+           origin_name='BOTTOM'),
+    ],
+    details=[
+        dict(parent='front', label='C', center=(47.0, _Y9T, 4.5), radius=8.0, scale=4, min_pg_r=2.5, at=(240, 85),
+             dims=[('lin', (46.75, _Y9T, 6.0), (50.75, _Y9T, 6.0), 'h', 5, '4.0'),
+                   ('lin', (45.55, _Y9T, 2.5), (46.75, _Y9T, 2.5), 'h', 5.5, '1.2'),
+                   ('lin', (45.55, _Y9T, 0.0), (45.55, _Y9T, 2.5), 'v', -14, '2.5')]),
+        dict(parent='front', label='D', center=(-43.0, _Y9T, 44.0), radius=7.0, scale=4, min_pg_r=2.5, at=(240, 170),
+             dims=[('lin', (-49.25, _Y9T, 38.5), (-46.75, _Y9T, 38.5), 'h', -1, '2.5'),
+                   ('lin', (-41.0, _Y9T, 45.0), (-41.0, _Y9T, 47.5), 'v', 1.5, '2.5')]),
+    ])
+
+
+def _fb109(p):
+    p.update(FB109_LAYOUT)
+    p['overall'] = False
+    p['max_hole_groups'] = 0
+    p['dims'] = list(FB109_DISPLAY)
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=6)]
+    p['iso_at'] = (330, 160)
+    p['extra_sheets'] = [FB109_SHEET2, FB109_SHEET3, FB109_SHEET4, FB109_SHEET5, FB109_SHEET6]
+
+
+APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108, 'fb_br_cover': _fb109}
 
 
 def apply(key, p):

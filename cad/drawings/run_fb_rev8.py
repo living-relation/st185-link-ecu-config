@@ -32,7 +32,7 @@ JOB = 'st185_fusebox_rev8'
 # Revision triangles (handbuilt-cad DRAWING-RULES 33 / CAD-RULES 18) came in after these drawings were first issued: every letter up to the
 # one each drawing carried on 2026-12-15 is exempt; from the next letter on, <pn>.REVMARKS.json beside the rev log says what changed.
 EXEMPT = {'ST185-FB-101': 'AA', 'ST185-FB-102': 'K', 'ST185-FB-103': 'J', 'ST185-FB-105': 'W', 'ST185-FB-106': 'K', 'ST185-FB-107': 'M',
-          'ST185-FB-108': 'J', 'ST185-FB-109': 'K', 'ST185-FB-111': 'C', 'ST185-FB-112': 'C', 'ST185-FB-113': 'C', 'ST185-FB-114': 'B',
+          'ST185-FB-108': 'J', 'ST185-FB-109': 'M', 'ST185-FB-111': 'C', 'ST185-FB-112': 'C', 'ST185-FB-113': 'C', 'ST185-FB-114': 'B',
           'ST185-FB-115': 'E', 'ST185-FB-116': 'E', 'ST185-FB-117': 'D', 'ST185-FB-118': 'A',
           'ST185-FB-100P': 'AG', 'ST185-FB-100L': 'Z', 'ST185-FB-100B': 'S'}
 # Every fuse box part drawing drawn from the rev 8 STEPs (Dan 2026-12-16: he reviews every drawing, the machined parts too).

@@ -1,1 +1,8 @@
-{"accumulate": false, "marks": [{"rev": "H", "view": "top", "at": [92.0, -129.0, 54.0], "note_text": "rebuilt with rev 8"}, {"rev": "J", "view": "top", "at": [186.0, -166.0, 30.0], "note_text": "coil lead notch at the real relay height"}, {"rev": "K", "view": "top", "at": [186.0, -166.0, 30.0], "note_text": "A82 coil lead notch"}]}
+{
+ "accumulate": false,
+ "frame": "the STEP frame as drawn (specs_inspect.py FB109_LAYOUT; no turn on sheets 2-4): the part centred in x / y, the lip underside at z 0. Each mark sits beside the note whose leader touches the changed item (Dan 2026-12-17: triangles next to the changed item, never floating): sheet 2 the label note (K-FP), sheet 4 the wire notch note.",
+ "marks": [
+  {"rev": "M", "sheet": 2, "view": "top", "at": [-48.0, 70.0, 47.5], "note_text": "lid label K-FP, was K_FP (E3 a)"},
+  {"rev": "M", "sheet": 4, "view": "right", "at": [96.75, 95.0, -68.0], "note_text": "wire notches 0.75 deeper for the Klauke 1R6 lug (K4 a)"}
+ ]
+}
