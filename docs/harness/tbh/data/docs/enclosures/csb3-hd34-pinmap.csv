@@ -1,0 +1,34 @@
+cavity,board_signal,edge,function,plug
+1,GND,right top,power ground,wired
+2,+12V,right,switched 12 V,wired
+3,+5V,right,sensor 5 V,wired
+4,SGND,right bottom,switch reference ground,wired
+5,S6,bottom right,clutch pedal,wired
+6,A8,bottom,spare,empty socket
+7,A5,bottom,spare,empty socket
+8,S1,bottom,spare,empty socket
+9,A3,bottom,spare,empty socket
+10,A2,bottom,cruise ladder,wired
+11,A1,bottom,spare,empty socket
+12,L2,bottom,spare,empty socket
+13,L1,bottom left,spare,empty socket
+14,CAN H,lower left,CAN H,wired
+15,CAN L,lower left,CAN L,wired
+16,S7,left bottom,brake pedal,wired
+17,S8,left,reverse,wired
+18,S5,top left,spare,empty socket
+19,L3,top,spare,empty socket
+20,L4,top,oil warning LED,wired
+21,A4,top,spare,empty socket
+22,A7,top,spare,empty socket
+23,A6,top,spare,empty socket
+24,S4,top,spare,empty socket
+25,S3,top,cruise MAIN,wired
+26,S2,top right,spare,empty socket
+27,(none),,sealing plug,sealing plug
+28,(none),,sealing plug,sealing plug
+29,(none),,sealing plug,sealing plug
+30,(none),,sealing plug,sealing plug
+31,(none),,sealing plug,sealing plug
+32,(none),,sealing plug,sealing plug
+33,(none),,sealing plug,sealing plug

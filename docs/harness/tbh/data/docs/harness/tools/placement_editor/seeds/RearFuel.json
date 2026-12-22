@@ -1,0 +1,166 @@
+{
+ "harness": "RearFuel",
+ "doc": "layouts/RearFuel",
+ "seedVersion": "RearFuel-z8b-1",
+ "note": "Routes drawn by Claude; move devices only. The run to the trunk shares the ECU harness's RH sill run (Dan Y5 a); the pump feed and the pump ground go round the inside of the trunk (RH side, back panel) and share the short leg forward to the pump; pump ground on factory point BL, back panel centre (1993 EWD p.234, p.46). The back panel run sits inside the back wall (Dan Z5 a, 2026-11-11: corridor 8 back line at x -3135). The fuel level sender is on AB-cabin (Dan N1 a). Relay block, battery and kill switch on Dan's heavy cable editor save (Z4 b, 2026-11-11 21:58; R2: the relay block just right of the battery, about 8 in forward of the trunk's back wall; X5 rule); the pump feed runs back from the relay block along the trunk's RH side. Main trunks redrawn into the approved wireway corridors (Dan 2026-11-11 12:19, DECISIONS B8 \"Wireway corridors\", corridors.json); device spots unchanged. Fuel pump plug moved to the factory floor service hole beside the fuel sender (Dan Z8 b, 2026-11-12; FSM FI-139 / 140: pump and sender connectors under the same luggage-floor service hole cover), 69 mm RH of the sender; feed and ground redrawn to it inside corridor 8 (only the short leg forward off the back panel run leaves it). Kill switch marker 100 mm forward of the relay block (Dan A1 b, 2026-11-12).",
+ "warnMm": 300,
+ "bg": {
+  "rect": [
+   -3455.6,
+   -809.1,
+   4262.1,
+   1664.1
+  ]
+ },
+ "lines": [
+  {
+   "id": "F1",
+   "name": "Glove box to the RH kick panel, back along the RH sill (shared with the ECU harness's sill run)",
+   "color": "#d10f14",
+   "dash": false,
+   "pts": [
+    [
+     -580,
+     480
+    ],
+    [
+     -580,
+     650
+    ],
+    [
+     -2300,
+     650
+    ]
+   ]
+  },
+  {
+   "id": "F2",
+   "name": "RH sill on to the battery relay block (trunk RH side)",
+   "color": "#e65100",
+   "dash": false,
+   "pts": [
+    [
+     -2300,
+     650
+    ],
+    [
+     -2992,
+     650
+    ]
+   ]
+  },
+  {
+   "id": "F5",
+   "name": "Fuel pump relay along the trunk's RH side and back panel, then forward to the fuel pump plug at the floor service hole (pump +12 V feed)",
+   "color": "#c62828",
+   "dash": false,
+   "pts": [
+    [
+     -2992,
+     650
+    ],
+    [
+     -3135,
+     650
+    ],
+    [
+     -3135,
+     -250
+    ],
+    [
+     -2973,
+     -250
+    ]
+   ]
+  },
+  {
+   "id": "F4",
+   "name": "Fuel pump plug back to the back panel (with the pump feed), then along it to ground point BL, back panel centre",
+   "color": "#424242",
+   "dash": false,
+   "pts": [
+    [
+     -2973,
+     -250
+    ],
+    [
+     -3135,
+     -250
+    ],
+    [
+     -3135,
+     0
+    ],
+    [
+     -3200,
+     0
+    ]
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "n": "1",
+   "id": "K-FP",
+   "name": "Fuel pump relay (K-FP)",
+   "group": "Relays",
+   "note": "In the battery relay block",
+   "x": -2992,
+   "y": 647,
+   "line": "F2",
+   "drop": null
+  },
+  {
+   "n": "2",
+   "id": "FUEL-PUMP",
+   "name": "Fuel pump plug (floor service hole, beside the fuel sender)",
+   "group": "Tank",
+   "note": "Factory floor service hole beside the fuel sender, under the same cover (Dan Z8 b, 2026-11-12; factory manual fuel pump pages)",
+   "x": -2973,
+   "y": -250,
+   "line": "F5",
+   "drop": null
+  },
+  {
+   "n": "3",
+   "id": "GND-BL",
+   "name": "Ground point BL, back panel centre",
+   "group": "Grounds",
+   "note": "Factory ground point BL on the back panel centre (1993 EWD p.234, location view p.46); stud size TBD",
+   "x": -3200,
+   "y": 0,
+   "line": "F4",
+   "drop": null
+  }
+ ],
+ "refs": [
+  {
+   "id": "GB",
+   "label": "Glove box",
+   "name": "POWER / LOGIC boxes, switched +12 V bus plug (glove box)",
+   "x": -580,
+   "y": 480
+  },
+  {
+   "id": "BATT",
+   "label": "Battery",
+   "name": "Trunk battery (heavy cable harness)",
+   "x": -3080,
+   "y": 515
+  },
+  {
+   "id": "KILL-SW",
+   "label": "Kill switch",
+   "name": "Battery kill switch (heavy cable harness)",
+   "x": -2892,
+   "y": 647
+  },
+  {
+   "id": "FUEL-LEVEL",
+   "label": "Fuel sender",
+   "name": "Fuel level sender at the factory floor service hole (AB-cabin)",
+   "x": -2973,
+   "y": -319
+  }
+ ]
+}

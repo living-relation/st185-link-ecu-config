@@ -6,7 +6,8 @@ its harness, both ends and the wire. sot/channels.csv holds the ECU channel sett
 
   F1  the master is the only hand-edited wiring CSV under docs/harness, with exactly the master columns; the only other
       wiring CSV allowed is a generated wire list docs/harness/wirelists/ST185-<harness>-wirelist.csv (Dan B2 a; written
-      and read back by build_drawings.py)
+      and read back by build_drawings.py). Outside the check: the .tbh side design's own copies under docs/harness/tbh/ and
+      the locked record of the online harness.design files (Dan 2026-12-22, "Originals locked"): no original reads them
   F2  every connector end has an ID, a name, a housing PN, a pin, a pin source and a terminal PN (TBD allowed - listed);
       every splice / terminal / OEM end has an ID and a name; pins are numbers or letters (BUS2-1, 87a, IN3 ...), never a sign
   F3  nets = splices only: a wire has a net exactly when it lands on a splice or a bussed DT plug, and the net names it
@@ -227,6 +228,8 @@ def far_ends(g, start_rows):
 
 # the generated per-harness wire lists (build_drawings.py writes and --check reads them back; F1, Dan B2 a)
 WIRELIST_CSV = re.compile(r"docs/harness/wirelists/ST185-[A-Za-z0-9-]+-wirelist\.csv")
+# the .tbh's own copies and difference log, and the harness.design file record (Dan 2026-12-22): not the car's wiring source
+SIDE_CSV = re.compile(r"docs/harness/(tbh/.+|harness-design-files)\.csv")
 
 
 def check(rows, channels, head=None, ch_head=None, tracked=None, plan=None, lib=None, routes=True, io_table=True, studs=None):
@@ -247,7 +250,8 @@ def check(rows, channels, head=None, ch_head=None, tracked=None, plan=None, lib=
              [c for c in COLS if c not in head])
     if tracked is not None:
         for f in tracked:
-            if f.endswith(".csv") and os.path.basename(f) != "MASTER-wirelist.csv" and not WIRELIST_CSV.fullmatch(f):
+            if f.endswith(".csv") and os.path.basename(f) != "MASTER-wirelist.csv" and not WIRELIST_CSV.fullmatch(f) \
+                    and not SIDE_CSV.fullmatch(f):
                 fail("F1", "%s: the only hand-edited wiring CSV is the master (N60); the one other kind is a generated "
                      "docs/harness/wirelists/ST185-<harness>-wirelist.csv (Dan B2 a)" % f)
     if ch_head is not None and ch_head != CHANNEL_COLS:
@@ -766,7 +770,8 @@ def self_test():
     mutate("12 AWG in a size-16 cavity", "M2", lambda rs: at_end(rs, "DRB102-CABIN", "21").update(gauge_awg="12"))
     for name, extra, want in (("a stray wiring CSV under docs/harness", "docs/harness/extra-wires.csv", True),
                               ("a CSV in wirelists/ not named like a wire list", "docs/harness/wirelists/notes.csv", True),
-                              ("a generated wire list CSV (allowed)", "docs/harness/wirelists/ST185-Test-wirelist.csv", False)):
+                              ("a generated wire list CSV (allowed)", "docs/harness/wirelists/ST185-Test-wirelist.csv", False),
+                              ("a .tbh copy of a wire list (allowed)", "docs/harness/tbh/data/docs/harness/wirelists/X.csv", False)):
         got, _, _ = check(rows, channels, head, ch_head, list(tracked or []) + [extra], plan, lib, routes=False, io_table=False,
                           studs=studs)
         new = [x for x in got if x not in base]

@@ -1,14 +1,16 @@
 #!/usr/bin/env python
-"""The whole car as ONE Twisted Builds Harness Designer file (.tbh), from the master: an extra check for Dan, beside the
+"""The whole car as ONE Twisted Builds Harness Designer file (.tbh), from its own wiring data: a side design for Dan, beside the
 harness.design documents (Dan K1 a / K2 a / K3 a 2026-12-15; committed file, Dan 2026-12-16).
 
 The fork (github.com/living-relation/Twisted_Builds_Harness_Designer) has no connection limit, so every harness goes in one
 file: one schematic sheet per harness (K2 a), one routed layout, DR-25 sleeving, an embedded parts library. It reads the
-master, the layout tree and the build_drawings helpers READ-ONLY and writes only the .tbh. Nothing else reads the .tbh,
-and no gate runs this script (Dan 2026-12-16: the .tbh must not affect any other repo file).
+.tbh's OWN copies of the master, the layout tree and the parts lists (docs/harness/tbh/data/, tbh_data.py; Dan 2026-12-22)
+and writes only the .tbh. "The master" below means that copy. The locked originals never feed the .tbh and the .tbh never
+feeds them; nothing else reads the .tbh or its copies. A difference only warns; a .tbh change without its log fails.
 
-    python docs/harness/tools/gen_tbh.py               write docs/harness/tbh/ST185-harness-set.tbh, then read it back
-    python docs/harness/tools/gen_tbh.py --check       exit 1 if the committed .tbh is out of date with the master
+    python docs/harness/tools/gen_tbh.py               write docs/harness/tbh/ST185-harness-set.tbh, read it back, bring
+                                                       the difference log up to date (tbh_data.py)
+    python docs/harness/tools/gen_tbh.py --check       exit 1 if the committed .tbh is out of date with its copies
     python docs/harness/tools/gen_tbh.py --out <file>  write somewhere else (same read-back)
 
 What goes where (the fork's file format, its docs/file-format.md, schema 4):
@@ -40,8 +42,10 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import build_drawings as bd  # noqa: E402
 import draw_car_outline as outline  # noqa: E402
+import tbh_data  # noqa: E402
+
+bd = tbh_data.build_drawings()    # the repo's build_drawings code, reading the .tbh's own copies
 
 DEFAULT_OUT = os.path.join(HERE, "..", "tbh", "ST185-harness-set.tbh")
 STAMP = "2026-12-15T00:00:00.000Z"
@@ -67,14 +71,14 @@ for r in ROWS:
 
 # The parts: the master parts list docs/sourcing/harness-parts.csv (maker and description of every part number; the same
 # parts the harness.design files use, Dan 2026-12-17) and the splice parts the harness.design generators use (gen_*.py SPLP).
-PARTS = {q["part_number"]: q for q in csv.DictReader(open(os.path.join(HERE, "..", "..", "sourcing", "harness-parts.csv"),
+PARTS = {q["part_number"]: q for q in csv.DictReader(open(tbh_data.path("docs/sourcing/harness-parts.csv"),
                                                           encoding="utf-8"))}
 SPLP = {"solder splice": "GENERIC SOLDER SPLICE", "crimp splice": "GENERIC CRIMP SPLICE 14-10"}
 GENERIC = {"GENERIC SOLDER SPLICE": ("generic", "SPLICE, SOLDERED, ADHESIVE HEATSHRINK OVER"),
            "GENERIC CRIMP SPLICE 14-10": ("generic", "SPLICE, CRIMP, UNINSULATED, COPPER, TINNED, COMBINED 14-10 AWG, "
                                                      "ADHESIVE HEATSHRINK OVER")}
 # second source: the fuse box parts lists (relays, lugs: "<maker> <pn>, <description>")
-for _f in sorted(glob.glob(os.path.join(HERE, "..", "..", "..", "cad", "fusebox", "rev8", "fusebox-parts-*.csv"))):
+for _f in sorted(glob.glob(tbh_data.path("cad/fusebox/rev8/fusebox-parts-*.csv"))):
     for _q in csv.DictReader(open(_f, encoding="utf-8")):
         _m = re.match(r"(.*?) ?%s, (.*)" % re.escape(_q["part_number"]), _q["description"])
         if _m and _q["part_number"] not in PARTS:
@@ -174,8 +178,7 @@ BODY = outline.outline()       # the car from above, bumper covers included (car
 # turn / clearance lamps F7 / F8 at the front bumper corners, side marker F5 at the LH front corner opposite F6, washer
 # motor W1 at the RH front corner), inside the car outline. Drawing only: branch lengths stay the master's, and the
 # seed, master and harness.design files are not changed.
-TBH_SPOTS = {"RTR_LH": (735.0, -545.0), "RTR_RH": (735.0, 545.0), "TURN_LH": (845.0, -590.0),
-             "TURN_RH": (845.0, 590.0), "MARK_LH": (766.0, -709.0), "WASH": (660.0, 700.0)}
+TBH_SPOTS = {k: tuple(v) for k, v in L.get("tbh_spots", {}).items()}   # in the .tbh's layout tree copy
 
 
 def in_body(p, margin=40.0):
@@ -852,6 +855,13 @@ def read_back(e, car):
     return bad
 
 
+def expected():
+    """the .tbh's entries as its copies give them (tbh_data.py compares a .tbh saved in the app with them)"""
+    car = Car()
+    car.run()
+    return car.entries()
+
+
 def main(argv):
     check = "--check" in argv
     out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.normpath(DEFAULT_OUT)
@@ -861,10 +871,13 @@ def main(argv):
     data = pack(e)
     if check:
         if not os.path.exists(out) or read(out) != {n: v if isinstance(v, bytes) else json.loads(json.dumps(v)) for n, v in e.items()}:
-            print("gen_tbh: %s is out of date with the master: run python docs/harness/tools/gen_tbh.py" % out)
+            print("gen_tbh: %s is out of date with its copies: run python docs/harness/tools/tbh_data.py --build" % out)
             return 1
-        print("gen_tbh: %s matches the master" % out)
+        print("gen_tbh: %s matches its copies" % out)
         return 0
+    ours = os.path.abspath(out) == os.path.abspath(tbh_data.TBH_FILE)
+    if ours and tbh_data.stop_overwrite(argv):      # edits saved in the app and not in the copies yet
+        return 1
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     old = open(out, "rb").read() if os.path.exists(out) else None
     if old != data:
@@ -879,6 +892,8 @@ def main(argv):
         print("gen_tbh: the file does not match the master:\n  " + "\n  ".join(bad[:40]))
         return 1
     print("  read back: every master wire, end, pin and gauge matches, and every cut length on the file's own layout = the master")
+    if ours:                                        # every save brings the one difference log up to date (Dan 2026-12-22)
+        print("  difference log up to date: %d open, %d new or changed" % ((lambda d, n: (len(d), n))(*tbh_data.update_log(built=True))))
     return 0
 
 
