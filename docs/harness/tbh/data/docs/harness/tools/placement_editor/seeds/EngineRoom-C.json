@@ -1,0 +1,649 @@
+{
+ "harness": "EngineRoom-C",
+ "doc": "layouts/harnessC",
+ "seedVersion": "EngineRoomC-a6b-1",
+ "note": "Routes drawn by Claude (Dan Z10 b, 2026-11-09; they follow Dan's 2026-11-10 engine harness routes): move devices only. Device spots are Dan's 2026-11-01 placement (layouts/harnessC_route17_restore). Grey cabin markers and dashed cabin legs (Dan X7 a, 2026-11-11): the cabin ends sit on their AB-cabin / CabinPower spots, turned into this map at 5.3 mm per point. Engine block ground stud on the factory strap bolt at the LH engine mounting stay (Dan Y1 a, 2026-11-11). Main trunks redrawn into the approved wireway corridors (Dan 2026-11-11 12:19, DECISIONS B8 \"Wireway corridors\", corridors.json); device spots unchanged. The front run joins the engine harness trunk start straight across the RH rear corner of the bay, a factory path inside corridor 11 (Dan Z1 a, 2026-11-11; no V, no double-back). Dan's 2026-11-12 save (layouts/harnessC v9): the A/C pressure switch on his new spot by the RH rear corner, on the front run. The alternator is on the SW20-style rear mount behind the engine (Hux Racing bracket), so its three wires ride the engine harness trunk along the back (intake side) of the block and drop straight down behind the block to the alternator plug; the grey dashed belt-end drop is the engine harness's own line down the timing belt end (crank sensor, wideband), shown for context only: no harness C wire rides it. Dan's 2026-11-12 AB-engine save (layouts/route16 v23): the front run meets the new engine harness trunk start, the alternator drop starts on the new trunk, and the grey dashed engine harness lines are his new belt-end drop and crank / wideband branch; no harness C device moved. Dan A6 b (2026-11-12): the alternator sits at the belt (RH) end of the block, on its rear face low under the intake (SW20 position, Hux Racing bracket), so its three wires ride the engine harness trunk only from its start to the belt-end corner and drop to the plug there (300 mm drop); the old drop line down the middle of the block is gone.",
+ "warnMm": 300,
+ "unitMm": 5.3,
+ "noTurn": true,
+ "compass": [
+  "Front ↓",
+  "Driver →"
+ ],
+ "pad": 8,
+ "minView": 40,
+ "bg": {
+  "rect": [
+   110,
+   85,
+   380,
+   315
+  ]
+ },
+ "lines": [
+  {
+   "id": "10",
+   "name": "Front run: RH fender exit along the radiator support to ground stud EB",
+   "short": "Front run",
+   "color": "#2e7d32",
+   "dash": false,
+   "pts": [
+    [
+     177.3,
+     116.8
+    ],
+    [
+     148.5,
+     289.9
+    ],
+    [
+     166,
+     314
+    ],
+    [
+     418.5,
+     314
+    ],
+    [
+     418.5,
+     286.5
+    ]
+   ]
+  },
+  {
+   "id": "11",
+   "name": "Wiper run: LH pass-through straight to the wiper motor",
+   "short": "Wiper run",
+   "color": "#7a1f9e",
+   "dash": false,
+   "pts": [
+    [
+     409.3,
+     97.9
+    ],
+    [
+     367.1,
+     142.6
+    ]
+   ]
+  },
+  {
+   "id": "RH",
+   "name": "Front run straight across the RH rear corner to the start of the engine harness trunk",
+   "color": "#1a47d1",
+   "dash": false,
+   "pts": [
+    [
+     169.28,
+     165.0
+    ],
+    [
+     225.2,
+     176.8
+    ]
+   ]
+  },
+  {
+   "id": "L1",
+   "name": "Engine harness trunk along the back (intake side) of the block (shared): the alternator wires ride it from its start to the alternator at the belt end",
+   "short": "Engine trunk, back of block",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     225.2,
+     176.8
+    ],
+    [
+     232.0,
+     178.1
+    ]
+   ]
+  },
+  {
+   "id": "L6",
+   "name": "AB-engine belt-end drop (timing belt end): the engine harness's own line; no harness C wire rides it",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     223.6,
+     177.9
+    ],
+    [
+     230.5,
+     191.5
+    ],
+    [
+     224.8,
+     219.6
+    ],
+    [
+     221.8,
+     251.3
+    ]
+   ],
+   "short": "AB-engine belt-end run (timing belt end)"
+  },
+  {
+   "id": "U2",
+   "name": "AB-engine crank sensor and wideband branch (engine harness's own line)",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     221.1,
+     252.4
+    ],
+    [
+     225.5,
+     280
+    ],
+    [
+     252.6,
+     286.1
+    ]
+   ]
+  },
+  {
+   "id": "F24",
+   "name": "Front run straight up to ground stud EA",
+   "short": "EA ground leg",
+   "color": "#424242",
+   "dash": false,
+   "pts": [
+    [
+     169.3,
+     314
+    ],
+    [
+     169.3,
+     259
+    ]
+   ]
+  },
+  {
+   "id": "FEB",
+   "name": "Engine block ground strap: from the LH engine mounting stay straight across, then forward to ground stud EB",
+   "short": "Block strap",
+   "color": "#424242",
+   "dash": false,
+   "pts": [
+    [
+     362.4,
+     248.1
+    ],
+    [
+     418.5,
+     248.1
+    ],
+    [
+     418.5,
+     286.5
+    ]
+   ]
+  },
+  {
+   "id": "CAB",
+   "name": "Cabin legs, riding the cabin harnesses' dash run: J/B No.1 at the LH kick, along the dash past IG2 and the LOGIC box to the glove box, out the RH fender exit",
+   "short": "Cabin legs",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     409.3,
+     35.7
+    ],
+    [
+     409.3,
+     82.8
+    ],
+    [
+     196.1,
+     82.8
+    ],
+    [
+     196.1,
+     116.8
+    ],
+    [
+     177.3,
+     116.8
+    ]
+   ]
+  },
+  {
+   "id": "CLH",
+   "name": "Cabin leg: dash run at the LH kick out the LH pass-through (wiper wires)",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     409.3,
+     82.8
+    ],
+    [
+     409.3,
+     97.9
+    ]
+   ]
+  },
+  {
+   "id": "CIG",
+   "name": "Cabin leg: cowl plug IG2 under the ECU to the dash run",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     286.7,
+     90.4
+    ],
+    [
+     286.7,
+     82.8
+    ]
+   ]
+  },
+  {
+   "id": "CDR",
+   "name": "Cabin leg: DRL cut relay to the dash run at the LOGIC box",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     203.6,
+     77.2
+    ],
+    [
+     203.6,
+     82.8
+    ]
+   ]
+  },
+  {
+   "id": "CAC",
+   "name": "Cabin leg: the A/C amplifier behind the glove box to the dash run",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     211.2,
+     90.4
+    ],
+    [
+     211.2,
+     82.8
+    ]
+   ]
+  },
+  {
+   "id": "CA32",
+   "name": "Cabin leg: the auto A/C amplifier behind the centre of the dash to the dash run",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     311.2,
+     90.4
+    ],
+    [
+     311.2,
+     82.8
+    ]
+   ]
+  },
+  {
+   "id": "CKK",
+   "name": "Cabin leg: trunk kill switch along the RH sill past R/B No.4 to the glove box",
+   "color": "#8a94a0",
+   "dash": true,
+   "pts": [
+    [
+     164.0,
+     35.7
+    ],
+    [
+     164.0,
+     82.8
+    ],
+    [
+     196.1,
+     82.8
+    ]
+   ]
+  }
+ ],
+ "devices": [
+  {
+   "n": "1",
+   "id": "H2",
+   "name": "RH headlamp H2",
+   "group": "RH front",
+   "note": "",
+   "x": 197.3,
+   "y": 339.7,
+   "line": "10",
+   "drop": null,
+   "short": "RH headlight"
+  },
+  {
+   "n": "2",
+   "id": "R3",
+   "name": "RH pop-up motor R3",
+   "group": "RH front",
+   "note": "",
+   "x": 166.4,
+   "y": 372.4,
+   "line": "10",
+   "drop": null,
+   "short": "RH pop-up motor"
+  },
+  {
+   "n": "3",
+   "id": "WASH",
+   "name": "Washer pump",
+   "group": "RH front",
+   "note": "",
+   "x": 127.1,
+   "y": 323.7,
+   "line": "10",
+   "drop": null,
+   "short": "Washer pump"
+  },
+  {
+   "n": "4",
+   "id": "F8",
+   "name": "RH front turn / clearance lamp F8",
+   "group": "RH front",
+   "note": "",
+   "x": 180.5,
+   "y": 385.5,
+   "line": "10",
+   "drop": null,
+   "short": "RH turn lamp"
+  },
+  {
+   "n": "5",
+   "id": "F6",
+   "name": "RH side marker lamp F6",
+   "group": "RH front",
+   "note": "",
+   "x": 152.9,
+   "y": 336.8,
+   "line": "10",
+   "drop": null,
+   "short": "RH marker lamp"
+  },
+  {
+   "n": "8",
+   "id": "A4",
+   "name": "A/C compressor A4",
+   "group": "RH front",
+   "note": "",
+   "x": 235.1,
+   "y": 291.3,
+   "line": "10",
+   "drop": null,
+   "short": "A/C compressor"
+  },
+  {
+   "n": "9",
+   "id": "FANC",
+   "name": "Condenser fan (power and ground plugs)",
+   "group": "RH front",
+   "note": "",
+   "x": 230.7,
+   "y": 332.1,
+   "line": "10",
+   "drop": null,
+   "short": "Condenser fan"
+  },
+  {
+   "n": "24",
+   "id": "GND-EA",
+   "name": "Ground stud EA, RH front fender",
+   "group": "RH front",
+   "note": "",
+   "x": 169.3,
+   "y": 259,
+   "line": "F24",
+   "drop": null,
+   "short": "Ground EA"
+  },
+  {
+   "n": "MA",
+   "id": "MRS-A",
+   "name": "Power steering pump plug A",
+   "group": "RH front",
+   "note": "",
+   "x": 169.3,
+   "y": 286.3,
+   "line": "F24",
+   "drop": null,
+   "short": "Steering pump plug A"
+  },
+  {
+   "n": "10",
+   "id": "A1",
+   "name": "Ambient air temp sensor A1 (front, 6 in pigtail)",
+   "group": "Front centre",
+   "note": "Low in the front bumper; spot not yet placed by Dan",
+   "x": 307,
+   "y": 350,
+   "line": "10",
+   "drop": null,
+   "short": "Outside air temp"
+  },
+  {
+   "n": "12",
+   "id": "HORNS",
+   "name": "Horns (2)",
+   "group": "Front centre",
+   "note": "With the horn feed and ground splices",
+   "x": 353.6,
+   "y": 350.6,
+   "line": "10",
+   "drop": null,
+   "short": "Horns"
+  },
+  {
+   "n": "13",
+   "id": "FANR",
+   "name": "Radiator fan (power and ground plugs)",
+   "group": "Front centre",
+   "note": "",
+   "x": 323.1,
+   "y": 296.8,
+   "line": "10",
+   "drop": null,
+   "short": "Radiator fan"
+  },
+  {
+   "n": "14",
+   "id": "H1",
+   "name": "LH headlamp H1",
+   "group": "LH front",
+   "note": "",
+   "x": 399.5,
+   "y": 336.8,
+   "line": "10",
+   "drop": null,
+   "short": "LH headlight"
+  },
+  {
+   "n": "15",
+   "id": "R2",
+   "name": "LH pop-up motor R2",
+   "group": "LH front",
+   "note": "",
+   "x": 402,
+   "y": 386.6,
+   "line": "10",
+   "drop": null,
+   "short": "LH pop-up motor"
+  },
+  {
+   "n": "16",
+   "id": "F7",
+   "name": "LH front turn / clearance lamp F7",
+   "group": "LH front",
+   "note": "",
+   "x": 417.3,
+   "y": 386.3,
+   "line": "10",
+   "drop": null,
+   "short": "LH turn lamp"
+  },
+  {
+   "n": "6",
+   "id": "F5",
+   "name": "LH side marker lamp F5",
+   "group": "LH front",
+   "note": "",
+   "x": 438.7,
+   "y": 326.6,
+   "line": "10",
+   "drop": null,
+   "short": "LH marker lamp"
+  },
+  {
+   "n": "25",
+   "id": "GND-EB",
+   "name": "Ground stud EB, LH front fender",
+   "group": "LH front",
+   "note": "Factory bolt; the engine block strap lug goes on the same bolt",
+   "x": 418.5,
+   "y": 286.5,
+   "line": "10",
+   "drop": null,
+   "short": "Ground EB"
+  },
+  {
+   "n": "18",
+   "id": "ACPSW",
+   "name": "A/C pressure switch",
+   "group": "Engine",
+   "note": "Dan's 2026-11-12 save: by the RH rear corner of the bay, near the RH fender exit",
+   "x": 188.4,
+   "y": 151,
+   "line": "10",
+   "drop": null,
+   "short": "A/C pressure switch"
+  },
+  {
+   "n": "AL",
+   "id": "ALT-PLUG",
+   "name": "Alternator plug",
+   "group": "Engine",
+   "note": "Low-mounted part (300 mm drop). Dan A6 b (2026-11-12): SW20 MR2 position (Hux Racing bracket): belt (RH) end of the block, on its rear (intake) face, low under the intake; terminals on the alternator's rear cover",
+   "x": 232.0,
+   "y": 177.2,
+   "line": "L1",
+   "drop": 300,
+   "short": "Alternator plug"
+  },
+  {
+   "n": "BG",
+   "id": "T-ENG-BLOCK-2",
+   "name": "Engine block ground stud, strap lug",
+   "group": "Engine",
+   "note": "Factory engine ground: the engine-to-body ground strap bolt on the transaxle at the LH engine mounting stay (FSM Cylinder Block 3S-GTE pages 231 step 47 and 259 step 5), Dan Y1 a",
+   "x": 362.4,
+   "y": 248.1,
+   "line": "FEB",
+   "drop": null,
+   "short": "Block ground"
+  },
+  {
+   "n": "19",
+   "id": "F9",
+   "name": "Front wiper motor F9 (cowl, driver side)",
+   "group": "Cowl",
+   "note": "",
+   "x": 367.1,
+   "y": 142.6,
+   "line": "11",
+   "drop": null,
+   "short": "Wiper motor"
+  }
+ ],
+ "refs": [
+  {
+   "id": "RFX",
+   "label": "RH fender exit",
+   "name": "Where the front harness leaves the cabin into the RH fender (from the glove box); the washer motor cowl lead ends here",
+   "x": 177.3,
+   "y": 116.8
+  },
+  {
+   "id": "LFP",
+   "label": "LH pass-through",
+   "name": "LH kick / fender pass-through (wiper feed, with the alarm leads)",
+   "x": 409.3,
+   "y": 97.9
+  },
+  {
+   "id": "REF-JB1",
+   "label": "J/B 1",
+   "name": "J/B No.1, LH kick panel: turn, clearance lamp and wiper feeds (cabin)",
+   "x": 409.3,
+   "y": 35.7
+  },
+  {
+   "id": "REF-IE1",
+   "label": "IE1",
+   "name": "Cowl plug IE1, LH kick panel: pop-up motor and wiper wires (cabin)",
+   "x": 409.3,
+   "y": 43.2
+  },
+  {
+   "id": "REF-IG2",
+   "label": "IG2",
+   "name": "Cowl plug IG2 under the ECU: alternator warning lamp wire (cabin)",
+   "x": 286.7,
+   "y": 90.4
+  },
+  {
+   "id": "REF-LOGIC",
+   "label": "LOGIC box",
+   "name": "LOGIC fuse and relay box (glove box): horn, radiator fan, condenser fan, A/C clutch and power steering pump relays, alternator sense, low / high beam output splices (cabin power harness)",
+   "x": 203.6,
+   "y": 82.8
+  },
+  {
+   "id": "REF-RLYDRL",
+   "label": "DRL cut relay",
+   "name": "DRL cut relay beside the LOGIC box: DRL feed (cabin power harness; its spot is set in that editor)",
+   "x": 203.6,
+   "y": 77.2
+  },
+  {
+   "id": "REF-A32",
+   "label": "Auto A/C amp",
+   "name": "Auto A/C amplifier A32 with the A/C sensor common splice, behind the centre of the dash: outside air temp sensor wires (cabin)",
+   "x": 311.2,
+   "y": 90.4
+  },
+  {
+   "id": "REF-A15",
+   "label": "A/C amp",
+   "name": "A/C amplifier A15 with the A/C pressure switch signal splice, behind the glove box on the evaporator case (cabin)",
+   "x": 211.2,
+   "y": 90.4
+  },
+  {
+   "id": "REF-RB4",
+   "label": "R/B 4",
+   "name": "R/B No.4, RH kick panel: A/C pressure switch feed (cabin)",
+   "x": 164.0,
+   "y": 67.7
+  },
+  {
+   "id": "REF-KILL",
+   "label": "Trunk kill switch, 2.0 m back",
+   "name": "Battery kill switch in the trunk (heavy cable harness), off this map: 2.0 m further back along the RH sill. Its ignition output wire runs up the sill, past R/B No.4 and the glove box, out the RH fender exit to the alternator plug",
+   "x": 164.0,
+   "y": 35.7
+  }
+ ]
+}

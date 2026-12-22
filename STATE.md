@@ -2,7 +2,7 @@
 Repo: st185-link-ecu-config
 Branch: claude/integration
 Last_Verified_SHA: c6132191
-Updated: 2026-12-22 -- Claude, fuse box drawings thread
+Updated: 2026-12-22 -- Claude, thread "Lock original harness files"
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the live work is the fuse box closeout in Dan's order (DECISIONS "Fuse box closeout order").
@@ -14,12 +14,12 @@ Updated: 2026-12-22 -- Claude, fuse box drawings thread
 
 ## Next Single Step
 - [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-112 are approved (N9); FB-113 C.04 is drawn (2 sheets) and goes to Dan on card O1; then FB-114 to FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
-- [NEXT] Side work, .tbh only (thread "Improve .tbh harness drawings"): L5 a done in the .tbh picture (six front parts drawn inside the car); merge Harness Designer PR 2, then the new installer and a dated .tbh copy to DansPC.
+- [NEXT] Side work, .tbh only: the originals are locked (.claude/rules/locked-originals.md) and the .tbh builds from its own copies (docs/harness/tbh/README.md); merge Harness Designer PR 2, then the new installer and a dated .tbh copy to DansPC.
 
 ## Pointers
 - Branch_States: generated
 - Backlog: BACKLOG.md; questions docs/NEEDS-DAN.md; approvals: project folder fusebox-review/APPROVALS.md; fuse box model: SparkleBots hub, ST185_fusebox_rev7
-- Latest_ADR: Integration mode 2026-12-22; H2 (2026-12-22); Template refresh 2026-12-22
+- Latest_ADR: Originals locked 2026-12-22; Integration mode 2026-12-22; H2 (2026-12-22)
 - Last_Cleanup: 2026-12-22 @ ed9a1116
 - Kept_Branches: claude/integration (never deleted)
 - Question_Counter: O1
