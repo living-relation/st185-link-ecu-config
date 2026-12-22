@@ -1613,3 +1613,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: moving the VSS ground to the cabin ground splice (battery-negative bus).
   - Supersedes: nothing; the 2026-10-31 rule stands for every other fuse-fed device.
   - Reopen if: the VSS is replaced by a part with a real load, or speed readings are unstable.
+
+- **Template refresh 2026-12-22: secret scan added, branch clean-up options saved (agent pick, 2026-12-22)**
+  - Status: current
+  - Context: Dan asked to confirm the true state and run the session-start, closeout and cleanup skills as needed (project thread, 2026-12-22). The repo files were behind the workstation-core template (da07757c9623 against 9679a8203ab2): the secret scan and no-CLAUDE.md files were missing, and there were no branch clean-up options. The one copy that differs, `00-state-protocol.md`, is the deliberate local version (entry of 2026-12-14).
+  - Decision: add the secret scan (`.github/workflows/secret-scan.yml`, `scripts/fetch-gitleaks.sh`, `scripts/run-gitleaks.sh`, `.gitleaks.toml`, `.gitleaks-version`): this repo is public and the hook pack runs gitleaks since workstation D-2026-12-15-hook-pack-gitleaks. Save the default branch clean-up options for Dan's account only, and stamp `repo-profile.json`.
+  - Rejected: the template's `no-claude-md` check (it would fail on the one-line `CLAUDE.md` kept by B2 a); changing the autopilot trust rung (2 stays, entry of 2026-12-14).
+  - Supersedes: the "gitleaks scripts" part of Rejected in the 2026-12-14 template refresh.
+  - Reopen if: the template ships a new copy, or the secret scan flags values that are not secrets.
