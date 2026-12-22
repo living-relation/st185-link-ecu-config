@@ -1185,10 +1185,10 @@ def _fb113(p):
 # in two rows at Y -6.25 / 6.25 (6.45 / 18.95 from the lower side), X -28 to 80 on an 18 pitch (85 to 193 from the left end);
 # each hole a 0.3 x 45 deg chamfer both ends (dia 9.6 / 6.1; hole wall 5.75 long); every outside edge 0.3 x 45 deg.
 FB114_LAYOUT = dict(rotate=[('Z', 90)], scale=1)
-FB114_DISPLAY = [
-    _o('front', 'u', 'below', (-113.0, -12.7, 0.0), [((113.0, -12.7, 0.0), 'END')], origin_name='END'),
-    _o('front', 'v', 'left', (-113.0, -12.7, 0.0), [((-113.0, -12.7, 6.35), 'TOP')], origin_name='BOTTOM'),
-    _o('right', 'u', 'below', (113.0, -12.7, 0.0), [((113.0, 12.7, 0.0), 'SIDE')], origin_name='SIDE'),
+FB114_DISPLAY = [      # anchor points sit on real edges beside the 0.3 chamfers (a sharp corner point reads as hidden at 1:1)
+    _o('front', 'u', 'below', (-113.0, -12.4, 3.2), [((113.0, -12.4, 3.2), 'END')], origin_name='END'),
+    _o('front', 'v', 'left', (-112.7, -12.4, 0.0), [((-112.7, -12.4, 6.35), 'TOP')], origin_name='BOTTOM'),
+    _o('right', 'u', 'below', (112.7, -12.7, 3.2), [((112.7, 12.7, 3.2), 'SIDE')], origin_name='SIDE'),
 ]
 FB114_BIG_X = (-103.0, -79.0, -55.0)
 FB114_SMALL_X = tuple(-28.0 + 18 * k for k in range(7))
@@ -1198,12 +1198,12 @@ FB114_SHEET2 = dict(
     FB114_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (175, 185), 'front': (175, 110)},
     section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
     dims=[
-        _o('top', 'u', 'below', (-113.0, -12.7, 6.35), [((x, 0.0, 6.35), 'HOLE') for x in FB114_BIG_X]
-           + [((x, -6.25, 6.35), 'HOLE') for x in FB114_SMALL_X] + [((113.0, -12.7, 6.35), 'END')], origin_name='END'),
-        _o('top', 'v', 'left', (-113.0, -12.7, 6.35), [((-28.0, -6.25, 6.35), 'HOLE'), ((-103.0, 0.0, 6.35), 'HOLE'),
-                                                      ((-28.0, 6.25, 6.35), 'HOLE'), ((-113.0, 12.7, 6.35), 'SIDE')],
+        _o('top', 'u', 'below', (-113.0, -12.4, 3.2), [((x, 0.0, 6.35), 'HOLE') for x in FB114_BIG_X]
+           + [((x, -6.25, 6.35), 'HOLE') for x in FB114_SMALL_X] + [((113.0, -12.4, 3.2), 'END')], origin_name='END'),
+        _o('top', 'v', 'left', (-112.7, -12.7, 3.2), [((-28.0, -6.25, 6.35), 'HOLE'), ((-103.0, 0.0, 6.35), 'HOLE'),
+                                                     ((-28.0, 6.25, 6.35), 'HOLE'), ((-112.7, 12.7, 3.2), 'SIDE')],
            tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
-        note('top', (-106.18, 3.18, 6.35), '3X %s9.0 THRU\n%s %s9.6 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), -10, 30),
+        note('top', (-106.18, 3.18, 6.35), '3X %s9.0 THRU\n%s %s9.6 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 10, 25),
         note('top', (81.94, 8.19, 6.35), '14X %s5.5 THRU\n%s %s6.1 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 35, 15),
         note('top', (112.85, -12.55, 6.35), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, -15),
     ],
