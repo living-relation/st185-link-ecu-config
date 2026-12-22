@@ -1035,7 +1035,49 @@ def _fb109(p):
     p['extra_sheets'] = [FB109_SHEET2, FB109_SHEET3, FB109_SHEET4, FB109_SHEET5, FB109_SHEET6]
 
 
-APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108, 'fb_br_cover': _fb109}
+# ---------------------------------------------------------------------------------------------------------------- FB-111
+# Battery relay bar (C110 copper, machined), the STEP frame as drawn: X along the bar (+-18.25), Y +-12.7, Z 0 - 6.35. Values from
+# the rev 8 STEP B-rep (feat111 scratch, 2026-12-22; no model change since the models folder revE). Holes: dia 6.6 THRU at X -6.25,
+# dia 5.5 THRU at X 11.75 (Y 0), each with a 0.3 x 45 deg chamfer both ends (dia 7.2 / 6.1); every outside edge 0.3 x 45 deg (F10 / D6).
+INSPECT_NOTE_M = INSPECT_NOTE.replace('2768-c', '2768-m')
+CSK = '\u2335'
+FB111_LAYOUT = dict(scale=3)
+FB111_DISPLAY = [
+    _o('front', 'u', 'below', (-18.25, -12.7, 0.0), [((18.25, -12.7, 0.0), 'END')], origin_name='END'),
+    _o('front', 'v', 'left', (-18.25, -12.7, 0.0), [((-18.25, -12.7, 6.35), 'TOP')], origin_name='BOTTOM'),
+    _o('right', 'u', 'below', (18.25, -12.7, 0.0), [((18.25, 12.7, 0.0), 'SIDE')], origin_name='SIDE'),
+]
+# Sheet 2 (3:1): the top view (hole positions and callouts, chamfers) over section A-A through both holes (Y 0); detail B: a hole
+# rim chamfer.
+FB111_SHEET2 = dict(
+    FB111_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (150, 185), 'front': (150, 95)},
+    section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
+    dims=[
+        _o('top', 'u', 'below', (-18.25, -12.7, 6.35), [((-6.25, 0.0, 6.35), 'HOLE'), ((11.75, 0.0, 6.35), 'HOLE'),
+                                                        ((18.25, -12.7, 6.35), 'END')], origin_name='END'),
+        _o('top', 'v', 'left', (-18.25, -12.7, 6.35), [((-6.25, 0.0, 6.35), 'HOLE'), ((-18.25, 12.7, 6.35), 'SIDE')],
+           origin_name='SIDE'),
+        note('top', (-8.58, 2.33, 6.35), '%s6.6 THRU\n%s %s7.2 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), -10, 50),
+        note('top', (13.69, -1.94, 6.35), '%s5.5 THRU\n%s %s6.1 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 35, -5),
+        note('top', (18.1, 12.55, 6.35), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, 15),
+    ],
+    details=[
+        dict(parent='front', label='B', center=(-9.55, 0.0, 6.0), radius=1.5, scale=10, min_pg_r=3.0, at=(55, 130),
+             dims=[('lin', (-9.85, 0.0, 6.35), (-9.55, 0.0, 6.35), 'h', 5, '0.3'),
+                   ('lin', (-9.55, 0.0, 6.05), (-9.55, 0.0, 6.35), 'v', 5, '0.3')]),
+    ])
+
+
+def _fb111(p):
+    p.update(FB111_LAYOUT)
+    p['overall'] = False
+    p['max_hole_groups'] = 0
+    p['dims'] = list(FB111_DISPLAY)
+    p['notes'] = list(p['notes']) + [INSPECT_NOTE_M.format(n=2)]
+    p['extra_sheets'] = [FB111_SHEET2]
+
+
+APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108, 'fb_br_cover': _fb109, 'fb_bar_br': _fb111}
 
 
 def apply(key, p):
