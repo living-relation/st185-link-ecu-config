@@ -2,7 +2,7 @@
 Repo: st185-link-ecu-config
 Branch: claude/integration
 Last_Verified_SHA: c6132191
-Updated: 2026-12-22 -- Claude, thread "Lock original harness files"
+Updated: 2026-12-22 -- Claude, .tbh thread
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the live work is the fuse box closeout in Dan's order (DECISIONS "Fuse box closeout order").
@@ -14,7 +14,7 @@ Updated: 2026-12-22 -- Claude, thread "Lock original harness files"
 
 ## Next Single Step
 - [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-113 are approved (N9, O1); FB-114 B.04 is drawn (2 sheets) and goes to Dan on card O2; then FB-115 to FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
-- [NEXT] Side work, .tbh only: the originals are locked (.claude/rules/locked-originals.md) and the .tbh builds from its own copies (docs/harness/tbh/README.md); merge Harness Designer PR 2, then the new installer and a dated .tbh copy to DansPC.
+- [NEXT] Side work, .tbh only: originals locked (.claude/rules/locked-originals.md); .tbh builds from its own copies. Shield fix merged in Harness Designer, 2026-12-22 installer and dated .tbh on DansPC; waits on Dan's review; daily watch reports new differences only.
 
 ## Pointers
 - Branch_States: generated
