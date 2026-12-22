@@ -13,5 +13,8 @@ harness.design files.
 In `data/`, the wire list per harness, the BOM and the bundle map are rebuilt from the other copies, so edit the master wire
 list, the parts lists or the layout, not those. Then run `python docs/harness/tools/tbh_data.py --build`.
 
+A file saved in the Harness Designer app comes in with `python docs/harness/tools/tbh_data.py --save <file>`. While
+`python docs/harness/tools/tbh_data.py --watch <file>` runs, the log beside that file is updated after every save.
+
 The log: `original` is the locked value and `tbh` is the value here; `hand` rows were changed on purpose and `built` rows
-follow from them; `closed` means the two agree again. Rules: `.claude/rules/locked-originals.md`.
+follow from them; `app` rows were saved in the app and are compared with what `data/` gives; `closed` means the two agree again. The first row, `CHECKED`, says which version of the files the log was checked against. Rules: `.claude/rules/locked-originals.md`.

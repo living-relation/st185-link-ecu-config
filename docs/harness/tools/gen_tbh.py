@@ -6,9 +6,10 @@ The fork (github.com/living-relation/Twisted_Builds_Harness_Designer) has no con
 file: one schematic sheet per harness (K2 a), one routed layout, DR-25 sleeving, an embedded parts library. It reads the
 .tbh's OWN copies of the master, the layout tree and the parts lists (docs/harness/tbh/data/, tbh_data.py; Dan 2026-12-22)
 and writes only the .tbh. "The master" below means that copy. The locked originals never feed the .tbh and the .tbh never
-feeds them; nothing else reads the .tbh or its copies, and no gate fails on them (tbh_data.py only warns).
+feeds them; nothing else reads the .tbh or its copies. A difference only warns; a .tbh change without its log fails.
 
-    python docs/harness/tools/gen_tbh.py               write docs/harness/tbh/ST185-harness-set.tbh, then read it back
+    python docs/harness/tools/gen_tbh.py               write docs/harness/tbh/ST185-harness-set.tbh, read it back, bring
+                                                       the difference log up to date (tbh_data.py)
     python docs/harness/tools/gen_tbh.py --check       exit 1 if the committed .tbh is out of date with its copies
     python docs/harness/tools/gen_tbh.py --out <file>  write somewhere else (same read-back)
 
@@ -854,6 +855,13 @@ def read_back(e, car):
     return bad
 
 
+def expected():
+    """the .tbh's entries as its copies give them (tbh_data.py compares a .tbh saved in the app with them)"""
+    car = Car()
+    car.run()
+    return car.entries()
+
+
 def main(argv):
     check = "--check" in argv
     out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.normpath(DEFAULT_OUT)
@@ -867,6 +875,9 @@ def main(argv):
             return 1
         print("gen_tbh: %s matches its copies" % out)
         return 0
+    ours = os.path.abspath(out) == os.path.abspath(tbh_data.TBH_FILE)
+    if ours and tbh_data.stop_overwrite(argv):      # edits saved in the app and not in the copies yet
+        return 1
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     old = open(out, "rb").read() if os.path.exists(out) else None
     if old != data:
@@ -881,6 +892,8 @@ def main(argv):
         print("gen_tbh: the file does not match the master:\n  " + "\n  ".join(bad[:40]))
         return 1
     print("  read back: every master wire, end, pin and gauge matches, and every cut length on the file's own layout = the master")
+    if ours:                                        # every save brings the one difference log up to date (Dan 2026-12-22)
+        print("  difference log up to date: %d open, %d new or changed" % ((lambda d, n: (len(d), n))(*tbh_data.update_log(built=True))))
     return 0
 
 

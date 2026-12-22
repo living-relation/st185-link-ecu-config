@@ -24,9 +24,8 @@ writes, so the tree is untouched and CI can trust it.
                                            no finding is open. HARD: it blocks merges (Dan A75 a). An override is one
                                            trace_rules.json "exceptions" entry per violation, its src naming Dan's question ID
                                            and date; the tracer fails a stale one or one covering more than one finding (EX)
-
-Soft (warns, never fails):
-  docs/harness/tools/tbh_data.py           the .tbh's own copies against the originals, and its one difference log
+  docs/harness/tools/tbh_data.py --gate    the .tbh side design: a difference from the originals only warns; a .tbh file
+                                           changed without its difference log fails (Dan 2026-12-22)
 
 After a wiring change (each file below is locked: .claude/rules/locked-originals.md first): edit docs/harness/MASTER-wirelist.csv, then
     python docs/harness/tools/check_wiring.py
@@ -54,8 +53,8 @@ HARD = [["tools/check_locks.py"],
         ["cad/check_drawings_current.py"],
         ["cad/check_drawing_rules.py"],
         ["tools/check_doc_claims.py"],
-        ["docs/harness/tools/trace_circuits.py", "--check"]]
-SOFT = [["docs/harness/tools/tbh_data.py"]]      # Dan 2026-12-22: a .tbh difference is a warning, never a failure
+        ["docs/harness/tools/trace_circuits.py", "--check"],
+        ["docs/harness/tools/tbh_data.py", "--gate"]]
 
 
 def run(cmd):
@@ -69,9 +68,6 @@ def run(cmd):
 
 
 fails = [c[0] for c in HARD if run(c)]
-for c in SOFT:
-    if run(c):
-        print("WARN (soft, never fails): %s did not finish" % c[0])
 if fails:
     print("FAILED: " + ", ".join(fails))
     sys.exit(1)
