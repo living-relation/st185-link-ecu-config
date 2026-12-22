@@ -19,8 +19,10 @@ What goes where (the fork's file format, its docs/file-format.md, schema 4):
   - cable screen end -> the cable's shield wire on a bare free end "<cable> screen"; shields take the cable's conductor
     gauge (Dan 2026-12-15); `cable` column -> a bought cable, jacket OD = build_drawings CABLE_OD
   - INTEGRAL (bus bar copper) and mated-pair pass rows -> factory links, named "not a wire to cut"
-  - layout: the layout tree's points and segments (0 mm segments merged), drawn in car mm (each point's tree `mm` spot,
-    a branch point at each tree_mm bend; engine-bay points placed roughly) over the car outline underlay
+  - layout: the layout tree's points and segments (0 mm segments merged), drawn in car mm where the formboard drawings
+    have them (build_drawings.car_frame: tree `mm` spots, the route files' car spots; a branch point at each bend of the
+    run's own shape, so the runs follow the approved corridors, Dan 2026-12-22), parts fanned to stay inside the car
+    outline where they can, over the car outline underlay
     (docs/harness/tbh/car-outline.png from draw_car_outline.py, Dan L2 a 2026-12-17); each part on its own breakout as long as the
     master end allowance (100 mm, 25 mm at a solder splice); strip allowances 0, so the fork's own cut length = the master
     length (the read-back checks it on the file's own layout)
@@ -161,6 +163,24 @@ def end_allow(r, s):
 
 UNDERLAY = "layout-underlay.png"
 VIA = L.get("tree_mm", {}).get("via", {})
+# where each tree point and run lies in the car, as the formboard drawings have it (car mm; tree_mm vias, the route
+# files' own line shapes, the seeds' lines): the runs follow the approved corridors (check_corridors)
+SPOTS, ROUTE = bd.car_frame(L)
+BODY = outline.outline()       # the car from above, bumper covers included (car mm)
+
+
+def in_body(p, margin=40.0):
+    """p lies inside the car outline, at least `margin` mm in from its edge"""
+    x, y = p
+    inside = False
+    for (ax, ay), (bx, by) in zip(BODY, BODY[1:] + BODY[:1]):
+        if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+            inside = not inside
+        dx, dy = bx - ax, by - ay
+        t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+        if math.hypot(x - ax - t * dx, y - ay - t * dy) < margin:
+            return False
+    return inside
 UNDERLAY_PNG = os.path.join(HERE, "..", "tbh", "car-outline.png")
 
 
@@ -169,7 +189,16 @@ def car_mm():
     the outline underlay): its `mm` spot from the tree (cabin, trunk and car-mm hand-off points), else (engine bay, the
     glove-box breakouts) an estimate from its 4 nearest points that have one, offset by the drawing distance x XY_MM."""
     pts = L["nodes"]
-    known = {k: v["mm"] for k, v in pts.items() if v.get("mm")}
+    known = {}
+    for k, v in pts.items():
+        # the drawings' car frame (build_drawings.car_frame: the tree's mm, the route files' car spots, seed devices,
+        # drop nodes), else one its label gives
+        spot = SPOTS.get(k) or v.get("mm") or v.get("car")
+        if not spot:
+            m = re.search(r"car mm \((-?[\d.]+), (-?[\d.]+)\)", v.get("label", ""))
+            spot = m and (float(m.group(1)), float(m.group(2)))
+        if spot:
+            known[k] = spot
     out = {k: (float(m[0]), float(m[1])) for k, m in known.items()}
     for k, v in pts.items():
         if k in out:
@@ -429,7 +458,8 @@ class Car:
                 self.sleeves.add(sl)
             # a segment that bends (tree_mm "via") gets a branch point at each bend, so it runs where the car has it;
             # its pieces share the stored length in proportion to the drawn pieces
-            via = VIA.get("%s|%s" % (a, b)) or list(reversed(VIA.get("%s|%s" % (b, a), [])))
+            way = ROUTE(a, b, float(mm)) if a in SPOTS and b in SPOTS else None
+            via = way[1:-1] if way else (VIA.get("%s|%s" % (a, b)) or list(reversed(VIA.get("%s|%s" % (b, a), []))))
             chain = ["t:" + find(a)] + ["v:%s-%s:%d" % (a, b, j) for j in range(len(via))] + ["t:" + find(b)]
             spots = [xy[a]] + [(float(x), float(y)) for x, y in via] + [xy[b]]
             for (vid, (x, y)) in zip(chain[1:-1], spots[1:-1]):
@@ -462,9 +492,15 @@ class Car:
             base = math.atan2(-vy, -vx) if (vx or vy) else -math.pi / 2
             k = len(items)
             spread = min(math.pi * 1.2, 0.45 * (k - 1))
-            for j, i in enumerate(sorted(items)):
-                ang = base + (spread * (j / (k - 1) - 0.5) if k > 1 else 0)
-                rad = 80 + 6 * k + 30 * (j % 3)
+
+            def fan(b):
+                return [(b + (spread * (j / (k - 1) - 0.5) if k > 1 else 0), 80 + 6 * k + 30 * (j % 3)) for j in range(k)]
+            # turned (least first) so the parts stay inside the car outline where they can (Dan 2026-12-22: nothing
+            # hanging past the bumper)
+            turns = [0.0] + [s * math.radians(d) for d in range(15, 181, 15) for s in (1, -1)]
+            score = lambda b: sum(in_body((x0 + r * math.cos(a), y0 + r * math.sin(a))) for a, r in fan(b))
+            base = base + max(turns, key=lambda t: (score(base + t), -abs(t)))
+            for j, (i, (ang, rad)) in enumerate(zip(sorted(items), fan(base))):
                 typ = ("connector" if i in self.conn else "splice" if i in self.spl else
                        "eyelet" if self.free[i]["kind"] in ("ringTerminal", "eyelet") else "flyingLead")
                 nodes.append({"id": "i:" + i, "type": typ, "refId": i,
@@ -480,8 +516,8 @@ class Car:
                           "over the car outline (draw_car_outline.py, traced from the repair manual). Branch lengths "
                           "from the one layout tree (ST185-harness.layout.json); each part hangs on its own breakout, "
                           "the master end allowance (100 mm at plugs, terminals and studs, 25 mm at solder splices). "
-                          "Sleeving: DR-25 sized from the bundle. Engine-bay points have no car-mm spot in the tree: "
-                          "placed roughly."}]
+                          "Sleeving: DR-25 sized from the bundle. Runs drawn where the formboard drawings have them "
+                          "(the approved wire corridors); the few points with no car-mm spot are placed roughly."}]
         return {"nodes": nodes, "segments": segs, "notes": notes, "accessories": [],
                 "underlay": {"image": UNDERLAY, "x": x0, "y": y0, "width": fw, "opacity": 0.5}}
 

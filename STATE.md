@@ -14,7 +14,7 @@ Updated: 2026-12-22 -- Claude, thread "Confirm repo state and clean up"
 
 ## Next Single Step
 - [NEXT] Fuse box drawings (.claude/rules/cad-part-drawings.md, cad/drawings/specs_inspect.py), one approval card each: FB-112 C.04 is on card N8. Then rename features by the part's own geometry on every drawing (Dan 2026-12-22: no COIL / WIRE / LUG names) and send that set on one card, then FB-113 to FB-119, 100P, 100L, 100B. FB-101 to FB-111 are approved (N2, N3, N5 to N7; there is no FB-104 or FB-110).
-- [NEXT] Fork .tbh (thread "Improve .tbh harness drawings"): Dan's three fixes of 2026-12-22: runs inside the approved corridors, front-end parts inside the car outline, shields drawn as part of their cable.
+- [NEXT] Fork .tbh (thread "Improve .tbh harness drawings"): Dan's three fixes of 2026-12-22 done in the repo; waiting on Dan: fork PR 2 merge (shields with their cable), then a new installer; L5 card (six front-end parts past the car front).
 
 ## Pointers
 - Branch_States: generated
