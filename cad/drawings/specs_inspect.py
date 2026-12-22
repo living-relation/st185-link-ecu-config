@@ -1142,7 +1142,7 @@ FB113_DISPLAY = [
     _o('front', 'v', 'left', (-52.5, -12.7, 0.0), [((-52.5, -12.7, 6.35), 'TOP')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (52.5, -12.7, 0.0), [((52.5, 12.7, 0.0), 'SIDE')], origin_name='SIDE'),
 ]
-# Sheet 2 (2:1): the top view (hole positions and callout, chamfers) over section A-A through the holes (Y 0); detail B (10:1):
+# Sheet 2 (2:1): the top view (hole positions and callout, chamfers) over section A-A through the holes (Y 0); detail B (20:1):
 # a hole rim chamfer.
 FB113_HOLES_X = (-42.5, -19.5, 3.5, 26.5, 44.5)
 FB113_SHEET2 = dict(
@@ -1157,9 +1157,9 @@ FB113_SHEET2 = dict(
         note('top', (52.35, 12.55, 6.35), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, 15),
     ],
     details=[
-        dict(parent='front', label='B', center=(-47.0, 0.0, 6.05), radius=1.5, scale=10, min_pg_r=3.0, at=(55, 130),
-             dims=[('lin', (-47.3, 0.0, 6.35), (-47.0, 0.0, 6.35), 'h', 5, '0.3'),
-                   ('lin', (-47.0, 0.0, 6.05), (-47.0, 0.0, 6.35), 'v', 5, '0.3')]),
+        dict(parent='front', label='B', center=(-47.0, 0.0, 6.05), radius=1.2, scale=20, min_pg_r=3.0, at=(60, 135),
+             dims=[('lin', (-47.3, 0.0, 6.35), (-47.0, 0.0, 6.35), 'h', 8, '0.3'),
+                   ('lin', (-47.0, 0.0, 6.05), (-47.0, 0.0, 6.35), 'v', 9, '0.3')]),
     ])
 
 
@@ -1169,9 +1169,8 @@ def _fb113(p):
     p['max_hole_groups'] = 0
     p['ordinates'] = False
     p['hole_callouts'] = False
-    p['view_at'] = {'top': (150, 165), 'front': (150, 100), 'right': (300, 100)}   # the front ordinates clear the border
-    p['iso_at'] = (345, 170)                         # trimetric at 1:1: at 2:1 (about 205 x 75) it meets the border or rev log
-    p['iso_scale'] = 1
+    p['view_at'] = {'top': (150, 150), 'front': (150, 95), 'right': (300, 95)}   # the front ordinates clear the border
+    p['iso_at'] = (150, 222)                         # trimetric at the sheet scale (2:1, about 205 x 75), above the top view
     p['dims'] = list(FB113_DISPLAY)
     # Notes name only this part (Dan 2026-12-17 / 2026-12-22): faces by their place, not their use.
     p['notes'] = [_part_only(n) for n in p['notes']] + [INSPECT_NOTE_M.format(n=2)]
