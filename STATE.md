@@ -13,7 +13,7 @@ Updated: 2026-12-23 -- Claude, repo clean-up thread
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-113 approved; FB-114 B.06 on card O4; made, cards follow O4: FB-115, FB-116 E.04, FB-118 A.03, FB-119 A.02, FB-100B T.02, FB-100L AA.02, FB-100P AJ.01; FB-117 stays a draft (5 model checks, Dan's call, card O5).
+- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-114 approved (FB-114 B.06 on O4 a, 2026-12-23); FB-117 strap decision on card O5 (draft until then); made, cards follow O5: FB-115, FB-116 E.04, FB-118 A.03, FB-119 A.02, FB-100B T.02, FB-100L AA.02, FB-100P AJ.01.
 - [NEXT] Side work, .tbh only: originals locked (.claude/rules/locked-originals.md); .tbh builds from its own copies. Shield fix merged in Harness Designer, 2026-12-22 installer and dated .tbh on DansPC; waits on Dan's review; daily watch reports new differences only.
 
 ## Pointers
