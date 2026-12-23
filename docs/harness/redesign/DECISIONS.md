@@ -1722,3 +1722,10 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Supersedes: the lips, ledge and hook-over-the-lips hold of R155 / R157 / R181, once the new hold is approved.
   - Reopen if: Dan picks "accept as designed" after seeing what the change costs (O6 d).
 
+- **O6 a: the FB-117 strap goes to a 2 mm bar with the box outline unchanged; 2 mm and 3 mm are both tried in throwaway builds first (Dan, 2026-12-23)**
+  - Status: current; the pick is confirmed or asked again after the test
+  - Context: card O6 offered a) 2 mm bar, inside radius 0.5, web outer face 9.25 from the fuse stud, box unchanged; b) keep the 3 mm bar, web at 12.75, POWER box longer on the OUT side; c) 1.5 mm bar, web stays at 8.25; d) other. Dan tapped a at 15:33 ET and wrote in the main chat the same minute: "Try keep 3mm and 2mm in throwaway model copies of fuse box as a test. See what need the least amount of big changes to the layout and footprint". At 15:39 ET, on a suggested strap temperature check: "No heat tests needed. Enclosure is mjf nylon".
+  - Decision: 2 mm is the pick. Before any locked file is touched, a 2 mm strap and a 3 mm strap are each built into throwaway copies of the fuse box (never saved, the spec file untouched) and Dan sees the two side by side: what moves in the layout and how much the footprint grows. If the 3 mm strap turns out to need fewer big changes, that goes to Dan as a new question. The lock on `cad/fusebox/src/spec.py` is lifted only after that, on its own card with the exact numbers. No heat or temperature test is planned for the strap.
+  - Rejected: c) 1.5 mm bar (thinnest copper for no gain in the box); starting the real change before the test.
+  - Supersedes: the open "how" of the O5 b entry.
+  - Reopen if: the throwaway builds show the 3 mm strap needs fewer big changes than the 2 mm one, or the 2 mm strap cannot be held in the box without changing the outline.
