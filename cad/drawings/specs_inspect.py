@@ -1047,8 +1047,7 @@ def _part_only(n):
     """A copper part's base note, naming only this part (Dan 2026-12-17 / 2026-12-22): no other bar or strip, faces by their
     place, not their use."""
     return (n.replace(', THE SPARE BAR OF THE LOGIC STRIP PAIR', '').replace(', SAME STOCK AS POWER BAR', '')
-            .replace('THE CONTACT FACES', 'THE TOP AND BOTTOM FACES').replace('TIN ON CONTACT FACES', 'TIN ON THE TOP AND BOTTOM FACES')
-            .replace(' DEBURR EVERY HOLE AND EDGE.', ''))   # the template drops a whole note that names deburring (DRAWING-RULES 19)
+            .replace('THE CONTACT FACES', 'THE TOP AND BOTTOM FACES').replace('TIN ON CONTACT FACES', 'TIN ON THE TOP AND BOTTOM FACES'))
 CSK = '\u2335'
 FB111_LAYOUT = dict(scale=3)
 FB111_DISPLAY = [

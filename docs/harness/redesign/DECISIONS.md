@@ -1704,3 +1704,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: leaving the close-out check out (every batch would keep failing the coordinator's check); the template's `no-claude-md` check and its two scripts (B2 a keeps the one-line `CLAUDE.md`); the `no-state-change` label as a way round.
   - Supersedes: "No branch state file" and the rejected shared `STATE-claude-integration.md` in "Integration mode" (2026-12-22); "label `no-state-change` to skip" in the state protocol rule.
   - Reopen if: two sessions' lines collide in the batch state file often, or the workstation check learns integration batches another way.
+
+- **Personal-project mark for the drawing template (Dan, 2026-12-23)**
+  - Status: current
+  - Context: Dan's handoff from the HB and WS Plugins project (2026-12-23 03:38 UTC): handbuilt-cad 0113 (PR 181) lets a repo be marked once as the owner's personal project, so its drawings never print a PC's company logo, and it now cuts only the edge-work sentence out of a note. The O2 entry's stand-in (the spec `customer` field) and the hand-cut deburr sentence are no longer needed.
+  - Decision: `handbuilt-cad.toml` at the repo root (`[drawing] personal = true`). `cad/drawings/run_fb_rev8.py` sets no `customer`; it sets the personal name the template prints to DAN GRIPPIN (N4 a) and gives the template the script's full path so it finds the mark after the run changes folder. The copper base note keeps its deburr sentence in the spec; the template leaves that one sentence off the drawing. The tolerance block is whatever the current template prints (0113: three rows read from a standard, X +-2 / X.X +-0.3 / X.XX +-0.20 for machined metal). FB-114 re-made as B.06.
+  - Rejected: a blank company box (N4 a already picked the name); setting the name in the work PC's own settings file (another PC would then print a blank box).
+  - Supersedes: the `customer` stand-in in the O2 entry.
+  - Reopen if: Dan wants a logo or a blank box on his personal drawings.

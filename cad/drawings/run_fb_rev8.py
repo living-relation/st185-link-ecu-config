@@ -19,6 +19,7 @@ _TK = os.environ.get('HANDBUILT_CAD') or os.path.expanduser('~/projects/handbuil
 for _d in ('tools', 'tools/checks', 'tools/render', 'drawing'):
     sys.path.insert(0, os.path.join(_TK, _d))
 sys.path.insert(0, HERE)
+sys.argv[0] = os.path.abspath(__file__)   # the template finds the repo's handbuilt-cad.toml from the script's folder, also after the chdir
 if os.environ.get('ST185_WORK'):
     os.chdir(os.environ['ST185_WORK'])
 os.makedirs('previews', exist_ok=True)
@@ -40,6 +41,9 @@ KEYS = ['fb_power_base', 'fb_power_pan', 'fb_power_cover', 'fb_logic_base', 'fb_
         'fb_bar_br', 'fb_pad', 'fb_barneg', 'fb_barpos', 'fb_strip1', 'fb_strip2', 'fb_nut_holder']
 sys.path.insert(0, os.path.dirname(HERE))
 import check_drawings_current as CDC  # noqa: E402
+# Company row (N4 a; handbuilt-cad 0113, DRAWING-RULES 43): the repo-root handbuilt-cad.toml marks this repo as Dan's personal project, so
+# the template never prints a PC's company logo here; the name it prints for a personal project comes from the PC, so it is set here.
+os.environ.setdefault('DRAWING_PERSONAL_COMPANY', 'DAN GRIPPIN')
 REG = CDC.register()                   # the current rev of every drawing (cad/DRAWING-REVS.md): model letter or clerical X.0n
 
 
@@ -57,8 +61,6 @@ def finish(p):
     p.pop('tol', None)                 # the template's block, by units and process (Dan 2026-12-22)
     p.setdefault('project', PARTS['fb_power_base']['project'])
     p.setdefault('company', PARTS['fb_power_base']['company'])
-    p.setdefault('customer', p['company'])   # Dan's own project, not a work design: the template then prints this name (N4), never the
-                                             # PC's company logo (DRAWING-RULES 43 locks that row to the PC's company without it)
     p['source'] = os.path.basename(str(p.get('source', '')).replace('\\', '/').split(' ')[0]) or os.path.basename(p['file'])
 
 
