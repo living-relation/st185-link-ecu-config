@@ -1,28 +1,21 @@
 {
  "pn": "ST185-FB-100P",
- "pdf_sha": "217f1b6c4417bef1",
- "engine_rules": "2026-11-30",
+ "pdf_sha": "358167b3c0ff9f8c",
+ "engine_rules": "2026-12-22",
  "tangent_edges_in_pictorial": true,
+ "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
  "notes": [
-  "SIZES IN BRACKETS ARE FOR REFERENCE. SHEETS 2-5: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.",
+  "SIZES IN BRACKETS ARE FOR REFERENCE. SHEETS 3-6: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.",
   "NEG STUDS: HEX NUT ON A SPLIT WASHER. AMI EAR SCREWS: ON A NORD-LOCK PAIR. FASTENERS ARE SR FASTENERS PARTS.",
   "M5 BOLTS AND NUTS: 4 N\u00b7m MAX (AMI FUSE SHEET).",
   "C-STRAPS: BUILD EACH AS DRAWING ST185-FB-119, THEN PUSH IT STRAIGHT DOWN INTO ITS WELL UNTIL THE HOOKS CLICK.",
   "TERMINALS GO UP FROM UNDER THE DECK UNTIL THE LANCE CLICKS; TUG THE WIRE TO CHECK (TE 114-2025 3.6, 114-20021 3.7).",
   "TIE THE HARNESS NO CLOSER THAN 38 mm UNDER THE DECK; NO SHARP BENDS AT THE DECK (TE 114-20021 3.7 C)."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-m\n(LINEAR AND ANGULAR, BY SIZE)\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b10.3\n  X.XX  \u00b10.20\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "balloon_views": [
-  {
-   "view": "TRIMETRIC VIEW",
-   "placed": 2,
-   "overlaps": 0,
-   "crowded": 0,
-   "crossings": 0,
-   "hidden": []
-  },
   {
    "view": "TRIMETRIC - COVER REMOVED",
    "placed": 2,
@@ -132,7 +125,15 @@
  ],
  "not_ballooned": [],
  "ok": true,
- "sheets": 9,
+ "company_row": {
+  "owner": "personal",
+  "company": "DAN GRIPPIN",
+  "logo": null,
+  "ignored": [],
+  "problems": [],
+  "personal_from": "/mnt/c/Users/Administrator/Projects/active/st185-link-ecu-config/handbuilt-cad.toml"
+ },
+ "sheets": 10,
  "sheet_order": [
   {
    "sheet": 1,
@@ -140,26 +141,31 @@
   },
   {
    "sheet": 2,
-   "kind": "label",
+   "kind": "bom",
    "k": 1
   },
   {
    "sheet": 3,
    "kind": "label",
-   "k": 2
+   "k": 1
   },
   {
    "sheet": 4,
    "kind": "label",
-   "k": 3
+   "k": 2
   },
   {
    "sheet": 5,
    "kind": "label",
-   "k": 4
+   "k": 3
   },
   {
    "sheet": 6,
+   "kind": "label",
+   "k": 4
+  },
+  {
+   "sheet": 7,
    "kind": "install",
    "k": 1,
    "steps": [
@@ -168,7 +174,7 @@
    ]
   },
   {
-   "sheet": 7,
+   "sheet": 8,
    "kind": "install",
    "k": 2,
    "steps": [
@@ -176,7 +182,7 @@
    ]
   },
   {
-   "sheet": 8,
+   "sheet": 9,
    "kind": "install",
    "k": 3,
    "steps": [
@@ -184,7 +190,7 @@
    ]
   },
   {
-   "sheet": 9,
+   "sheet": 10,
    "kind": "install",
    "k": 4,
    "steps": [
@@ -192,22 +198,51 @@
    ]
   }
  ],
- "bom_sheets": [],
+ "bom_sheets": [
+  2
+ ],
  "layout_overlaps": [],
+ "dim_crossings": [],
  "sheet_refs": [
   {
    "where": "notes[1]",
    "text": "SIZES IN BRACKETS ARE FOR REFERENCE. {sheets:label:1..label:4}: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.",
-   "resolved": "SIZES IN BRACKETS ARE FOR REFERENCE. SHEETS 2-5: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END."
+   "resolved": "SIZES IN BRACKETS ARE FOR REFERENCE. SHEETS 3-6: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END."
+  },
+  {
+   "where": "engine",
+   "text": "BOM CONTINUED ON {sheet:bom}",
+   "resolved": "BOM CONTINUED ON SHEET 2"
+  },
+  {
+   "where": "engine",
+   "text": "BILL OF MATERIALS (CONTINUED FROM {sheet:main})",
+   "resolved": "BILL OF MATERIALS (CONTINUED FROM SHEET 1)"
   }
  ],
  "sheet_ref_problems": [],
+ "units_source": "spec",
+ "units_warnings": [],
+ "projection": "third",
+ "view_modes": {
+  "front": "hlr",
+  "top": "hlr",
+  "right": "hlr",
+  "iso": "hlr"
+ },
+ "ortho_sheet": 1,
+ "ortho_scale": "1:10",
+ "ortho_warnings": [],
+ "asm_tol_ignored": false,
  "rev_marks": {
   "AH": 7,
   "AJ": 2
  },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
+ "rev_marks_in_table": [],
  "rev_marks_missing": [],
- "revlog_date_problems": []
+ "revlog_date_problems": [],
+ "note_flags": 0,
+ "note_flag_problems": []
 }
