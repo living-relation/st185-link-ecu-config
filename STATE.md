@@ -1,7 +1,7 @@
 # STATE (max 30 lines, overwrite only)
 Repo: st185-link-ecu-config
 Branch: claude/integration
-Last_Verified_SHA: 859fff9f
+Last_Verified_SHA: e56cb3a7
 Updated: 2026-12-23 -- Claude, fuse box drawings thread
 
 ## Current Goal
@@ -13,7 +13,7 @@ Updated: 2026-12-23 -- Claude, fuse box drawings thread
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-113 approved; FB-114 B.06 on card O4; FB-115, FB-116 E.04 and FB-118 A.03 made, cards follow O4 one at a time; FB-117 waits for copper bar support in the template; next FB-119, 100P, 100L, 100B (.claude/rules/cad-part-drawings.md).
+- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-113 approved; FB-114 B.06 on card O4; FB-115, FB-116 E.04, FB-118 A.03, FB-119 A.01 made, cards follow O4; FB-117 stops on 5 sheet metal model checks (Dan's call, card O5 queued); next 100P, 100L, 100B (rule cad-part-drawings).
 - [NEXT] Side work, .tbh only: originals locked (.claude/rules/locked-originals.md); .tbh builds from its own copies. Shield fix merged in Harness Designer, 2026-12-22 installer and dated .tbh on DansPC; waits on Dan's review; daily watch reports new differences only.
 
 ## Pointers

@@ -157,16 +157,20 @@ def fb_cstrap():
         desc = aspecs._sr_desc(r['description']) if r['kind'] == 'sr' else aspecs._short(r['description'].split(',')[0])
         items.append(dict(item=n, qty=r['qty'] // n_of, pn=pn[:30], desc=desc,
                           mat=aspecs._mat(dict(group=g, part_number=pn, item='', description=r['description'], material=r['material'])),
+                          fastener=r['kind'] == 'sr',     # only the SR rows are fasteners (the holder's name has NUT in it: DRAWING-RULES 104)
                           shapes=sh, primary=r['kind'] in ('machined', 'printed') or pn.startswith('FHS-')))   # the nut is inside: balloon it on sheet 2
     it = {k: next(i['item'] for i in items if (k == 'machined' and i['pn'] == 'ST185-FB-117') or (k == 'printed' and i['pn'] == 'ST185-FB-118')
                   or (k not in ('machined', 'printed') and i['pn'].startswith(k))) for k in ('machined', 'FHS-', 'NHX-', 'printed')}
+    shapes_of = {k: next(i['shapes'] for i in items if i['item'] == n) for k, n in it.items()}
     sgn0 = -1 if S.AMI_SLOTS['IN'] else +1          # station 0: the first IN-row station (build_fusion ami order)
     out = -sgn0 * 25.0                               # pulled out of the C's open side
     stages = [[
         dict(no=1, title='FHS STUD INTO THE STRAP, HEAD FLUSH ON THE INSIDE FACE',
              subtitle='SHOWN BENT: PRESS IT ON THE FLAT BLANK, BEFORE THE BENDS (FB-117)', base=[it['machined']], move=[(it['FHS-'], (0, 0, 15))]),
-        dict(no=2, title='TOP NUT INTO THE HOLDER POCKET', subtitle='EXPLODED (NOT TO SCALE)', base=[it['machined'], it['FHS-']],
-             move=[(it['printed'], (out, 0, 0)), (it['NHX-'], (out, 0, 15))]),
+        # step 2 is done away from the strap, so it shows only the holder and the nut: the nut's dotted line drops straight into
+        # the pocket (its real path); the holder gets no line here, it goes into the C in step 3
+        dict(no=2, title='TOP NUT INTO THE HOLDER POCKET', subtitle='EXPLODED (NOT TO SCALE)', base=[],
+             custom=[(it['printed'], s, (0, 0, 0)) for s in shapes_of['printed']] + [(it['NHX-'], s, (0, 0, 15)) for s in shapes_of['NHX-']]),
         dict(no=3, title='HOLDER, NUT IN ITS POCKET, INTO THE C FROM THE OPEN SIDE', subtitle='EXPLODED (NOT TO SCALE)',
              base=[it['machined'], it['FHS-']], move=[(it['printed'], (out, 0, 0)), (it['NHX-'], (out, 0, 0))]),
     ]]
