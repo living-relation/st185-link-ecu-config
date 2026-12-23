@@ -17,10 +17,13 @@ Marks (pr-closeout steps 3 and 6, and step 7 after the merge):
   as scripts/state/state_lint.py without --strict: 30 lines at most, the title, header and sections, only [NEXT]
   tags). The commit hook checks only the branch's own state file, so this is the trunk file's gate.
 - branch-state-archived: the PR archives its own branch state file (adds archives/STATE-<branch slug>-<date>.md)
-  and leaves no STATE-*.md at the top of the state folder.
+  and leaves no STATE-*.md at the top of the state folder. The batch PR of an integration-mode repo (its head is the
+  repo profile's integration_branch, D-2026-12-23-closeout-batch-pr) also passes with the state files archived by
+  the branches merged into the integration branch: each of those archives its own, none is named after the batch.
 - branch-deleted (merged PRs, --repo mode only): the head branch is gone from GitHub, or it got new commits after
   the merge (reused), or it is kept (main, master, dev, develop, development, trunk, staging, production, release/*,
-  hotfix/*, the repo profile's integration branch or a keep_branches name or glob).
+  hotfix/*, the repo profile's integration branch or a keep_branches name or glob). A fork is told by repo id, not
+  by name, so a renamed repo's own branches still count as its own.
 The no-state-change label waives one mark, branch-state-archived, and only on a PR that really changed no state:
 it is ignored (a NOTE line says why) when the PR changes code, changes any state file (the trunk STATE.md, a
 STATE-<slug>.md or an archived one), or when the label was put on after the merge. When it counts, the last line
@@ -237,10 +240,58 @@ def label_counts(pr: dict, files: list[tuple[str, str]], prefix: str, code: list
     return True, ""
 
 
+def same_repo(pr: dict, slug: str = "") -> bool:
+    """The PR's head branch lives in the base repo, not in a fork. Told by repo id, so a repo that was renamed (GitHub
+    answers under the new name whatever name was asked) still counts as itself; by name only when no id is given."""
+    head = (pr.get("head") or {}).get("repo") or {}
+    base = (pr.get("base") or {}).get("repo") or {}
+    if not head:
+        return False  # the fork is gone, or the payload names no head repo
+    if head.get("id") is not None and base.get("id") is not None:
+        return head["id"] == base["id"]
+    name = str(base.get("full_name") or slug or "").lower()
+    return bool(name) and str(head.get("full_name") or "").lower() == name
+
+
+def batch_branch(pr: dict, profile: dict | None, slug: str = "") -> str:
+    """The integration branch's name when this PR is the batch PR from it (integration mode,
+    D-2026-12-08-branch-modes), else ""."""
+    ref = (pr.get("head") or {}).get("ref") or ""
+    profile = profile or {}
+    if ref and profile.get("branch_mode") == "integration" and profile.get("integration_branch") == ref \
+            and same_repo(pr, slug):
+        return ref
+    return ""
+
+
+def profile_from_git(base: str, top: Path, folder: str) -> dict:
+    """repo-profile.json as the base branch has it (the trunk's saved mode wins, D-2026-12-22-live-branch-mode); the
+    checkout's own copy when the base has no mode yet (the first batch PR of a repo that just chose one)."""
+    rel = f"{folder}/repo-profile.json" if folder else "repo-profile.json"
+    texts = []
+    proc = subprocess.run(["git", "-C", str(top), "show", f"{base}:{rel}"], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
+    if proc.returncode == 0:
+        texts.append(proc.stdout)
+    try:
+        texts.append((top / rel).read_text(encoding="utf-8-sig", errors="replace"))
+    except OSError:
+        pass
+    for text in texts:
+        try:
+            data = json.loads(text.lstrip("\ufeff"))
+        except ValueError:
+            continue
+        if isinstance(data, dict) and data.get("branch_mode"):
+            return data
+    return {}
+
+
 def evaluate(pr: dict, files: list[tuple[str, str]], folder: str, top: Path | None, read_state,
-             label_time=lambda: "") -> tuple[list[tuple[str, bool, str]], bool, list[str]]:
+             label_time=lambda: "", batch: str = "") -> tuple[list[tuple[str, bool, str]], bool, list[str]]:
     """Returns (marks, waived, notes). files: (status, path) with status A (added), M, D (removed) or R (renamed:
-    path is the new name). waived: the no-state-change label counted on this PR."""
+    path is the new name). waived: the no-state-change label counted on this PR. batch: the integration branch's
+    name when this is the batch PR from it (batch_branch), else ""."""
     marks, notes = [], []
     body = pr.get("body") or ""
     found = STATE_LINE.search(body)
@@ -279,9 +330,18 @@ def evaluate(pr: dict, files: list[tuple[str, str]], folder: str, top: Path | No
     elif any(mine.match(p) for p in archived):
         marks.append(("branch-state-archived", True,
                       f"branch state file archived: {next(p for p in archived if mine.match(p))}"))
+    elif archived and batch:
+        marks.append(("branch-state-archived", True,
+                      f"batch from the integration branch {batch}: {len(archived)} branch state file(s) archived by "
+                      f"the branches merged into it (first: {archived[0]})"))
     elif archived:
         marks.append(("branch-state-archived", False, f"a state file was archived ({archived[0]}), but not this "
                                                       f"branch's (STATE-{slug}.md)"))
+    elif batch:
+        marks.append(("branch-state-archived", False,
+                      f"no branch state file archived in this batch from the integration branch {batch} (no "
+                      f"{prefix}archives/STATE-<branch>-<date>.md added, neither its own nor one from a branch "
+                      "merged into it)"))
     else:
         marks.append(("branch-state-archived", False, f"no branch state file archived (no {prefix}archives/"
                                                       f"STATE-{slug}-<date>.md added)"))
@@ -349,17 +409,28 @@ def repo_profile(slug: str, ref: str, folder: str) -> dict:
     path = f"{folder}/repo-profile.json" if folder else "repo-profile.json"
     try:
         data = gh_api(f"repos/{slug}/contents/{quote(path)}?ref={quote(ref, safe='')}", missing_ok=True)
-        return json.loads(base64.b64decode((data or {}).get("content") or "") or b"{}") if data else {}
+        found = json.loads(base64.b64decode((data or {}).get("content") or "") or b"{}") if data else {}
+        return found if isinstance(found, dict) else {}
     except (CheckError, ValueError):
         return {}
 
 
-def branch_mark(slug: str, pr: dict, folder: str) -> tuple[str, bool, str]:
+def live_profile(slug: str, pr: dict, at: str, folder: str) -> dict:
+    """The repo profile as the PR's base branch has it; the PR's own copy (at its merge commit or head) when the
+    base has no mode yet."""
+    profile = repo_profile(slug, (pr.get("base") or {}).get("ref") or "main", folder)
+    if not profile.get("branch_mode") and at:
+        own = repo_profile(slug, at, folder)
+        if own.get("branch_mode"):
+            return own
+    return profile
+
+
+def branch_mark(slug: str, pr: dict, profile: dict) -> tuple[str, bool, str]:
     head = pr.get("head") or {}
     ref, sha = head.get("ref") or "", head.get("sha") or ""
-    if (head.get("repo") or {}).get("full_name", "").lower() != slug.lower():
+    if not same_repo(pr, slug):
         return ("branch-deleted", True, "branch: from a fork, not this repo's to delete")
-    profile = repo_profile(slug, (pr.get("base") or {}).get("ref") or "main", folder)
     kept = set(profile.get("keep_branches") or [])
     if profile.get("branch_mode") == "integration" and profile.get("integration_branch"):
         kept.add(profile["integration_branch"])
@@ -418,7 +489,8 @@ def run(argv: list[str]) -> int:
         top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip() or ".")
         base = args.base or f"origin/{(pr.get('base') or {}).get('ref') or 'main'}"
         marks, waived, notes = evaluate(pr, files_from_git(base, "HEAD", top), folder, top,
-                                        lambda: state_from_tree(top, folder))
+                                        lambda: state_from_tree(top, folder),
+                                        batch=batch_branch(pr, profile_from_git(base, top, folder)))
         return report(f"pr-closeout-check: PR #{pr.get('number')} ({(pr.get('head') or {}).get('ref')})", marks,
                       ci=True, waived=waived, notes=notes)
     if not (args.repo and args.pr) or not re.match(r"^[\w.-]+/[\w.-]+$", args.repo):
@@ -429,11 +501,17 @@ def run(argv: list[str]) -> int:
         return 0
     merged = bool(pr.get("merged_at"))
     at = (pr.get("merge_commit_sha") if merged else "") or (pr.get("head") or {}).get("sha") or ""
+    profile = live_profile(args.repo, pr, at, folder)
     marks, waived, notes = evaluate(pr, files_from_api(args.repo, args.pr), folder, None,
                                     lambda: state_from_api(args.repo, at, folder),
-                                    lambda: label_added_at(args.repo, args.pr))
+                                    lambda: label_added_at(args.repo, args.pr),
+                                    batch=batch_branch(pr, profile, args.repo))
+    now_named = str(((pr.get("base") or {}).get("repo") or {}).get("full_name") or "")
+    if now_named and now_named.lower() != args.repo.lower():
+        notes.append(f"GitHub now calls this repo {now_named} (asked as {args.repo}); its own branches still count "
+                     "as its own")
     if merged:
-        marks.append(branch_mark(args.repo, pr, folder))
+        marks.append(branch_mark(args.repo, pr, profile))
     state = "merged" if merged else pr.get("state") or "open"
     return report(f"pr-closeout-check: {args.repo} PR #{args.pr} ({state}) {pr.get('html_url') or ''}".rstrip(), marks,
                   ci=False, waived=waived, notes=notes)
