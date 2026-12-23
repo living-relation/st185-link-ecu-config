@@ -22,6 +22,11 @@ PIN = {'c1': '30', 'c2': '85', 'c3': '86', 'c4': '87', 'c5': '87a'}
 BOX_END = {'fb_logic': 'LOGIC', 'fb_power': 'POWER', 'fb_batt': 'Trunk relay block', 'pdb': 'POWER NEG bar'}
 
 
+def _rid(rid):
+    """A relay's printed name: K-EFI from rev 8 on, as on the harness drawings and the fuse / relay sheet; the plan id before."""
+    return rid.upper().replace('_', '-') if S.REV >= 8 else rid
+
+
 def _far(w, e, names=None):
     o = [x for x in w['ends'] if x is not e]
     if not o:
@@ -104,7 +109,7 @@ def logic_wire_labels(term_item_for, z=40.0, kind=None):
             if kind == 'relay':
                 continue
         else:
-            here = '%s %s' % (r['id'], PIN.get(r['cav'], r['cav']))
+            here = '%s %s' % (_rid(r['id']), PIN.get(r['cav'], r['cav']))
             if kind == 'fuse':
                 continue
         it = term_item_for(at['x'], at['y'])
@@ -207,7 +212,7 @@ def power_wire_labels():
         elif r['id'] == 'fb_power':
             at, here = _p(r['at']['x'], r['at']['y'], 20.0), r['des']
         elif r['id'] in POWER_RELAYS:
-            at, here = _p(r['at']['x'], r['at']['y'], 20.0), '%s %s' % (r['id'], PIN.get(r['cav'], r['cav']))
+            at, here = _p(r['at']['x'], r['at']['y'], 20.0), '%s %s' % (_rid(r['id']), PIN.get(r['cav'], r['cav']))
         elif r['id'] == 'pdb':
             side = 'top'
             if r['des'] == 'BAT+':

@@ -85,8 +85,8 @@
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Bar_Power_CuC110_25x6p35": "fa3969d8f63fc4a5",
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Pad_Out_CuC110_25p4x3p2": "80b8062fef2cf5ac"
    },
-   "rev": "T.01",
-   "pdf_sha": "26e0f83170cfcff1"
+   "rev": "T.02",
+   "pdf_sha": "9c6bff84bedbfff6"
   },
   "ST185-FB-100L": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-100L.pdf",
@@ -103,8 +103,8 @@
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Logic_Cover_PA12_printed": "24f63b35a3ee2c2e",
     "report:fusebox/rev8/fusebox_report.json#mass_g#Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": "62589853cbe97d21"
    },
-   "rev": "AA.01",
-   "pdf_sha": "6150b8867df06cf8"
+   "rev": "AA.02",
+   "pdf_sha": "60a95270ecef50e8"
   },
   "ST185-FB-100P": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-100P.pdf",
@@ -129,8 +129,8 @@
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "ef36e4147c0427f5",
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "2cc454081ebf7b66"
    },
-   "rev": "AJ",
-   "pdf_sha": "217f1b6c4417bef1"
+   "rev": "AJ.01",
+   "pdf_sha": "358167b3c0ff9f8c"
   },
   "ST185-FB-101": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-101.pdf",
@@ -458,8 +458,8 @@
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "ef36e4147c0427f5",
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "2cc454081ebf7b66"
    },
-   "rev": "A.01",
-   "pdf_sha": "2d2b8e2fa4168f06"
+   "rev": "A.02",
+   "pdf_sha": "5e86e00edc0a2810"
   }
  }
 }

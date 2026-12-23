@@ -188,7 +188,7 @@ def fb_br():
     sp['label_views'] = [dict(title='WHAT THE FUSE AND RELAY FEED, AND THE HARNESS WIRE AT EACH CONNECTION (COVER OFF)', view='top',
                               hide=[cover['item']], text_h=1.8,
                               labels=[dict(item=fuse['item'], index=0, text='FP 40A - FUEL PUMP RELAY 30'),
-                                      dict(item=relay['item'], index=0, text='k_fp FUEL PUMP RELAY (HCR150)')],
+                                      dict(item=relay['item'], index=0, text='K-FP FUEL PUMP RELAY (HCR150)')],
                               wires=[dict(w, item=w['item'] if w['item'] == plug['item'] else _nearest_item(it, w['at'], ('1R6', '2R5')))
                                      for w in L.batt_wire_labels(0, plug['item'])])]
     sp['notes'] = ['OVERALL SIZES ARE FOR REFERENCE.',
