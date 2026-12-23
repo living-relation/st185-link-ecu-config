@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-114",
- "pdf_sha": "4b7664fd334c2d2f",
+ "pdf_sha": "0a0afdf39b3e3906",
  "engine_rules": "2026-12-22",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -10,7 +10,7 @@
   "SAW TO LENGTH, DRILL. DO NOT REMOVE THE TIN FROM THE TOP AND BOTTOM FACES.",
   "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-2 (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X.X   \u00b10.25\n  X.XX  \u00b10.13\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b10.3\n  X.XX  \u00b10.20\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
  "process_kind": "machined",
@@ -152,10 +152,22 @@
   }
  ],
  "dim_crossings": [],
- "notes_refused": [],
+ "notes_refused": [
+  "DEBURR EVERY HOLE AND EDGE."
+ ],
+ "notes_trimmed": [
+  {
+   "note": "SAW TO LENGTH, DRILL. DEBURR EVERY HOLE AND EDGE. DO NOT REMOVE THE TIN FROM THE TOP AND BOTTOM FACES.",
+   "left_off": [
+    "DEBURR EVERY HOLE AND EDGE."
+   ],
+   "kept": "SAW TO LENGTH, DRILL. DO NOT REMOVE THE TIN FROM THE TOP AND BOTTOM FACES."
+  }
+ ],
  "radii_not_shown": [],
  "chamfers": [],
  "dims_made_ordinate": [],
+ "sizes_missing": [],
  "rev_marks": {},
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
@@ -164,11 +176,12 @@
  "note_flags": 0,
  "note_flag_problems": [],
  "company_row": {
-  "owner": "customer",
+  "owner": "personal",
   "company": "DAN GRIPPIN",
   "logo": null,
   "ignored": [],
-  "problems": []
+  "problems": [],
+  "personal_from": "/mnt/c/Users/Administrator/Projects/active/st185-link-ecu-config/handbuilt-cad.toml"
  },
  "sheets": 2,
  "units_source": "step",
