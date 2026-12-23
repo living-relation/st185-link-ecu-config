@@ -1,8 +1,8 @@
 # STATE (max 30 lines, overwrite only)
 Repo: st185-link-ecu-config
 Branch: claude/integration
-Last_Verified_SHA: 53340c72
-Updated: 2026-12-23 -- Claude, repo clean-up thread
+Last_Verified_SHA: a2795bac
+Updated: 2026-12-23 -- Claude, fuse box drawings thread
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the live work is the fuse box closeout in Dan's order (DECISIONS "Fuse box closeout order").
@@ -13,7 +13,7 @@ Updated: 2026-12-23 -- Claude, repo clean-up thread
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-114 approved (FB-114 B.06 on O4 a, 2026-12-23); FB-117 strap decision on card O5 (draft until then); made, cards follow O5: FB-115, FB-116 E.04, FB-118 A.03, FB-119 A.02, FB-100B T.02, FB-100L AA.02, FB-100P AJ.01.
+- [NEXT] Fuse box drawings, one approval card each: FB-101 to FB-114 approved; FB-117 on card O5 (accept its 5 bend points by name, or change the strap; draft until then); made, cards follow O5: FB-115, FB-116 E.04, FB-118 A.03, FB-119 A.02, FB-100B T.02, FB-100L AA.02, FB-100P AJ.01.
 - [NEXT] Side work, .tbh only: originals locked (.claude/rules/locked-originals.md); .tbh builds from its own copies. Shield fix merged in Harness Designer, 2026-12-22 installer and dated .tbh on DansPC; waits on Dan's review; daily watch reports new differences only.
 
 ## Pointers
