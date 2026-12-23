@@ -1231,7 +1231,67 @@ def _fb114(p):
     p['extra_sheets'] = [FB114_SHEET2]
 
 
-APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108, 'fb_br_cover': _fb109, 'fb_bar_br': _fb111, 'fb_pad': _fb112, 'fb_barneg': _fb113, 'fb_barpos': _fb114}
+# ---------------------------------------------------------------------------------------------------------------- FB-115
+# Logic bus strip 1 (C110 copper, machined), solid 0 of the two-strip STEP. Drawn turned Y -90 then Z -90, so the strip lies flat
+# along X with the large hole at the left end and both hole rows nearest the lower side: X +-56.25 (112.5 long), Y +-12.7,
+# Z 0 - 3.2. Values from the rev 8 STEP B-rep (feat115 scratch, 2026-12-23; no model change since the models folder revE).
+# Holes (part frame): 1X dia 6.35 THRU at X -49.15, Y -5.6 (7.1 from the left end, 7.1 from the lower side); 10X dia 5.41 THRU
+# on a 9.35 pitch from X -36.05 to 48.1 (20.2 to 104.35 from the left end), alternating Y -5.8 / -0.8 (6.9 / 11.9 from the lower
+# side); each hole a 0.3 x 45 deg chamfer both ends (dia 6.95 / 6.01; hole wall 2.6 long); every outside edge 0.3 x 45 deg.
+FB115_LAYOUT = dict(rotate=[('Y', -90), ('Z', -90)], scale=2)
+FB115_DISPLAY = [      # anchor points sit on real edges beside the 0.3 chamfers (a sharp corner point reads as hidden)
+    _o('front', 'u', 'below', (-56.25, -12.4, 1.6), [((56.25, -12.4, 1.6), 'END')], origin_name='END'),
+    _o('front', 'v', 'left', (-55.95, -12.4, 0.0), [((-55.95, -12.4, 3.2), 'TOP')], origin_name='BOTTOM'),
+    _o('right', 'u', 'below', (55.95, -12.7, 1.6), [((55.95, 12.7, 1.6), 'SIDE')], origin_name='SIDE'),
+]
+FB115_LOW_X = tuple(round(-36.05 + 18.7 * k, 2) for k in range(5))       # the row 6.9 from the lower side
+FB115_HIGH_X = tuple(round(-26.7 + 18.7 * k, 2) for k in range(5))       # the row 11.9 from the lower side
+# Sheet 2 (2:1): the top view (hole ordinates, callouts, chamfer note) over section A-A through the 11.9 row (Y -0.8); detail B
+# (10:1, the engine's largest at a 2:1 sheet): the outside edge chamfer. The 6.9 row is sized from the right end: on the left its
+# line would run through the large hole, 0.2 from that hole's own line.
+FB115_SHEET2 = dict(
+    FB115_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (175, 185), 'front': (175, 110)},
+    chamfers=False,                 # the edge chamfer is sized once: the note on the top view and detail B
+    section=dict(slot='front', origin=(0, -0.8, 0), label='A-A'),
+    dims=[
+        _o('top', 'u', 'below', (-56.25, -12.4, 1.6), [((-49.15, -5.6, 3.2), 'LARGE HOLE')]
+           + sorted([((x, -5.8, 3.2), 'HOLE') for x in FB115_LOW_X] + [((x, -0.8, 3.2), 'HOLE') for x in FB115_HIGH_X])
+           + [((56.25, -12.4, 1.6), 'END')], origin_name='END'),
+        _o('top', 'v', 'left', (-55.95, -12.7, 1.6), [((-49.15, -5.6, 3.2), 'LARGE HOLE'), ((-26.7, -0.8, 3.2), 'HOLE'),
+                                                     ((-55.95, 12.7, 1.6), 'SIDE')],
+           tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
+        _o('top', 'v', 'right', (55.95, -12.7, 1.6), [((38.75, -5.8, 3.2), 'HOLE')], origin_name='SIDE'),
+        note('top', (-51.4, -3.35, 3.2), '%s6.35 +0.08/-0 THRU\n%s %s6.95 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 8, 45),
+        note('top', (8.79, 1.11, 3.2), '10X %s5.41 +0.08/-0 THRU\n%s %s6.01 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 10, 40),
+        note('top', (56.1, 12.55, 3.2), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, 12),
+    ],
+    details=[
+        dict(parent='front', label='B', center=(55.9, -0.8, 2.9), radius=1.25, scale=10, min_pg_r=2.5, at=(335, 105),
+             dims=[('lin', (55.95, -0.8, 3.2), (56.25, -0.8, 3.2), 'h', 17, '0.3'),     # outside edge chamfer at the end, open
+                   ('lin', (56.25, -0.8, 2.9), (56.25, -0.8, 3.2), 'v', 11, '0.3')]),   # space right of the section
+    ])
+
+
+def _fb115(p):
+    p.update(FB115_LAYOUT)
+    p['overall'] = False
+    p['max_hole_groups'] = 0
+    p['ordinates'] = False
+    p['hole_callouts'] = False
+    p['chamfers'] = False                            # display sheet: overall sizes only; the chamfers are sized on sheet 2
+    p['view_at'] = {'top': (165, 165), 'front': (165, 100), 'right': (310, 100)}   # the front ordinates clear the border
+    p['iso_at'] = (350, 185)                         # trimetric at 1:1, below the revision table: at the sheet scale there is no room
+    p['iso_scale'] = 1
+    p['dims'] = list(FB115_DISPLAY)
+    # Notes name only this part (Dan 2026-12-17 / 2026-12-22): no other strip, no nut or stud, no box; the hole sizes and their
+    # limits are on the sheet 2 callouts.
+    n = p['notes']
+    p['notes'] = [n[0].replace(' ONE 305 BAR MAKES BUS1 AND BUS2.', ''), 'THE HOLES ARE PLAIN: DO NOT TAP THEM.',
+                  _part_only(n[3].replace('THE STRIP STANDS ON ITS EDGE IN THE LOGIC BASE. ', '')), INSPECT_NOTE_M.format(n=2)]
+    p['extra_sheets'] = [FB115_SHEET2]
+
+
+APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108, 'fb_br_cover': _fb109, 'fb_bar_br': _fb111, 'fb_pad': _fb112, 'fb_barneg': _fb113, 'fb_barpos': _fb114, 'fb_strip1': _fb115}
 
 
 def apply(key, p):
