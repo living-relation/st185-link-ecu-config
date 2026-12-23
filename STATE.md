@@ -1,8 +1,8 @@
 # STATE (max 30 lines, overwrite only)
 Repo: st185-link-ecu-config
 Branch: claude/integration
-Last_Verified_SHA: c6132191
-Updated: 2026-12-23 -- Claude, thread "Lock original harness files"
+Last_Verified_SHA: 05216112
+Updated: 2026-12-23 -- Claude, repo clean-up thread
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the live work is the fuse box closeout in Dan's order (DECISIONS "Fuse box closeout order").
@@ -19,7 +19,7 @@ Updated: 2026-12-23 -- Claude, thread "Lock original harness files"
 ## Pointers
 - Branch_States: generated
 - Backlog: BACKLOG.md; questions docs/NEEDS-DAN.md; approvals: project folder fusebox-review/APPROVALS.md; fuse box model: SparkleBots hub, ST185_fusebox_rev7
-- Latest_ADR: Originals locked 2026-12-22; Integration mode 2026-12-22; H2 (2026-12-22)
+- Latest_ADR: Template refresh 2026-12-23; Originals locked 2026-12-22; Integration mode 2026-12-22
 - Last_Cleanup: 2026-12-22 @ ed9a1116
 - Kept_Branches: claude/integration (never deleted)
 - Question_Counter: P2

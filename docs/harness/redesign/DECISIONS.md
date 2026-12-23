@@ -1632,7 +1632,7 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Reopen if: Dan answers L5, or the manual gives the bumper overhangs.
 
 - **Integration mode; agents merge, Dan is never asked (Dan, 2026-12-22)**
-  - Status: current
+  - Status: current; the "no branch state file" part superseded 2026-12-23 (entry "Template refresh 2026-12-23")
   - Context: Dan in the project chat, 2026-12-22 13:14 UTC: "You merge all when green. Never ask me to merge. Cleanup as needed. Use integration mode". Several threads work this repo at once, and each small PR left a merged branch to delete and could conflict with the next one on STATE.md. The mode is workstation-core D-2026-12-08-branch-modes.
   - Decision: `repo-profile.json` says `integration`, branch `claude/integration`, base `main` (agent pick for the name: the PR base watch covers `claude/` branches). Every session commits there and pushes only finished work that passes the gates. One batched PR into `main`; the session that pushed last merges it with a merge commit once every check has passed on the current head and base, then refreshes the branch from `main` by a merge. The branch is never deleted; `tools/hygiene.ps1` keeps it. No branch state file: each session edits its own `[NEXT]` line in `STATE.md`. Autopilot trust rung 3 (workstation D-2026-12-18-merge-without-asking). GitHub settings already allow merge commits, and "Protect main" needs only the Repo checks, so no setting changed.
   - Also: `00-state-protocol.md` takes the new template lines on short STATE files; `repo-profile.json` stamped.
@@ -1695,3 +1695,12 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: b) the written rule alone.
   - Supersedes: AGENTS "Do not edit `.claude/settings*.json`" for this one change.
   - Reopen if: the connector gets another name, or Dan wants the prompt gone.
+
+- **Template refresh 2026-12-23: close-out check added; each batch files its state file (workstation rule, 2026-12-23)**
+  - Status: current
+  - Context: the repo files were behind the workstation-core template (plugin c97d152fa367, repo 13546f8b1360); a behind repo is refreshed without asking (workstation D-2026-12-22-auto-template-refresh). The template now ships a close-out check (workstation D-2026-12-22-closeout-check, the owner: close-out "needs to be enforced as a rule"). Run on the merged batches 781 to 788 it reported the same miss each time: no archived branch state file, because the "Integration mode" entry had picked "no branch state file" (an agent pick, not Dan's words).
+  - Decision: add `.github/pr-closeout-check.py` and the `pr-closeout` workflow; refresh `.github/state-fresh.sh`; stamp `repo-profile.json`. Follow the template's integration flow: the batch's live notes are in `STATE-claude-integration.md` on `claude/integration`, each session writing only its own `[NEXT]` line; the batch's last commit before the merge archives it (`state_manager.py archive-branch`) and updates `STATE.md` in the same commit. `00-state-protocol.md` stays the repo's own version and takes the template's new close-out lines by hand. `.doc-paths-ignore` lists `.claude/handoff/` (AGENTS names it on purpose, as a place never to use).
+  - Kept: every repo rule, the locked-originals rule and `tools/check_locks.py` included; merge commit, branch never deleted, agents merge when every check passes.
+  - Rejected: leaving the close-out check out (every batch would keep failing the coordinator's check); the template's `no-claude-md` check and its two scripts (B2 a keeps the one-line `CLAUDE.md`); the `no-state-change` label as a way round.
+  - Supersedes: "No branch state file" and the rejected shared `STATE-claude-integration.md` in "Integration mode" (2026-12-22); "label `no-state-change` to skip" in the state protocol rule.
+  - Reopen if: two sessions' lines collide in the batch state file often, or the workstation check learns integration batches another way.

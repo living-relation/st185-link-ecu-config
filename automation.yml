@@ -40,6 +40,15 @@ automations:
     auto_commit: false
     enabled: true
     owner: dan
+  - id: wf-pr-closeout
+    script: .github/workflows/pr-closeout.yml
+    trigger: pr-check
+    reads: []
+    writes: []
+    committed: no
+    auto_commit: false
+    enabled: true
+    owner: dan
   - id: wf-pr-base-watch
     script: .github/workflows/pr-base-watch.yml
     trigger: push-main
@@ -152,6 +161,15 @@ automations:
     script: .github/state-fresh.sh
     trigger: manual
     reads: []                  # inferred: fill on review
+    writes: []
+    committed: no
+    auto_commit: false
+    enabled: true
+    owner: dan
+  - id: github-pr-closeout-check
+    script: .github/pr-closeout-check.py
+    trigger: manual
+    reads: []
     writes: []
     committed: no
     auto_commit: false
