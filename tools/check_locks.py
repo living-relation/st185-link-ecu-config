@@ -15,6 +15,7 @@ What fails:
   L1  a locked file changed, moved or is gone
   L2  a file of a locked group is not in VERIFIED.lock: lifted and never locked again, or new and not locked yet
   L3  a lock differs from the one on main and VERIFIED.lock holds no new unlock entry with Dan's words for that file
+  L4  .claude/settings.json no longer makes Claude Code ask before a harness.design edit tool runs (Dan P2 a)
 VERIFIED.lock is written only by the workstation-core tool deliverable_lock.py (lock / unlock --owner-phrase), never by hand.
 """
 import csv
@@ -50,6 +51,10 @@ GROUPS = [
     ("Specs: done criteria, sensor and actuator reference, wheel speed box, fuel system", [
         "docs/harness/redesign/SPEC.md", "docs/devices/*.md", "FUEL-SYSTEM.md"]),
 ]
+# Dan P2 a (2026-12-22): Claude Code asks before any of these runs. Two server names: the connector as a cloud session
+# names it, and as Claude Code names a claude.ai connector it fetches itself (code.claude.com/docs/en/permissions, MCP)
+HD_EDIT_TOOLS = ["mcp__%s__%s" % (s, t) for s in ("harness_design", "claude_ai_harness_design")
+                 for t in ("edit_document", "set_document_json", "edit_part_library", "set_part_library", "restore_revision")]
 OPEN = {"docs/harness/tools/gen_tbh.py"}          # the .tbh's own builder: side work, never locked
 
 
@@ -112,6 +117,16 @@ def check(root, base=None):
             if locks.get(rel) != was and not said:
                 bad.append("L3 %s: its lock changed with no unlock entry in Dan's words" % rel)
     return bad
+
+
+def ask_first(root):
+    """L4: the ask-first rules for the harness.design edit tools are in the repo's Claude settings"""
+    try:
+        with open(os.path.join(root, ".claude", "settings.json"), encoding="utf-8") as f:
+            ask = json.load(f).get("permissions", {}).get("ask", [])
+    except (OSError, ValueError):
+        ask = []
+    return ["L4 .claude/settings.json: no ask-first rule for %s" % t for t in HD_EDIT_TOOLS if t not in ask]
 
 
 def harness_design(names):
@@ -181,6 +196,8 @@ def self_test():
            [b[:2] for b in check(t, json.dumps({rel: one, "_history": [said]}))] == ["L3"])
         os.remove(m)
         ok("a deleted locked file fails", "L1" in [b[:2] for b in check(t, base)])
+        ok("no ask-first rules in the Claude settings fails (L4)", len(ask_first(t)) == len(HD_EDIT_TOOLS))
+    ok("the repo's Claude settings ask before every harness.design edit tool", ask_first(REPO) == [])
     ok("the .tbh and its copies are in no locked group", not [p for p in covered(REPO) if "tbh" in p])
     ok("every pattern finds a file", not [p for _, ps in GROUPS for p in ps if not glob.glob(os.path.join(REPO, *p.split("/")))])
     print("check_locks --self-test: %s" % ("FAIL" if bad else "OK"))
@@ -201,7 +218,7 @@ def main(argv):
             mine = sorted(p for p, n in files.items() if n == name)
             print("%s (%d files)\n  %s" % (name, len(mine), "\n  ".join(mine)))
         return 0
-    bad = check(REPO, base_lock(REPO))
+    bad = check(REPO, base_lock(REPO)) + ask_first(REPO)
     for b in bad:
         print("FAIL " + b)
     if bad:

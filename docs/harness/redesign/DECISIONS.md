@@ -1686,3 +1686,12 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: keeping the ISO rows on the fuse box set only; redrawing the approved drawings unasked.
   - Supersedes: K9 a (2026-12-16) and the 2026-12-17 card "Print the ISO 2768-c size-range rows?" for metric sheets.
   - Reopen if: a part needs its own tighter block (the template takes a spec `tol`).
+
+- **P2 a: Claude Code asks before any harness.design edit (Dan, 2026-12-22)**
+  - Status: current
+  - Context: the online harness.design files can't be locked from the repo ("Originals locked; the .tbh has its own copies"). Card P2 asked whether to add an ask-first prompt; Dan tapped a) "Add the prompt" (2026-12-23 03:07 UTC).
+  - Decision: `.claude/settings.json` `permissions.ask` lists the five edit tools (`edit_document`, `set_document_json`, `edit_part_library`, `set_part_library`, `restore_revision`) under both names the connector can have (`mcp__harness_design__`, `mcp__claude_ai_harness_design__`). `tools/check_locks.py` fails if a rule is removed (L4). Reading tools and `create_harness` (a new file) are not covered.
+  - Known limit: a cloud thread in auto mode may not show the prompt; the written rule in `.claude/rules/locked-originals.md` still binds there. A connector under another name is not covered until its name is added.
+  - Rejected: b) the written rule alone.
+  - Supersedes: AGENTS "Do not edit `.claude/settings*.json`" for this one change.
+  - Reopen if: the connector gets another name, or Dan wants the prompt gone.
