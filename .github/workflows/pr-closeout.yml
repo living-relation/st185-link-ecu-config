@@ -1,0 +1,24 @@
+# PR close-out gate (block). Template: skills/git-checker/hooks/pr-closeout.yml; script copied to
+# .github/pr-closeout-check.py. Fails a PR into the trunk whose close-out marks are missing: no State: line in
+# the PR body, code changed without a trunk STATE.md rewrite, or no archived branch state file
+# (D-2026-12-22-closeout-check). The no-state-change label waives only the archived state file, and only on a PR
+# that changes no code and no state file (D-2026-12-22-closeout-label-limits). PRs opened by a bot are skipped.
+# Shared repo with state in a subfolder: add --state-dir <folder>. Trunk not main/master: edit the branches list.
+# Never pushes or edits code.
+name: pr-closeout
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+    branches: [main, master]
+permissions: { contents: read }
+jobs:
+  closeout:
+    if: ${{ github.event.pull_request.user.type != 'Bot' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: close-out marks (State line, trunk STATE, archived branch state)
+        run: python3 .github/pr-closeout-check.py --event "$GITHUB_EVENT_PATH"

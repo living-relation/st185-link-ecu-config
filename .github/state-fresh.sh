@@ -44,5 +44,5 @@ echo "Code changed:"
 printf '%s\n' "$code" | head -n 10 | sed 's/^/  /'
 echo "Fix: in the PR's last commit, archive the branch state file and rewrite $state from it"
 echo "  (goal, Next Single Step, Latest_ADR, Updated line; pr-closeout step 6), then push."
-echo "Nothing to record? Add the no-state-change label to the PR."
+echo "The no-state-change label is no way round this: the close-out check ignores it on a PR that changes code."
 exit 1

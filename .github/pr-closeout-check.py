@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""PR close-out check: did the agent close out this pull request? (D-2026-12-22-closeout-check)
+
+Template: skills/git-checker/hooks/pr-closeout-check.py; state-init copies it to .github/pr-closeout-check.py and
+the pr-closeout.yml workflow runs it on every PR into the trunk. Coordinators and agents run the plugin copy on any
+PR, open or merged:
+
+    python pr-closeout-check.py --event "$GITHUB_EVENT_PATH"   # CI: the PR in the event, files from local git
+    python pr-closeout-check.py --repo OWNER/REPO --pr N       # any PR, read from GitHub with `gh api`
+
+Marks (pr-closeout steps 3 and 6, and step 7 after the merge):
+- state-line: the PR body has a `State:` line.
+- trunk-state: a PR that changes code rewrites the trunk STATE.md (the same code rule as the state-fresh gate:
+  everything but *.md, docs/, archives/, .state-check-mode, .cursor/rules/ and VERIFIED.lock; env
+  WORKSTATION_STATE_CODE or a .state-check-paths file overrides it).
+- trunk-state-format: when the PR changes the trunk STATE.md, the new file passes the state format (the same rules
+  as scripts/state/state_lint.py without --strict: 30 lines at most, the title, header and sections, only [NEXT]
+  tags). The commit hook checks only the branch's own state file, so this is the trunk file's gate.
+- branch-state-archived: the PR archives its own branch state file (adds archives/STATE-<branch slug>-<date>.md)
+  and leaves no STATE-*.md at the top of the state folder.
+- branch-deleted (merged PRs, --repo mode only): the head branch is gone from GitHub, or it got new commits after
+  the merge (reused), or it is kept (main, master, dev, develop, development, trunk, staging, production, release/*,
+  hotfix/*, the repo profile's integration branch or a keep_branches name or glob).
+The no-state-change label waives one mark, branch-state-archived, and only on a PR that really changed no state:
+it is ignored (a NOTE line says why) when the PR changes code, changes any state file (the trunk STATE.md, a
+STATE-<slug>.md or an archived one), or when the label was put on after the merge. When it counts, the last line
+says so: `close-out: complete (waived: no state change)`. The State line is always needed ("State: no change").
+PRs opened by a bot are skipped.
+
+Prints one line per mark, then `close-out: complete` or `close-out: missing <marks>`.
+Exit 0 = complete, 1 = a mark is missing, 2 = could not check (bad arguments, GitHub unreachable).
+Read-only: never pushes, comments or edits. State folder for a shared repo: --state-dir DIR or env
+WORKSTATION_STATE_DIR. Test seam: WORKSTATION_CLOSEOUT_GH (a gh command; a path ending in .py runs with Python).
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import fnmatch
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+STATE_LINE = re.compile(r"^[ \t>*_`#~-]*State[*_`]*[ \t]*:", re.MULTILINE)
+DOC_PATHS = re.compile(r"(\.md$|^docs/|(^|/)archives/|^\.state-check-mode$|^\.cursor/rules/|(^|/)VERIFIED\.lock$)")
+KEPT = re.compile(r"^(main|master|dev|develop|development|trunk|staging|production)$|^(release|hotfix)/")
+SKIP_LABEL = "no-state-change"
+# The state format, kept word for word with scripts/state/state_lint.py lint_text (scripts/test_pr_closeout_check.py
+# compares the two on the same samples, so a rule changed in one place and not the other fails the tests).
+MAX_LINES = 30
+TITLE = "# STATE (max 30 lines, overwrite only)"
+HEADER_KEYS = ("Repo:", "Branch:", "Last_Verified_SHA:", "Updated:")
+SECTIONS = ("## Current Goal", "## Active Blocker", "## Next Single Step", "## Pointers")
+SECTION_KEYS = {
+    "## Current Goal": ("- Objective:", "- Spec_Ref:"),
+    "## Active Blocker": ("- Status:", "- Detail:"),
+    "## Pointers": ("- Branch_States:", "- Backlog:", "- Latest_ADR:"),
+}
+OPTIONAL_POINTER_KEYS = ("- Last_Cleanup:", "- Kept_Branches:", "- Question_Counter:")
+POINTER_LINE = re.compile(r"^- [A-Za-z][A-Za-z0-9_]*:")
+ALLOWED_TAG = "[NEXT]"
+TAGS = ("[DONE]", "[NEXT]", "[TASK]", "[ADR]", "[RULE]", "[SOT]", "[BKLG]")
+CARRIED = re.compile(r"\(carried\s+(\d+)\)", re.I)
+STATUS = re.compile(r"^- Status:\s*(NONE|BLOCKED)\s*$")
+UPDATED = re.compile(r"^Updated:\s*\d{4}-\d{2}-\d{2}\s+--\s+\S")
+QUESTION_COUNTER = re.compile(r"^- Question_Counter:\s*[A-Z][1-9][0-9]?\s*$")
+FIX = {
+    "state-line": "add a line that starts with `State:` to the PR body (what moved where, or `State: no change`).",
+    "trunk-state": "in the PR's last commit rewrite the trunk STATE.md from the branch state file (pr-closeout step 6).",
+    "trunk-state-format": "rewrite STATE.md to the state format (state-closeout): 30 lines at most, the standard title, "
+                          "header and sections, and only [NEXT] tags; finished items leave the file. "
+                          "python <workstation-core>/scripts/state/state_lint.py STATE.md lists every problem.",
+    "branch-state-archived": "archive the branch state file as the PR's last commit: python <workstation-core>/scripts/"
+                             "state/state_manager.py archive-branch (pr-closeout step 6). No branch state file yet? "
+                             "Write one (state-closeout) and archive it. The no-state-change label is no way round "
+                             "this: it counts only on a PR that changes no code and no state file, put on before the "
+                             "merge, and the result line then says it was waived.",
+    "branch-deleted": "delete the merged branch on GitHub and in every clone (pr-closeout step 7). A cloud session "
+                      "gets 403 from GitHub: delete it on the owner's PC through Remote Desktop Commander "
+                      "(git -C <PC clone> push origin --delete <branch>).",
+}
+
+
+class CheckError(Exception):
+    pass
+
+
+def _gh_cmd() -> list[str]:
+    seam = os.environ.get("WORKSTATION_CLOSEOUT_GH", "").strip()
+    if seam:
+        return [sys.executable, seam] if seam.lower().endswith(".py") else [seam]
+    found = shutil.which("gh")
+    if not found:
+        raise CheckError("gh is not installed or not on PATH")
+    return [found]
+
+
+def gh_api(path: str, missing_ok: bool = False):
+    """JSON from `gh api <path>`; None for a 404 when missing_ok."""
+    try:
+        proc = subprocess.run(_gh_cmd() + ["api", "-H", "Accept: application/vnd.github+json", path],
+                              capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise CheckError(f"gh api {path}: {exc}") from exc
+    if proc.returncode != 0:
+        if missing_ok and re.search(r"HTTP 404|Not Found", (proc.stderr or "") + (proc.stdout or "")):
+            return None
+        raise CheckError(f"gh api {path}: {(proc.stderr or proc.stdout).strip()[:200]}")
+    try:
+        return json.loads(proc.stdout or "null")
+    except ValueError as exc:
+        raise CheckError(f"gh api {path}: not JSON") from exc
+
+
+def slugify(text: str) -> str:
+    """The branch name as state files spell it (scripts/state/state_paths.py slugify)."""
+    return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
+
+
+def state_dir(arg: str | None) -> str:
+    raw = (arg if arg is not None else os.environ.get("WORKSTATION_STATE_DIR", "")) or ""
+    raw = raw.replace("\\", "/").strip()
+    raw = re.sub(r"^\./", "", raw).rstrip("/")
+    if raw.startswith("/") or ".." in raw.split("/") or re.match(r"^[A-Za-z]:", raw):
+        raise CheckError(f"state folder must be a relative path inside the repo: {raw}")
+    return raw
+
+
+def code_files(paths: list[str], top: Path | None) -> list[str]:
+    custom = os.environ.get("WORKSTATION_STATE_CODE", "")
+    if custom:
+        rule = re.compile(custom)
+        return [p for p in paths if rule.search(p)]
+    if top is not None and (top / ".state-check-paths").is_file():
+        rules = [re.compile(line.strip()) for line in (top / ".state-check-paths").read_text(encoding="utf-8").splitlines()
+                 if line.strip() and not line.lstrip().startswith("#")]
+        return [p for p in paths if any(r.search(p) for r in rules)]
+    return [p for p in paths if p and not DOC_PATHS.search(p)]
+
+
+def _sections(lines: list[str]) -> dict:
+    found, current = {}, None
+    for number, line in enumerate(lines, 1):
+        if line.startswith("## "):
+            current = line.strip()
+            found.setdefault(current, [])
+        elif current is not None:
+            found[current].append((number, line))
+    return found
+
+
+def state_problems(text: str) -> list[str]:
+    """What breaks the state format in a STATE.md (state_lint.py lint_text, word for word)."""
+    problems = []
+    lines = text.splitlines()
+    if len(lines) > MAX_LINES:
+        problems.append("has %d lines; the maximum is %d" % (len(lines), MAX_LINES))
+    if not lines or lines[0].strip() != TITLE:
+        problems.append("line 1 must be the title '%s'" % TITLE)
+    head = [line.strip() for line in lines[1:]]
+    for key in HEADER_KEYS:
+        if not any(line.startswith(key) for line in head):
+            problems.append("missing header '%s'" % key)
+    if any(line.startswith("Updated:") for line in head) and not any(UPDATED.match(line) for line in head):
+        problems.append("'Updated:' must read '<YYYY-MM-DD> -- <agent>'")
+    sections = _sections(lines)
+    for section in SECTIONS:
+        if section not in sections:
+            problems.append("missing section '%s'" % section)
+    for section, keys in SECTION_KEYS.items():
+        body = [line.strip() for _, line in sections.get(section, [])]
+        for key in keys:
+            if section in sections and not any(line.startswith(key) for line in body):
+                problems.append("section '%s' is missing '%s'" % (section, key))
+    allowed_pointers = SECTION_KEYS["## Pointers"] + OPTIONAL_POINTER_KEYS
+    for number, line in sections.get("## Pointers", []):
+        stripped = line.strip()
+        if POINTER_LINE.match(stripped) and not stripped.startswith(allowed_pointers):
+            problems.append("line %d: unknown Pointers line '%s' (allowed: %s)"
+                            % (number, stripped.split(":")[0] + ":", ", ".join(k[2:] for k in allowed_pointers)))
+        if stripped.startswith("- Question_Counter:") and not QUESTION_COUNTER.match(stripped):
+            problems.append("line %d: '- Question_Counter:' must be one capital letter and one or two digits "
+                            "(A1 ... A9, U16), no leading zero" % number)
+    blocker = [line.strip() for _, line in sections.get("## Active Blocker", [])]
+    status_lines = [line for line in blocker if line.startswith("- Status:")]
+    if status_lines and not STATUS.match(status_lines[0]):
+        problems.append("'- Status:' must be NONE or BLOCKED")
+    if "## Next Single Step" in sections:
+        steps = [line.strip() for _, line in sections["## Next Single Step"] if line.strip()]
+        if not any(line.startswith("- " + ALLOWED_TAG) for line in steps):
+            problems.append("'## Next Single Step' needs one '- [NEXT] ...' line")
+    for number, line in enumerate(lines, 1):
+        for tag in TAGS:
+            if tag != ALLOWED_TAG and tag in line:
+                problems.append("line %d: leftover tag %s (only %s is allowed in STATE)" % (number, tag, ALLOWED_TAG))
+        for match in CARRIED.finditer(line):
+            if int(match.group(1)) >= 2:
+                problems.append("line %d: '(carried %s)': kept 2 runs, it must graduate or go to BACKLOG"
+                                % (number, match.group(1)))
+    return problems
+
+
+def format_mark(files: list[tuple[str, str]], prefix: str, read_state) -> tuple[str, bool, str]:
+    """read_state() returns the text of the trunk STATE.md as this PR leaves it."""
+    if not any(s != "D" and p == f"{prefix}STATE.md" for s, p in files):
+        return ("trunk-state-format", True, f"trunk {prefix}STATE.md format: not changed by this PR")
+    problems = state_problems(read_state())
+    if not problems:
+        return ("trunk-state-format", True, f"trunk {prefix}STATE.md passes the state format")
+    more = f" (+{len(problems) - 3} more)" if len(problems) > 3 else ""
+    return ("trunk-state-format", False, f"trunk {prefix}STATE.md breaks the state format: {'; '.join(problems[:3])}{more}")
+
+
+def label_counts(pr: dict, files: list[tuple[str, str]], prefix: str, code: list[str], label_time) -> tuple[bool, str]:
+    """Does the no-state-change label count on this PR? Returns (it counts, why it does not).
+
+    It counts only when the PR really changed no state: no code, no state file, and the label was on before the
+    merge. label_time() gives the time the label was last put on ("" when that cannot be told)."""
+    state_file = re.compile("^" + re.escape(prefix) + r"(STATE\.md|STATE-[^/]+\.md|archives/STATE-[^/]+\.md)$")
+    touched = [p for _, p in files if state_file.match(p)]
+    if touched:
+        return False, f"the PR changes a state file ({touched[0]})"
+    if code:
+        return False, f"the PR changes code ({', '.join(code[:3])})"
+    merged_at = pr.get("merged_at") or ""
+    if merged_at:
+        added = label_time()
+        if not added:
+            return False, "cannot tell when it was put on"
+        if added > merged_at:
+            return False, f"it was put on after the merge ({added}, merged {merged_at})"
+    return True, ""
+
+
+def evaluate(pr: dict, files: list[tuple[str, str]], folder: str, top: Path | None, read_state,
+             label_time=lambda: "") -> tuple[list[tuple[str, bool, str]], bool, list[str]]:
+    """Returns (marks, waived, notes). files: (status, path) with status A (added), M, D (removed) or R (renamed:
+    path is the new name). waived: the no-state-change label counted on this PR."""
+    marks, notes = [], []
+    body = pr.get("body") or ""
+    found = STATE_LINE.search(body)
+    if found:
+        line = body[found.start():].splitlines()[0].strip()
+        marks.append(("state-line", True, f"State line in the PR body: {line[:100]}"))
+    else:
+        marks.append(("state-line", False, "no State line in the PR body"))
+    labels = {str((lab or {}).get("name") or "") for lab in pr.get("labels") or []}
+    prefix = f"{folder}/" if folder else ""
+    paths = [p for _, p in files]
+    code = code_files(paths, top)
+    waived = False
+    if SKIP_LABEL in labels:
+        waived, why = label_counts(pr, files, prefix, code, label_time)
+        if not waived:
+            notes.append(f"label {SKIP_LABEL} ignored: {why}")
+    if not code:
+        marks.append(("trunk-state", True, "trunk STATE.md: no code changed"))
+    elif f"{prefix}STATE.md" in paths:
+        marks.append(("trunk-state", True, f"trunk {prefix}STATE.md rewritten"))
+    else:
+        marks.append(("trunk-state", False, f"code changed ({', '.join(code[:3])}) but {prefix}STATE.md was not rewritten"))
+    marks.append(format_mark(files, prefix, read_state))
+    slug = slugify((pr.get("head") or {}).get("ref") or "")
+    archive = re.compile("^" + re.escape(prefix) + r"archives/STATE-[^/]+\.md$")
+    mine = re.compile("^" + re.escape(prefix) + "archives/STATE-" + re.escape(slug) + r"(-[^/]*)?\.md$")
+    archived = [p for s, p in files if s in ("A", "R") and archive.match(p)]
+    top_state = re.compile("^" + re.escape(prefix) + r"STATE-[^/]+\.md$")
+    left = [p for s, p in files if s in ("A", "M") and top_state.match(p)]
+    if waived:
+        marks.append(("branch-state-archived", True, f"branch state file: waived (label {SKIP_LABEL}: the PR changes "
+                                                      "no code and no state file)"))
+    elif left:
+        marks.append(("branch-state-archived", False, f"branch state file still at the top, not archived: {left[0]}"))
+    elif any(mine.match(p) for p in archived):
+        marks.append(("branch-state-archived", True,
+                      f"branch state file archived: {next(p for p in archived if mine.match(p))}"))
+    elif archived:
+        marks.append(("branch-state-archived", False, f"a state file was archived ({archived[0]}), but not this "
+                                                      f"branch's (STATE-{slug}.md)"))
+    else:
+        marks.append(("branch-state-archived", False, f"no branch state file archived (no {prefix}archives/"
+                                                      f"STATE-{slug}-<date>.md added)"))
+    return marks, waived, notes
+
+
+def files_from_git(base: str, head: str, top: Path) -> list[tuple[str, str]]:
+    proc = subprocess.run(["git", "-C", str(top), "diff", "--name-status", "-M", f"{base}...{head}"],
+                          capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise CheckError(f"cannot diff {base}...{head} (fetch the base with fetch-depth: 0): {proc.stderr.strip()[:200]}")
+    out = []
+    for line in proc.stdout.splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 2 and parts[0]:
+            out.append((parts[0][0], parts[-1]))
+    return out
+
+
+def files_from_api(slug: str, number: int) -> list[tuple[str, str]]:
+    status = {"added": "A", "removed": "D", "renamed": "R", "copied": "A"}
+    out, page = [], 1
+    while True:
+        batch = gh_api(f"repos/{slug}/pulls/{number}/files?per_page=100&page={page}") or []
+        out += [(status.get(f.get("status"), "M"), f.get("filename") or "") for f in batch]
+        if len(batch) < 100 or page >= 30:
+            return out
+        page += 1
+
+
+def state_from_tree(top: Path, folder: str) -> str:
+    path = top / folder / "STATE.md" if folder else top / "STATE.md"
+    try:
+        return path.read_text(encoding="utf-8-sig", errors="replace")
+    except OSError as exc:
+        raise CheckError(f"cannot read {path}: {exc}") from exc
+
+
+def state_from_api(slug: str, ref: str, folder: str) -> str:
+    path = f"{folder}/STATE.md" if folder else "STATE.md"
+    data = gh_api(f"repos/{slug}/contents/{quote(path)}?ref={quote(ref, safe='')}", missing_ok=True)
+    if not data or not data.get("content"):
+        raise CheckError(f"cannot read {path} at {ref[:12]} on GitHub")
+    try:
+        return base64.b64decode(data["content"]).decode("utf-8-sig", errors="replace")
+    except ValueError as exc:
+        raise CheckError(f"cannot read {path} at {ref[:12]} on GitHub: {exc}") from exc
+
+
+def label_added_at(slug: str, number: int) -> str:
+    """When the no-state-change label was last put on this PR (GitHub's event log); "" when no such event is found."""
+    latest, page = "", 1
+    while page <= 10:
+        batch = gh_api(f"repos/{slug}/issues/{number}/events?per_page=100&page={page}") or []
+        for event in batch:
+            if event.get("event") == "labeled" and (event.get("label") or {}).get("name") == SKIP_LABEL:
+                latest = max(latest, str(event.get("created_at") or ""))
+        if len(batch) < 100:
+            break
+        page += 1
+    return latest
+
+
+def repo_profile(slug: str, ref: str, folder: str) -> dict:
+    path = f"{folder}/repo-profile.json" if folder else "repo-profile.json"
+    try:
+        data = gh_api(f"repos/{slug}/contents/{quote(path)}?ref={quote(ref, safe='')}", missing_ok=True)
+        return json.loads(base64.b64decode((data or {}).get("content") or "") or b"{}") if data else {}
+    except (CheckError, ValueError):
+        return {}
+
+
+def branch_mark(slug: str, pr: dict, folder: str) -> tuple[str, bool, str]:
+    head = pr.get("head") or {}
+    ref, sha = head.get("ref") or "", head.get("sha") or ""
+    if (head.get("repo") or {}).get("full_name", "").lower() != slug.lower():
+        return ("branch-deleted", True, "branch: from a fork, not this repo's to delete")
+    profile = repo_profile(slug, (pr.get("base") or {}).get("ref") or "main", folder)
+    kept = set(profile.get("keep_branches") or [])
+    if profile.get("branch_mode") == "integration" and profile.get("integration_branch"):
+        kept.add(profile["integration_branch"])
+    if KEPT.search(ref) or any(k and fnmatch.fnmatchcase(ref, str(k)) for k in kept):
+        return ("branch-deleted", True, f"branch {ref}: kept (long-lived)")
+    live = gh_api(f"repos/{slug}/git/ref/heads/{quote(ref, safe='/')}", missing_ok=True)
+    if live is None:
+        return ("branch-deleted", True, f"branch {ref}: deleted")
+    now = ((live or {}).get("object") or {}).get("sha") or ""
+    if now and now != sha:
+        return ("branch-deleted", True, f"branch {ref}: reused (new commits after the merge)")
+    return ("branch-deleted", False, f"branch {ref} is still on GitHub with nothing new since the merge")
+
+
+def report(title: str, marks: list[tuple[str, bool, str]], ci: bool, waived: bool = False, notes: tuple = ()) -> int:
+    print(title)
+    for note in notes:
+        print(f"  NOTE    {note}")
+        if ci:
+            print(f"::notice title=PR close-out::{note}")
+    missing = []
+    for name, ok, text in marks:
+        print(f"  {'OK     ' if ok else 'MISSING'} {text}")
+        if not ok:
+            missing.append(name)
+            print(f"          fix: {FIX[name]}")
+            if ci:
+                print(f"::error title=PR close-out: {name}::{text}. Fix: {FIX[name]}")
+    if missing:
+        print(f"close-out: missing {', '.join(missing)}")
+    else:
+        print("close-out: complete (waived: no state change)" if waived else "close-out: complete")
+    return 1 if missing else 0
+
+
+def run(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description="Check a pull request for its close-out marks.")
+    ap.add_argument("--event", help="GitHub Actions event file (GITHUB_EVENT_PATH)")
+    ap.add_argument("--repo", help="OWNER/REPO, with --pr")
+    ap.add_argument("--pr", type=int, help="pull request number, with --repo")
+    ap.add_argument("--base", help="CI only: base ref to diff from (default origin/<the PR's base branch>)")
+    ap.add_argument("--state-dir", help="state folder in a shared repo (default env WORKSTATION_STATE_DIR or the root)")
+    args = ap.parse_args(argv)
+    folder = state_dir(args.state_dir)
+    if args.event:
+        try:
+            event = json.loads(Path(args.event).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise CheckError(f"cannot read the event file: {exc}") from exc
+        pr = event.get("pull_request") or {}
+        if not pr:
+            raise CheckError("the event has no pull_request")
+        if (pr.get("user") or {}).get("type") == "Bot":
+            print("pr-closeout-check: PR opened by a bot, skipped\nclose-out: complete")
+            return 0
+        top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip() or ".")
+        base = args.base or f"origin/{(pr.get('base') or {}).get('ref') or 'main'}"
+        marks, waived, notes = evaluate(pr, files_from_git(base, "HEAD", top), folder, top,
+                                        lambda: state_from_tree(top, folder))
+        return report(f"pr-closeout-check: PR #{pr.get('number')} ({(pr.get('head') or {}).get('ref')})", marks,
+                      ci=True, waived=waived, notes=notes)
+    if not (args.repo and args.pr) or not re.match(r"^[\w.-]+/[\w.-]+$", args.repo):
+        ap.error("give --event FILE, or --repo OWNER/REPO and --pr N")
+    pr = gh_api(f"repos/{args.repo}/pulls/{args.pr}")
+    if (pr.get("user") or {}).get("type") == "Bot":
+        print(f"pr-closeout-check: {args.repo} PR #{args.pr} was opened by a bot, skipped\nclose-out: complete")
+        return 0
+    merged = bool(pr.get("merged_at"))
+    at = (pr.get("merge_commit_sha") if merged else "") or (pr.get("head") or {}).get("sha") or ""
+    marks, waived, notes = evaluate(pr, files_from_api(args.repo, args.pr), folder, None,
+                                    lambda: state_from_api(args.repo, at, folder),
+                                    lambda: label_added_at(args.repo, args.pr))
+    if merged:
+        marks.append(branch_mark(args.repo, pr, folder))
+    state = "merged" if merged else pr.get("state") or "open"
+    return report(f"pr-closeout-check: {args.repo} PR #{args.pr} ({state}) {pr.get('html_url') or ''}".rstrip(), marks,
+                  ci=False, waived=waived, notes=notes)
+
+
+def main(argv: list[str] | None = None) -> int:
+    try:
+        return run(sys.argv[1:] if argv is None else argv)
+    except CheckError as exc:
+        print(f"pr-closeout-check: could not check: {exc}")
+        print("close-out: not checked")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

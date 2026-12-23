@@ -1,0 +1,2 @@
+# Paths the agent docs name on purpose though they do not exist (workstation check_doc_paths.py).
+.claude/handoff/  # AGENTS.md: never put a handoff file there
