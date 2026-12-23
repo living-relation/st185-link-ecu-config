@@ -1712,3 +1712,13 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: a blank company box (N4 a already picked the name); setting the name in the work PC's own settings file (another PC would then print a blank box).
   - Supersedes: the `customer` stand-in in the O2 entry.
   - Reopen if: Dan wants a logo or a blank box on his personal drawings.
+
+- **O5 b: the FB-117 copper strap is changed to meet the drawing template's bend limits (Dan, 2026-12-23)**
+  - Status: current; the way to do it is open (O6)
+  - Context: the drawing template stops ST185-FB-117 on 5 flat pattern checks (5.5 hole 1.50 from bend B1 and 2.76 from a slit corner, the two 0.5 saw slits beside the centre tongue too narrow for a bend relief, 5.0 hole 4.70 from bend B2). Card O5 (re-asked 2026-12-23 with the five printed lines of a fresh run): a) accept all 5 as designed, b) change the strap, c) other. Dan tapped b at 13:24 ET.
+  - Decision: the strap is redesigned so the template's limits pass; none of the 5 points is accepted. Proposal first, then the lock on `cad/fusebox/src/spec.py` is lifted for the exact numbers on its own card. Until the new strap is drawn and approved, rev E stays the issued FB-117 drawing.
+  - What the limits demand (checked 2026-12-23 with the template's own flat pattern check, handbuilt-cad 0125, on blanks built from the spec numbers; today's blank gives the same 5 lines as the work PC run): the hole edge must be 2 t from the bend zone, so the web's outer face must sit at 2.75 + 3 t + inside radius from the fuse stud: 12.75 with the 3 mm bar (today 8.25). On the OUT row the belly pan wall is at 9.8 to 12.3 from the stud, so a 3 mm strap needs the POWER box about 3.3 wider on that side. A 2 mm bar with inside radius 0.5 puts the web at 9.25 (0.25 clear of the pan wall); a 1.5 mm bar leaves it at 8.25. A bend relief must be t + R wide, which leaves no room for the two lips on a 15 mm bar at any of these thicknesses: the lips go and the strap needs a new down stop and up stop in the box.
+  - Rejected: accepting the 5 points by name with a first-part bend check (the agent's pick; Dan chose the change).
+  - Supersedes: the lips, ledge and hook-over-the-lips hold of R155 / R157 / R181, once the new hold is approved.
+  - Reopen if: Dan picks "accept as designed" after seeing what the change costs (O6 d).
+
