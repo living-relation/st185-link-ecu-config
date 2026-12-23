@@ -6,6 +6,5 @@ Open questions for Dan, the ONLY place they live (DECISIONS R119); `docs/needs_d
 
 | ID | Topic | Question | Options | Recommended |
 |---|---|---|---|---|
-| P2 | Locked harness.design files | Add an ask-first prompt to the repo's Claude settings, so Claude Code stops and asks Dan before any tool call that edits a harness.design file or the part library? It covers Claude Code sessions that load this repo's settings; the written rule covers the rest. | a) add the prompt; b) leave it to the written rule | a |
 
 This file holds only that table (Dan A96 a, 2026-11-19): `docs/needs_dan.py` reads it for `.github/scripts/test_docs_gates.py` and the fuse box clearance waivers (`cad/fusebox/src/check_clearance.py`). Question IDs: `.claude/rules/questions.md`.

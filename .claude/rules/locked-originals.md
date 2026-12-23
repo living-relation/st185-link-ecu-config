@@ -15,7 +15,9 @@ models and part drawings, and everything under `docs/harness/tbh/`.
   list spreadsheets) needs the same yes for those lists.
 - **harness.design online files:** `docs/harness/harness-design-files.csv` records every one with its last-changed time.
   The website has no lock this repo can set: never call `edit_document`, `set_document_json`, `edit_part_library`,
-  `set_part_library` or `restore_revision` on a recorded file, and never delete one, without Dan's yes as above. After an
+  `set_part_library` or `restore_revision` on a recorded file, and never delete one, without Dan's yes as above. Claude
+  Code also stops and asks before each of those tools (`permissions.ask` in `.claude/settings.json`, Dan P2 a; a cloud
+  thread in auto mode may not show the prompt, so the rule above still binds there). After an
   approved change update the record (it is locked too). To check: save the answers of `list_harnesses` and
   `list_part_libraries`, run `python tools/check_locks.py --harness-design <files>`.
 

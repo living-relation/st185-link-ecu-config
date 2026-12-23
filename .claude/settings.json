@@ -5,6 +5,18 @@
       "Bash(python *)",
       "Bash(pip *)",
       "Bash(pytest *)"
+    ],
+    "ask": [
+      "mcp__harness_design__edit_document",
+      "mcp__harness_design__set_document_json",
+      "mcp__harness_design__edit_part_library",
+      "mcp__harness_design__set_part_library",
+      "mcp__harness_design__restore_revision",
+      "mcp__claude_ai_harness_design__edit_document",
+      "mcp__claude_ai_harness_design__set_document_json",
+      "mcp__claude_ai_harness_design__edit_part_library",
+      "mcp__claude_ai_harness_design__set_part_library",
+      "mcp__claude_ai_harness_design__restore_revision"
     ]
   },
   "extraKnownMarketplaces": {
