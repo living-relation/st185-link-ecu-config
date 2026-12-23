@@ -1,8 +1,8 @@
 # STATE (max 30 lines, overwrite only)
 Repo: st185-link-ecu-config
 Branch: claude/integration
-Last_Verified_SHA: 479bbd3d
-Updated: 2026-12-23 -- Claude, fuse box drawings thread
+Last_Verified_SHA: 4d7d14d5
+Updated: 2026-12-23 -- Claude, repo clean-up thread
 
 ## Current Goal
 - Objective: G1 wiring sorted to build. Harness files are complete (Dan 2026-11-21); the live work is the fuse box closeout in Dan's order (DECISIONS "Fuse box closeout order").
