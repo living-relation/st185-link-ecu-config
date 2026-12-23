@@ -1,22 +1,76 @@
 {
  "pn": "ST185-FB-118",
- "pdf_sha": "d60e6857219b1959",
- "engine_rules": "2026-11-30",
+ "pdf_sha": "2a287695f588645d",
+ "engine_rules": "2026-12-22",
  "tangent_edges_in_pictorial": true,
+ "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
  "notes": [
-  "PA12, POWDER-BED PRINTED (SLS / MJF). PRINT FROM THE STEP MODEL.",
-  "SIZES ON THIS SHEET ARE FOR CHECKING ONLY (OVERALL SIZE). THE 3D MODEL DEFINES EVERY OTHER FEATURE.",
-  "QTY 14 PER CAR (ONE IN EVERY C-STRAP ASSEMBLY, ST185-FB-119).",
-  "THE M5 TOP NUT (SR NHX-M5) GOES IN THE HEX POCKET, AND THE HOLDER INTO THE C: SEE ST185-FB-119."
+  "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL.",
+  "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-2 (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-c\n(LINEAR AND ANGULAR, BY SIZE)\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b14\n  X.X   \u00b10.8\n  X.XX  \u00b10.50\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
+ "process_kind": "printed",
+ "process_route": "printed",
+ "process_confirmed": true,
  "tangent_lines_trimetric": 0,
+ "layout_overlaps": [],
+ "detail_scale_changed": [],
+ "htable_problems": [],
+ "naming_warnings": [],
+ "unclear_dims": [
+  {
+   "view": "top",
+   "dim": "SLOT",
+   "kind": "ord",
+   "value": "8.0",
+   "problem": "name_unclear",
+   "fix": "say which edge: SLOT LEFT, SLOT RIGHT or SLOT CTR",
+   "sheet": 2
+  }
+ ],
+ "dim_crossings": [],
+ "notes_refused": [],
+ "notes_trimmed": [],
+ "radii_not_shown": [],
+ "chamfers": [],
+ "dims_made_ordinate": [],
+ "sizes_missing": [],
  "rev_marks": {},
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
  "rev_marks_missing": [],
- "revlog_date_problems": []
+ "revlog_date_problems": [],
+ "note_flags": 0,
+ "note_flag_problems": [],
+ "company_row": {
+  "owner": "personal",
+  "company": "DAN GRIPPIN",
+  "logo": null,
+  "ignored": [],
+  "problems": [],
+  "personal_from": "/mnt/c/Users/Administrator/Projects/active/st185-link-ecu-config/handbuilt-cad.toml"
+ },
+ "sheets": 2,
+ "units_source": "step",
+ "units_warnings": [],
+ "projection": "third",
+ "view_modes": {
+  "front": "hlr",
+  "top": "hlr",
+  "right": "hlr",
+  "iso": "hlr"
+ },
+ "repeated_views": {
+  "front": [
+   1,
+   2
+  ],
+  "top": [
+   1,
+   2
+  ]
+ }
 }

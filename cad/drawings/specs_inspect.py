@@ -1349,7 +1349,58 @@ def _fb116(p):
     p['extra_sheets'] = [FB116_SHEET2]
 
 
-APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108, 'fb_br_cover': _fb109, 'fb_bar_br': _fb111, 'fb_pad': _fb112, 'fb_barneg': _fb113, 'fb_barpos': _fb114, 'fb_strip1': _fb115, 'fb_strip2': _fb116}
+# ---------------------------------------------------------------------------------------------------------------- FB-118
+# Top-nut holder (PA12, printed), the STEP frame as drawn: X +-7.7 (15.4), Y +-6.8 (13.6), Z 0 - 34.5. Values from the rev 8 STEP
+# B-rep (feat118 scratch, 2026-12-23; no model change since the models folder revE). Body X -6.4 .. 7.7; a land 1.3 proud of the
+# -X face (to X -7.7) from Z 3.0 to 27.0, full width. From the top: a hex pocket 8.3 across flats (flats facing +-X), centre
+# X -2.45 (5.25 from the land face), Y 0, floor Z 30.35 (4.15 deep), far flat at X 1.7 (9.4); a slot 5.5 wide on Y 0, open at
+# the -X face, round end R2.75 on the pocket centre (end at X 0.3 = 8.0), floor Z 27.7 (6.8 deep).
+FB118_LAYOUT = dict(scale=2)
+FB118_DISPLAY = [
+    _o('front', 'u', 'below', (-7.7, -6.8, 3.0), [((7.7, -6.8, 0.0), 'SIDE')], origin_name='LAND'),
+    _o('front', 'v', 'left', (-6.4, -6.8, 0.0), [((-6.4, -6.8, 34.5), 'TOP')], origin_name='BOTTOM'),
+    _o('right', 'u', 'below', (7.7, -6.8, 0.0), [((7.7, 6.8, 0.0), 'SIDE')], origin_name='SIDE'),
+]
+# Sheet 2 (3:1): the top view (every step along X, the pocket centre, the pocket and slot callouts) over section A-A through the
+# pocket and the slot (Y 0) with every height on its left. The steps along X sit under the top view: under the section their
+# lines would run down through the whole cut face.
+FB118_SHEET2 = dict(
+    notes=[], scale=3, hide_views=['right'], view_at={'top': (170, 221), 'front': (170, 114)},
+    chamfers=False,                 # the engine reads the pocket flats the slot cuts short as chamfers: they are the hex
+    section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
+    dims=[
+        _o('top', 'u', 'below', (-7.7, -6.8, 27.0), [((-6.4, -6.8, 34.5), 'FACE'), ((-2.45, 0.0, 30.35), 'CENTRE'),
+                                                     ((0.3, 0.0, 27.7), 'SLOT'), ((1.7, 0.0, 30.35), 'FLAT'),
+                                                     ((7.7, -6.8, 34.5), 'SIDE')], origin_name='LAND'),
+        _o('top', 'v', 'left', (-7.7, -6.8, 27.0), [((-2.45, 0.0, 30.35), 'CENTRE'), ((-7.7, 6.8, 27.0), 'SIDE')],
+           tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
+        note('top', (-4.8, 2.75, 34.5), 'SLOT 5.5 WIDE, OPEN AT THE LAND SIDE\nROUND END R2.75 ON THE POCKET CENTRE', 5, 30),
+        note('top', (-0.38, 3.6, 34.5), 'HEX POCKET 8.3 ACROSS FLATS', 30, 14),
+        _o('front', 'v', 'left', (-6.4, 0.0, 0.0), [((-7.7, 0.0, 3.0), 'LAND'), ((-7.7, 0.0, 27.0), 'LAND'),
+                                                    ((-6.4, 0.0, 27.7), 'SLOT'), ((0.3, 0.0, 30.35), 'POCKET'),
+                                                    ((-6.4, 0.0, 34.5), 'TOP')], origin_name='BOTTOM'),
+    ])
+
+
+def _fb118(p):
+    p.update(FB118_LAYOUT)
+    p['overall'] = False
+    p['max_hole_groups'] = 0
+    p['ordinates'] = False
+    p['hole_callouts'] = False
+    p['chamfers'] = False                            # as sheet 2: the part has no chamfers
+    p['dims'] = list(FB118_DISPLAY)
+    # How it is made is on record (rule cad-part-info, part_info.PRINTED_MAT: every printed fuse box part is PA12, HP Multi Jet
+    # Fusion), so the template's first-drawing question (DRAWING-RULES 58a; this part is still at letter A) is answered here.
+    p['process'] = 'mjf'
+    p['process_confirmed'] = True
+    # Notes name only this part (Dan 2026-12-17 / 2026-12-22): no nut, no strap, no assembly number.
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
+    p['iso_at'] = (340, 175)
+    p['extra_sheets'] = [FB118_SHEET2]
+
+
+APPLY = {'fb_power_base': _fb101, 'fb_power_pan': _fb102, 'fb_power_cover': _fb103, 'fb_logic_base': _fb105, 'fb_logic_pan': _fb106, 'fb_logic_cover': _fb107, 'fb_br_base': _fb108, 'fb_br_cover': _fb109, 'fb_bar_br': _fb111, 'fb_pad': _fb112, 'fb_barneg': _fb113, 'fb_barpos': _fb114, 'fb_strip1': _fb115, 'fb_strip2': _fb116, 'fb_nut_holder': _fb118}
 
 
 def apply(key, p):
