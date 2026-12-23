@@ -8,8 +8,10 @@ Run in WSL with the handbuilt-cad venv, from the repo root:
 
     ST185_WORK=<work dir> ~/projects/handbuilt-cad/.venv/bin/python cad/drawings/run_fb117.py
 
--> <work>/out/st185_fb117/ST185-FB-117.pdf / .dxf, <work>/previews/ST185-FB-117_sh1.png / _sh2.png. Sheet 2 (handbuilt-cad DRAWING-RULES 31)
-= 2 steps: stud pressed in on the flat blank, then bent. The top nut and holder go in on the C-strap assembly drawing ST185-FB-119, and
+-> <work>/out/st185_fb117/ST185-FB-117.pdf / .dxf, <work>/previews/ST185-FB-117_sh<n>.png. Since 2026-12-23 the drawing goes through
+the template's bent-bar flow (spec 'sheet_metal', handbuilt-cad 0116): formed sheets, the template's FLAT PATTERN sheet, then the step
+sheet (handbuilt-cad DRAWING-RULES 31) = 2 steps: stud pressed in on the flat blank, then bent. The top nut and holder go in on
+the C-strap assembly drawing ST185-FB-119, and
 the built strap drops into its well on ST185-FB-100P (Dan 2026-12-16: the C-strap is its own subassembly). Rev log: cad/fusebox/rev7/ST185-FB-117.REVLOG.md.
 FB117_MODEL_ONLY=1 writes the two model STEPs only (R196 / R197: models first, drawings after):
   ST185-FB-117_model.step  - the formed strap and its flat blank, each with its PEM FHS-M5-12 flush stud at the lug end (N37, 2026-10-19);
@@ -35,7 +37,6 @@ if os.environ.get('ST185_WORK'):
     os.chdir(os.environ['ST185_WORK'])
 os.makedirs('previews', exist_ok=True)
 import specs  # noqa: E402,F401  (title block project / drawn-by)
-from specs_1018 import TOL  # noqa: E402  (tolerance block without the edge-break line, R191)
 import part  # noqa: E402
 from build123d import Box, Compound, Cylinder, Location, Pos, RegularPolygon, Rot, export_step, extrude, import_step  # noqa: E402
 
@@ -163,50 +164,72 @@ def model_steps():
     export_step(Compound(children=st, label='ST185-FB-117 stages'), stg)
     for f in (mdl, stg):
         shutil.copy(f, os.path.join(REV7, os.path.basename(f)))
-    return mdl, stg
+    # the drawing's own model: the formed strap alone, in the strap frame (the flat blank goes to the template as sheet_metal 'flat')
+    frm = os.path.join(src, 'ST185-FB-117_formed.step')
+    export_step(named(formed(), 'STRAP_FORMED'), frm)
+    return frm, stg
+
+
+# How the model problems are handled (handbuilt-cad DRAWING-RULES 99): None = the engine stops and lists them, and Dan picks on a card
+# (fix the model first, 'draft' or 'override'). FB117_SM_MODE=draft draws the DRAFT sheet set that numbers each problem on the flat
+# pattern, to show him; it is never registered as the drawing.
+SM_MODE = None
 
 
 def spec(mdl):
-    x0, L = -ST['top_in'], BL['length']
+    """The bent-bar flow of the handbuilt-cad template (DRAWING-RULES 74 - 86, flat bar stock since 0116): sheet 1 the formed strap
+    (display, overall sizes), sheet 2 its formed sizes as ordinates on a section, then the template's own FLAT PATTERN sheet (every
+    cut feature from the blank's 0,0, bend lines, bend table) and the stud press step sheet (Dan 2026-12-16). The strap frame: x 0 at
+    the top hole, + toward the web; z 0 at the bottom leg underside. Feature names by this part's shape only (Dan 2026-12-22)."""
+    from specs_inspect import _o
+    x0 = -ST['top_in']
     zt = S.POWER['bar_top'] - ST['z_bl']            # top of the top leg in the strap frame (40.5)
     xwo, xlip = ST['web'][1], ST['web'][1] + ST['lip']
     xbl0 = ST['lug'] - SD['edge']
-    hw, hl = BL['w'] / 2, BL['w_low'] / 2
-    sp = dict(project=specs.PROJECT_NAME, job=JOB, file=mdl, process='machined', single=False, offset=(0, 0, 0),
-              rotate=[], pn='ST185-FB-117', rev='D.01',   # D.01 clerical: sheet 2 step 4 balloons (Dispatch review 2026-10-19)
-              title='POWER OUTPUT C-STRAP 3 x 15 (FORMED + FLAT BLANK)',
-              material='C110 COPPER, TINNED', ordinates=False, overall=False, max_hole_groups=1,
-              source='Power_Strap_Out_CuC110_15x3_C.step (Fusion) + flat blank from spec.strap_blank() (build123d)',
-              hidden=False, revlog=os.path.join(REV7, 'ST185-FB-117.REVLOG.md'),
-              radius_text={ST['ri']: 'R1 INSIDE', ST['ri'] + ST['t']: 'skip'},
-              dims=[
-                  # formed strap, front view (x along the legs, z up)
-                  ('lin', 'front', (x0, 0, zt), (xwo, 0, zt), 'h', 'above'),
-                  ('lin', 'front', (x0, 0, zt), (0, 0, zt), 'h', 'above', {'tier': 2, 'text': '6.5 (TOP HOLE)'}),
-                  ('lin', 'front', (xbl0, 0, 0), (xwo, 0, 0), 'h', 'below'),
-                  ('lin', 'front', (xbl0, 0, 0), (ST['lug'], 0, 0), 'h', 'below', {'tier': 2, 'text': '7.2 (LUG STUD)'}),
-                  ('lin', 'front', (x0, 0, 0), (x0, 0, zt), 'v', 'left'),
-                  # formed strap, top view
-                  ('lin', 'top', (xwo, -hw, 0), (xlip, -hw, 0), 'h', 'below', {'text': '2.0 LIPS'}),
-                  ('lin', 'top', (x0, -hw, zt), (x0, hw, zt), 'v', 'left'),
-                  # flat blank, top view (x from its top end)
-                  ('lin', 'top', (FX, hw, 0), (FX + L, hw, 0), 'h', 'above', {'text': '%.2f FLAT' % L}),
-                  ('lin', 'top', (FX, hw, 0), (FX + BL['pem_bottom'], hw, 0), 'h', 'above', {'tier': 2}),
-                  ('lin', 'top', (FX, -hw, 0), (FX + BL['low_from'], -hw, 0), 'h', 'below', {'tier': 2}),
-                  ('lin', 'top', (FX + L, -hl, 0), (FX + L, hl, 0), 'v', 'right'),
-                  ('lin', 'top', (FX, -hw, 0), (FX + BL['kerf']['x'][0], -hw, 0), 'h', 'below', {'tier': 3, 'text': '%.2f KERF START' % BL['kerf']['x'][0]}),
+    hw, hl, hn = BL['w'] / 2, BL['w_low'] / 2, ST['neck'] / 2
+    ro = ST['ri'] + ST['t']
+    b1, b2 = BL['bend_centres']
+    # sheet 2 (3:1): the top view carries the cut line; section A-A through both holes (y 0) gives every formed size from the end of
+    # the leg it sits on, to the web's outside face (formed sizes go to the outside surfaces, DRAWING-RULES 79). The overall sizes are
+    # on sheet 1 and are not repeated.
+    formed2 = dict(
+        notes=[], scale=3, hide_views=['right'], view_at={'top': (185, 226), 'front': (185, 113)}, chamfers=False,
+        section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
+        dims=[
+            _o('front', 'u', 'below', (xbl0, 0.0, 0.0), [((ST['lug'], 0.0, 0.0), 'HOLE'), ((xwo, 0.0, ro), 'FACE')], origin_name='END'),
+            _o('front', 'u', 'above', (x0, 0.0, zt), [((0.0, 0.0, zt), 'HOLE'), ((xwo, 0.0, zt - ro), 'FACE')], origin_name='END'),
+        ])
+    sp = dict(project=specs.PROJECT_NAME, job=JOB, file=mdl, process='saw, press_brake', offset=(0, 0, 0),
+              rotate=[], pn='ST185-FB-117', rev='E', scale=2, units='mm',
+              title='POWER OUTPUT C-STRAP 3 x 15',
+              ordinates=False, overall=False, max_hole_groups=0, hole_callouts=False, chamfers=False,
+              source='Power_Strap_Out_CuC110_15x3_C.step', hidden=False, revlog=os.path.join(REV7, 'ST185-FB-117.REVLOG.md'),
+              # the template fills MATERIAL (thickness x width from the flat, FLAT BAR, the bar's own spec), the tolerance block (sawn
+              # and drilled blank + press brake) and the bend / flat pattern notes; the bar is the one bought, so no standard is named
+              sheet_metal=dict(
+                  material='copper', stock='bar', cut='saw', flat=flat(), radius=ST['ri'], k=ST['k'],
+                  spec='TINNED', mode=os.environ.get('FB117_SM_MODE') or SM_MODE,
+                  callout_off={'5.5': (-8, 31)},          # clear of bend line B1 and its ordinate
+                  problems_at=(262, 190),                 # draft only: the problem list sits under the bend table
+                  flat_notes_add=['THE ⌀%.1f HOLE IS +0.08/0.' % BL['hole_lug']],
+                  # bend centre lines on the flat blank (its top face = the outside of the C, so both legs fold away from the viewer);
+                  # bend 1 crosses the centre tongue only, the two lips beside it stay flat
+                  bends=[dict(id='B1', p0=(FX + b1, -hn), p1=(FX + b1, hn), dir='DOWN', angle=90),
+                         dict(id='B2', p0=(FX + b2, -hl), p1=(FX + b2, hl), dir='DOWN', angle=90)]),
+              dims=[          # sheet 1: overall sizes only
+                  _o('front', 'u', 'below', (xbl0, -hl, 0.0), [((xlip, -hw, zt - ST['t']), 'END')], origin_name='END'),
+                  _o('front', 'v', 'left', (xbl0, -hl, 0.0), [((x0, -hw, zt), 'TOP')], origin_name='BOTTOM'),
+                  _o('right', 'u', 'above', (xlip, -hw, zt), [((xlip, hw, zt), 'SIDE')], origin_name='SIDE'),   # above: clear of the web
               ],
-              tol=TOL,
-              notes=[
-                  'C110 TINNED COPPER FROM 3 x 15 BAR (BOPAODAO B09Z7NBLDK). 14 PER CAR (IN ST185-FB-119). KEEP THE TIN ON THE CLAMP FACES.',
-                  'SAW %.2f LONG. DRILL ⌀%.1f AT THE TOP HOLE, ⌀%.1f +0.08/0 AT THE LUG HOLE.' % (BL['cut_length'], BL['hole_top'], BL['hole_lug']),
-                  'SLOTS 0.5 WIDE, 3.5 - 4.0 EACH SIDE OF CENTRE, %.2f TO %.2f; NOTCH 3.5 - 7.5 TO %.2f; FILE TO %.1f WIDE FROM %.2f TO THE END.'
-                  % (BL['kerf']['x'][0], BL['kerf']['x'][1], BL['notch']['x'][1], BL['w_low'], BL['low_from']),
-                  'PRESS THE PEM %s STUD IN FROM THE INSIDE FACE UNTIL ITS HEAD IS FLUSH. NOTHING IS TRIMMED.' % SD['pn'],
-                  'BEND 2 x 90 DEG, R%.1f INSIDE, AT %.2f AND %.2f FROM THE TOP END; BEND 1 ON THE TONGUE ONLY. CHECK THE FIRST PART.'
-                  % (ST['ri'], BL['bend_centres'][0], BL['bend_centres'][1]),
-                  'FIRST PART: M5 FLANGE NUT ON THE STUD AT 6 N·m; THE STUD MUST NOT TURN OR PUSH OUT. SCRAP THAT PART.',
+              # the template's notes 1 - 3 (material, bends and outside sizes, flat pattern and K) stay; its grain note goes (a bar
+              # is always bent across its length), and the notes block has no room for more than these three
+              notes_edit={4: ''},
+              notes_add=[
+                  'BAR: BOPAODAO B09Z7NBLDK. DRILL ON THE FLAT BLANK. DO NOT REMOVE THE TIN.',
+                  'BEND B1 ON THE CENTRE TONGUE ONLY: THE TWO LIPS STAY FLAT.',
+                  'PRESS THE STUD IN BEFORE THE BENDS (STEP SHEET). FIRST PART: THE STUD MUST HOLD AN M5 NUT AT 6 N·m WITHOUT TURNING.',
               ],
+              extra_sheets=[formed2],
               stage_items=[
                   dict(item=1, pn='ST185-FB-117', desc='C-STRAP', shapes=[formed()]),
                   dict(item=2, pn=SD['pn'], desc='FLUSH-HEAD STUD M5 X 0.8', shapes=[formed_stud()]),
