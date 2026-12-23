@@ -26,17 +26,18 @@ reg=0; for n in automation.yml automation.yaml automation.json; do [ -f "$top/$n
 if [ -f "$root/.state-check-homes" ]; then homes=$(echo "$files" | grep -Ef "$root/.state-check-homes" || true)
 else homes=$(echo "$files" | grep -E '(^|/)DECISIONS[^/]*\.md$|(^|/)\.claude/rules/|(^|/)SPEC[^/]*\.md$|(^|/)specs?/|(^|/)sot/|(^|/)data/' || true); fi
 w=0
-[ -n "$code" ] && [ -z "$homes" ] && { echo "WARN: code changed but no DECISIONS / .claude/rules / SPEC / data change. Run state-closeout to graduate what this change taught (label no-state-change if nothing did)."; w=1; }
+[ -n "$code" ] && [ -z "$homes" ] && { echo "WARN: code changed but no DECISIONS / .claude/rules / SPEC / data change. Run state-closeout to graduate what this change taught; if it taught nothing, say so in the State: line."; w=1; }
 txt=$( { [ -n "$body" ] && cat "$body"; [ "$head" != "--staged" ] && git log --format=%B "$base..$head"; } 2>/dev/null )
 stateline=0; echo "$txt" | grep -qE '^State:' && stateline=1
 [ -n "$body" ] && [ "$head" != "--staged" ] && [ $stateline = 0 ] && { echo "WARN: PR body has no 'State:' line (what moved to which home, or 'State: no change')."; w=1; }
 if echo "$txt" | grep -qiE 'after merge|not done here'; then
   [ $stateline = 1 ] || { echo "WARN: 'After merge'/'Not done here' step found; record it as [TASK] or [BKLG] with state-closeout and name it in a State: line."; w=1; }
 fi
-# automation registry (if the repo has automation.yml): same mode
+# automation registry (if the repo has automation.yml): same mode. Only its WARN lines are passed on: its NOTE lines
+# are background, and one repeated on every PR made the PR comment noise (D-2026-12-22-dead-pieces-out).
 if [ $reg = 1 ] && [ -f "$here/registry-check.py" ]; then
-  if [ "$head" = "--staged" ]; then r=$(python3 "$here/registry-check.py" | grep -v '^BLOCK'); else r=$(python3 "$here/registry-check.py" --diff "$base" "$head" | grep -v '^BLOCK'); fi
+  if [ "$head" = "--staged" ]; then r=$(python3 "$here/registry-check.py" | grep -Ev '^(BLOCK|NOTE)'); else r=$(python3 "$here/registry-check.py" --diff "$base" "$head" | grep -Ev '^(BLOCK|NOTE)'); fi
   [ -n "$r" ] && echo "$r"; echo "$r" | grep -q '^WARN' && w=1
 fi
-[ "$mode" = block ] && [ $w = 1 ] && { echo "BLOCK: mode=block (.state-check-mode). Graduate with state-closeout, or add the no-state-change label / [no-state]."; exit 1; }
+[ "$mode" = block ] && [ $w = 1 ] && { echo "BLOCK: mode=block (.state-check-mode). Graduate with state-closeout (D-2026-12-22-closeout-label-limits: the no-state-change label is not for a code PR)."; exit 1; }
 exit 0
