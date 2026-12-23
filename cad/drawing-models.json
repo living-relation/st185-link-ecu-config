@@ -297,8 +297,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": "62589853cbe97d21"
    },
-   "rev": "E.03",
-   "pdf_sha": "779eb6c7d0b9ee4c"
+   "rev": "E.04",
+   "pdf_sha": "d6143ceed99de5bb"
   },
   "ST185-FB-117": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-117.pdf",

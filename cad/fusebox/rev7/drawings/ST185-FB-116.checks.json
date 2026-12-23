@@ -1,22 +1,255 @@
 {
  "pn": "ST185-FB-116",
- "pdf_sha": "779eb6c7d0b9ee4c",
- "engine_rules": "2026-11-30",
+ "pdf_sha": "d6143ceed99de5bb",
+ "engine_rules": "2026-12-22",
  "tangent_edges_in_pictorial": true,
+ "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
  "notes": [
-  "C110 COPPER, TINNED. CUT FROM 1\" x 1/8\" (25.4 x 3.2) TINNED FLAT BAR (MECCANIXITY B0CGJC2S1L). ONE 305 BAR MAKES BUS1 AND BUS2.",
-  "THE HOLES TAKE PRESS-IN PEM NUTS - DO NOT TAP THEM. \u23005.41 +0.08/-0 FOR A PEM S-M4-2ZI AT EACH M4 STUD; \u23006.35 +0.08/-0 FOR A PEM SS-M5-2ZI AT THE M5 FEED. PRESS EACH NUT IN FROM THE STRIP FACE.",
-  "THE 0.3 x 45\u00b0 CHAMFERS ON THE HOLE RIMS ARE IN THE MODEL: CUT THEM AS SHOWN.",
-  "THE STRIP STANDS ON ITS EDGE IN THE LOGIC BASE. SAW TO LENGTH, DRILL. DEBURR EVERY HOLE AND EDGE. DO NOT REMOVE THE TIN FROM THE CONTACT FACES."
+  "C110 COPPER, TINNED. CUT FROM 1\" x 1/8\" (25.4 x 3.2) TINNED FLAT BAR (MECCANIXITY B0CGJC2S1L).",
+  "THE HOLES ARE PLAIN: DO NOT TAP THEM.",
+  "SAW TO LENGTH, DRILL. DO NOT REMOVE THE TIN FROM THE TOP AND BOTTOM FACES.",
+  "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-2 (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nGENERAL TOLERANCES ISO 2768-m\n(LINEAR AND ANGULAR, BY SIZE)\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b10.3\n  X.XX  \u00b10.20\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
+ "process_kind": "machined",
+ "process_route": "machined",
+ "process_confirmed": false,
  "tangent_lines_trimetric": 0,
+ "layout_overlaps": [],
+ "detail_scale_changed": [],
+ "htable_problems": [],
+ "naming_warnings": [],
+ "unclear_dims": [
+  {
+   "view": "front",
+   "dim": "END",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    -59.5,
+    -12.4,
+    1.6
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 25.1,
+   "fix": "another edge 0.60 mm away on the page, 25.1 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "front",
+   "dim": "END",
+   "kind": "ord",
+   "value": "119.0",
+   "problem": "behind",
+   "point": [
+    59.5,
+    -12.4,
+    1.6
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 25.1,
+   "fix": "another edge 0.60 mm away on the page, 25.1 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "front",
+   "dim": "BOTTOM",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    -59.2,
+    -12.4,
+    0.0
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 25.1,
+   "fix": "another edge 0.60 mm away on the page, 25.1 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "front",
+   "dim": "TOP",
+   "kind": "ord",
+   "value": "3.2",
+   "problem": "behind",
+   "point": [
+    -59.2,
+    -12.4,
+    3.2
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 25.1,
+   "fix": "another edge 0.60 mm away on the page, 25.1 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "right",
+   "dim": "SIDE",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    59.2,
+    -12.7,
+    1.6
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 118.7,
+   "fix": "another edge 0.60 mm away on the page, 118.7 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "right",
+   "dim": "SIDE",
+   "kind": "ord",
+   "value": "25.4",
+   "problem": "behind",
+   "point": [
+    59.2,
+    12.7,
+    1.6
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 118.7,
+   "fix": "another edge 0.60 mm away on the page, 118.7 mm behind: dimension each where it can be told apart",
+   "sheet": 1
+  },
+  {
+   "view": "top",
+   "dim": "END",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    -59.5,
+    -12.4,
+    1.6
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 1.6,
+   "fix": "another edge 0.60 mm away on the page, 1.6 mm behind: dimension each where it can be told apart",
+   "sheet": 2
+  },
+  {
+   "view": "top",
+   "dim": "END",
+   "kind": "ord",
+   "value": "119.0",
+   "problem": "behind",
+   "point": [
+    59.5,
+    -12.4,
+    1.6
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 1.6,
+   "fix": "another edge 0.60 mm away on the page, 1.6 mm in front: dimension each where it can be told apart",
+   "sheet": 2
+  },
+  {
+   "view": "top",
+   "dim": "SIDE",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    -59.2,
+    -12.7,
+    1.6
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 1.6,
+   "fix": "another edge 0.60 mm away on the page, 1.6 mm in front: dimension each where it can be told apart",
+   "sheet": 2
+  },
+  {
+   "view": "top",
+   "dim": "SIDE",
+   "kind": "ord",
+   "value": "25.4",
+   "problem": "behind",
+   "point": [
+    -59.2,
+    12.7,
+    1.6
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 1.6,
+   "fix": "another edge 0.60 mm away on the page, 1.6 mm in front: dimension each where it can be told apart",
+   "sheet": 2
+  },
+  {
+   "view": "top",
+   "dim": "SIDE",
+   "kind": "ord",
+   "value": "0.0",
+   "problem": "behind",
+   "point": [
+    59.2,
+    -12.7,
+    1.6
+   ],
+   "gap_mm": 0.6,
+   "depth_mm": 1.6,
+   "fix": "another edge 0.60 mm away on the page, 1.6 mm in front: dimension each where it can be told apart",
+   "sheet": 2
+  }
+ ],
+ "dim_crossings": [],
+ "notes_refused": [
+  "DEBURR EVERY HOLE AND EDGE."
+ ],
+ "notes_trimmed": [
+  {
+   "note": "SAW TO LENGTH, DRILL. DEBURR EVERY HOLE AND EDGE. DO NOT REMOVE THE TIN FROM THE TOP AND BOTTOM FACES.",
+   "left_off": [
+    "DEBURR EVERY HOLE AND EDGE."
+   ],
+   "kept": "SAW TO LENGTH, DRILL. DO NOT REMOVE THE TIN FROM THE TOP AND BOTTOM FACES."
+  }
+ ],
+ "radii_not_shown": [],
+ "chamfers": [],
+ "dims_made_ordinate": [],
+ "sizes_missing": [],
  "rev_marks": {},
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
  "rev_marks_missing": [],
- "revlog_date_problems": []
+ "revlog_date_problems": [],
+ "note_flags": 0,
+ "note_flag_problems": [],
+ "company_row": {
+  "owner": "personal",
+  "company": "DAN GRIPPIN",
+  "logo": null,
+  "ignored": [],
+  "problems": [],
+  "personal_from": "/mnt/c/Users/Administrator/Projects/active/st185-link-ecu-config/handbuilt-cad.toml"
+ },
+ "sheets": 2,
+ "units_source": "step",
+ "units_warnings": [],
+ "projection": "third",
+ "view_modes": {
+  "front": "hlr",
+  "top": "hlr",
+  "right": "hlr",
+  "iso": "hlr"
+ },
+ "repeated_views": {
+  "front": [
+   1,
+   2
+  ],
+  "top": [
+   1,
+   2
+  ]
+ }
 }
