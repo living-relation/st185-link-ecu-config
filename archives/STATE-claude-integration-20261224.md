@@ -1,0 +1,21 @@
+# STATE (max 30 lines, overwrite only)
+Repo: st185-link-ecu-config
+Branch: claude/integration
+Last_Verified_SHA: b81cabba
+Updated: 2026-12-23 -- Claude, fuse box drawings thread
+
+## Current Goal
+- Objective: this batch: the strap fit test result (2 mm needs the fewest big changes) goes into the decisions log; the build's fastener tool path also tries the renamed sr-tools folder. No drawing, model or locked file changes.
+- Spec_Ref: docs/harness/redesign/SPEC.md#milestones-and-done-criteria
+
+## Active Blocker
+- Status: NONE
+- Detail: none
+
+## Next Single Step
+- [NEXT] Fuse box: FB-101 to FB-114 approved. FB-117 strap: 2 mm bar (O6 a), confirmed by the throwaway-build test. Next: design the new hold, proposal picture, card to lift the spec lock. Approval cards wait behind it: FB-115, FB-116, FB-118, FB-119, FB-100B, FB-100L, FB-100P.
+
+## Pointers
+- Branch_States: generated
+- Backlog: BACKLOG.md
+- Latest_ADR: Strap fit test 2026-12-23
