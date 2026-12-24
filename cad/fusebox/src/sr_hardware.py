@@ -33,7 +33,11 @@ import adsk.fusion
 
 # SR Fasteners now lives in the sr-drawing-pack repo (Dan K6, 2026-12-15): DANSPC C:\projects\active\sr-drawing-pack,
 # work PC (RESEARCH-SPARK-ENGR) C:\Users\Administrator\Projects\active\sr-drawing-pack. The old sr-fastener clone paths stay last.
-_SR_CANDIDATES = [r'C:\projects\active\sr-drawing-pack\SRFastener',
+# 2026-12-23: the repo was renamed sr-tools (work PC: ...\Projects\active\sr-tools, seen in the strap fit test; the old folder is
+# gone there, so a build stopped with "No module named 'SRFastener'"). Both names are tried on both PCs, sr-tools first.
+_SR_CANDIDATES = [r'C:\projects\active\sr-tools\SRFastener',
+                  os.path.join(os.path.expanduser('~'), 'Projects', 'active', 'sr-tools', 'SRFastener'),
+                  r'C:\projects\active\sr-drawing-pack\SRFastener',
                   os.path.join(os.path.expanduser('~'), 'Projects', 'active', 'sr-drawing-pack', 'SRFastener'),
                   r'C:\projects\active\sr-fastener\SRFastener',
                   os.path.join(os.path.expanduser('~'), 'Projects', 'active', 'sr-fastener', 'SRFastener')]
