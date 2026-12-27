@@ -46,7 +46,7 @@ def geometry():
         tip = lip_end - sgn * T['over']                                # hook tip, over the lips
         hw = T['w'] / 2
         if row == 'OUT':
-            a0, a1 = PW['L'] - S.SKIRT, PW['L'] + S.SKIRT_OUT          # the skirt is the arm
+            a0, a1 = PW['L'] - S.SKIRT + T['thin'], PW['L'] + S.SKIRT_OUT          # the skirt is the arm, thinned from inside (O8 a; the root slope is left out)
         else:
             a1 = lip_end - ST['ledge'] - T['slot']                     # ledge band past the lip end, then the slot
             a0 = a1 - T['t']

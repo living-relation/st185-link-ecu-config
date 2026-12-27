@@ -4,7 +4,7 @@
   "Power_Base_PA12_printed": {
    "allowed": [],
    "attach_checked": true,
-   "volume_cm3": 836.5,
+   "volume_cm3": 832.1,
    "bounds": [
     128.0,
     341.8,
@@ -207,17 +207,17 @@
   "Power_NutHolder_PA12_printed": {
    "allowed": [],
    "attach_checked": true,
-   "volume_cm3": 6.7,
+   "volume_cm3": 8.0,
    "bounds": [
-    247.0,
+    245.0,
     262.4,
     36.2,
     49.8,
-    17.0,
-    51.5
+    16.0,
+    52.5
    ],
    "exempt": {},
-   "attach_skin": 1,
+   "attach_skin": 2,
    "walls": [],
    "attach": [],
    "flagged": 0

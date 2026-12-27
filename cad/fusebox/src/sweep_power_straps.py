@@ -1,5 +1,5 @@
 """R181 insertion sweep of the POWER C-straps (ST185-FB-117) straight down into their wells, after Dan's N36 = A (2026-10-18:
-the lug end moved away from the bend, so the bottom leg and the well are longer) and N37 (2026-10-19: lug end = PEM FHS-M5-12 flush
+the lug end moved away from the bend, so the bottom leg and the well are longer) and N37 (2026-10-19: lug end = PEM FHS flush
 stud, top end = DIN 934 nut in the printed holder inside the C). The strap with its stud, top nut and holder (it goes in as one) comes
 down from 45 mm above its seat in 1.0 mm steps (0.1 within 6 mm of the hook and of the seat); the rigid base (everything but the
 strap's own snap hook: its arm and the hook head over the lip ends) must never be hit, and the least OUTWARD shift of the hook that

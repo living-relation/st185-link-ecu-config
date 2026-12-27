@@ -461,5 +461,22 @@
    "rev": "A.02",
    "pdf_sha": "5e86e00edc0a2810"
   }
+ },
+ "regen_pending": {
+  "ST185-FB-100P": {
+   "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
+  },
+  "ST185-FB-101": {
+   "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
+  },
+  "ST185-FB-117": {
+   "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
+  },
+  "ST185-FB-118": {
+   "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
+  },
+  "ST185-FB-119": {
+   "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
+  }
  }
 }

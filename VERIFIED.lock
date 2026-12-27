@@ -7,8 +7,8 @@
   "bench/frames.py": "77a3591c6a20dd77eab516ef75b95a9568184f243692140e4b6d1eaee2c00398",
   "cad/fusebox/rev8/fusebox-parts-battrelay.csv": "060bf155f1122634b0d4017d013123204c470d96d1262311cebcbccb7a3fd6a8",
   "cad/fusebox/rev8/fusebox-parts-logic.csv": "5779aa86cdfb93e0ba28589015558c2081bfddaaccec2c0a75bf9f45f92617c6",
-  "cad/fusebox/rev8/fusebox-parts-power.csv": "560fea86467216bb87ecdd90870df82e1537fb4da7611765e997d368983e6a96",
-  "cad/fusebox/src/spec.py": "3aa75f37f36c360b758ce3300bd1e360f535dc9fd69f4226bc669a88b5becdc1",
+  "cad/fusebox/rev8/fusebox-parts-power.csv": "ab88c9ba302495a64679da4e9be6362cb033015ae1e984aebb42b853b95c5e31",
+  "cad/fusebox/src/spec.py": "d05f3363cd054431179f46fb16e322ac792640264aa2b79bfd0679f8f89804e7",
   "docs/devices/SENSOR-AND-ACTUATOR-REFERENCE.md": "9cde4ad8e9514ec7175c1e6e9e731e3852bf1b1235048864b8c6b95ecd85db6f",
   "docs/devices/VR-WHEEL-SPEED-CONDITIONER.md": "eb15366c11f6b8c7111fec8a4276b86b8774e64f30d78d94d1f461a6b0f37890",
   "docs/enclosures/csb3-bom.csv": "e72cf1588ac123abacb2d023f45b57840e9b9271ee03443a61e8f9302ed180fe",
@@ -84,9 +84,9 @@
   "docs/harness/wirelists/ST185-WheelSpeed-Rear-wirelist.csv": "0a94619a652422aa360696f4b124d32e900f7cf1a97d95505809127f104e6d23",
   "docs/harness/wirelists/ST185-WheelSpeed-Rear-wirelist.xlsx": "f4c2a1949c20081a3864c8ff1dc7f348dfb0b21a33d04861e5e665fe15c560ac",
   "docs/harness/wirelists/option-a-examples.html": "68d4d874ed232fe588ea056b4ca891e317dcb65509a5ec45c84a76ad5ab44b0b",
-  "docs/sourcing/PROJECT-BOM.csv": "fe0eab0bf3e5e7c48a425d8390804ae593e3f038379f9953721b670e1376c016",
-  "docs/sourcing/PROJECT-BOM.xlsx": "650025b09ba4f3f9cabe680fd6c796103f236dcf52e9e994479a45f953e4bded",
-  "docs/sourcing/bom-links.csv": "01a34c8bab81114745d62975f18619eb3b2b823197ac27577f1a70d4443c4fd1",
+  "docs/sourcing/PROJECT-BOM.csv": "016d8c147e362843fe5c756c57661c834d59ad88ed1b8271134d26030637d024",
+  "docs/sourcing/PROJECT-BOM.xlsx": "f8513eff99dc875ecc8e9b0b15410d0d78170f33f97ce1c1a33ab8dcb3fd327d",
+  "docs/sourcing/bom-links.csv": "7aaff3fce7e4f9cd3eb6bcf90f4e97e6844fbc0a192deefaf0438727de537040",
   "docs/sourcing/harness-parts.csv": "dab2e54685cf309abbb5f4276b05fd2fd1c85982db69324a27fdd57d08c5ab52",
   "docs/sourcing/mech-extra.csv": "f486d22631124babeaa0910e4361b74badaba949c9890a34a8d507f512047975",
   "docs/sourcing/reference-parts.csv": "132e8156c8c788c439caff10d6377c8258b52f1ea1b23f1b54bb2c166b4f6adb",
@@ -767,6 +767,61 @@
       "date": "2026-12-22T13:59:11Z",
       "action": "lock",
       "path": "tune/tables/warmup_fuel_temp_trim.csv"
+    },
+    {
+      "date": "2026-12-27T20:31:10Z",
+      "action": "unlock",
+      "path": "cad/fusebox/src/spec.py",
+      "owner_phrase": "Chose \"a) Approve and lift the lock\" on the decision card asking \"O8: Approve the FB-117 strap numbers and lift the lock on four files?\" (Dan, 2026-12-27 15:20 ET)"
+    },
+    {
+      "date": "2026-12-27T22:40:13Z",
+      "action": "unlock",
+      "path": "cad/fusebox/rev8/fusebox-parts-power.csv",
+      "owner_phrase": "Chose \"a) Approve and lift the lock\" on the decision card asking \"O8: Approve the FB-117 strap numbers and lift the lock on four files?\" (Dan, 2026-12-27 15:20 ET)"
+    },
+    {
+      "date": "2026-12-27T22:40:13Z",
+      "action": "unlock",
+      "path": "docs/sourcing/PROJECT-BOM.csv",
+      "owner_phrase": "Chose \"a) Approve and lift the lock\" on the decision card asking \"O8: Approve the FB-117 strap numbers and lift the lock on four files?\" (Dan, 2026-12-27 15:20 ET)"
+    },
+    {
+      "date": "2026-12-27T22:40:13Z",
+      "action": "unlock",
+      "path": "docs/sourcing/PROJECT-BOM.xlsx",
+      "owner_phrase": "Chose \"a) Approve and lift the lock\" on the decision card asking \"O8: Approve the FB-117 strap numbers and lift the lock on four files?\" (Dan, 2026-12-27 15:20 ET)"
+    },
+    {
+      "date": "2026-12-27T22:40:13Z",
+      "action": "unlock",
+      "path": "docs/sourcing/bom-links.csv",
+      "owner_phrase": "Chose \"a) Approve and lift the lock\" on the decision card asking \"O8: Approve the FB-117 strap numbers and lift the lock on four files?\" (Dan, 2026-12-27 15:20 ET)"
+    },
+    {
+      "date": "2026-12-27T22:40:52Z",
+      "action": "lock",
+      "path": "cad/fusebox/src/spec.py"
+    },
+    {
+      "date": "2026-12-27T22:40:52Z",
+      "action": "lock",
+      "path": "cad/fusebox/rev8/fusebox-parts-power.csv"
+    },
+    {
+      "date": "2026-12-27T22:40:52Z",
+      "action": "lock",
+      "path": "docs/sourcing/PROJECT-BOM.csv"
+    },
+    {
+      "date": "2026-12-27T22:40:52Z",
+      "action": "lock",
+      "path": "docs/sourcing/PROJECT-BOM.xlsx"
+    },
+    {
+      "date": "2026-12-27T22:40:52Z",
+      "action": "lock",
+      "path": "docs/sourcing/bom-links.csv"
     }
   ]
 }

@@ -111,19 +111,22 @@ PA12 = dict(E=1700.0, sy=48.0, nu=0.39)
 # top) rest on a printed ledge = DOWN stop; a printed snap hook reaches `over` across the lip ends = UP stop. Mirror image on the IN row
 # (web inboard of the output stud, lug pointing -x to its relay saddle). Concept: _research/snapshots/2026-10-17-N14/B (concept B), with
 # the edge distances below fixed for the real nuts.
-#   stock: 3 x 15 tinned C110 (STOCK['pad'], Bopaodao B09Z7NBLDK, the old pad stock); ri inside bend radius (annealed C110 <= 1 t)
-#   x offsets from the output stud x_out, + = the web side: web 5.25 .. 8.25, lug stud -2.95 (N37 / C4 2026-10-19: the PEM FHS-M5-12 flush stud
+#   O6 a / O7 a / O8 a (Dan 2026-12-23 / 26 / 27): 2 mm bar with narrow lips; was 3 mm, web 5.25 .. 8.25, 0.5 saw kerfs.
+#   stock: 2 x 15 tinned copper (STOCK['strap']; was the 3 x 15 pad stock); ri inside bend radius (annealed C110 <= 1 t)
+#   x offsets from the output stud x_out, + = the web side: web 7.25 .. 9.25, lug stud -2.95 (N37 / C4 2026-10-19: the PEM FHS flush stud
 #   needs 7.2 to the bend start and to the leg end, STRAP_STUD; N36 = A had put the CLSS nut at -2.85, 7.1 from the start of the inside bend - PEM Tech Sheet C/L To Edge rev 4/19: a nut near a bend sits outside the bend radius on flat
 #   sheet, Min. Dist. Hole C/L to Edge from the bend; was 0.5, its head ran 0.57 into the R1 bend - and 7.1 from the bottom leg end); ledge: the printed ledge runs on this far past the lip ends to the hook slot (the ledge band is then
-#   3.6 thick: R127 >= 3 for the DOWN stop, which on the OUT row stands over the belly-pan groove)
+#   3.6 thick on the IN row, 3.1 on the OUT row: R127 >= 3 for the DOWN stop, which on the OUT row stands over the belly-pan groove); the
+#   lips rest on the deck top (z 52.5), so there is no seat pocket
 #   z: top leg = bar_top - t .. bar_top (the old pad), bottom leg z_bl .. z_bl + t, lug palm top = z_bl
-STRAP = dict(t=3.0, w=15.0, w_low=14.2, ri=1.0, top_in=6.5, web=(5.25, 8.25), lip=2.0, ledge=1.9, neck=7.0, slit=6.0, z_bl=14.0, lug=-2.95,
-             clr=0.3, trim=0.0, kerf=0.5, k=0.33)
+STRAP = dict(t=2.0, w=15.0, w_low=14.2, ri=0.5, top_in=6.5, web=(7.25, 9.25), lip=2.0, ledge=1.9, neck=5.0, slit=4.5, z_bl=14.0, lug=-2.95,
+             clr=0.3, trim=0.0, kerf=2.5, relief=0.6, k=0.33)
 # w_low: below the top leg (web and bottom leg) the strap is milled / filed to 14.2 (= 2 x the PEM edge 7.1), so the PA12 wall between two
 # neighbouring wells is 18 - 14.2 - 2 x 0.3 = 3.2 (R127 >= 3; at 15 wide it was 2.4); the top leg, the lips and the AMI ear face stay 15.
-# trim: the top leg is cut 0.6 long, its top PEM pressed, then trimmed (see STRAP_PEM 'top_edge'). kerf: the saw cut either side of the
-# neck tongue, so the tongue bends down while the lips beside it stay flat (lips 3.5 wide each). k: bend K-factor for the flat blank
-# (annealed C110, ri / t = 0.33: K 0.33), bend allowance pi / 2 (ri + k t) per 90 deg bend - the shop checks the first blank (drawing note).
+# trim: the top leg is cut 0.6 long, its top PEM pressed, then trimmed (see STRAP_PEM 'top_edge'). kerf: the slot milled either side of
+# the neck tongue (2.5 = t + ri, the least the flat pattern check takes as a bend relief, O7 a), so the tongue bends down while the lips
+# beside it stay flat (lips 2.5 wide each); relief: the slot starts this far before the top bend tangent. k: bend K-factor for the flat
+# blank (annealed C110: K 0.33), bend allowance pi / 2 (ri + k t) per 90 deg bend - the shop checks the first blank (drawing note).
 # PEM nuts in the strap (Dan's card: stainless; PennEngineering bulletin CL / pemnet.com product page CLSS-M5-2, read 2026-10-17): 300-series
 # stainless self-clinching nut M5, shank code 2, mounting hole 6.35 +0.08, head E 8.64 x T 2.0, C max 6.33, min hole centre to edge 7.1,
 # sheet HRB 70 / HB 125 or less (C110 copper is far softer). PEM's "Performance data for PEM fasteners installed into copper" (Rev. 5/22/20)
@@ -137,15 +140,16 @@ STRAP = dict(t=3.0, w=15.0, w_low=14.2, ri=1.0, top_in=6.5, web=(5.25, 8.25), li
 STRAP_PEM = dict(pn='CLSS-M5-2', maker='PennEngineering (PEM)', hole=6.35, E=8.64, T=2.0, A=1.38, C=6.33, D1=4.134, edge=7.1, top_edge=6.5,
                  url='https://www.pemnet.com/products/product-finder/clss-m5-2/', copper_torque_out_Nm=5.3, copper_pushout_N=1080)
 # STRAP_PEM is history (R155 - N36): Dan N37 (2026-10-19) - "flush pem stud ... for both ends", then "if the stud does not work I will choose C1".
-# Lug end = PEM FHS-M5-12 flush-head stud (passes every PEM check below); top (AMI ear) end = C1, a plain DIN 934 nut in a printed holder
-# inside the C (x_open None = to the bottom-leg end, so the well's end wall leaves it 0.3 of travel), because the stud there is 4.25 from its bend and 6.5 from the trimmed end, under PEM's 7.2 (R198).
+# Lug end = PEM FHS flush-head stud, M5 x 10 (O8 a; was x 12) (passes every PEM check below); top (AMI ear) end = C1, a plain DIN 934 nut in a printed holder
+# inside the C (x_open None = to the bottom-leg end, so the well's end wall leaves it 0.3 of travel), because a stud there is 6.75 from its bend (4.25 on the 3 mm strap) and 6.5 from the trimmed end, under PEM's 7.2 (R198).
 # STRAP_STUD: PEM Bulletin FH (damlite.pemnet.com/FHS-M5-10_pdf_1.pdf, read 2026-10-19) p. FH-5: FHS = 400-series stainless, for sheet
 # HRB 70 / HB 125 or less; M5 min sheet 1.0, hole 5.0 +0.08, head H 6.5 +-0.4 (flush), unthreaded S 2.7 max, max hole in attached parts 5.6,
 # min hole C/L to edge 7.2; lengths 8 - 35. p. FH-18: stud through the hole from the punch side into the anvil, squeeze the head flush.
 # p. FH-30: M5 FHS rec. nut torque 3.2 N.m (1.5 steel) / 2.5 (1.6 aluminium), torque-out 6.3 / 3.5 N.m; no copper figure (PEM copper sheet:
-# HFE only). L 12 = 3.0 copper + 2.0 lug palm + 5.0 flange nut + 2.0 (2.5 pitches) past it; tip 1.0 over the belly-pan floor (z 4.0).
-STRAP_STUD = dict(pn='FHS-M5-12', maker='PennEngineering (PEM)', hole=5.0, H=6.5, L=12.0, S=2.7, attach_max=5.6, edge=7.2, d=5.0,
-                  url='https://www.pemnet.com/products/product-finder/fhs-m5-12/', rec_torque_Nm=3.2, torque_out_al_Nm=3.5, torque_out_steel_Nm=6.3)
+# HFE only). O8 a: L 10 (head included, p. FH-5) = 2.0 copper + 1.8 lug palm + 5.0 flange nut + 1.2 past it; the
+# JB1 palm (2.8) leaves 0.2, the EFI palm (0.98) 2.0; tip 2.0 over the belly-pan floor (z 4.0). L 12 would touch that floor.
+STRAP_STUD = dict(pn='FHS-M5-10', maker='PennEngineering (PEM)', hole=5.0, H=6.5, L=10.0, S=2.7, attach_max=5.6, edge=7.2, d=5.0,
+                  url='https://www.pemnet.com/products/product-finder/fhs-m5-10/', rec_torque_Nm=3.2, torque_out_al_Nm=3.5, torque_out_steel_Nm=6.3)
 # C1 top nut: RS PRO M5 plain stainless hex nut DIN 934, RS 527-268 (nz.rs-online.com page read 2026-10-19: M5, stainless, plain, height 4 mm,
 # DIN 934; grade not stated). DIN 934 M5: s 8.0, e 8.79 min, m 4.0. Flats face +-x so the nut stays 0.25 clear of the R1 top bend (corners in y).
 STRAP_TOP_NUT = dict(pn='RS 527-268', std='DIN 934', s=8.0, e=8.79, m=4.0, hole_top=5.5,
@@ -153,7 +157,8 @@ STRAP_TOP_NUT = dict(pn='RS 527-268', std='DIN 934', s=8.0, e=8.79, m=4.0, hole_
 # C1 holder (PA12, one per strap): a column between the legs inside the C, top face against the top leg underside (the nut seats in a hex
 # pocket there, clr per side, and bears on the copper), bottom face on the bottom leg, a web pad against the web below the slit; it stays
 # inside the bottom-leg footprint so it drops through the well with the strap, and the well's end wall keeps it in once the strap is home.
-NUT_HOLDER = dict(x_open=None, bend_clr=0.3, y_half=6.8, clr=0.15, bore=5.5, bore_below=2.8, web_z=(20.0, 44.0))   # bore: the M5 x 10 ear bolt tip is at z 45.3, 0.75 over the bore floor; it ends over the web pad
+NUT_HOLDER = dict(x_open=None, bend_clr=0.3, y_half=6.8, clr=0.15, bore=5.5, bore_below=3.8, top_z=51.5, web_z=(20.0, 44.0))   # bore: the M5 x 12 ear bolt tip is at z 45.5, 0.8 over the bore floor; it ends over the web pad
+# top_z (O8 a): the part of the holder that is not under the top leg is cut down to the fuse-body recess floor, clear of the fuse body.
 # Bolt torque: AMI sheet 4 N.m max on the ear; the lug bolt the same. A nut only reacts the THREAD share of the bolt torque (the head share
 # goes into the ear / palm): K = 0.2, mu 0.15 (thread and head), M5 d2 4.48, head bearing radius 3.3 -> preload F = T / (K d) and
 # T_thread = F d2 / 2 (p / (pi d2) + 1.155 mu). See strap_numbers().
@@ -162,14 +167,16 @@ BOLT_T = dict(T=4.0, K=0.2, mu=0.15, d=5.0, d2=4.48, p=0.8, r_head=3.3)
 # up), and the cover skirt overlaps it from outside, so with the cover on the hook cannot open. IN row: an arm cut free in the deck block by
 # a slot ring (deck_tab style), inboard of the lips. w across the strap width (covers both lips), over = hook past the lip end (lip 2.0),
 # t arm thickness, root = arm root z, hook_t hook thickness, slot 1.0 (> 0.5 MJF, S6). FEA: cad/fusebox/src/strap_fea.py.
-STRAP_TAB = {'OUT': dict(w=12.0, over=1.5, t=None, root=35.0, hook_t=3.2, slot=1.0, lead=40.0, lead_z=0.3),
-             'IN': dict(w=12.0, over=1.5, t=4.3, root=35.0, hook_t=3.2, slot=1.0, lead=40.0, lead_z=0.3)}
+# O8 a: OUT thin = the skirt arm is thinned this much from the inside (3.4 left of 4.3, so the strip beside the strap is 3.1), blend = the step
+# at its root runs out over this height as a slope, no square corner; IN back_slot = the slot behind the arm, so it can open its full 1.5.
+STRAP_TAB = {'OUT': dict(w=12.8, over=1.5, t=None, root=35.0, hook_t=3.2, slot=1.0, lead=40.0, lead_z=0.3, thin=0.9, blend=3.0),
+             'IN': dict(w=12.8, over=1.5, t=4.3, root=35.0, hook_t=3.2, slot=1.0, lead=40.0, lead_z=0.3, back_slot=1.8)}
 # lead / lead_z (buildability review 2026-10-18, DECISIONS R181): the hook's lead-in face, `lead` deg from the vertical, from `lead_z` above the
 # hook underside - the bar-tab rule (BAR_TAB lead, R157), so it reaches 2.43 past the tip, beyond the lip end (over 1.5 + strap clr 0.3). The
 # old 0.9 x 45 chamfer covered only 0.9 of the 1.5 catch: dropped straight down, the lip landed flat on the 0.6 of hook top past the chamfer
 # (contact ~88 deg to the push, self-locking) and the strap could not go in without pushing the hook back by hand. Insertion sweep:
 # _research/cad-buildability-final-2026-10-18.html (real STEP solids, 0.25 mm steps, all 14 stations).
-# w 12 / slot 1.0: the PA12 left between two neighbouring arms' slots is 4.0 (R127 >= 3); the hook still covers 2.0 of each lip.
+# w 12.8 / slot 1.0: the PA12 left between two neighbouring arms' slots is 3.2 (R127 >= 3); the hook covers 1.4 of each 2.5 lip (O8 a).
 # Markup 2026-10-17 (Dan 23-15 / 23-17, DECISIONS R157): every hold-down hook bears on what it holds - its underside is level with the copper
 # top (0 gap, was 0.1 over it) - and its arm stays inside the HP snap-fit strain limit. HP MJF Handbook, "Snap-fits" chapter: allowable strain
 # < 1/3 x elongation at yield (eq. 7), base radius >= h / 2, assembly angle 35-40 deg; HP Jet Fusion 5200 PA 12 TDS: elongation at yield 10 % XY,
@@ -182,7 +189,7 @@ HOOK_GAP = 0.0       # hook underside to the copper top (Dan 23-15: "a tab that 
 
 def strap_blank():
     """Flat blank of the C-strap (shop drawing ST185-FB-117), measured along the strip from the TOP-leg end (after the trim; the cut
-    blank is `trim` longer at that end). Bend allowance per 90 deg bend = pi / 2 (ri + k t); straights between the bend tangents."""
+    blank is `trim` longer at that end). The slots beside the neck start `relief` before the first bend tangent. Bend allowance per 90 deg bend = pi / 2 (ri + k t); straights between the bend tangents."""
     st = STRAP
     ro = st['ri'] + st['t']
     ba = math.pi / 2 * (st['ri'] + st['k'] * st['t'])
@@ -192,10 +199,10 @@ def strap_blank():
     L = top + ba + web + ba + bot
     lip_end = top + (st['web'][1] + st['lip'] - (st['web'][1] - ro))           # the lips carry on flat past the first bend start
     neck_end = top + ba + (st['slit'] - (ro - st['t']))                          # the tongue is neck wide this far (model: slit under the leg)
-    return dict(w=st['w'], w_low=st['w_low'], low_from=round(neck_end, 2), t=st['t'], length=round(L, 2), cut_length=round(L + st['trim'], 2), bend_allowance=round(ba, 3), ri=st['ri'], k=st['k'],
-                straights=(round(top, 2), round(web, 2), round(bot, 2)), bend_centres=(round(top + ba / 2, 2), round(top + ba + web + ba / 2, 2)),
+    return dict(w=st['w'], w_low=st['w_low'], low_from=round(neck_end, 2), t=st['t'], length=round(L, 2), cut_length=round(L + st['trim'], 2), bend_allowance=round(ba, 4), ri=st['ri'], k=st['k'],
+                straights=(round(top, 2), round(web, 2), round(bot, 2)), bend_centres=(round(top + ba / 2, 4), round(top + ba + web + ba / 2, 4)),
                 pem_top=st['top_in'], pem_bottom=round(L - STRAP_STUD['edge'], 2), hole_top=STRAP_TOP_NUT['hole_top'], hole_lug=STRAP_STUD['hole'],
-                kerf=dict(y=(st['neck'] / 2, st['neck'] / 2 + st['kerf']), x=(round(top, 2), round(lip_end, 2))),
+                kerf=dict(y=(st['neck'] / 2, st['neck'] / 2 + st['kerf']), x=(round(top - st['relief'], 2), round(lip_end, 2))),
                 notch=dict(y=(st['neck'] / 2, st['w'] / 2), x=(round(lip_end, 2), round(neck_end, 2))))
 
 
@@ -206,17 +213,17 @@ def strap_numbers(amps_awg, t_hot=85.0):
     strap's own resistance; heat out by still air only (h 6 W/m2K on the perimeter, no heat out the ends = upper bound).
     The old part: pad 8 mm + 40 mm brass hex 8 AF (C36000, 26 % IACS; 20 mm of it tapped 10 deep each end).
     Path: the strap's own centre line (concept B summed 7 + 6 + 37 + 6.5 and counted the neck twice); the rise uses the narrowest long
-    section (web / bottom leg, w_low x t) - the 7 mm neck is 11 mm long and clamped next to the ear, so it is listed (neck_W_per_m), not
+    section (web / bottom leg, w_low x t) - the 5 mm neck is short and clamped next to the ear, so it is listed (neck_W_per_m), not
     used for the rise."""
     rho, a = 1.72e-8, 0.00393
     t_, w_, n_ = STRAP['t'], STRAP['w'], STRAP['neck']
     A, An, Al = w_ * t_, n_ * t_, STRAP['w_low'] * t_
     ro = STRAP['ri'] + t_
     arc = math.pi / 2 * (STRAP['ri'] + t_ / 2)                       # bend centre line
-    top = STRAP['web'][1] - ro                                       # ear centre -> first bend (full 15 x 3)
+    top = STRAP['web'][1] - ro                                       # ear centre -> first bend (full width)
     neck = arc + (STRAP['slit'] - (ro - t_))                         # first bend + the slit under the leg, neck wide
-    web = (POWER['bar_top'] - ro) - (STRAP['z_bl'] + ro) - (STRAP['slit'] - (ro - t_))   # rest of the web (14.2 x 3)
-    bot = arc + (STRAP['web'][1] - ro - STRAP['lug'])                # second bend + bottom leg to the lug bolt (14.2 x 3)
+    web = (POWER['bar_top'] - ro) - (STRAP['z_bl'] + ro) - (STRAP['slit'] - (ro - t_))   # rest of the web (w_low wide)
+    bot = arc + (STRAP['web'][1] - ro - STRAP['lug'])                # second bend + bottom leg to the lug bolt (w_low wide)
     seg = [(top, A), (neck, An), (web, Al), (bot, Al)]
     R = lambda T: sum(rho * (l / 1000) / (s * 1e-6) for l, s in seg) * (1 + a * (T - 20))
     A_hex = math.sqrt(3) / 2 * 8.0 ** 2
@@ -224,7 +231,7 @@ def strap_numbers(amps_awg, t_hot=85.0):
     h, perim = 6.0, 2 * (w_ + t_) / 1000
     rows = {}
     for name, (amps, awg) in amps_awg.items():
-        qp = amps ** 2 * rho * (1 + a * (t_hot + 10 - 20)) / (Al * 1e-6)     # W/m along the web / bottom leg (14.2 x 3)
+        qp = amps ** 2 * rho * (1 + a * (t_hot + 10 - 20)) / (Al * 1e-6)     # W/m along the web / bottom leg (w_low x t)
         qn = amps ** 2 * rho * (1 + a * (t_hot + 10 - 20)) / (An * 1e-6)     # W/m in the neck
         rise = qp / (h * 2 * (STRAP['w_low'] + t_) / 1000)
         rows[name] = dict(amps=amps, awg=awg, strap_W=round(amps ** 2 * R(t_hot + 10), 3), old_conductor_W=round(amps ** 2 * R_old * 1.15, 3),
@@ -601,6 +608,11 @@ STOCK = {
          'https://www.amazon.com/dp/B09Z7N2CP6', '10 pads per piece.'),
         ('alt', 'MECCANIXITY 2 pcs 12" x 1" x 1/8" tinned', 'Amazon B0CGJC2S1L', '25.4 x 3.2 x 305 (2)', '$27.19',
          'https://www.amazon.com/dp/B0CGJC2S1L', 'Pads would be 25.4 long, not 17.5 - the box grows about 8 mm; only if the 15 mm stock is gone.'),
+    ]),
+    'strap': ('C-strap blanks, 14 x 69.3 long, 2 x 15', [     # O6 a / O8 a
+        ('PICK', 'Tinned copper flat bus bar 2 x 15 x 1000 mm (TEN-HIGH listing)', 'Amazon B08NSDXGRJ', '15 x 2 x 1000', 'TBD (page not read)',
+         'https://www.amazon.com/dp/B08NSDXGRJ', '14 blanks need about 985 mm with saw cuts: one bar leaves no spare, buy two. Listing seen in a web '
+         'search 2026-12-26; size, tin plating and temper not confirmed (Amazon refused the read): confirm before buying.'),
     ]),
     # SteveCAD sweep C6 (2026-10-17): lengths = STRIP_Y (N2 / R129 moved the ends for the PEM edge distance); holes = the PEM mounting
     # holes (S-M4-2ZI 5.41, SS-M5-2ZI 6.35, +0.08 / -0), never tapped (R129); a STEP reads 6.01 / 6.95 at the rims = the 0.3 x 45 edge break
