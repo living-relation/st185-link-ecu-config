@@ -478,7 +478,8 @@ def make_part_sheets(spec, out_pdf, png_prefix=None):
     if engine_draws_sheets():
         import partdims
         real_ht = partdims.htable
-        partdims.htable = htable_sized                         # SIZE column (Dan 2026-12-19) until the engine has it
+        if not hasattr(partdims, 'size_map'):                  # an engine without its own SIZE column (Dan 2026-12-19)
+            partdims.htable = htable_sized
         try:
             part.make_part(spec, out_pdf, None, png_prefix)
         finally:
