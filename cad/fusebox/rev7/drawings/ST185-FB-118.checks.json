@@ -1,7 +1,7 @@
 {
  "pn": "ST185-FB-118",
- "pdf_sha": "2a287695f588645d",
- "engine_rules": "2026-12-22",
+ "pdf_sha": "d933634dcd2badd7",
+ "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
@@ -18,33 +18,146 @@
  "tangent_lines_trimetric": 0,
  "layout_overlaps": [],
  "detail_scale_changed": [],
+ "typed_scales": [],
+ "typed_scale_problems": [],
  "htable_problems": [],
  "naming_warnings": [],
- "unclear_dims": [
-  {
-   "view": "top",
-   "dim": "SLOT",
-   "kind": "ord",
-   "value": "8.0",
-   "problem": "name_unclear",
-   "fix": "say which edge: SLOT LEFT, SLOT RIGHT or SLOT CTR",
-   "sheet": 2
-  }
- ],
+ "unclear_dims": [],
  "dim_crossings": [],
+ "drafting_warnings": [],
  "notes_refused": [],
  "notes_trimmed": [],
  "radii_not_shown": [],
+ "radius_leaders_over_part": [],
  "chamfers": [],
+ "faceted_edges": [],
+ "aux_views": [],
  "dims_made_ordinate": [],
  "sizes_missing": [],
- "rev_marks": {},
+ "leaders_not_bent": [],
+ "leader_crossings": [],
+ "callouts_on_part": [],
+ "no_tolerance_row": [],
+ "decimals_not_given": [
+  {
+   "sheet": 1,
+   "size": "13.6"
+  },
+  {
+   "sheet": 1,
+   "size": "17.4"
+  },
+  {
+   "sheet": 1,
+   "size": "36.5"
+  },
+  {
+   "sheet": 2,
+   "size": "0.8"
+  },
+  {
+   "sheet": 2,
+   "size": "10"
+  },
+  {
+   "sheet": 2,
+   "size": "11.4"
+  },
+  {
+   "sheet": 2,
+   "size": "13.75"
+  },
+  {
+   "sheet": 2,
+   "size": "28"
+  },
+  {
+   "sheet": 2,
+   "size": "28.7"
+  },
+  {
+   "sheet": 2,
+   "size": "32.35"
+  },
+  {
+   "sheet": 2,
+   "size": "35.5"
+  },
+  {
+   "sheet": 2,
+   "size": "36.5"
+  },
+  {
+   "sheet": 2,
+   "size": "4"
+  },
+  {
+   "sheet": 2,
+   "size": "6.8"
+  },
+  {
+   "sheet": 2,
+   "size": "7.25"
+  }
+ ],
+ "shown_decimals_fewer": [],
+ "typed_decimals_differ": [],
+ "added_tolerances": [],
+ "rev_marks": {
+  "B": 3
+ },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
+ "rev_marks_grouped": [],
+ "rev_marks_in_table": [],
  "rev_marks_missing": [],
  "revlog_date_problems": [],
+ "approval": {
+  "approved": false,
+  "process": false,
+  "rev_held": false,
+  "by": "",
+  "date": "",
+  "revlog_date": "2026-12-27",
+  "problems": []
+ },
  "note_flags": 0,
  "note_flag_problems": [],
+ "accepted": [],
+ "checks_off": [],
+ "typed_sizes_unused": [],
+ "blank_materials": [],
+ "standards_not_read": [],
+ "typed_sheet_numbers": [],
+ "model": {
+  "file": "Power_NutHolder_PA12_printed.step",
+  "solids": 1,
+  "volume_mm3": 7977.89,
+  "face_areas_mm2": [
+   10.88,
+   10.88,
+   13.6,
+   16.95,
+   16.95,
+   19.89,
+   19.89,
+   19.89,
+   25.17,
+   31.53,
+   35.63,
+   35.63,
+   47.35,
+   49.64,
+   54.4,
+   72.7,
+   103.59,
+   225.76,
+   326.4,
+   482.8,
+   621.45,
+   621.45
+  ]
+ },
  "company_row": {
   "owner": "personal",
   "company": "DAN GRIPPIN",
@@ -56,6 +169,11 @@
  "sheets": 2,
  "units_source": "step",
  "units_warnings": [],
+ "material_from": "typed",
+ "model_material": null,
+ "material_notes": [
+  "MATERIAL 'PA12 (SLS / MJF)' was typed; the model names no material: set it on the part in the model"
+ ],
  "projection": "third",
  "view_modes": {
   "front": "hlr",
@@ -63,6 +181,12 @@
   "right": "hlr",
   "iso": "hlr"
  },
+ "engraved_text": [],
+ "engraved_text_problems": [],
+ "threads": [],
+ "thread_warnings": [],
+ "mesh_body_warnings": [],
+ "view_follow_warnings": [],
  "repeated_views": {
   "front": [
    1,
@@ -72,5 +196,30 @@
    1,
    2
   ]
- }
+ },
+ "rev_record": {
+  "rev": "B",
+  "material": "PA12 (SLS / MJF)",
+  "finish": "",
+  "tolerances": [
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B14\\N X.X \\U00B10.8\\N X.XX \\U00B10.50\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   [],
+   ""
+  ],
+  "threads": "",
+  "process": "mjf",
+  "welds": []
+ },
+ "rev_previous": null,
+ "rev_changes": [],
+ "rev_changes_accepted": [],
+ "rev_change_problems": [],
+ "covered_lines_unchecked": [],
+ "build_warnings": [],
+ "release_warnings": [],
+ "open_items": [],
+ "accepted_items": [],
+ "accept_notes": [],
+ "ready": true,
+ "release_ready": true
 }

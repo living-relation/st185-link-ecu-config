@@ -1798,3 +1798,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: holding the model change back until all five drawings are redrawn (one large unreviewable batch, and the model would sit only on the work PC).
   - Supersedes: nothing.
   - Reopen if: a printed base shows the OUT arm slot closed higher than its lowest millimetre.
+- **Fuse box part drawings: revision triangles follow the drawing template, one near each changed view (agent, 2026-12-27)**
+  - Status: current.
+  - Context: the repo rule said a triangle sits beside each changed callout (Dan 2026-12-17); the drawing template's rule 33 (Dan's words of 2026-12-26 in the template's own rules) puts one near each view a full letter changed, off its upper right corner, and lets the rev log row say what changed. FB-117 rev F and FB-118 rev B were drawn that way.
+  - Decision: `.claude/rules/cad-part-drawings.md` now points to the template's rule; the newer owner words win.
+  - Tests: the template's gates on every run (`rev_marks_missing`, `rev_marks_unplaced`, `rev_marks_in_table` in `<pdf>.checks.json`; `run_fb_rev8.py` stops unless "checks ok").
+  - Rejected: keeping a triangle per callout by hand against the template.
+  - Supersedes: the "revision triangles beside the changed callout" line of "Drawing rules" (2026-12-17) where they differ.
+  - Reopen if: Dan asks for per-callout triangles again.
