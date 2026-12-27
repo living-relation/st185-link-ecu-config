@@ -11,6 +11,18 @@ Extra sheets go through part_sheets.make_part_sheets. Claude Code, 2026-12-17.
 INSPECT_NOTE = ("INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-{n} (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES "
                 "WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN.")
 PRINT_NOTE = "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL."
+
+
+def _mjf(p):
+    """How a printed fuse box part is made is on record (rule cad-part-info, part_info.PRINTED_MAT: PA12, HP Multi Jet Fusion; Dan
+    2026-12-23), so the template's first-drawing question (DRAWING-RULES 58a) is answered here and its MJF block prints. The material
+    is the build script's own value (DRAWING-RULES 42). No build direction: that is Dan's to give."""
+    p['process'] = 'mjf'
+    p['process_confirmed'] = True
+    p.pop('material', None)
+    p['model_material'] = 'PA12 (HP MJF)'
+
+
 U = '\u2300'     # diameter
 DEPTH = '\u21a7'
 
@@ -89,7 +101,7 @@ FB101_SHEET2 = dict(
     FB101_LAYOUT, notes=[], hide_views=['front', 'right'], view_at={'top': (143, 160)},
     dims=[
         _o('top', 'u', 'below', _T2, [((-122.8, -76.2, 52.5), 'END FACE'), ((-70.4, -70.3, 52.5), 'SHORT TROUGH RIGHT'),
-                                      ((-59.0, -71.91, 52.5), 'L-WALL'), ((-56.0, -71.91, 52.5), 'L-WALL'),
+                                      ((-56.0, -71.91, 52.5), 'L-WALL RIGHT'),
                                       ((122.8, -76.2, 52.5), 'END FACE')], origin_name='EAR HOLE A4'),
         _o('top', 'u', 'above', (-143.5, 75.6, 6.0), [((-114.9, 66.7, 52.5), 'LONG TROUGH LEFT')], origin_name='EAR HOLE A4'),
         _o('top', 'v', 'left', _T2, [((-122.8, -76.2, 52.5), 'FRONT FACE'), ((-121.43, -70.3, 60.3), 'SHORT TROUGH FRONT'),
@@ -104,7 +116,7 @@ FB101_SHEET2 = dict(
                       'R': 'SLOT GROUP: DETAIL D', 'R7': 'SLOT GROUP: DETAIL E'},
           'sizes': ['(X, Y: FEATURE CENTRE; R: GROUP DATUM = SLOT S2 LEFT EDGE, SLOT V BOTTOM EDGE)',
                     'A: EARS 6.0 THICK.',
-                    'C: AROUND THE 12.8 x 4.3 HOOK POST.  D, E: THRU THE TROUGH FLOOR.',
+                    'C: AROUND THE HOOK POST: DETAIL F.  D, E: THRU THE TROUGH FLOOR.',
                     'F: AROUND THE 6.0 WIDE TAB: SECTION C-C.  R: 4 SLOTS THRU (R7: 5 SLOTS).',
                     'L-WALL: 3.0 THICK, BOTH LEGS.']}),
         note('top', (88.0, 60.0, 48.15), 'LONG TROUGH\n226.8 x 26.2,\n4.35 DEEP', 16, 44),
@@ -234,6 +246,7 @@ FB101_SHEET7 = dict(
 
 def _fb101(p):
     p.update(FB101_LAYOUT)
+    _mjf(p)
     p['overall'] = False            # written out below as real sizes
     p['max_hole_groups'] = 0        # holes in the sheet 2 hole table
     p['dims'] = list(FB101_DISPLAY)
@@ -1383,15 +1396,15 @@ FB118_SHEET2 = dict(
     section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
     dims=[
         _o('top', 'u', 'below', (-8.7, -6.8, 28.0), [((-7.9, -6.8, 36.5), 'FACE'), ((-1.45, 0.0, 32.35), 'CENTRE'),
-                                                     ((1.3, 0.0, 28.7), 'SLOT RIGHT'), ((2.7, -2.39, 32.35), 'FLAT'),
+                                                     ((2.7, -2.39, 32.35), 'FLAT'),
                                                      ((5.05, -6.8, 36.5), 'STEP')], origin_name='LAND'),
         _o('top', 'v', 'left', (-8.7, -6.8, 28.0), [((-1.45, 0.0, 32.35), 'CENTRE')],
            tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
         note('top', (-0.74, 2.66, 28.7), 'SLOT 5.5 WIDE, OPEN AT THE LAND SIDE\nROUND END R2.75 ON THE POCKET CENTRE', -30, 24),
         note('top', (0.62, 3.6, 36.5), 'HEX POCKET 8.3 ACROSS FLATS', 30, 14),
         _o('front', 'v', 'left', (-7.9, 0.0, 0.0), [((-8.7, 0.0, 4.0), 'LAND'), ((-8.7, 0.0, 28.0), 'LAND'),
-                                                    ((-7.9, 0.0, 28.7), 'SLOT'), ((1.3, 0.0, 32.35), 'POCKET'),
-                                                    ((-7.9, 0.0, 36.5), 'TOP')], origin_name='BOTTOM'),
+                                                    ((-7.9, 0.0, 28.7), 'SLOT'), ((1.3, 0.0, 32.35), 'POCKET')],
+           origin_name='BOTTOM'),
         _o('front', 'v', 'right', (8.7, 0.0, 0.0), [((8.7, 0.0, 35.5), 'STEP')], origin_name='BOTTOM'),
     ])
 
@@ -1404,10 +1417,7 @@ def _fb118(p):
     p['hole_callouts'] = False
     p['chamfers'] = False                            # as sheet 2: the part has no chamfers
     p['dims'] = list(FB118_DISPLAY)
-    # How it is made is on record (rule cad-part-info, part_info.PRINTED_MAT: every printed fuse box part is PA12, HP Multi Jet
-    # Fusion), so the template's first-drawing question (DRAWING-RULES 58a; this part is still at letter A) is answered here.
-    p['process'] = 'mjf'
-    p['process_confirmed'] = True
+    _mjf(p)
     # Notes name only this part (Dan 2026-12-17 / 2026-12-22): no nut, no strap, no assembly number.
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
     p['iso_at'] = (340, 175)

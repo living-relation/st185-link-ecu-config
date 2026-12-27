@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-118",
- "pdf_sha": "d933634dcd2badd7",
+ "pdf_sha": "89f262da4c49f888",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -9,10 +9,11 @@
   "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL.",
   "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-2 (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b14\n  X.X   \u00b10.8\n  X.XX  \u00b10.50\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b11.0\n  X.XX  \u00b10.76\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
  "process_kind": "printed",
+ "build_direction": null,
  "process_route": "printed",
  "process_confirmed": true,
  "tangent_lines_trimetric": 0,
@@ -57,10 +58,6 @@
   },
   {
    "sheet": 2,
-   "size": "10"
-  },
-  {
-   "sheet": 2,
    "size": "11.4"
   },
   {
@@ -82,10 +79,6 @@
   {
    "sheet": 2,
    "size": "35.5"
-  },
-  {
-   "sheet": 2,
-   "size": "36.5"
   },
   {
    "sheet": 2,
@@ -169,11 +162,9 @@
  "sheets": 2,
  "units_source": "step",
  "units_warnings": [],
- "material_from": "typed",
- "model_material": null,
- "material_notes": [
-  "MATERIAL 'PA12 (SLS / MJF)' was typed; the model names no material: set it on the part in the model"
- ],
+ "material_from": "model",
+ "model_material": "PA12 (HP MJF)",
+ "material_notes": [],
  "projection": "third",
  "view_modes": {
   "front": "hlr",
@@ -198,11 +189,11 @@
   ]
  },
  "rev_record": {
-  "rev": "B",
-  "material": "PA12 (SLS / MJF)",
+  "rev": "B.01",
+  "material": "PA12 (HP MJF)",
   "finish": "",
   "tolerances": [
-   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B14\\N X.X \\U00B10.8\\N X.XX \\U00B10.50\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B11.0\\N X.XX \\U00B10.76\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
    [],
    ""
   ],
@@ -210,7 +201,22 @@
   "process": "mjf",
   "welds": []
  },
- "rev_previous": null,
+ "rev_previous": {
+  "record": {
+   "rev": "B",
+   "material": "PA12 (HP MJF)",
+   "finish": "",
+   "tolerances": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B11.0\\N X.XX \\U00B10.76\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ],
+   "threads": "",
+   "process": "mjf",
+   "welds": []
+  },
+  "file": "ST185-FB-118.checks.json"
+ },
  "rev_changes": [],
  "rev_changes_accepted": [],
  "rev_change_problems": [],

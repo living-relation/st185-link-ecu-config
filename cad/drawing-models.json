@@ -142,7 +142,7 @@
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "ec1fa0a376ba6cfd"
    },
    "rev": "AC",
-   "pdf_sha": "fe8afebe0c26b52e"
+   "pdf_sha": "6e4df1dc49fb4dec"
   },
   "ST185-FB-102": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-102.pdf",
@@ -445,8 +445,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "9217a35fbce793f2"
    },
-   "rev": "B",
-   "pdf_sha": "d933634dcd2badd7"
+   "rev": "B.01",
+   "pdf_sha": "89f262da4c49f888"
   },
   "ST185-FB-119": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-119.pdf",
