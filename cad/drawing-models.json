@@ -304,14 +304,14 @@
    "pdf": "fusebox/rev7/drawings/ST185-FB-117.pdf",
    "revlog": "fusebox/rev7/ST185-FB-117.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_Strap_Out_CuC110_15x3_C.step": "a2814e793ca8ab2e",
-    "fusebox/rev7/ST185-FB-117_model.step": "21da736ece410a68"
+    "fusebox/rev8/Power_Strap_Out_CuC110_15x2_C.step": "9a25871a6d938363",
+    "fusebox/rev7/ST185-FB-117_model.step": "a1e754813c537bcb"
    },
    "ci": {
-    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "ef36e4147c0427f5"
+    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x2_C": "ae8077b3a8781c11"
    },
-   "rev": "E",
-   "pdf_sha": "02cdcd5b0046e71c"
+   "rev": "F",
+   "pdf_sha": "01c64fb9051c8412"
   },
   "ST185-FH-100": {
    "pdf": "fuel-hanger/drawings/ST185-FH-100.pdf",
@@ -467,9 +467,6 @@
    "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
   },
   "ST185-FB-101": {
-   "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
-  },
-  "ST185-FB-117": {
    "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
   },
   "ST185-FB-118": {

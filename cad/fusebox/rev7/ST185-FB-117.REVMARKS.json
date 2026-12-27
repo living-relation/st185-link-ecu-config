@@ -5,6 +5,31 @@
    "rev": "E",
    "note": 1,
    "note_text": "model file holds one strap; built into ST185-FB-119"
+  },
+  {
+   "rev": "F",
+   "note": 1,
+   "note_text": "2 x 15 bar (was 3 x 15); inside radius 0.5 (was 1.0), note 2"
+  },
+  {
+   "rev": "F",
+   "view": "top",
+   "note_text": "narrow lips, two 2.5 slots with bend relief, 5.0 neck"
+  },
+  {
+   "rev": "F",
+   "sheet": 2,
+   "view": "front",
+   "note_text": "2 mm legs and web, inside radius 0.5: web face 15.75 / 19.4 from the leg ends"
+  },
+  {
+   "rev": "F",
+   "sheet": 3,
+   "page": [
+    322,
+    159
+   ],
+   "note_text": "blank 69.29 (was 63.90), slots, neck, lips, both bend lines"
   }
  ]
 }
