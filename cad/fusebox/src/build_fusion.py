@@ -2163,7 +2163,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
                 cuts.append(hexz(a['x_out'], a['y'], z_d - 1, pz0 + 0.01, SO['af'] + 2 * S.CLR, 90))
                 continue
             # R155 (N14 = B): the strap drops in from above - bottom leg and web through the WELL, top leg and lips into the SEAT pocket.
-            # The seat pocket floor (bar_top - t, the old pad seat) under the lips is the ledge = DOWN stop; it runs on 1.0 past the lip
+            # The seat floor (bar_top - t; O8 a: with the 2 mm strap that is the deck top) under the lips is the ledge = DOWN stop; it runs on past the lip
             # ends to the hook slot (no sliver between them). The hook over the lip ends = UP stop.
             g, s_, y_ = a['g'], a['sgn'], a['y']
             c_, hw_ = ST['clr'], ST['w'] / 2
@@ -2182,18 +2182,21 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             zh1_ = zh0_ + T_['hook_t']
             tip_ = g['x_lip'] - s_ * T_['over']
             if a['row'] == 'OUT':                                 # the skirt is the arm: two side slots + the inner slot, from the root up
-                a0_, a1_ = L - S.SKIRT, L + S.SKIRT_OUT
+                a0_, a1_ = L - S.SKIRT + T_['thin'], L + S.SKIRT_OUT   # O8 a: thinned from the inside
                 for sy_ in (1, -1):
                     ya_, yb_ = sorted((y_ + sy_ * th_, y_ + sy_ * (th_ + T_['slot'])))
                     cuts.append(box(a0_ - T_['slot'], ya_, T_['root'], a1_ + 1.0, yb_, z_t + 1))
                 cuts.append(box(a0_ - T_['slot'], y_ - th_ - T_['slot'], T_['root'], a0_, y_ + th_ + T_['slot'], z_t + 1))
                 arm_ = box(a0_, y_ - th_, z_t - 0.01, a1_, y_ + th_, zh1_)          # post on the freed skirt, up to the hook
+                bl_ = box(a0_ - T_['thin'], y_ - th_, T_['root'] - 0.01, a0_ + 0.01, y_ + th_, T_['root'] + T_['blend'] + 1.0)   # O8 a: the thinning
+                half_cut(bl_, (a0_ - T_['thin'], y_, T_['root']), (-T_['blend'], 0.0, T_['thin']))     # step at the root is a slope over `blend` of height
+                strap_arms.append(bl_)
                 hook_ = box(tip_, y_ - th_, zh0_, a0_ + 0.01, y_ + th_, zh1_)
                 ex_ = (tip_ - 0.3, a1_ + 1.3)
             else:                                                 # an arm cut free in the deck block by a slot ring
                 a1_ = x_slot + s_ * T_['slot']
                 a0_ = a1_ + s_ * T_['t']
-                xr_ = sorted((a0_ + s_ * T_['slot'], x_slot))
+                xr_ = sorted((a0_ + s_ * T_['back_slot'], x_slot))     # O8 a: wider behind the arm, so it opens fully
                 cuts.append(box(xr_[0], y_ - th_ - T_['slot'], T_['root'], xr_[1], y_ + th_ + T_['slot'], z_t + 1))
                 xa_ = sorted((a0_, a1_))
                 arm_ = box(xa_[0], y_ - th_, T_['root'] - 0.01, xa_[1], y_ + th_, zh1_)
@@ -2210,7 +2213,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             L_ = zh0_ - T_['root']
             t_ = abs(a1_ - a0_)
             report.setdefault('strap_tabs', []).append(dict(row=a['row'], name=a['name'], y=y_, arm=[round(min(a0_, a1_), 2), round(max(a0_, a1_), 2)],
-                                                            arm_mm=round(L_, 1), t=round(t_, 2), strain_pct=round(150 * t_ * T_['over'] / L_ ** 2, 2),
+                                                            arm_mm=round(L_, 1), t=round(t_, 2), slot_behind=T_.get('back_slot'), strain_pct=round(150 * t_ * T_['over'] / L_ ** 2, 2),
                                                             push_N=round(3 * S.PA12['E'] * T_['w'] * t_ ** 3 / 12 * T_['over'] / L_ ** 3, 1)))
         for (bx_, by_, m) in bar_bolts:
             cuts.append(hexz(bx_, by_, z_d - 1, bz0 + 0.01, HD[m]['af'] + 2 * S.CLR))
@@ -2303,7 +2306,7 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             pads.append(p)
 
         def strap_body(a):
-            """R155 C-strap (spec.STRAP): top leg + two bends round ri + web + bottom leg, 3 x 15; the web is `neck` wide for `slit` under the
+            """R155 C-strap (spec.STRAP): top leg + two bends round ri + web + bottom leg, t x w; the web is `neck` wide for `slit` under the
             top leg and the wings either side carry on flat past the web as the lips; PEM mounting holes at the ear stud and the lug bolt."""
             g, s_, y_ = a['g'], a['sgn'], a['y']
             t_, w_, ri_, ro_ = ST['t'], ST['w'], ST['ri'], g['ro']
@@ -2328,8 +2331,11 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             for sy_ in (1, -1):                                  # neck + lips
                 ya_, yb_ = sorted((y_ + sy_ * ST['neck'] / 2, y_ + sy_ * (w_ / 2 + 1)))
                 bo(body, xb(xc_, g['x_wo'] + s_ * 1.0, zn_ - ST['slit'], zt_ + 1, ya_, yb_), 's')
-                ya_, yb_ = sorted((y_ + sy_ * (ST['neck'] / 2 + ST['kerf']), y_ + sy_ * w_ / 2))     # the lip, a saw kerf off the tongue
+                ya_, yb_ = sorted((y_ + sy_ * (ST['neck'] / 2 + ST['kerf']), y_ + sy_ * w_ / 2))     # the lip, a milled slot (`kerf`) off the tongue
                 bo(body, xb(xc_, g['x_lip'], zn_, zt_, ya_, yb_), 'u')
+            for sy_ in (1, -1):                                  # O8 a: bend relief, the slot starts `relief` before the top bend tangent
+                ya_, yb_ = sorted((y_ + sy_ * ST['neck'] / 2, y_ + sy_ * (ST['neck'] / 2 + ST['kerf'])))
+                bo(body, xb(xc_ - s_ * ST['relief'], xc_, zn_ - 1, zt_ + 1, ya_, yb_), 's')
             bo(body, cylz(a['x_out'], y_, zn_ - 1, zt_ + 1, S.STRAP_TOP_NUT['hole_top']), 's')   # N37: clearance hole, the nut is in the holder
             bo(body, cylz(a['x_lug'], y_, zb_ - 1, zb_ + t_ + 1, S.STRAP_STUD['hole']), 's')      # N37: FHS stud mounting hole
             return body
@@ -2348,15 +2354,18 @@ def build(out_dir, save=True, renders=True, rev=6, msg=None):
             bo(col, box(xw[0], y_ - NH['y_half'], NH['web_z'][0], xw[1], y_ + NH['y_half'], NH['web_z'][1]), 'u')
             bo(col, hexz(xo_, y_, zn_ - TN['m'] - NH['clr'], zn_ + 1, TN['s'] + 2 * NH['clr'], 90), 's')
             bo(col, cylz(xo_, y_, zn_ - TN['m'] - NH['bore_below'], zn_, NH['bore']), 's')
+            assert abs(NH['top_z'] - pz0) < 1e-6, (NH['top_z'], pz0)      # O8 a: top_z is the fuse-body recess floor
+            xf_ = sorted((xo_ - s_ * (xo_open + 1.0), a['g']['x_tl0']))   # the part that is not under the top leg goes down to it
+            bo(col, box(xf_[0], y_ - NH['y_half'] - 1, NH['top_z'], xf_[1], y_ + NH['y_half'] + 1, zn_ + 1), 's')
             xb_ = sorted((xo_, x_bend + s_ * 1.0))    # the bore runs out through the bend-side face as a slot: no 1.2 sliver beside it (R127)
             bo(col, box(xb_[0], y_ - NH['bore'] / 2, zn_ - TN['m'] - NH['bore_below'], xb_[1], y_ + NH['bore'] / 2, zn_), 's')
             return col
         if R7:
-            comp(pre + 'Strap_Out_%s_15x3_C' % BM['name'], [strap_body(a) for a in ami], AP['tin'], MAT['cu'], sh)   # edge breaks: a drawing note (R138)
+            comp(pre + 'Strap_Out_%s_15x2_C' % BM['name'], [strap_body(a) for a in ami], AP['tin'], MAT['cu'], sh)   # edge breaks: a drawing note (R138)
             SD = S.STRAP_STUD                 # N37 C4: flush head in the bottom leg's inside face (in the copper, not drawn), shank down
-            if SRF:       # F9 map: Stud_PEM FHS-M5-12 -> SR press-in FHS; Nut_DIN934 -> NHX-M (bottom face of the strap's top leg)
-                assert SD['pn'] == 'FHS-M5-12', SD['pn']
-                sr(pre + 'Stud_PEM', pre + 'Strap_Out_', ('FHS', 'M5', 'PEM-SS', 12), [(a['x_lug'], a['y'], ST['z_bl'] + ST['t']) for a in ami], ZZ, shift=sh)
+            if SRF:       # F9 map: Stud_PEM (spec.STRAP_STUD) -> SR press-in FHS; Nut_DIN934 -> NHX-M (bottom face of the strap's top leg)
+                assert SD['pn'] == 'FHS-M5-%d' % SD['L'], (SD['pn'], SD['L'])
+                sr(pre + 'Stud_PEM', pre + 'Strap_Out_', ('FHS', 'M5', 'PEM-SS', int(SD['L'])), [(a['x_lug'], a['y'], ST['z_bl'] + ST['t']) for a in ami], ZZ, shift=sh)
                 sr(pre + 'Nut_DIN934', pre + 'Strap_Out_', ('NHX-M', 'M5', 'SS', None), [(a['x_out'], a['y'], btop - ST['t']) for a in ami], ZZ, shift=sh)
             else:
               comp(pre + 'Stud_PEM_%s' % SD['pn'], [cylz(a['x_lug'], a['y'], ST['z_bl'] + ST['t'] - SD['L'], ST['z_bl'], SD['d']) for a in ami],
@@ -3898,7 +3907,7 @@ def render_all(out_dir, root, report, sizes):
         (3, c_of('Fuse_AMI_ltgreen'), 'AMI fuses on the studs'), (4, c_of('Nut_Keps'), 'Keps nuts, 4 Nm max'),
         (5, c_of('EarBolt') if ST7 else c_of('SetScrew'), EAR + ' into the strap nuts' if ST7 else 'M5 set screws (studs)'),
         (6, c_of('Bar'), 'copper bar 25 x 6.35'),
-        (7, c_of('Strap') if ST7 else c_of('Pad'), 'copper C-straps 15 x 3 (14), PEM nuts pressed in' if ST7 else 'output pads 15 x 3'),
+        (7, c_of('Strap') if ST7 else c_of('Pad'), 'copper C-straps 15 x 2 (14), PEM studs pressed in' if ST7 else 'output pads 15 x 3'),
         (8, c_of('Base'), 'base (deck on 4 angular legs)'), (9, c_of('BarBolt'), 'bar bolts up from below')]
         + ([] if ST7 else [(10, c_of('Standoff_M5_FF_hex8_L40'), 'standoffs 40 mm (both rows, one part)')]) + [
         (11, c_of('Lug'), 'cable lugs'), (12, c_of('LugBolt'), 'M5 x 10 lug bolts'), (13, c_of('Pan'), 'belly pan (snaps on)')], **eye_ex)

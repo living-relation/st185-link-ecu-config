@@ -57,17 +57,17 @@ SR_ROLE = {
 
 # Fit and torque notes, by part number (G8 a keeps the notes column). From the maker sheets the earlier lists cited.
 NOTES = {
-    'ST185-FB-117': 'N37: saw the blank, drill the top hole and the lug hole, saw the kerfs beside the neck, press the FHS stud flush from '
+    'ST185-FB-117': 'N37: saw the blank, drill the top hole and the lug hole, mill the two 2.5 slots beside the neck, press the FHS stud flush from '
                     'the inside face, bend 90 deg twice (anneal first if the bar is hard). Blank length: spec.strap_blank().',
     'ST185-FB-119': 'Dan 2026-12-16: built before it goes into the box (drawing ST185-FB-119): press the FHS stud into the strap blank, '
-                    'bend it, put the top nut in the holder, push the holder into the C. Its parts are the C-strap, nut holder, FHS-M5-12 '
+                    'bend it, put the top nut in the holder, push the holder into the C. Its parts are the C-strap, nut holder, FHS-M5-10 '
                     'and top-nut lines (one each per assembly).',
     'ST185-FB-118': 'Push it into the C from the open side (nut in its pocket) before the strap goes into the box; the well keeps it there.',
     'ST185-FB-113': '0.3 x 45 edge break on every edge, hole rims included (D6, R76).',
     'ST185-FB-114': '0.3 x 45 edge break on every edge, hole rims included (D6, R76).',
     'ST185-FB-115': 'PEM mounting holes punched or drilled, no deburr (PEM install step 1); 0.3 x 45 edge break elsewhere.',
     'ST185-FB-116': 'PEM mounting holes punched or drilled, no deburr (PEM install step 1); 0.3 x 45 edge break elsewhere.',
-    'FHS-M5-12': 'Press from the inside face (head side) with a flat punch until the head is flush (PEM Bulletin FH p. FH-18); '
+    'FHS-M5-10': 'Press from the inside face (head side) with a flat punch until the head is flush (PEM Bulletin FH p. FH-18); '
                  'PEM rec. nut torque 3.2 N.m in steel.',
     'S-M4-2ZI': 'Press in from the lug face with a flat punch until the head is seated on the far face (PEM install); the head faces the other strip.',
     'SS-M5-2ZI': 'Press in from the lug face with a flat punch until the head is seated on the far face (PEM install); the head faces the other strip.',

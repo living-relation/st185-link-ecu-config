@@ -42,7 +42,7 @@ FAB = {
     'Power_BarNeg_{m}_25x6p35_L105': ('ST185-FB-113', 'POWER NEG bar'),
     'Power_Bar_Power_{m}_25x6p35_POS_bus_L226': ('ST185-FB-114', 'POWER POS bus bar'),
     'Logic_Strip_Logic_{m}_25p4x3p2_on_edge': ('ST185-FB-115', 'LOGIC bus strips: BUS1 (ST185-FB-115) and BUS2 (ST185-FB-116), one model'),
-    'Power_Strap_Out_{m}_15x3_C': ('ST185-FB-117', 'POWER output C-strap'),
+    'Power_Strap_Out_{m}_15x2_C': ('ST185-FB-117', 'POWER output C-strap'),
     'Power_NutHolder_PA12_printed': ('ST185-FB-118', 'POWER C-strap top-nut holder'),
     'Power_NutHolder_PA12_copies': ('ST185-FB-118', 'POWER C-strap top-nut holder (the other stations: copies of the first)'),
 }

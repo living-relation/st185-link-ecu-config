@@ -9333,10 +9333,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    233.5,
-    243.8,
-    35.7,
-    50.3,
+    231.7,
+    242.8,
+    35.3,
+    50.7,
     34.7,
     58.0
    ]
@@ -9346,10 +9346,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    233.5,
-    243.8,
-    53.7,
-    68.3,
+    231.7,
+    242.8,
+    53.3,
+    68.7,
     34.7,
     58.0
    ]
@@ -9359,10 +9359,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    233.5,
-    243.8,
-    71.7,
-    86.3,
+    231.7,
+    242.8,
+    71.3,
+    86.7,
     34.7,
     58.0
    ]
@@ -9372,10 +9372,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    233.5,
-    243.8,
-    89.7,
-    104.3,
+    231.7,
+    242.8,
+    89.3,
+    104.7,
     34.7,
     58.0
    ]
@@ -9385,10 +9385,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    233.5,
-    243.8,
-    107.7,
-    122.3,
+    231.7,
+    242.8,
+    107.3,
+    122.7,
     34.7,
     58.0
    ]
@@ -9398,10 +9398,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    233.5,
-    243.8,
-    125.7,
-    140.3,
+    231.7,
+    242.8,
+    125.3,
+    140.7,
     34.7,
     58.0
    ]
@@ -9411,10 +9411,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    233.5,
-    243.8,
-    143.7,
-    158.3,
+    231.7,
+    242.8,
+    143.3,
+    158.7,
     34.7,
     58.0
    ]
@@ -9424,10 +9424,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    333.2,
+    334.2,
     343.1,
-    35.7,
-    50.3,
+    35.3,
+    50.7,
     34.7,
     58.0
    ]
@@ -9437,10 +9437,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    333.2,
+    334.2,
     343.1,
-    53.7,
-    68.3,
+    53.3,
+    68.7,
     34.7,
     58.0
    ]
@@ -9450,10 +9450,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    333.2,
+    334.2,
     343.1,
-    71.7,
-    86.3,
+    71.3,
+    86.7,
     34.7,
     58.0
    ]
@@ -9463,10 +9463,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    333.2,
+    334.2,
     343.1,
-    89.7,
-    104.3,
+    89.3,
+    104.7,
     34.7,
     58.0
    ]
@@ -9476,10 +9476,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    333.2,
+    334.2,
     343.1,
-    107.7,
-    122.3,
+    107.3,
+    122.7,
     34.7,
     58.0
    ]
@@ -9489,10 +9489,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    333.2,
+    334.2,
     343.1,
-    125.7,
-    140.3,
+    125.3,
+    140.7,
     34.7,
     58.0
    ]
@@ -9502,10 +9502,10 @@
    "key": "strap snap tab",
    "only": null,
    "box": [
-    333.2,
+    334.2,
     343.1,
-    143.7,
-    158.3,
+    143.3,
+    158.7,
     34.7,
     58.0
    ]
@@ -11262,69 +11262,6 @@
    41.3,
    42.95,
    0.98
-  ],
-  [
-   154.3,
-   173.3,
-   35.6,
-   50.4,
-   31.0,
-   36.45,
-   0.8
-  ],
-  [
-   154.3,
-   173.3,
-   53.6,
-   68.4,
-   31.0,
-   36.45,
-   0.8
-  ],
-  [
-   154.3,
-   173.3,
-   71.6,
-   86.4,
-   31.0,
-   36.45,
-   0.8
-  ],
-  [
-   154.3,
-   173.3,
-   89.6,
-   104.4,
-   31.0,
-   36.45,
-   0.8
-  ],
-  [
-   154.3,
-   173.3,
-   107.6,
-   122.4,
-   31.0,
-   36.45,
-   0.8
-  ],
-  [
-   154.3,
-   173.3,
-   125.6,
-   140.4,
-   31.0,
-   36.45,
-   0.8
-  ],
-  [
-   154.3,
-   173.3,
-   143.6,
-   158.4,
-   31.0,
-   36.45,
-   0.8
   ],
   [
    7.03,
@@ -15996,15 +15933,15 @@
    "EPS": 12.2
   },
   "top": [
-   51.5,
+   52.5,
    54.5
   ],
   "z_d": 32.0,
   "z_t": 52.5,
   "numbers": {
-   "R_strap_uohm_20C": 24.5,
-   "R_strap_uohm_95C": 31.8,
-   "R_old_conductor_uohm_20C": 58.8,
+   "R_strap_uohm_20C": 41.2,
+   "R_strap_uohm_95C": 53.3,
+   "R_old_conductor_uohm_20C": 60.3,
    "joints": {
     "strap": "ear -> strap, strap -> lug: two clamped copper faces, no thread in the path",
     "old": "ear -> pad, pad -> brass, brass -> lug (3) + the set-screw thread in parallel"
@@ -16013,102 +15950,102 @@
     "HTR": {
      "amps": 40,
      "awg": 8,
-     "strap_W": 0.051,
-     "old_conductor_W": 0.108,
-     "strap_W_per_m": 0.84,
-     "neck_W_per_m": 1.7,
-     "rise_K_no_end_cooling": 4.1,
-     "worst_strap_C": 89.1
+     "strap_W": 0.085,
+     "old_conductor_W": 0.111,
+     "strap_W_per_m": 1.25,
+     "neck_W_per_m": 3.56,
+     "rise_K_no_end_cooling": 6.5,
+     "worst_strap_C": 91.5
     },
     "EFI": {
      "amps": 30,
      "awg": 10,
-     "strap_W": 0.029,
-     "old_conductor_W": 0.061,
-     "strap_W_per_m": 0.47,
-     "neck_W_per_m": 0.95,
-     "rise_K_no_end_cooling": 2.3,
-     "worst_strap_C": 87.3
+     "strap_W": 0.048,
+     "old_conductor_W": 0.062,
+     "strap_W_per_m": 0.71,
+     "neck_W_per_m": 2.0,
+     "rise_K_no_end_cooling": 3.6,
+     "worst_strap_C": 88.6
     },
     "FAN": {
      "amps": 30,
      "awg": 10,
-     "strap_W": 0.029,
-     "old_conductor_W": 0.061,
-     "strap_W_per_m": 0.47,
-     "neck_W_per_m": 0.95,
-     "rise_K_no_end_cooling": 2.3,
-     "worst_strap_C": 87.3
+     "strap_W": 0.048,
+     "old_conductor_W": 0.062,
+     "strap_W_per_m": 0.71,
+     "neck_W_per_m": 2.0,
+     "rise_K_no_end_cooling": 3.6,
+     "worst_strap_C": 88.6
     },
     "FAN2": {
      "amps": 30,
      "awg": 10,
-     "strap_W": 0.029,
-     "old_conductor_W": 0.061,
-     "strap_W_per_m": 0.47,
-     "neck_W_per_m": 0.95,
-     "rise_K_no_end_cooling": 2.3,
-     "worst_strap_C": 87.3
+     "strap_W": 0.048,
+     "old_conductor_W": 0.062,
+     "strap_W_per_m": 0.71,
+     "neck_W_per_m": 2.0,
+     "rise_K_no_end_cooling": 3.6,
+     "worst_strap_C": 88.6
     },
     "BUS1": {
      "amps": 50,
      "awg": 8,
-     "strap_W": 0.079,
-     "old_conductor_W": 0.169,
-     "strap_W_per_m": 1.31,
-     "neck_W_per_m": 2.65,
-     "rise_K_no_end_cooling": 6.3,
-     "worst_strap_C": 91.3
+     "strap_W": 0.133,
+     "old_conductor_W": 0.173,
+     "strap_W_per_m": 1.96,
+     "neck_W_per_m": 5.57,
+     "rise_K_no_end_cooling": 10.1,
+     "worst_strap_C": 95.1
     },
     "RTR": {
      "amps": 30,
      "awg": 10,
-     "strap_W": 0.029,
-     "old_conductor_W": 0.061,
-     "strap_W_per_m": 0.47,
-     "neck_W_per_m": 0.95,
-     "rise_K_no_end_cooling": 2.3,
-     "worst_strap_C": 87.3
+     "strap_W": 0.048,
+     "old_conductor_W": 0.062,
+     "strap_W_per_m": 0.71,
+     "neck_W_per_m": 2.0,
+     "rise_K_no_end_cooling": 3.6,
+     "worst_strap_C": 88.6
     },
     "AM1": {
      "amps": 40,
      "awg": 8,
-     "strap_W": 0.051,
-     "old_conductor_W": 0.108,
-     "strap_W_per_m": 0.84,
-     "neck_W_per_m": 1.7,
-     "rise_K_no_end_cooling": 4.1,
-     "worst_strap_C": 89.1
+     "strap_W": 0.085,
+     "old_conductor_W": 0.111,
+     "strap_W_per_m": 1.25,
+     "neck_W_per_m": 3.56,
+     "rise_K_no_end_cooling": 6.5,
+     "worst_strap_C": 91.5
     },
     "AM2": {
      "amps": 30,
      "awg": 10,
-     "strap_W": 0.029,
-     "old_conductor_W": 0.061,
-     "strap_W_per_m": 0.47,
-     "neck_W_per_m": 0.95,
-     "rise_K_no_end_cooling": 2.3,
-     "worst_strap_C": 87.3
+     "strap_W": 0.048,
+     "old_conductor_W": 0.062,
+     "strap_W_per_m": 0.71,
+     "neck_W_per_m": 2.0,
+     "rise_K_no_end_cooling": 3.6,
+     "worst_strap_C": 88.6
     },
     "JB1": {
      "amps": 60,
      "awg": 6,
-     "strap_W": 0.114,
-     "old_conductor_W": 0.243,
-     "strap_W_per_m": 1.88,
-     "neck_W_per_m": 3.82,
-     "rise_K_no_end_cooling": 9.1,
-     "worst_strap_C": 94.1
+     "strap_W": 0.192,
+     "old_conductor_W": 0.25,
+     "strap_W_per_m": 2.82,
+     "neck_W_per_m": 8.02,
+     "rise_K_no_end_cooling": 14.5,
+     "worst_strap_C": 99.5
     },
     "EPS": {
      "amps": 50,
      "awg": 8,
-     "strap_W": 0.079,
-     "old_conductor_W": 0.169,
-     "strap_W_per_m": 1.31,
-     "neck_W_per_m": 2.65,
-     "rise_K_no_end_cooling": 6.3,
-     "worst_strap_C": 91.3
+     "strap_W": 0.133,
+     "old_conductor_W": 0.173,
+     "strap_W_per_m": 1.96,
+     "neck_W_per_m": 5.57,
+     "rise_K_no_end_cooling": 10.1,
+     "worst_strap_C": 95.1
     }
    },
    "bolt": {
@@ -16122,7 +16059,7 @@
     "note": "lug end: the FHS stud reacts the thread share of the nut torque; PEM publishes no FH / FHS copper figure, so the margin is against its 1.6 mm 5052 aluminium torque-out (softer than C110) - first-article check on the drawing. Top end: the DIN 934 nut is held by the printed holder, the bolt head share goes into the ear"
    }
   },
-  "stud": "FHS-M5-12",
+  "stud": "FHS-M5-10",
   "top_nut": "RS 527-268",
   "positions": 14
  },
@@ -16199,182 +16136,196 @@
    "name": "HTR",
    "y": 43.0,
    "arm": [
-    74.8,
-    79.1
+    73.8,
+    78.1
    ],
    "arm_mm": 19.5,
    "t": 4.3,
+   "slot_behind": 1.8,
    "strain_pct": 2.54,
-   "push_N": 82.0
+   "push_N": 87.5
   },
   {
    "row": "IN",
    "name": "EFI",
    "y": 61.0,
    "arm": [
-    74.8,
-    79.1
+    73.8,
+    78.1
    ],
    "arm_mm": 19.5,
    "t": 4.3,
+   "slot_behind": 1.8,
    "strain_pct": 2.54,
-   "push_N": 82.0
+   "push_N": 87.5
   },
   {
    "row": "IN",
    "name": "SP",
    "y": 79.0,
    "arm": [
-    74.8,
-    79.1
+    73.8,
+    78.1
    ],
    "arm_mm": 19.5,
    "t": 4.3,
+   "slot_behind": 1.8,
    "strain_pct": 2.54,
-   "push_N": 82.0
+   "push_N": 87.5
   },
   {
    "row": "IN",
    "name": "FAN",
    "y": 97.0,
    "arm": [
-    74.8,
-    79.1
+    73.8,
+    78.1
    ],
    "arm_mm": 19.5,
    "t": 4.3,
+   "slot_behind": 1.8,
    "strain_pct": 2.54,
-   "push_N": 82.0
+   "push_N": 87.5
   },
   {
    "row": "IN",
    "name": "FAN2",
    "y": 115.0,
    "arm": [
-    74.8,
-    79.1
+    73.8,
+    78.1
    ],
    "arm_mm": 19.5,
    "t": 4.3,
+   "slot_behind": 1.8,
    "strain_pct": 2.54,
-   "push_N": 82.0
+   "push_N": 87.5
   },
   {
    "row": "IN",
    "name": "SP",
    "y": 133.0,
    "arm": [
-    74.8,
-    79.1
+    73.8,
+    78.1
    ],
    "arm_mm": 19.5,
    "t": 4.3,
+   "slot_behind": 1.8,
    "strain_pct": 2.54,
-   "push_N": 82.0
+   "push_N": 87.5
   },
   {
    "row": "IN",
    "name": "SP",
    "y": 151.0,
    "arm": [
-    74.8,
-    79.1
+    73.8,
+    78.1
    ],
    "arm_mm": 19.5,
    "t": 4.3,
+   "slot_behind": 1.8,
    "strain_pct": 2.54,
-   "push_N": 82.0
+   "push_N": 87.5
   },
   {
    "row": "OUT",
    "name": "BUS1",
    "y": 43.0,
    "arm": [
-    177.5,
+    178.4,
     181.8
    ],
    "arm_mm": 19.5,
-   "t": 4.3,
-   "strain_pct": 2.54,
-   "push_N": 82.0
+   "t": 3.4,
+   "slot_behind": null,
+   "strain_pct": 2.01,
+   "push_N": 43.3
   },
   {
    "row": "OUT",
    "name": "RTR",
    "y": 61.0,
    "arm": [
-    177.5,
+    178.4,
     181.8
    ],
    "arm_mm": 19.5,
-   "t": 4.3,
-   "strain_pct": 2.54,
-   "push_N": 82.0
+   "t": 3.4,
+   "slot_behind": null,
+   "strain_pct": 2.01,
+   "push_N": 43.3
   },
   {
    "row": "OUT",
    "name": "AM1",
    "y": 79.0,
    "arm": [
-    177.5,
+    178.4,
     181.8
    ],
    "arm_mm": 19.5,
-   "t": 4.3,
-   "strain_pct": 2.54,
-   "push_N": 82.0
+   "t": 3.4,
+   "slot_behind": null,
+   "strain_pct": 2.01,
+   "push_N": 43.3
   },
   {
    "row": "OUT",
    "name": "AM2",
    "y": 97.0,
    "arm": [
-    177.5,
+    178.4,
     181.8
    ],
    "arm_mm": 19.5,
-   "t": 4.3,
-   "strain_pct": 2.54,
-   "push_N": 82.0
+   "t": 3.4,
+   "slot_behind": null,
+   "strain_pct": 2.01,
+   "push_N": 43.3
   },
   {
    "row": "OUT",
    "name": "JB1",
    "y": 115.0,
    "arm": [
-    177.5,
+    178.4,
     181.8
    ],
    "arm_mm": 19.5,
-   "t": 4.3,
-   "strain_pct": 2.54,
-   "push_N": 82.0
+   "t": 3.4,
+   "slot_behind": null,
+   "strain_pct": 2.01,
+   "push_N": 43.3
   },
   {
    "row": "OUT",
    "name": "EPS",
    "y": 133.0,
    "arm": [
-    177.5,
+    178.4,
     181.8
    ],
    "arm_mm": 19.5,
-   "t": 4.3,
-   "strain_pct": 2.54,
-   "push_N": 82.0
+   "t": 3.4,
+   "slot_behind": null,
+   "strain_pct": 2.01,
+   "push_N": 43.3
   },
   {
    "row": "OUT",
    "name": "SP",
    "y": 151.0,
    "arm": [
-    177.5,
+    178.4,
     181.8
    ],
    "arm_mm": 19.5,
-   "t": 4.3,
-   "strain_pct": 2.54,
-   "push_N": 82.0
+   "t": 3.4,
+   "slot_behind": null,
+   "strain_pct": 2.01,
+   "push_N": 43.3
   }
  ],
  "bar_tabs": [
@@ -18504,7 +18455,7 @@
    "Power_Stud_PEM": {
     "placed": 14,
     "pn": [
-     "FHS-M5-12"
+     "FHS-M5-10"
     ]
    },
    "Power_Nut_DIN934": {
@@ -18588,7 +18539,7 @@
   },
   "missing": [],
   "notes": [],
-  "sr_dir": "C:\\Users\\Administrator\\Projects\\active\\sr-drawing-pack\\SRFastener"
+  "sr_dir": "C:\\Users\\Administrator\\Projects\\active\\sr-tools\\SRFastener"
  },
  "live_clearance": {
   "strap_to_strap_min_mm": 3.0,
@@ -18599,7 +18550,7 @@
   "logic_feed_lug_to_lug_mm": 102.59,
   "battrelay_bar_to_pad_mm": 17.0,
   "battrelay_relay_lug_to_lug_mm": 48.95,
-  "pan_to_nearest_live_power_mm": 0.35,
+  "pan_to_nearest_live_power_mm": 0.55,
   "strap_station_to_station_min_mm": 3.0,
   "bus_neg_gnd_ring_to_lug_min_mm": 0.63,
   "bus_pos_lug_to_lug_min_mm": 4.0,
@@ -19156,9 +19107,9 @@
   "component": "Power_CStrap_Assy",
   "count": 14,
   "parts": [
-   "Power_Strap_Out_CuC110_15x3_C",
+   "Power_Strap_Out_CuC110_15x2_C",
    "Power_NutHolder_PA12_printed",
-   "FHS-M5-12",
+   "FHS-M5-10",
    "NHX-M5-0.8 18-8 SS"
   ]
  },
@@ -21486,7 +21437,7 @@
   },
   {
    "box": "POWER",
-   "component": "Power_Strap_Out_CuC110_15x3_C",
+   "component": "Power_Strap_Out_CuC110_15x2_C",
    "kind": "machined",
    "group": "",
    "part_number": "ST185-FB-117",
@@ -21510,10 +21461,10 @@
   },
   {
    "box": "POWER",
-   "component": "FHS-M5-12",
+   "component": "FHS-M5-10",
    "kind": "sr",
    "group": "Power_Stud_PEM",
-   "part_number": "FHS-M5-12",
+   "part_number": "FHS-M5-10",
    "description": "Flush-Head Stud, M5 x 0.8, Stainless Steel",
    "material": "Stainless Steel",
    "qty": 14,
@@ -21576,8 +21527,8 @@
     307.0,
     72.5
    ],
-   "volume_cm3": 836.6,
-   "mass_g_pa12": 845.0,
+   "volume_cm3": 832.1,
+   "mass_g_pa12": 840.0,
    "bodies": 1,
    "lumps": 1,
    "shells": 1
@@ -21632,12 +21583,12 @@
   },
   "Power_NutHolder_PA12_printed": {
    "size_mm": [
-    15.4,
+    17.4,
     13.6,
-    34.5
+    36.5
    ],
-   "volume_cm3": 6.7,
-   "mass_g_pa12": 7.0,
+   "volume_cm3": 8.0,
+   "mass_g_pa12": 8.0,
    "bodies": 1,
    "lumps": 1,
    "shells": 1
@@ -21649,7 +21600,7 @@
   "Power_BarNeg_CuC110_25x6p35_L105": 133.0,
   "BattRelay_Bar_Power_CuC110_25x6p35": 49.2,
   "BattRelay_Pad_Out_CuC110_25p4x3p2": 10.5,
-  "Power_Strap_Out_CuC110_15x3_C": 23.4
+  "Power_Strap_Out_CuC110_15x2_C": 16.6
  },
  "exported": [
   "Logic_Base_PA12_printed.step",
@@ -21673,7 +21624,7 @@
   "BattRelay_Pad_Out_CuC110_25p4x3p2.step",
   "BattRelay_Cover_PA12_printed.step",
   "BattRelay_Cover_PA12_printed.stl",
-  "Power_Strap_Out_CuC110_15x3_C.step",
+  "Power_Strap_Out_CuC110_15x2_C.step",
   "Power_NutHolder_PA12_printed.step",
   "Power_NutHolder_PA12_printed.stl",
   "Power_CStrap_Assy.step",
