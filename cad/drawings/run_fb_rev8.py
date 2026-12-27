@@ -84,7 +84,7 @@ for k in keys:
         print('OK', k, sp['pn'], sp.get('rev'), 'checks ok' if r['ok'] else 'CHECKS FAIL', flush=True)
         continue
     if k == 'fb117':        # the C-strap part drawing (formed + flat blank), from the rev 8 strap: the one in the FB-119 assembly
-        os.environ['FB117_STRAP_STEP'] = os.path.abspath('src/%s/Power_Strap_Out_CuC110_15x3_C.step' % JOB)
+        os.environ['FB117_STRAP_STEP'] = os.path.abspath('src/%s/Power_Strap_Out_CuC110_15x2_C.step' % JOB)
         import run_fb117
         mdl, _stg = run_fb117.model_steps()
         sp = run_fb117.spec(mdl)
