@@ -1786,3 +1786,15 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: the template's `no-claude-md` check and its two scripts (B2 a keeps the one-line `CLAUDE.md`); adding the wider goal parts as finish lines (it would widen R102 without Dan).
   - Supersedes: nothing.
   - Reopen if: Dan changes the goal or R102.
+- **The approved 2 mm FB-117 strap is in the fuse box model; five drawings wait for their redraw (agent, 2026-12-27)**
+  - Status: current. Carries out "O8 a".
+  - Context: real rev 8 rebuild in Fusion on the work PC from the changed spec and build script; the fuse box hub file went from version 6 to version 7.
+  - Result: no assert; the overlap list is the same 93 entries as before the change (same 6 STEP pairs, the EFI ring lug into its strap among them); no thin-wall flag, no new "held at one place" flag; box 180.5 x 243.0 x 81.8, NEG to POS 5.8, pan to the nearest live part 0.55, all unchanged. OUT strip beside the strap 3.1, OUT snap arm 3.4 (strain 2.01 %, push 43.3 N, calculated without the sloped root), IN arm travel 2.125 of the 1.5 it needs, 3.2 of plastic between neighbouring hook slots.
+  - New numbers live in the spec as keys, none in the build script: STRAP `relief` 0.6; STRAP_TAB OUT `thin` 0.9 and `blend` 3.0, IN `back_slot` 1.8; NUT_HOLDER `top_z` 51.5; STOCK `strap` (the 2 x 15 bar; its Amazon listing could not be read, so price, tin and temper are marked to confirm before buying). The strap component is now named `Power_Strap_Out_CuC110_15x2_C`.
+  - Known: the slope at the OUT arm root narrows the slot beside the strip to 0.55 at the slot floor (1.0 above the slope; the print minimum used here is 0.5). If the lowest millimetre prints closed the arm is 1 mm shorter and its strain 2.24 %, still under the 2.6 % limit.
+  - Lock: the fuse box spec, the POWER parts list, the project BOM (csv and xlsx) and the buy links list were unlocked on Dan's O8 words and locked again in the same commit; the list changes are the stud line, the strap note, the strap assembly note and one new buy link line. No other locked file moved.
+  - Drawings: FB-117, FB-118, FB-101, FB-119 and FB-100P still show the 3 mm strap and are on the `regen_pending` list of `cad/drawing-models.json`; each mark comes off when that drawing is redrawn, one approval card each. Their rev letters in `cad/DRAWING-REVS.md` have not moved yet.
+  - Tests: `python tools/check_locks.py` (the five files at their new fingerprints); `python cad/check_drawings_current.py` (a pending mark on a drawing whose model did not move fails, and a redrawn drawing must match the model); `python cad/fusebox/src/part_info.py` and `parts_lists.py --check` (lists against the model BOM); the build asserts on the stud length and the holder top height.
+  - Rejected: holding the model change back until all five drawings are redrawn (one large unreviewable batch, and the model would sit only on the work PC).
+  - Supersedes: nothing.
+  - Reopen if: a printed base shows the OUT arm slot closed higher than its lowest millimetre.
