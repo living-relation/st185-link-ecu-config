@@ -167,6 +167,7 @@ def spec(mdl):
                     bends=[dict(id='B1', p0=(FX + b1, -hn), p1=(FX + b1, hn), dir='DOWN', angle=90),
                            dict(id='B2', p0=(FX + b2, -hl), p1=(FX + b2, hl), dir='DOWN', angle=90)]),
                 hole_text={('Z', BL['hole_lug']): '⌀%.1f +0.08/0 THRU' % BL['hole_lug']},
+                iso_scale=2, iso_at=(365, 138),      # the trimetric at the sheet scale, clear of the rev log and title block
                 dims=[          # sheet 1: overall sizes only
                     _o('front', 'u', 'below', (xbl0, -hl, 0.0), [((xlip, -hw, ZT - ST['t']), 'LIP')], origin_name='LEG END'),
                     _o('front', 'v', 'left', (xbl0, -hl, 0.0), [((x0, -hw, ZT), 'TOP')], origin_name='BOTTOM'),
