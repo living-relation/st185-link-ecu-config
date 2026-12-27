@@ -440,13 +440,13 @@
    "pdf": "fusebox/rev7/drawings/ST185-FB-118.pdf",
    "revlog": "fusebox/rev7/ST185-FB-118.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "2ee9aa5be6245317"
+    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "5c7eafcb24b0baa0"
    },
    "ci": {
-    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "2cc454081ebf7b66"
+    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "9217a35fbce793f2"
    },
-   "rev": "A.03",
-   "pdf_sha": "2a287695f588645d"
+   "rev": "B",
+   "pdf_sha": "d933634dcd2badd7"
   },
   "ST185-FB-119": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-119.pdf",
@@ -467,9 +467,6 @@
    "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
   },
   "ST185-FB-101": {
-   "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
-  },
-  "ST185-FB-118": {
    "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
   },
   "ST185-FB-119": {

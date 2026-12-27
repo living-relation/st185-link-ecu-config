@@ -1350,35 +1350,36 @@ def _fb116(p):
 
 
 # ---------------------------------------------------------------------------------------------------------------- FB-118
-# Top-nut holder (PA12, printed), the STEP frame as drawn: X +-7.7 (15.4), Y +-6.8 (13.6), Z 0 - 34.5. Values from the rev 8 STEP
-# B-rep (feat118 scratch, 2026-12-23; no model change since the models folder revE). Body X -6.4 .. 7.7; a land 1.3 proud of the
-# -X face (to X -7.7) from Z 3.0 to 27.0, full width. From the top: a hex pocket 8.3 across flats (flats facing +-X), centre
-# X -2.45 (5.25 from the land face), Y 0, floor Z 30.35 (4.15 deep), far flat at X 1.7 (9.4); a slot 5.5 wide on Y 0, open at
-# the -X face, round end R2.75 on the pocket centre (end at X 0.3 = 8.0), floor Z 27.7 (6.8 deep).
+# Printed PA12 block, the STEP frame as drawn: X +-8.7 (17.4), Y +-6.8 (13.6), Z 0 - 36.5. Values from the rev 8 STEP B-rep, compared
+# face by face with the models folder revE (2026-12-27, letter B). Body X -7.9 .. 8.7; a land 0.8 proud of the -X face (to X -8.7)
+# from Z 4.0 to 28.0, full width. The top steps down 1.0 at X 5.05 (13.75 from the land face) to Z 35.5. From the top: a hex pocket
+# 8.3 across flats (flats facing +-X), centre X -1.45 (7.25 from the land face), Y 0, floor Z 32.35 (4.15 deep), far flat at X 2.7
+# (11.4); a slot 5.5 wide on Y 0, open at the -X face, round end R2.75 on the pocket centre (end at X 1.3 = 10.0), floor Z 28.7 (7.8 deep).
 FB118_LAYOUT = dict(scale=2)
 FB118_DISPLAY = [
-    _o('front', 'u', 'below', (-7.7, -6.8, 3.0), [((7.7, -6.8, 0.0), 'SIDE')], origin_name='LAND'),
-    _o('front', 'v', 'left', (-6.4, -6.8, 0.0), [((-6.4, -6.8, 34.5), 'TOP')], origin_name='BOTTOM'),
-    _o('right', 'u', 'below', (7.7, -6.8, 0.0), [((7.7, 6.8, 0.0), 'SIDE')], origin_name='SIDE'),
+    _o('front', 'u', 'below', (-8.7, -6.8, 4.0), [((8.7, -6.8, 0.0), 'SIDE')], origin_name='LAND'),
+    _o('front', 'v', 'left', (-7.9, -6.8, 0.0), [((-7.9, -6.8, 36.5), 'TOP')], origin_name='BOTTOM'),
+    _o('right', 'u', 'below', (8.7, -6.8, 0.0), [((8.7, 6.8, 0.0), 'SIDE')], origin_name='SIDE'),
 ]
 # Sheet 2 (3:1): the top view (every step along X, the pocket centre, the pocket and slot callouts) over section A-A through the
-# pocket and the slot (Y 0) with every height on its left. The steps along X sit under the top view: under the section their
-# lines would run down through the whole cut face.
+# pocket and the slot (Y 0) with the heights on its left, the step's on its right, beside it. The steps along X sit under the top
+# view: under the section their lines would run down through the whole cut face.
 FB118_SHEET2 = dict(
-    notes=[], scale=3, hide_views=['right'], view_at={'top': (170, 221), 'front': (170, 114)},
+    notes=[], scale=3, hide_views=['right'], view_at={'top': (170, 221), 'front': (170, 112)},
     chamfers=False,                 # the engine reads the pocket flats the slot cuts short as chamfers: they are the hex
     section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
     dims=[
-        _o('top', 'u', 'below', (-7.7, -6.8, 27.0), [((-6.4, -6.8, 34.5), 'FACE'), ((-2.45, 0.0, 30.35), 'CENTRE'),
-                                                     ((0.3, 0.0, 27.7), 'SLOT'), ((1.7, 0.0, 30.35), 'FLAT'),
-                                                     ((7.7, -6.8, 34.5), 'SIDE')], origin_name='LAND'),
-        _o('top', 'v', 'left', (-7.7, -6.8, 27.0), [((-2.45, 0.0, 30.35), 'CENTRE'), ((-7.7, 6.8, 27.0), 'SIDE')],
+        _o('top', 'u', 'below', (-8.7, -6.8, 28.0), [((-7.9, -6.8, 36.5), 'FACE'), ((-1.45, 0.0, 32.35), 'CENTRE'),
+                                                     ((1.3, 0.0, 28.7), 'SLOT RIGHT'), ((2.7, -2.39, 32.35), 'FLAT'),
+                                                     ((5.05, -6.8, 36.5), 'STEP')], origin_name='LAND'),
+        _o('top', 'v', 'left', (-8.7, -6.8, 28.0), [((-1.45, 0.0, 32.35), 'CENTRE')],
            tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
-        note('top', (-4.8, 2.75, 34.5), 'SLOT 5.5 WIDE, OPEN AT THE LAND SIDE\nROUND END R2.75 ON THE POCKET CENTRE', 5, 30),
-        note('top', (-0.38, 3.6, 34.5), 'HEX POCKET 8.3 ACROSS FLATS', 30, 14),
-        _o('front', 'v', 'left', (-6.4, 0.0, 0.0), [((-7.7, 0.0, 3.0), 'LAND'), ((-7.7, 0.0, 27.0), 'LAND'),
-                                                    ((-6.4, 0.0, 27.7), 'SLOT'), ((0.3, 0.0, 30.35), 'POCKET'),
-                                                    ((-6.4, 0.0, 34.5), 'TOP')], origin_name='BOTTOM'),
+        note('top', (-0.74, 2.66, 28.7), 'SLOT 5.5 WIDE, OPEN AT THE LAND SIDE\nROUND END R2.75 ON THE POCKET CENTRE', -30, 24),
+        note('top', (0.62, 3.6, 36.5), 'HEX POCKET 8.3 ACROSS FLATS', 30, 14),
+        _o('front', 'v', 'left', (-7.9, 0.0, 0.0), [((-8.7, 0.0, 4.0), 'LAND'), ((-8.7, 0.0, 28.0), 'LAND'),
+                                                    ((-7.9, 0.0, 28.7), 'SLOT'), ((1.3, 0.0, 32.35), 'POCKET'),
+                                                    ((-7.9, 0.0, 36.5), 'TOP')], origin_name='BOTTOM'),
+        _o('front', 'v', 'right', (8.7, 0.0, 0.0), [((8.7, 0.0, 35.5), 'STEP')], origin_name='BOTTOM'),
     ])
 
 
