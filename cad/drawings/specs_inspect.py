@@ -11,6 +11,18 @@ Extra sheets go through part_sheets.make_part_sheets. Claude Code, 2026-12-17.
 INSPECT_NOTE = ("INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-{n} (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES "
                 "WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN.")
 PRINT_NOTE = "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL."
+
+
+def _mjf(p):
+    """How a printed fuse box part is made is on record (rule cad-part-info, part_info.PRINTED_MAT: PA12, HP Multi Jet Fusion; Dan
+    2026-12-23), so the template's first-drawing question (DRAWING-RULES 58a) is answered here and its MJF block prints. The material
+    is the build script's own value (DRAWING-RULES 42). No build direction: that is Dan's to give."""
+    p['process'] = 'mjf'
+    p['process_confirmed'] = True
+    p.pop('material', None)
+    p['model_material'] = 'PA12 (HP MJF)'
+
+
 U = '\u2300'     # diameter
 DEPTH = '\u21a7'
 
@@ -37,9 +49,10 @@ def _o(view, axis, side, origin, items, tier=1, origin_name=''):
 # scratch sections, 2026-12-17). Sheet-1 frame:
 #   skirt X +-122.8, Y -76.2 .. 106.9, bottom z 32.0; deck top z 52.5; wall tops z 72.5; ears z 0 - 6.0 out to X +-153.5 / Y -106.9.
 #   ear holes A (-91.5, -96.9), B (143.5, -44.9), C (143.5, 75.6), D (-143.5, 75.6), dia 10.2 THRU.
-#   C-strap slots 14.8 x 19.0 at X -29.5 + 18k (k 0..6), Y 18.3 (IN row) and 88.9 (OUT row), through to the leg bottoms z 6.0; 8 legs 3.2
-#   thick (left faces -40.1 + 18k) with 1.0 ledges at z 10.0 - 13.7 (12.8 between); strap hooks: IN post Y -0.1 .. 4.2 in a 14.0 x 6.3
-#   relief slot, OUT hook on the back wall (Y 102.6 .. 106.9); both 3.0 above the strap land (z 51.5), 40 deg chamfer.
+#   C-strap slots 14.8 x 20.0 at X -29.5 + 18k (k 0..6), Y 17.8 (IN row) and 89.4 (OUT row), through to the leg bottoms z 6.0; 8 legs 3.2
+#   thick (left faces -40.1 + 18k) with 1.0 ledges at z 10.0 - 13.7 (12.8 between); hooks 12.8 wide: IN post Y -1.1 .. 3.2 in a 14.8 x 7.1
+#   relief slot (1.8 behind it), OUT hook on the back wall, its arm Y 103.5 .. 106.9 above a 0.9 x 3.0 slope (z 35.0 - 38.0); both 2.0 above
+#   the deck, 40 deg chamfer. Rev AC values: B-rep compared with rev AB face by face, 2026-12-27 (no other face moved).
 #   bar troughs 4.35 deep (floor z 48.15): POS X -114.9 .. 111.9, Y 40.5 .. 66.7; NEG X -96.6 .. -70.4, Y -70.3 .. 35.5.
 #   bolt-head hexes THRU the trough floor: 8.8 A/F x14 (X -29.5 + 18k, Y 47.35 / 59.85); 13.8 A/F x8 (NEG X -83.5, Y -59.9, -36.9, -13.9,
 #   9.1, 27.1; POS X -104.5, -80.5, -56.5, Y 53.6).
@@ -50,83 +63,82 @@ def _o(view, axis, side, origin, items, tier=1, origin_name=''):
 # Dan 2026-12-17: sheet 1 = display sheet (standard views + trimetric at 1:2, overall sizes only); one large dimensioned view per later
 # sheet; ordinates from each view's bottom-left (named lines), a hole table for the patterns, dims on the side nearest the feature,
 # a view repeats only for a section / detail or for room; sections project off the view their cut line is on.
-FB101_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=20, gy=12, areaW=300, area_y0=77)
+FB101_LAYOUT = dict(rotate=[('Z', 90)], scale=0.5, gx=20, gy=12, areaW=300, area_y0=77,
+                    real_facets=True,     # the flats of the hook slopes are the design, not a mesh (rule 16c)
+                    chamfers=False)       # no automatic chamfer callouts: the hook and tab chamfers are sized in details F, G, H
 _W = [-29.5 + 18 * k for k in range(7)]                       # C-strap slot / hook centres (X)
 FB101_DISPLAY = [
     _o('top', 'u', 'above', (-153.5, 75.6, 6.0), [((-122.8, 106.9, 52.5), 'SKIRT'), ((122.8, 106.9, 52.5), 'SKIRT'),
-                                                   ((153.5, 75.6, 6.0), 'EAR')], origin_name='EAR'),
+                                                   ((153.5, 75.6, 6.0), 'EAR END')], origin_name='EAR END'),
     _o('top', 'v', 'left', (-91.5, -106.9, 6.0), [((-122.8, -76.2, 52.5), 'FRONT'), ((-122.8, 106.9, 52.5), 'BACK')],
-       origin_name='EAR'),
-    _o('front', 'v', 'left', (-153.5, -76.2, 0), [((-153.5, -76.2, 6.0), 'EAR'), ((-122.8, -76.2, 32.0), 'SKIRT'),
+       origin_name='EAR END'),
+    _o('front', 'v', 'left', (-153.5, -76.2, 0), [((-153.5, -76.2, 6.0), 'EAR TOP'), ((-122.8, -76.2, 32.0), 'SKIRT'),
                                                    ((-121.5, -76.2, 72.5), 'WALL')]),
     _o('front', 'v', 'right', (153.5, -76.2, 0), [((122.8, -76.2, 52.5), 'DECK')]),
 ]
 _T2 = (-143.5, -96.9, 52.5)                                   # sheet 2 0,0: ear hole D (X), ear hole A (Y)
 _SEAT = [(-23.04, -72.02), (12.96, -72.02), (48.96, -72.02), (-41.04, -43.02), (-5.04, -43.02), (30.96, -43.02)]
 FB101_HOLES = (
-    [('A1', (-91.5, -96.9, 6.0), (0, 4.6)), ('A2', (143.5, -44.9, 6.0), (0, 4.6)), ('A3', (143.5, 75.6, 6.0), (0, 4.6)),
-     ('A4', (-143.5, 75.6, 6.0), (0, 4.6))]
-    + [('B%d' % (k + 1), (x, 18.3, 52.5), (0, 0)) for k, x in enumerate(_W)]
-    + [('B%d' % (k + 8), (x, 88.9, 52.5), (0, 0)) for k, x in enumerate(_W)]
-    + [('C%d' % (k + 1), (x, 2.05, 52.5), (0, -3.0)) for k, x in enumerate(_W)]
+    [('A1', (-91.5, -96.9, 6.0), (8.5, 0)), ('A2', (143.5, -44.9, 6.0), (8.5, 0)), ('A3', (143.5, 75.6, 6.0), (8.5, 0)),
+     ('A4', (-143.5, 75.6, 6.0), (-8.5, 0))]
+    + [('B%d' % (k + 1), (x, 17.8, 52.5), (0, 0)) for k, x in enumerate(_W)]
+    + [('B%d' % (k + 8), (x, 89.4, 52.5), (0, 0)) for k, x in enumerate(_W)]
+    + [('C%d' % (k + 1), (x, 0.65, 57.7), (0, -3.0)) for k, x in enumerate(_W)]
     + [('D%d' % (k + 1), (x, 47.35, 48.15), (0, 0)) for k, x in enumerate(_W)]
-    + [('D%d' % (k + 8), (x, 59.85, 48.15), (0, 0)) for k, x in enumerate(_W)]
+    + [('D%d' % (k + 8), (x, 59.85, 48.15), (0, 7.4)) for k, x in enumerate(_W)]
     + [('E%d' % (k + 1), (-83.5, y, 48.15), (0, 0)) for k, y in enumerate((-59.9, -36.9, -13.9, 9.1, 27.1))]
     + [('E%d' % (k + 6), (x, 53.6, 48.15), (0, 0)) for k, x in enumerate((-104.5, -80.5, -56.5))]
     + [('F%d' % (k + 1), p, o) for k, (p, o) in enumerate([
-        ((-42.3, 38.4, 52.5), (-6, 0)), ((-42.5, 68.8, 52.5), (-6, 0)), ((99.5, 38.4, 52.5), (-6, 0)),
-        ((99.5, 68.8, 52.5), (-6, 0)), ((-108.5, 68.8, 52.5), (-6, 0)), ((114.0, 53.6, 52.5), (0, 4.2)),
-        ((-68.3, -65.9, 52.5), (4.2, 0)), ((-68.3, -48.4, 52.5), (4.2, 0)), ((-68.3, -2.4, 52.5), (4.2, 0)),
-        ((-68.3, 23.1, 52.5), (4.2, 0))])]
-    + [('G%d' % (k + 1), (-98.7, y, 52.5), (-4.0, 0)) for k, y in enumerate((-48.4, -25.4, -2.4))]
+        ((-42.3, 38.4, 57.0), (6.4, -0.6)), ((-42.5, 68.8, 57.0), (-6, 1.3)), ((99.5, 38.4, 57.0), (0, -4.2)),
+        ((99.5, 68.8, 57.0), (6.5, 1.3)), ((-108.5, 68.8, 57.0), (0, 4.2)), ((114.0, 53.6, 57.0), (1.8, 4.2)),
+        ((-68.3, -65.9, 57.0), (1.7, -3.7)), ((-68.3, -48.4, 57.0), (1.3, -3.7)), ((-68.3, -2.4, 57.0), (1.3, -3.7)),
+        ((-68.3, 23.1, 57.0), (10.6, 0))])]
+    + [('G%d' % (k + 1), (-98.7, y, 60.3), (-4.0, 2.0)) for k, y in enumerate((-48.4, -25.4, -2.4))]
     + [('H1', (86.5, -62.45, 52.5), (4.6, 0)), ('H2', (86.5, -54.35, 52.5), (4.6, 0))]
-    + [('R%d' % (k + 1), (x, y, 52.5), (-2.6, -2.2) if k < 3 else (-3.4, 0.6)) for k, (x, y) in enumerate(_SEAT)]
+    + [('R%d' % (k + 1), (x, y, 52.5), (-2.6, 2.0) if k < 3 else (-3.4, 0.6)) for k, (x, y) in enumerate(_SEAT)]
     + [('R7', (67.01, -41.17, 52.5), (-3.4, 0.6))])
 FB101_SHEET2 = dict(
-    FB101_LAYOUT, notes=[], hide_views=['front', 'right'], view_at={'top': (118, 160)},
+    FB101_LAYOUT, notes=[], hide_views=['front', 'right'], view_at={'top': (143, 160)},
     dims=[
-        _o('top', 'u', 'below', _T2, [((-122.8, -76.2, 52.5), 'END FACE'), ((-96.6, -70.3, 52.5), 'SHORT TROUGH'),
-                                      ((-59.0, -71.91, 52.5), 'L-WALL'), ((-56.0, -71.91, 52.5), 'L-WALL'),
+        _o('top', 'u', 'below', _T2, [((-122.8, -76.2, 52.5), 'END FACE'), ((-70.4, -70.3, 52.5), 'SHORT TROUGH RIGHT'),
+                                      ((-56.0, -71.91, 52.5), 'L-WALL RIGHT'),
                                       ((122.8, -76.2, 52.5), 'END FACE')], origin_name='EAR HOLE A4'),
-        _o('top', 'u', 'above', (-143.5, 75.6, 6.0), [((-114.9, 66.7, 48.15), 'LONG TROUGH'), ((-94.1, 106.9, 72.5), 'WALL'),
-                                      ((-90.9, 106.9, 72.5), 'WALL'), ((-70.1, 106.9, 72.5), 'WALL'),
-                                      ((-66.9, 106.9, 72.5), 'WALL'), ((-46.1, 106.9, 72.5), 'WALL'),
-                                      ((-42.9, 106.9, 72.5), 'WALL')], origin_name='EAR HOLE A4'),
-        _o('top', 'v', 'left', _T2, [((-122.8, -76.2, 52.5), 'FRONT FACE'), ((-96.6, -70.3, 48.15), 'SHORT TROUGH'),
-                                     ((-122.8, -49.5, 60.3), 'WALL'), ((-122.8, -47.3, 60.3), 'WALL'),
-                                     ((-122.8, -26.5, 60.3), 'WALL'), ((-122.8, -24.3, 60.3), 'WALL'),
-                                     ((-122.8, -3.5, 60.3), 'WALL'), ((-122.8, -1.3, 60.3), 'WALL'),
-                                     ((-121.5, 35.6, 72.5), 'L-WALL'), ((-121.5, 38.6, 72.5), 'L-WALL'),
-                                     ((-114.9, 40.5, 48.15), 'LONG TROUGH'), ((-122.8, 106.9, 52.5), 'BACK FACE')],
-           origin_name='EAR HOLE A1'),
+        _o('top', 'u', 'above', (-143.5, 75.6, 6.0), [((-114.9, 66.7, 52.5), 'LONG TROUGH LEFT')], origin_name='EAR HOLE A4'),
+        _o('top', 'v', 'left', _T2, [((-122.8, -76.2, 52.5), 'FRONT FACE'), ((-121.43, -70.3, 60.3), 'SHORT TROUGH FRONT'),
+                                     ((-121.5, 38.6, 72.5), 'L-WALL BACK'), ((-114.9, 66.7, 52.5), 'LONG TROUGH BACK'),
+                                     ((-122.8, 106.9, 52.5), 'BACK FACE')], origin_name='EAR HOLE A1'),
         ('htable', 'top', _T2, FB101_HOLES,
-         {'at': (236, 268), 'blocks': 2, 'tag_h': 1.8, 'title': 'HOLE TABLE',
+         {'at': (242, 268), 'blocks': 2, 'tag_h': 1.8, 'title': 'HOLE TABLE',
           'col_w': (9.0, 14.0, 14.0),
-          'size_of': {'A': '%s10.2 THRU' % U, 'B': 'SLOT 14.8 x 19.0 THRU', 'C': 'SLOT 14.0 x 6.3, 17.5 DEEP',
+          'size_of': {'A': '%s10.2 THRU' % U, 'B': 'SLOT 14.8 x 20.0 THRU', 'C': 'SLOT 14.8 x 7.1, 17.5 DEEP',
                       'D': 'HEX 8.8 A/F THRU', 'E': 'HEX 13.8 A/F THRU', 'F': 'SLOT 8.0 x 4.2 (C-C)',
                       'G': 'SLOT 4.2 x 4.2, 16.0 DEEP', 'H': 'SLOT 4.7 x 4.84 THRU',
                       'R': 'SLOT GROUP: DETAIL D', 'R7': 'SLOT GROUP: DETAIL E'},
           'sizes': ['(X, Y: FEATURE CENTRE; R: GROUP DATUM = SLOT S2 LEFT EDGE, SLOT V BOTTOM EDGE)',
-                    'A: EARS 6.0 THICK.  B: TOP 1.0 OPENS TO 15.6 x 19.8.',
-                    'C: AROUND THE 12.0 x 4.3 HOOK POST.  D, E: THRU THE TROUGH FLOOR.',
-                    'F: AROUND THE 6.0 WIDE TAB: SECTION C-C.  R: 4 SLOTS THRU (R7: 5 SLOTS).']}),
-        note('top', (60.0, 53.6, 48.15), 'LONG TROUGH 226.8 x 26.2,\n4.35 DEEP', 6, 48),
-        note('top', (-83.5, -48.4, 48.15), 'SHORT TROUGH 105.8 x 26.2,\n4.35 DEEP', 30, -40),
-        note('top', (-110.0, 17.0, 54.2), 'POCKET', 7, 88),
+                    'A: EARS 6.0 THICK.',
+                    'C: AROUND THE HOOK POST: DETAIL F.  D, E: THRU THE TROUGH FLOOR.',
+                    'F: AROUND THE 6.0 WIDE TAB: SECTION C-C.  R: 4 SLOTS THRU (R7: 5 SLOTS).',
+                    'L-WALL: 3.0 THICK, BOTH LEGS.']}),
+        note('top', (88.0, 60.0, 48.15), 'LONG TROUGH\n226.8 x 26.2,\n4.35 DEEP', 16, 44),
+        note('top', (-83.5, -48.4, 48.15), 'SHORT TROUGH\n105.8 x 26.2,\n4.35 DEEP', 55, -42),
+        note('top', (-110.0, 17.0, 54.2), 'POCKET\n6.1 DEEP', -30, -8),
+        note('top', (-110.0, -25.4, 60.3), '3X WALL 2.2 WIDE,\nCENTRED ON\nG1, G2, G3', -30, -8),
     ])
 # Sheet 3: the top view again (needed for section B-B and details D, E): B-B through the OUT-row C-strap slots (Y 88.9) shows the
-# legs, the lug pocket ledges and the strap land; D and E: the relay seats.
+# legs and the lug pocket ledges; D and E: the relay seats.
 _LEGS = [-40.1 + 18 * k for k in range(8)]
 FB101_SHEET3 = dict(
-    FB101_LAYOUT, notes=[], hide_views=['right'],
+    FB101_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (116.5, 190), 'front': (116.5, 90)},
     section=dict(slot='front', origin=(0, 88.9, 0), label='B-B'),
     dims=[
+        _o('front', 'u', 'above', (-122.8, 88.9, 52.5), [((x, 88.9, 72.5), 'WALL') for x in (-94.1, -90.9, -70.1, -66.9, -46.1, -42.9)],
+           origin_name='END FACE'),
         _o('front', 'u', 'below', (-122.8, 88.9, 32.0), [((x, 88.9, 6.0), 'LEG') for x in _LEGS]
            + [((x + 3.2, 88.9, 6.0), 'LEG') for x in _LEGS], origin_name='END FACE'),
         _o('front', 'v', 'left', (-122.8, 88.9, 0.0), [((-40.1, 88.9, 6.0), 'LEG'), ((-35.9, 88.9, 10.0), 'LEDGE'),
-                                                        ((-35.9, 88.9, 13.7), 'LEDGE'), ((-36.9, 88.9, 51.5), 'LAND')],
+                                                        ((-35.9, 88.9, 13.7), 'LEDGE')],
            origin_name='EAR BASE'),
-        note('front', (6.5, 88.9, 11.85), '14X POCKET 12.8 WIDE\nBETWEEN THE 1.0 LEDGES', 72, -14),
+        note('front', (78.5, 88.9, 11.85), '14X POCKET 12.8 WIDE\nBETWEEN THE 1.0 LEDGES', 36, 5),
     ],
     details=[
         dict(parent='top', label='D', center=(-11.5, -58.26, 52.5), radius=16.0, scale=2, at=(360, 142),
@@ -150,77 +162,91 @@ FB101_SHEET3 = dict(
                      ((74.38, -16.08, 52.5), 'SLOT')], {'origin_name': 'DATUM'})]),
     ])
 # Sheet 4 (STEP frame: x = Y, y = -X of sheet 1): the top view again, over section A-A through the JB1 strap station (sheet-1 X 6.5):
-# lug saddle, strap hooks (details F, G).
+# lug saddle, hooks (details F, G) and the slope at the root of the OUT arm (detail J).
 FB101_SHEET4 = dict(
-    FB101_LAYOUT, notes=[], rotate=[('Z', 0)], hide_views=['right'], view_at={'top': (110, 185), 'front': (110, 85)},
+    FB101_LAYOUT, notes=[], rotate=[('Z', 0)], hide_views=['right'], view_at={'top': (110, 189), 'front': (110, 85)},
     section=dict(slot='front', origin=(0, -6.5, 0), label='A-A'),
     dims=[
         _o('front', 'u', 'below', (-76.2, -6.5, 32.0), [((-0.8, -6.5, 12.05), 'SADDLE CTR')], origin_name='FRONT FACE'),
         _o('front', 'v', 'left', (-76.2, -6.5, 0.0), [((-0.8, -6.5, 27.85), 'SADDLE CTR')], origin_name='EAR BASE'),
-        note('front', (-11.97, -6.5, 16.68), '3X SADDLE R15.8\n(OUTSIDE R18.8)', 72, 2),
-        note('front', (4.2, -6.5, 57.7), '14X HOOK: DETAILS F AND G', 75, -2),
+        note('front', (-11.97, -6.5, 16.68), '3X SADDLE R15.8\n(OUTSIDE R18.8)', 62, -22),
+        note('front', (103.5, -6.5, 57.7), '14X HOOK\n12.8 WIDE', 22, 13),
     ],
     details=[
-        dict(parent='front', label='F', center=(4.0, -6.5, 54.6), radius=5.5, scale=4, min_pg_r=2.5, at=(215, 135),
-             dims=[('lin', (-0.1, -6.5, 57.7), (4.2, -6.5, 57.7), 'h', 5, '4.3'),
-                   ('lin', (4.2, -6.5, 54.5), (8.6, -6.5, 54.5), 'h', -6, '4.4'),
-                   ('lin', (8.8, -6.5, 51.5), (8.6, -6.5, 54.5), 'v', 6, '3.0')],
-             angs=[((8.6, -6.5, 54.8), (8.6, -6.5, 58.6), (6.17, -6.5, 57.7), {'r': 9, 'text': '40\u00b0'})]),
-        dict(parent='front', label='G', center=(101.5, -6.5, 54.6), radius=5.5, scale=4, min_pg_r=2.5, at=(305, 135),
-             dims=[('lin', (98.6, -6.5, 54.5), (102.6, -6.5, 54.5), 'h', -6, '4.0'),
-                   ('lin', (98.6, -6.5, 51.5), (98.6, -6.5, 54.5), 'v', -6, '3.0')],
-             angs=[((98.6, -6.5, 54.8), (98.6, -6.5, 58.6), (101.03, -6.5, 57.7), {'r': 9, 'text': '40\u00b0'})]),
+        dict(parent='front', label='F', center=(3.0, -6.5, 54.6), radius=6.2, scale=4, min_pg_r=2.5, at=(235, 140),
+             dims=[('lin', (-1.1, -6.5, 57.7), (3.2, -6.5, 57.7), 'h', 5, '4.3'),
+                   ('lin', (-2.9, -6.5, 52.5), (-1.1, -6.5, 52.5), 'h', -6, '1.8'),
+                   ('lin', (3.2, -6.5, 54.5), (7.6, -6.5, 54.5), 'h', -6, '4.4'),
+                   ('lin', (7.8, -6.5, 52.5), (7.6, -6.5, 54.5), 'v', 10, '2.0')],
+             angs=[((7.6, -6.5, 54.8), (7.6, -6.5, 58.6), (5.17, -6.5, 57.7), {'r': 9, 'text': '40\u00b0'})]),
+        dict(parent='front', label='G', center=(102.5, -6.5, 54.6), radius=5.5, scale=4, min_pg_r=2.5, at=(320, 100),
+             dims=[('lin', (99.6, -6.5, 54.5), (103.5, -6.5, 54.5), 'h', -6, '3.9'),
+                   ('lin', (99.4, -6.5, 52.5), (99.6, -6.5, 54.5), 'v', -14, '2.0')],
+             angs=[((99.6, -6.5, 54.8), (99.6, -6.5, 58.6), (102.03, -6.5, 57.7), {'r': 9, 'text': '40\u00b0'})]),
+        dict(parent='front', label='J', center=(104.3, -6.5, 37.2), radius=4.6, scale=4, min_pg_r=2.5, at=(235, 62),
+             dims=[('lin', (103.5, -6.5, 39.5), (106.9, -6.5, 39.5), 'h', 6, '3.4'),
+                   ('lin', (102.6, -6.5, 35.0), (103.5, -6.5, 38.0), 'h', -13, '0.9'),
+                   ('lin', (102.6, -6.5, 35.0), (103.5, -6.5, 38.0), 'v', -16, '3.0')]),
     ])
 # Sheet 5 (STEP frame): the top view again, over section C-C through two bar hold-down tabs (sheet-1 X 99.5); detail H: the tab.
 FB101_SHEET5 = dict(
     FB101_LAYOUT, notes=[], rotate=[('Z', 0)], hide_views=['right'], view_at={'top': (95, 172), 'front': (95, 65)},
     section=dict(slot='front', origin=(0, -99.5, 0), label='C-C'),
-    dims=[note('front', (38.4, -99.5, 57.0), '10X TAB 6.0 WIDE:\nDETAIL H', 50, 10)],
+    dims=[note('front', (38.4, -99.5, 57.0), '10X TAB 6.0 WIDE:\nDETAIL H', -20, 14.5)],
     details=[
         dict(parent='front', label='H', center=(40.0, -99.5, 47.0), radius=11.5, scale=4, at=(255, 165),
-             dims=[('lin', (37.3, -99.5, 57.0), (39.5, -99.5, 57.0), 'h', 5, '2.2'),
-                   ('lin', (40.51, -99.5, 54.5), (42.9, -99.5, 54.5), 'h', -8, '2.4'),
-                   ('lin', (42.9, -99.5, 48.15), (42.9, -99.5, 54.5), 'v', 8, '6.35'),
+             dims=[('lin', (37.3, -99.5, 57.0), (39.5, -99.5, 57.0), 'h', 12, '2.2'),
+                   ('lin', (40.5, -99.5, 54.5), (42.9, -99.5, 54.5), 'h', -12, '2.4'),
+                   ('lin', (42.9, -99.5, 48.15), (42.9, -99.5, 54.5), 'v', 18, '6.35'),
                    ('lin', (40.51, -99.5, 36.5), (40.51, -99.5, 48.15), 'v', 14, '11.65'),
-                   ('lin', (36.3, -99.5, 40.0), (37.3, -99.5, 40.0), 'h', -6, '1.0')],
+                   ('lin', (36.3, -99.5, 36.5), (37.3, -99.5, 36.5), 'h', -9, '1.0')],
              angs=[((42.9, -99.5, 54.8), (42.9, -99.5, 58.6), (41.05, -99.5, 57.0), {'r': 7, 'text': '40\u00b0'})]),
     ])
-# Sheet 6 (sheet-1 frame): front face and right end: screw holes, catch grooves, lug saddle positions, the ear gusset angle.
-_INS_F = [(10.5, -76.2, 43.0), (56.5, -76.2, 43.0)]
+# Sheet 6 (sheet-1 frame): front face and right end: holes, grooves and saddles in a hole table per view, the ear gusset angle.
+# Tables, not ordinates (rule 49): the edges far behind these faces line up with the holes. Each view's 0,0 = the skirt's lower
+# left end / the ear base, the same origins as before. The M points sit 3 mm inside the holes, clear of the grooves beside them.
+_END_SIZES = {'M': '%s4.0 %s6.0' % (U, DEPTH), 'N': 'GROOVE R1.3 x 13.0', 'S': 'SADDLE 9.7 WIDE'}
+
+
+def _end_table(view, origin, rows, at, *datums):
+    return ('htable', view, origin, rows, {'at': at, 'tag_h': 2.0, 'title': 'HOLE TABLE', 'col_w': (9.0, 16.0, 16.0),
+                                           'size_of': _END_SIZES, 'datums': list(datums)})
+
+
 FB101_SHEET6 = dict(
     FB101_LAYOUT, notes=[], hide_views=['top'], view_at={'front': (125, 190), 'right': (325, 190)},
     dims=[
-        _o('front', 'u', 'above', (-122.8, -76.2, 52.5), [(p, 'HOLE') for p in _INS_F]
-           + [((-2.5, -76.2, 42.5), 'GROOVE'), ((69.5, -76.2, 42.5), 'GROOVE')], origin_name='END FACE'),
-        _o('front', 'u', 'below', (-122.8, -76.2, 32.0), [((x, -76.2, 9.05), 'SADDLE')
-                                                           for x in (1.65, 11.35, 19.65, 29.35, 55.65, 65.35)],
-           origin_name='END FACE'),
-        _o('front', 'v', 'left', (-153.5, -76.2, 0.0), [((10.5, -76.2, 43.0), 'HOLE'), ((-2.5, -76.2, 42.5), 'GROOVE')],
-           origin_name='EAR BASE'),
+        _end_table('front', (-122.8, -76.2, 0.0),
+                   [('M1', (10.5, -73.2, 43.0), (0, 2.9)), ('M2', (56.5, -73.2, 43.0), (0, 2.9)),
+                    ('N1', (-2.5, -76.2, 42.5), (0, 2.9)), ('N2', (69.5, -76.2, 42.5), (0, 2.9))]
+                   + [('S%d' % (k + 1), (x, -0.8 if k == 0 else -29.8, 9.05), (0, -4.0)) for k, x in enumerate((6.5, 24.5, 60.5))],
+                   (62, 140), 'X FROM THE END FACE, Y FROM THE EAR BASE', 'S: SADDLE CENTRE AND LOWEST POINT, SECTION A-A'),
         ('ang', 'front', (135.0, -44.9, 16.45), (135.0, -44.9, 34.0), (125.5, -44.9, 38.5), {'r': 22, 'text': '23.3\u00b0'}),
-        note('front', (11.6, -76.2, 44.1), '7X %s4.0 %s6.0' % (U, DEPTH), 85, -25),
-        note('front', (68.2, -76.2, 42.5), '9X GROOVE R1.3 x 13.0', 60, -40),
         note('front', (130.25, -44.9, 27.5), '4X EAR GUSSET, SAME ANGLE', 22, -6),
-        _o('right', 'u', 'above', (122.8, -76.2, 52.5), [((122.8, y, 43.0), 'HOLE') for y in (-16.78, 2.35, 47.47)]
-           + [((122.8, y, 42.5), 'GROOVE') for y in (-29.8, 15.3, 60.5)], origin_name='FRONT FACE'),
-        note('right', (122.8, 60.5, 34.0), 'INSIDE EACH END: 2X GROOVE R1.3 x 13.0,\nIN LINE WITH 2 OF THE OUTER GROOVES\n'
-             '(AT 46.4 AND 136.7), CENTRE 34.0 UP', -20, -50),
+        _end_table('right', (122.8, -76.2, 0.0),
+                   [('M%d' % (k + 3), (119.8, y, 43.0), (0, 2.9)) for k, y in enumerate((-16.775, 2.35, 47.475))]
+                   + [('N%d' % (k + 3), (122.8, y, 42.5), (0, 2.9 if k < 2 else -3.1)) for k, y in enumerate((-29.8, 15.3, 60.5))],
+                   (270, 140), 'X FROM THE FRONT FACE, Y FROM THE EAR BASE'),
+        note('right', (121.5, 64.0, 42.5), 'INSIDE EACH END,\nIN LINE WITH N3 AND N5:\n2X GROOVE R1.3 x 13.0,\nCENTRE 34.0 UP', -24, 28),
     ])
-# Sheet 7: turned -90 (X = y, Y = -x of the STEP): front view = the back face, right view = the left end (lug pocket heights).
+# Sheet 7: turned -90 (X = y, Y = -x of the STEP): front view = the back face, right view = the left end (pocket wall height).
 FB101_SHEET7 = dict(
-    FB101_LAYOUT, notes=[], rotate=[('Z', -90)], hide_views=['top'], view_at={'front': (125, 190), 'right': (325, 190)},
+    FB101_LAYOUT, notes=[], rotate=[('Z', -90)], hide_views=['top'], view_at={'front': (125, 190), 'right': (314, 190)},
     dims=[
-        _o('front', 'u', 'above', (-122.8, -106.9, 52.5), [((-101.5, -106.9, 42.5), 'GROOVE'), ((104.5, -106.9, 42.5), 'GROOVE')],
-           origin_name='END FACE'),
-        _o('right', 'u', 'above', (122.8, -106.9, 52.5), [((122.8, y, 43.0), 'HOLE') for y in (-72.1, -36.1)]
-           + [((122.8, y, 42.5), 'GROOVE') for y in (-85.1, -49.1)], origin_name='BACK FACE'),
-        _o('right', 'v', 'right', (122.8, 106.9, 0.0), [((122.8, 66.0, 54.2), 'POCKET FLOOR'), ((122.8, 72.4, 60.3), 'POCKET WALL')],
-           origin_name='EAR BASE'),
+        _end_table('front', (-122.8, -106.9, 0.0),
+                   [('N6', (-101.5, -106.9, 42.5), (0, 2.9)), ('N7', (104.5, -106.9, 42.5), (0, 2.9))],
+                   (62, 140), 'X FROM THE END FACE, Y FROM THE EAR BASE'),
+        _end_table('right', (122.8, -106.9, 0.0),
+                   [('M6', (119.8, -72.1, 43.0), (0, 2.9)), ('M7', (119.8, -36.1, 43.0), (0, 2.9)),
+                    ('N8', (122.8, -85.1, 42.5), (0, 2.9)), ('N9', (122.8, -49.1, 42.5), (0, 2.9))],
+                   (270, 140), 'X FROM THE BACK FACE, Y FROM THE EAR BASE'),
+        _o('right', 'v', 'right', (122.8, 106.9, 0.0), [((119.95, 72.39, 60.3), 'POCKET WALL TOP')], origin_name='EAR BASE'),
     ])
 
 
 def _fb101(p):
     p.update(FB101_LAYOUT)
+    _mjf(p)
     p['overall'] = False            # written out below as real sizes
     p['max_hole_groups'] = 0        # holes in the sheet 2 hole table
     p['dims'] = list(FB101_DISPLAY)
@@ -1370,15 +1396,15 @@ FB118_SHEET2 = dict(
     section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
     dims=[
         _o('top', 'u', 'below', (-8.7, -6.8, 28.0), [((-7.9, -6.8, 36.5), 'FACE'), ((-1.45, 0.0, 32.35), 'CENTRE'),
-                                                     ((1.3, 0.0, 28.7), 'SLOT RIGHT'), ((2.7, -2.39, 32.35), 'FLAT'),
+                                                     ((2.7, -2.39, 32.35), 'FLAT'),
                                                      ((5.05, -6.8, 36.5), 'STEP')], origin_name='LAND'),
         _o('top', 'v', 'left', (-8.7, -6.8, 28.0), [((-1.45, 0.0, 32.35), 'CENTRE')],
            tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
         note('top', (-0.74, 2.66, 28.7), 'SLOT 5.5 WIDE, OPEN AT THE LAND SIDE\nROUND END R2.75 ON THE POCKET CENTRE', -30, 24),
         note('top', (0.62, 3.6, 36.5), 'HEX POCKET 8.3 ACROSS FLATS', 30, 14),
         _o('front', 'v', 'left', (-7.9, 0.0, 0.0), [((-8.7, 0.0, 4.0), 'LAND'), ((-8.7, 0.0, 28.0), 'LAND'),
-                                                    ((-7.9, 0.0, 28.7), 'SLOT'), ((1.3, 0.0, 32.35), 'POCKET'),
-                                                    ((-7.9, 0.0, 36.5), 'TOP')], origin_name='BOTTOM'),
+                                                    ((-7.9, 0.0, 28.7), 'SLOT'), ((1.3, 0.0, 32.35), 'POCKET')],
+           origin_name='BOTTOM'),
         _o('front', 'v', 'right', (8.7, 0.0, 0.0), [((8.7, 0.0, 35.5), 'STEP')], origin_name='BOTTOM'),
     ])
 
@@ -1391,10 +1417,7 @@ def _fb118(p):
     p['hole_callouts'] = False
     p['chamfers'] = False                            # as sheet 2: the part has no chamfers
     p['dims'] = list(FB118_DISPLAY)
-    # How it is made is on record (rule cad-part-info, part_info.PRINTED_MAT: every printed fuse box part is PA12, HP Multi Jet
-    # Fusion), so the template's first-drawing question (DRAWING-RULES 58a; this part is still at letter A) is answered here.
-    p['process'] = 'mjf'
-    p['process_confirmed'] = True
+    _mjf(p)
     # Notes name only this part (Dan 2026-12-17 / 2026-12-22): no nut, no strap, no assembly number.
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
     p['iso_at'] = (340, 175)

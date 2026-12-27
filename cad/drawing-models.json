@@ -136,13 +136,13 @@
    "pdf": "fusebox/rev7/drawings/ST185-FB-101.pdf",
    "revlog": "fusebox/rev7/ST185-FB-101.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_Base_PA12_printed.step": "57d25ba63b94d01c"
+    "fusebox/rev8/Power_Base_PA12_printed.step": "2868d5cccc4f7fbc"
    },
    "ci": {
-    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "b92b12c895489228"
+    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "ec1fa0a376ba6cfd"
    },
-   "rev": "AB.05",
-   "pdf_sha": "c008f33deef0fb79"
+   "rev": "AC",
+   "pdf_sha": "6e4df1dc49fb4dec"
   },
   "ST185-FB-102": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-102.pdf",
@@ -445,8 +445,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "9217a35fbce793f2"
    },
-   "rev": "B",
-   "pdf_sha": "d933634dcd2badd7"
+   "rev": "B.01",
+   "pdf_sha": "89f262da4c49f888"
   },
   "ST185-FB-119": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-119.pdf",
@@ -464,9 +464,6 @@
  },
  "regen_pending": {
   "ST185-FB-100P": {
-   "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
-  },
-  "ST185-FB-101": {
    "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
   },
   "ST185-FB-119": {

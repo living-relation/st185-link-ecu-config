@@ -34,6 +34,24 @@
     54.2
    ],
    "note_text": "K7 a: NEG bar GND stud lug pocket for one Klauke 2R8 on both ground wires (top view callout)"
+  },
+  {
+   "rev": "AC",
+   "sheet": 2,
+   "view": "top",
+   "note_text": "hole table B: slots 14.8 x 20.0 (were 19.0), no wider top opening, centres moved 0.5; C: slots 14.8 x 7.1 (were 14.0 x 6.3), hook post 12.8 wide (was 12.0)"
+  },
+  {
+   "rev": "AC",
+   "sheet": 3,
+   "view": "front",
+   "note_text": "section B-B: slots straight to the deck top, the 51.5 land is gone"
+  },
+  {
+   "rev": "AC",
+   "sheet": 4,
+   "view": "front",
+   "note_text": "section A-A: hooks 12.8 wide, 1.0 further out, 2.0 over the deck; back arm 3.4 thick with a 0.9 x 3.0 slope at its root"
   }
  ]
 }

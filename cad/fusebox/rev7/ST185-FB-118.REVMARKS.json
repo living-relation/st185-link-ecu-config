@@ -10,13 +10,13 @@
    "rev": "B",
    "sheet": 2,
    "view": "top",
-   "note_text": "from the land: face 0.8 (was 1.3), centre 7.25 (was 5.25), slot end 10 (was 8.0), flat 11.4 (was 9.4), step 13.75 (new)"
+   "note_text": "from the land: face 0.8 (was 1.3), centre 7.25 (was 5.25), flat 11.4 (was 9.4), step 13.75 (new)"
   },
   {
    "rev": "B",
    "sheet": 2,
    "view": "front",
-   "note_text": "land 4 / 28 (was 3.0 / 27.0), slot 28.7 (was 27.7), pocket 32.35 (was 30.35), step 35.5 (new), top 36.5 (was 34.5)"
+   "note_text": "land 4 / 28 (was 3.0 / 27.0), slot 28.7 (was 27.7), pocket 32.35 (was 30.35), step 35.5 (new)"
   }
  ]
 }
