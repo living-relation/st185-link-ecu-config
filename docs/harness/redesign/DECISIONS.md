@@ -1764,3 +1764,14 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: hooks 13.0 wide (leaves exactly 3.0 between hook slots, two flagged); OUT strip left at 2.2 (under the 3.0 rule R127); FHS-M5-12 (touches the pan floor).
   - Supersedes: the starting numbers in the O7 a entry (hooks "about 1 mm wider").
   - Reopen if: Dan wants the JB1 nut fully past its stud end, or the bar he can buy is too soft for the 2.5 wide lips.
+- **O8 a: the 2 mm FB-117 strap numbers are approved and the lock is lifted on four files for this one change (Dan, 2026-12-27)**
+  - Status: current. Dan tapped "a) Approve and lift the lock" on card O8, 2026-12-27 15:20 ET.
+  - Context: the proposal of the entry "Narrow-lip strap test builds" (picture and number list: project folder fusebox-review/ST185-FB-117_proposal-2mm-narrow-lips.pdf).
+  - Decision: the numbers of that entry go into the model: strap 2.0 thick, inside radius 0.5, web 7.25 to 9.25, neck 5.0, two 2.5 slots starting 0.6 before the top bend, slit 4.5, stud FHS-M5-10; hooks 12.8 wide; OUT snap arm 3.4 thick with a blended root; IN slot behind the arm 1.8; nut holder bore 3.8 under the nut and its top cut to the recess floor outside the top leg; a 2 x 15 tinned bar in the stock list.
+  - Lock lifted for this change only, each relocked in the commit that changes it: the fuse box spec (`cad/fusebox/src/spec.py`), the POWER box parts list (`cad/fusebox/rev8/fusebox-parts-power.csv`), the project BOM (`docs/sourcing/PROJECT-BOM.csv` and `.xlsx`), the buy links list (`docs/sourcing/bom-links.csv`). No other locked file moves.
+  - Accepted with it (named on the card): at JB1 the 10 mm stud ends 0.2 past its nut; slot width and hole-to-bend distance sit exactly on the template's bend limits; the OUT hook opens at about 43 N (82 today, calculated), held shut by the cover.
+  - Next: real rebuild of the Fusion model on the work PC, lists regenerated from the model, then FB-117, FB-118, FB-101, FB-119 and FB-100P redrawn, each on its own approval card. The EFI ring lug gets its own question.
+  - Tests: `python tools/check_locks.py` (a named file left unlocked, or changed outside the relock commit, fails); `python cad/fusebox/src/part_info.py` and `parts_lists.py --check` (the lists match the rebuilt model's BOM); the build's own asserts and wall checks; the drawing template's flat pattern check in the FB-117 run.
+  - Rejected: b) the 12 mm stud with pockets in the belly pan floor.
+  - Supersedes: the 3 mm strap numbers in the spec comments (R155, N37) where they differ.
+  - Reopen if: the rebuilt model shows an overlap or a wall under the limits that the test builds did not.
