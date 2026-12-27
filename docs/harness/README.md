@@ -60,12 +60,14 @@ A removal row (a factory wire taken out of the car, back to its last live point;
 
 ## harness.design - where the harnesses are built
 
-Don't ask, build (Dan 2026-11-03): once a harness has its wire list, factory taps, route and lengths, the agent builds its
-harness.design file straight away and sends the link; never stop to ask "now or later".
+Every harness.design file is locked (Dan 2026-12-22, `.claude/rules/locked-originals.md`): any change to one, a view-only
+change included, and any new revision waits for Dan's yes. No file is deleted in the app without his fresh yes naming it
+(Dan 2026-12-15). The build notes below say how a change is made once he has said yes. This ended the earlier "don't ask,
+build" rule (Dan 2026-11-03).
 Every harness is built in harness.design from the master (Dan 2026-11-01, DECISIONS B6): it forces a wire list and a
 planned layout first. The master stays the only wiring source; nothing in a document is edited back into it.
 File names carry a revision letter (Dan 2026-11-02): `ST185-<harness> Rev A`. Only a physical change (wires, parts, pins,
-lengths) makes a new file at the next letter (`Rev B`; agents cannot rename; the agent deletes the old file in the app once its replacement is checked, Dan 2026-11-09 21:21). A view-only
+lengths) makes a new file at the next letter (`Rev B`; agents cannot rename; the old file stays in the app until Dan says to delete it). A view-only
 change (layout, schematic tidy, labels, colours) edits the same file and keeps its letter (Dan 2026-11-02). Current files
 and their links: "Current harness.design files" below. AB-cabin (two documents, 100-connection plan limit) is rebuilt
 as new files at each physical change, by `gen_cabin.py` (the old
