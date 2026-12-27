@@ -1806,3 +1806,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: keeping a triangle per callout by hand against the template.
   - Supersedes: the "revision triangles beside the changed callout" line of "Drawing rules" (2026-12-17) where they differ.
   - Reopen if: Dan asks for per-callout triangles again.
+- **Printed fuse box drawings name their print method, so the template prints its MJF tolerance block (agent, 2026-12-27)**
+  - Status: current.
+  - Context: the drawing template now has one tolerance block per print method (its rule 58c, Dan's numbers 2026-12-27). FB-101 named no method and got the looser unnamed-print block; every printed fuse box part is PA12, HP Multi Jet Fusion (`part_info.PRINTED_MAT`; Dan 2026-12-23: "Enclosure is mjf nylon").
+  - Decision: a printed fuse box drawing sets process `mjf` (confirmed) and the material line `PA12 (HP MJF)` when it is next re-made; FB-101 rev AC and FB-118 rev B.01 carry it. No build direction is given (only Dan gives one), so the block prints one column: X +-2, X.X +-1.0, X.XX +-0.76. FB-101 sheets 6 and 7 give hole and groove positions in a hole table per view, because the template's rule 49 refuses ordinate lines that line up with far edges.
+  - Tests: `cad/check_drawings_current.py` (drawing and model fingerprints) and the template's own gates in each `<pdf>.checks.json` (`run_fb_rev8.py` stops unless "checks ok"); no repo check reads the block text itself.
+  - Rejected: typing a block in this repo (Dan O2, 2026-12-22); re-making every approved printed drawing today only for the block.
+  - Supersedes: nothing.
+  - Reopen if: Dan gives a build direction or other block numbers.
