@@ -7,6 +7,7 @@ PR, open or merged:
 
     python pr-closeout-check.py --event "$GITHUB_EVENT_PATH"   # CI: the PR in the event, files from local git
     python pr-closeout-check.py --repo OWNER/REPO --pr N       # any PR, read from GitHub with `gh api`
+    python pr-closeout-check.py --rules origin/main            # only the three rule marks, on this branch, before a push
 
 Marks (pr-closeout steps 3 and 6, and step 7 after the merge):
 - state-line: the PR body has a `State:` line.
@@ -24,6 +25,16 @@ Marks (pr-closeout steps 3 and 6, and step 7 after the merge):
   the merge (reused), or it is kept (main, master, dev, develop, development, trunk, staging, production, release/*,
   hotfix/*, the repo profile's integration branch or a keep_branches name or glob). A fork is told by repo id, not
   by name, so a renamed repo's own branches still count as its own.
+Rule marks (D-2026-12-26-new-rules-name-their-test; from local git, so in CI and with --rules, not with --repo). They
+look only at what the PR adds, so nothing a repo already holds can fail:
+- decision-test: each new entry in a DECISIONS*.md file has a `- **Tests:**` line that names a file or check of this
+  repo, or a `- **No test:** <why no test can hold it>` line. New = its ID (D-YYYY-MM-DD-slug or ADR-n) is in no
+  decisions file on the base, nor in the commit before this check arrived in the repo.
+- rule-once: a rule the PR adds to AGENTS.md or .claude/rules/ is not there a second time, word for word. One that is
+  only close to another gets a NOTE.
+- rule-length: AGENTS.md and each .claude/rules/ file stay within RULE_LINES lines and RULE_CHARS characters. A file
+  that was already longer fails only when the PR makes it longer by more than RULE_SLACK characters.
+The shipped 00-state-protocol.md is never held against the repo. No label waives these.
 The no-state-change label waives one mark, branch-state-archived, and only on a PR that really changed no state:
 it is ignored (a NOTE line says why) when the PR changes code, changes any state file (the trunk STATE.md, a
 STATE-<slug>.md or an archived one), or when the label was put on after the merge. When it counts, the last line
@@ -72,6 +83,15 @@ CARRIED = re.compile(r"\(carried\s+(\d+)\)", re.I)
 STATUS = re.compile(r"^- Status:\s*(NONE|BLOCKED)\s*$")
 UPDATED = re.compile(r"^Updated:\s*\d{4}-\d{2}-\d{2}\s+--\s+\S")
 QUESTION_COUNTER = re.compile(r"^- Question_Counter:\s*[A-Z][1-9][0-9]?\s*$")
+DECISION_FILE = re.compile(r"(^|/)DECISIONS[^/]*\.md$", re.I)
+DECISION_HEAD = re.compile(r"^(#{2,4})[ \t]+\W*(D-\d{4}-\d{2}-\d{2}-[\w-]*\w|ADR-?\d+)\b", re.I)
+TEST_FIELD = re.compile(r"^[ \t]*(?:[-*+][ \t]+)?[*_]*(no[ \t]+)?tests?[*_]*[ \t]*:[*_]*[ \t]*(.*)$", re.I)
+RULE_FILE = re.compile(r"(^|/)(AGENTS\.md|\.claude/rules/.+\.md)$")
+SHIPPED_RULE_FILE = "00-state-protocol.md"
+RULE_LINES, RULE_CHARS, RULE_SLACK = 200, 16000, 400  # 200 lines: code.claude.com, "How Claude remembers your project"
+SAME_MIN_WORDS, CLOSE_MIN_WORDS, CLOSE = 8, 12, 0.8
+WHY_MIN_WORDS = 4
+GATE_NAME = "decision-test"  # the commit that brought this word into the repo's copy is where the gate starts
 FIX = {
     "state-line": "add a line that starts with `State:` to the PR body (what moved where, or `State: no change`).",
     "trunk-state": "in the PR's last commit rewrite the trunk STATE.md from the branch state file (pr-closeout step 6).",
@@ -86,6 +106,11 @@ FIX = {
     "branch-deleted": "delete the merged branch on GitHub and in every clone (pr-closeout step 7). A cloud session "
                       "gets 403 from GitHub: delete it on the owner's PC through Remote Desktop Commander "
                       "(git -C <PC clone> push origin --delete <branch>).",
+    "decision-test": "add `- **Tests:** <the test file or check that fails when this is broken>` to the entry, or "
+                     "`- **No test:** <why no test or hook can hold it>`.",
+    "rule-once": "keep the rule in one place and point to it from the other.",
+    "rule-length": "drop what is said twice, move lookup detail to a file that is read only when needed, or put the new "
+                   "rule in its own .claude/rules/ file.",
 }
 
 
@@ -107,15 +132,18 @@ def gh_api(path: str, missing_ok: bool = False):
     """JSON from `gh api <path>`; None for a 404 when missing_ok."""
     try:
         proc = subprocess.run(_gh_cmd() + ["api", "-H", "Accept: application/vnd.github+json", path],
-                              capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
+                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30,
+                              stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as exc:
         raise CheckError(f"gh api {path}: {exc}") from exc
     if proc.returncode != 0:
         if missing_ok and re.search(r"HTTP 404|Not Found", (proc.stderr or "") + (proc.stdout or "")):
             return None
         raise CheckError(f"gh api {path}: {(proc.stderr or proc.stdout).strip()[:200]}")
+    if not (proc.stdout or "").strip():  # lost or empty output is "could not read", never "nothing there"
+        raise CheckError(f"gh api {path}: no output, could not read it")
     try:
-        return json.loads(proc.stdout or "null")
+        return json.loads(proc.stdout)
     except ValueError as exc:
         raise CheckError(f"gh api {path}: not JSON") from exc
 
@@ -350,9 +378,11 @@ def evaluate(pr: dict, files: list[tuple[str, str]], folder: str, top: Path | No
 
 def files_from_git(base: str, head: str, top: Path) -> list[tuple[str, str]]:
     proc = subprocess.run(["git", "-C", str(top), "diff", "--name-status", "-M", f"{base}...{head}"],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
     if proc.returncode != 0:
         raise CheckError(f"cannot diff {base}...{head} (fetch the base with fetch-depth: 0): {proc.stderr.strip()[:200]}")
+    if proc.stdout is None:  # the reader died: "could not read", never "no files changed"
+        raise CheckError(f"cannot read the diff {base}...{head}")
     out = []
     for line in proc.stdout.splitlines():
         parts = line.split("\t")
@@ -445,6 +475,171 @@ def branch_mark(slug: str, pr: dict, profile: dict) -> tuple[str, bool, str]:
     return ("branch-deleted", False, f"branch {ref} is still on GitHub with nothing new since the merge")
 
 
+def git_out(top: Path, *args: str) -> str | None:
+    """git's output, or None when git says no (a path that is not in that commit, for example)."""
+    proc = subprocess.run(["git", "-C", str(top), "-c", "core.quotePath=false", *args], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
+    return proc.stdout if proc.returncode == 0 else None
+
+
+def tree_files(top: Path, ref: str) -> list[str]:
+    out = git_out(top, "ls-tree", "-r", "--name-only", ref)
+    if out is None:
+        raise CheckError(f"cannot list the files at {ref}")
+    return out.splitlines()
+
+
+def decisions(text: str) -> list[tuple[str, str]]:
+    """[(ID, body)] of a decisions file. A body ends at the next heading of the same or a higher level."""
+    out, ident, level, body, fenced = [], "", 0, [], False
+    for line in text.splitlines() + ["# end"]:
+        if line.lstrip().startswith("```"):
+            fenced = not fenced and line != "# end"
+        mark = re.match(r"^(#{1,6})[ \t]", line) if not fenced or line == "# end" else None
+        if mark and ident and len(mark.group(1)) <= level:
+            out.append((ident, "\n".join(body)))
+            ident = ""
+        head = DECISION_HEAD.match(line) if mark and not ident else None
+        if head:
+            ident, level, body = head.group(2), len(head.group(1)), []
+        elif ident:
+            body.append(line)
+    return out
+
+
+def test_problem(body: str, tracked: set[str]) -> str:
+    """Why this entry names no test ("" when it does, or says why none can hold it)."""
+    fields, lines = [], body.splitlines()
+    for i, line in enumerate(lines):
+        found = TEST_FIELD.match(line)
+        if not found:
+            continue
+        text = [found.group(2)]
+        for more in lines[i + 1:]:  # wrapped lines and sub-bullets belong to the field
+            if not more.strip() or not more[0].isspace():
+                break
+            text.append(more.strip())
+        fields.append((bool(found.group(1)), " ".join(text).strip()))
+    if not fields:
+        return "names no test and gives no reason"
+    for none_can, text in fields:
+        if none_can and len(re.findall(r"\w+", text)) >= WHY_MIN_WORDS:
+            return ""
+        if not none_can:
+            for word in re.findall(r"[\w./\\-]*\w", text):
+                word = word.replace("\\", "/").removeprefix("./")
+                if word in tracked and ("." in word or "/" in word or f"`{word}`" in text):
+                    return ""
+    if any(none_can for none_can, _ in fields):
+        return f"says no test but not why (at least {WHY_MIN_WORDS} words)"
+    return "has a Tests line that names no file or check of this repo"
+
+
+def rule_units(text: str) -> list[tuple[int, str, list[str]]]:
+    """[(line number, text, words)]: each bullet or paragraph of a rule file, wrapped lines joined. Headings, tables,
+    code blocks, comments and frontmatter are not rules."""
+    out, start, cur, fenced = [], 0, [], False
+    lines = text.splitlines()
+    first = 0
+    if lines and lines[0].strip() == "---":
+        first = next((i + 1 for i, line in enumerate(lines[1:], 1) if line.strip() == "---"), 0)
+
+    def close():
+        if cur:
+            joined = " ".join(cur)
+            plain = re.sub(r"\bD-\d{4}-\d{2}-\d{2}-[\w-]+|\bADR-?\d+", " ", joined)
+            out.append((start, joined, re.findall(r"\w+", plain.lower())))
+        cur.clear()
+
+    for number, line in enumerate(lines[first:], first + 1):
+        bare = line.strip()
+        if bare.startswith("```"):
+            fenced = not fenced
+            close()
+        elif fenced or not bare or bare.startswith(("#", "|", "<!--")):
+            close()
+        else:
+            if re.match(r"([-*+]|\d+[.)])\s", bare):
+                close()
+            if not cur:
+                start = number
+            cur.append(bare)
+    close()
+    return out
+
+
+def rule_marks(base: str, top: Path, folder: str) -> tuple[list[tuple[str, bool, str]], list[str]]:
+    """The three rule marks for what HEAD adds to base, and notes on rules that are close to another."""
+    fork = (git_out(top, "merge-base", base, "HEAD") or "").strip()
+    if not fork:
+        raise CheckError(f"cannot find where this branch left {base} (fetch the base with fetch-depth: 0)")
+    prefix = f"{folder}/" if folder else ""
+    changed = {p for s, p in files_from_git(base, "HEAD", top) if s != "D" and p.startswith(prefix)}
+    head_files = tree_files(top, "HEAD")
+    marks, notes = [], []
+
+    logs = sorted(p for p in changed if DECISION_FILE.search(p))
+    new, bad = [], []
+    if logs:
+        known = [fork]
+        try:
+            own = Path(__file__).resolve().relative_to(top.resolve()).as_posix()
+        except ValueError:
+            own = ".github/pr-closeout-check.py"
+        arrived = (git_out(top, "log", "--reverse", "--format=%H", f"-S{GATE_NAME}", "HEAD", "--", own) or "").split()
+        if arrived and git_out(top, "rev-parse", "--verify", "-q", f"{arrived[0]}^"):
+            known.append(f"{arrived[0]}^")  # entries written before the gate came are left alone
+        old = {ident.lower() for ref in known for p in tree_files(top, ref) if DECISION_FILE.search(p)
+               for ident, _ in decisions(git_out(top, "show", f"{ref}:{p}") or "")}
+        tracked = set(head_files) | {Path(p).name for p in head_files} | {Path(p).stem for p in head_files}
+        for p in logs:
+            for ident, body in decisions(git_out(top, "show", f"HEAD:{p}") or ""):
+                if ident.lower() not in old:
+                    new.append(ident)
+                    why = test_problem(body, tracked)
+                    if why:
+                        bad.append(f"{ident} {why}")
+    marks.append(("decision-test", not bad, "; ".join(bad) if bad else
+                  f"new decisions name their test or say why none can hold them: {len(new)}" if new else
+                  "new decisions: none"))
+
+    rules = [p for p in head_files if p.startswith(prefix) and RULE_FILE.search(p)
+             and not (folder == "" and "/" in p and not p.startswith(".claude/rules/"))]
+    texts = {p: git_out(top, "show", f"HEAD:{p}") or "" for p in rules}
+    before = {p: git_out(top, "show", f"{fork}:{p}") or "" for p in rules}
+    old_units = {tuple(w) for text in before.values() for _, _, w in rule_units(text)}
+    units = [(p, n, text, w) for p in rules for n, text, w in rule_units(texts[p])]
+    twice, seen = [], set()
+    for i, (p, n, text, w) in enumerate(units):
+        if p not in changed or Path(p).name == SHIPPED_RULE_FILE or len(w) < SAME_MIN_WORDS:
+            continue
+        copies = [u for j, u in enumerate(units) if j != i and u[3] == w]
+        grew = len(copies) + 1 > sum(1 for q in before for _, _, o in rule_units(before[q]) if o == w)
+        if copies and grew:
+            if tuple(w) not in seen:
+                seen.add(tuple(w))
+                twice.append(f'"{text[:70]}" is in {p}:{n} and {copies[0][0]}:{copies[0][1]}')
+        elif not copies and tuple(w) not in old_units and len(w) >= CLOSE_MIN_WORDS:
+            mine = set(w)
+            for q, m, _, o in units:
+                if (q, m) != (p, n) and len(mine & set(o)) >= CLOSE * len(mine | set(o)):
+                    notes.append(f"{p}:{n} says almost the same as {q}:{m}; keep one if it is the same rule")
+                    break
+    marks.append(("rule-once", not twice, "; ".join(twice[:3]) if twice else "no rule added a second time"))
+
+    long = []
+    for p in rules:
+        now, was = texts[p], before[p]
+        size, lines = len(now), len(now.splitlines())
+        over = size > RULE_CHARS or lines > RULE_LINES
+        was_over = len(was) > RULE_CHARS or len(was.splitlines()) > RULE_LINES
+        if p in changed and over and Path(p).name != SHIPPED_RULE_FILE and not (
+                was_over and size <= len(was) + RULE_SLACK):
+            long.append(f"{p} has {lines} lines and {size} characters (at most {RULE_LINES} and {RULE_CHARS})")
+    marks.append(("rule-length", not long, "; ".join(long) if long else "rule files changed here are within the size limit"))
+    return marks, notes
+
+
 def report(title: str, marks: list[tuple[str, bool, str]], ci: bool, waived: bool = False, notes: tuple = ()) -> int:
     print(title)
     for note in notes:
@@ -472,9 +667,14 @@ def run(argv: list[str]) -> int:
     ap.add_argument("--repo", help="OWNER/REPO, with --pr")
     ap.add_argument("--pr", type=int, help="pull request number, with --repo")
     ap.add_argument("--base", help="CI only: base ref to diff from (default origin/<the PR's base branch>)")
+    ap.add_argument("--rules", metavar="BASE", help="only the rule marks, for what HEAD adds to BASE (origin/main)")
     ap.add_argument("--state-dir", help="state folder in a shared repo (default env WORKSTATION_STATE_DIR or the root)")
     args = ap.parse_args(argv)
     folder = state_dir(args.state_dir)
+    if args.rules:
+        top = Path((git_out(Path("."), "rev-parse", "--show-toplevel") or ".").strip())
+        marks, notes = rule_marks(args.rules, top, folder)
+        return report(f"pr-closeout-check: rule marks, HEAD against {args.rules}", marks, ci=False, notes=notes)
     if args.event:
         try:
             event = json.loads(Path(args.event).read_text(encoding="utf-8"))
@@ -486,11 +686,14 @@ def run(argv: list[str]) -> int:
         if (pr.get("user") or {}).get("type") == "Bot":
             print("pr-closeout-check: PR opened by a bot, skipped\nclose-out: complete")
             return 0
-        top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip() or ".")
+        top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                                  encoding="utf-8", errors="replace").stdout.strip() or ".")
         base = args.base or f"origin/{(pr.get('base') or {}).get('ref') or 'main'}"
         marks, waived, notes = evaluate(pr, files_from_git(base, "HEAD", top), folder, top,
                                         lambda: state_from_tree(top, folder),
                                         batch=batch_branch(pr, profile_from_git(base, top, folder)))
+        more, close = rule_marks(base, top, folder)
+        marks, notes = marks + more, notes + close
         return report(f"pr-closeout-check: PR #{pr.get('number')} ({(pr.get('head') or {}).get('ref')})", marks,
                       ci=True, waived=waived, notes=notes)
     if not (args.repo and args.pr) or not re.match(r"^[\w.-]+/[\w.-]+$", args.repo):
@@ -518,6 +721,8 @@ def run(argv: list[str]) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):  # a State line can hold a letter Windows' cp1252 can't print
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
         return run(sys.argv[1:] if argv is None else argv)
     except CheckError as exc:

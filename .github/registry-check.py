@@ -23,7 +23,7 @@ network, or writes outside the repo: the re-run is a plain shell command in the 
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
 def git(*a):
-    return subprocess.run(["git", *a], capture_output=True, text=True).stdout
+    return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
 
 def glob_re(g):
     out, i = "", 0
@@ -113,7 +113,8 @@ def regen_diff(e, files):
             if os.path.islink(f) or os.path.isfile(f):
                 os.makedirs(os.path.dirname(dst) or tmp, exist_ok=True); shutil.copy2(f, dst, follow_symlinks=False)
             elif os.path.isdir(f): shutil.copytree(f, dst, symlinks=True, dirs_exist_ok=True)
-        q = lambda *a: subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.safecrlf=false", *a], cwd=tmp, capture_output=True, text=True)
+        q = lambda *a: subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.safecrlf=false", *a], cwd=tmp, capture_output=True,
+                                     text=True, encoding="utf-8", errors="replace")
         q("init", "-q"); q("add", "-A")   # generators that list tracked files (git ls-files) see the same set
         try: r = subprocess.run(cmd, shell=True, cwd=tmp, capture_output=True, timeout=REGEN_TIMEOUT)
         except subprocess.TimeoutExpired: return None, f"re-run timed out after {REGEN_TIMEOUT}s"

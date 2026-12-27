@@ -12,6 +12,7 @@ Project memory: <Projects>\_claude\Claude Projects\Working Memory\memory\st185-l
 |---|---|---|
 | Router | `AGENTS.md` | every session, first |
 | Decisions (why) | `docs/harness/redesign/DECISIONS.md` (append only) | every session (session-start), and before changing behavior |
+| Goal and finish list | `GOAL.md` (repo root; only Dan changes the goal) | every session, and before starting or handing out new work |
 | Rules (how) | `.claude/rules/` (Cursor copies generated) | before any edit or commit |
 | SPEC (done criteria) | `docs/harness/redesign/SPEC.md` | before calling a feature done |
 | Data (values) | `docs/harness/MASTER-wirelist.csv`, `sot/channels.csv`, `sot/fuse-relay-map.csv`, `docs/harness/tools/ST185-harness.layout.json` + `placement_editor/seeds/`, `docs/harness/tools/corridors.json`, `cad/fusebox/src/spec.py`; registry `.claude/sot.json` | before using or changing a value |
@@ -24,7 +25,7 @@ Project memory: <Projects>\_claude\Claude Projects\Working Memory\memory\st185-l
 
 The store is `<Projects>\_claude\Claude Projects\Working Memory\memory\st185-link-ecu-config\` (`python <workstation>/scripts/state/state_paths.py` prints it); it holds notes only. Live progress lives in the repo root STATE / BACKLOG / archives (workstation decision D-2026-11-22, DECISIONS "Live state in the repo"; was the store, A92 a); personal preferences stay in the store notes listed in its `INDEX.md`; Cursor edits Claude's notes directly; there is no sync step. Handoffs: the `state-closeout` skill (handoff mode) and the branch's STATE-<slug>; never a handoff file in the repo or `.claude/handoff/`. Run state-closeout at 80% context, on a pivot, a blocker, a milestone and a PR (`.claude/rules/00-state-protocol.md`). Scratch folders hold disposable work only (in the repo: `_scratch/`, gitignored, nothing vital ever there): anything vital goes to its home by type, tools and scripts into the repo; clean scratch only by deleting your own files by name (DECISIONS "Where data lives (B3)", Dan 2026-11-03).
 
-> **Project focus (R102, Dan 2026-10-15) - the ONLY scope, in order:** (1) wiring sorted so Dan can build the harnesses; (2) ECU base maps; (3) ECU CAN config written and checked; (4) CSB3 config finished. Open a BACKLOG row only for a blocker of one of them.
+> **Project focus (R102, Dan 2026-10-15) - the ONLY scope, in order:** (1) wiring sorted so Dan can build the harnesses; (2) ECU base maps; (3) ECU CAN config written and checked; (4) CSB3 config finished. Open a BACKLOG row only for a blocker of one of them. The whole project goal and these four as finish lines F1 to F4: `GOAL.md`.
 
 > **Current work:** `STATE.md` (Current Goal and Next Single Step).
 

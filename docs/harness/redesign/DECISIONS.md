@@ -11,6 +11,7 @@ end, under "Entries (append only)", in this format:
   - Status: current | superseded by <ID> | withdrawn
   - Context: why it came up
   - Decision: what was decided
+  - Tests: the file or check that fails when it is broken (or No test: why none can hold it)
   - Rejected: the options not taken
   - Supersedes: <ID / entry name> or none
   - Reopen if: what would bring it back
@@ -1775,3 +1776,13 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: b) the 12 mm stud with pockets in the belly pan floor.
   - Supersedes: the 3 mm strap numbers in the spec comments (R155, N37) where they differ.
   - Reopen if: the rebuilt model shows an overlap or a wall under the limits that the test builds did not.
+- **T1 a: the workstation files in this repo are updated; the goal and finish list get a file (Dan, 2026-12-27)**
+  - Status: current. Dan tapped "a) Yes" on card T1 ("The workstation files in this repo are out of date. Update them now?"), 2026-12-27 15:21 ET.
+  - Context: the repo's copies were behind the workstation-core template (plugin 7342b5837348, repo 1dc4dd28c050), and the repo had no goal file. The template now wants the goal and finish list in `GOAL.md` (workstation D-2026-12-27-new-work-names-its-goal-line).
+  - Decision: refresh `.github/pr-closeout-check.py` and `.github/registry-check.py`; stamp `repo-profile.json`. `00-state-protocol.md` stays the repo's own version and takes the template's new lines (a decision names its test, a rule is written once, rule files stay short) by hand. `GOAL.md` is written from Dan's own words: the goal is his project goal; the finish list is the four goals of R102, in his order, with the fuse boxes under F1 as in BACKLOG row 107.
+  - Difference found: the project goal is wider than R102. Engine data and motor blueprint, power, turbo and intercooler calculations, assembly and first start are in the goal but not in R102's "only scope". R102 stands; `GOAL.md` lists them as not on the finish list yet (agent pick; Dan adds a line when he wants one worked on).
+  - From now on the workstation files here update without a question (workstation D-2026-12-27-repo-files-update-themselves); a file changed in this repo is never overwritten.
+  - Tests: `.github/pr-closeout-check.py` (its three rule marks, on every pull request); the workstation `template_drift.py` (0 behind). No test holds the wording of the goal: only Dan can say it is right.
+  - Rejected: the template's `no-claude-md` check and its two scripts (B2 a keeps the one-line `CLAUDE.md`); adding the wider goal parts as finish lines (it would widen R102 without Dan).
+  - Supersedes: nothing.
+  - Reopen if: Dan changes the goal or R102.
