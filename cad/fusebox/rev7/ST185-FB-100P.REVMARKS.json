@@ -47,6 +47,17 @@
    "item": 1,
    "sheet": "step:2",
    "note_text": "C-strap assemblies go in as built units"
+  },
+  {
+   "rev": "AK",
+   "item": 2,
+   "note_text": "base AC"
+  },
+  {
+   "rev": "AK",
+   "item": 1,
+   "sheet": "step:2",
+   "note_text": "C-strap assembly FB-119 rev B: 2 mm strap, FHS-M5-10 stud"
   }
  ],
  "renumbered": "2026-12-16: AH marks follow the BOM renumbering when FB-119 became item 1 (base 1->2, pan 2->3, 2R8 17->16, HHB-M5x12 23->21, NHX-M8 27->24, NL5ss 28->25, WSL-M8 32->29)"

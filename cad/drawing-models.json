@@ -110,27 +110,27 @@
    "pdf": "fusebox/rev7/drawings/ST185-FB-100P.pdf",
    "revlog": "fusebox/rev7/ST185-FB-100P.REVLOG.md",
    "steps": {
-    "fusebox/rev8/Power_Base_PA12_printed.step": "57d25ba63b94d01c",
+    "fusebox/rev8/Power_Base_PA12_printed.step": "2868d5cccc4f7fbc",
     "fusebox/rev8/Power_Pan_PA12_printed.step": "267338aa50253706",
     "fusebox/rev8/Power_Cover_PA12_printed.step": "58f12831c90f65ae",
     "fusebox/rev8/Power_BarNeg_CuC110_25x6p35_L105.step": "ef252e0e39339b0a",
     "fusebox/rev8/Power_Bar_Power_CuC110_25x6p35_POS_bus_L226.step": "d781d2285701df76",
-    "fusebox/rev8/Power_Strap_Out_CuC110_15x3_C.step": "a2814e793ca8ab2e",
-    "fusebox/rev7/ST185-FB-117_model.step": "21da736ece410a68",
-    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "2ee9aa5be6245317",
-    "fusebox/rev8/Power_CStrap_Assy.step": "17d95b85c3b11345"
+    "fusebox/rev8/Power_Strap_Out_CuC110_15x2_C.step": "9a25871a6d938363",
+    "fusebox/rev7/ST185-FB-117_model.step": "a1e754813c537bcb",
+    "fusebox/rev8/Power_NutHolder_PA12_printed.step": "5c7eafcb24b0baa0",
+    "fusebox/rev8/Power_CStrap_Assy.step": "a1beb9ba597264c9"
    },
    "ci": {
-    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "b92b12c895489228",
+    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Base_PA12_printed": "ec1fa0a376ba6cfd",
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Pan_PA12_printed": "150dd06478c83bdd",
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_Cover_PA12_printed": "72d9365e142e70b7",
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_BarNeg_CuC110_25x6p35_L105": "2d260a611cf2195a",
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Bar_Power_CuC110_25x6p35_POS_bus_L226": "32d258988577cf3d",
-    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x3_C": "ef36e4147c0427f5",
-    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "2cc454081ebf7b66"
+    "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x2_C": "ae8077b3a8781c11",
+    "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "9217a35fbce793f2"
    },
-   "rev": "AJ.01",
-   "pdf_sha": "358167b3c0ff9f8c"
+   "rev": "AK",
+   "pdf_sha": "b44257492280fde0"
   },
   "ST185-FB-101": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-101.pdf",
@@ -460,11 +460,6 @@
    },
    "rev": "B",
    "pdf_sha": "ef0000c9c76c4046"
-  }
- },
- "regen_pending": {
-  "ST185-FB-100P": {
-   "reason": "model changed 2026-12-27 (O8 a: 2 mm strap with narrow lips); redraw pending, one approval card each"
   }
  }
 }
