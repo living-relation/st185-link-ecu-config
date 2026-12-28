@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-118",
- "pdf_sha": "89f262da4c49f888",
+ "pdf_sha": "3de21af3582e49ff",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -9,7 +9,7 @@
   "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL.",
   "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-2 (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b11.0\n  X.XX  \u00b10.76\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.3\n  X.X   \u00b10.3\n  X.XX  \u00b10.3\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
  "process_kind": "printed",
@@ -34,6 +34,7 @@
  "faceted_edges": [],
  "aux_views": [],
  "dims_made_ordinate": [],
+ "typed_hidden_warnings": [],
  "sizes_missing": [],
  "leaders_not_bent": [],
  "leader_crossings": [],
@@ -95,9 +96,27 @@
  ],
  "shown_decimals_fewer": [],
  "typed_decimals_differ": [],
- "added_tolerances": [],
+ "added_tolerances": [
+  {
+   "sheet": 1,
+   "text": "36.5 +0/-0.3 TOP"
+  },
+  {
+   "sheet": 2,
+   "text": "SLOT 5.5 \u00b10.2 WIDE, OPEN AT THE LAND SIDE ROUND END R2.75 ON THE POCKET CENTRE"
+  },
+  {
+   "sheet": 2,
+   "text": "HEX POCKET 8.3 \u00b10.2 ACROSS FLATS"
+  },
+  {
+   "sheet": 2,
+   "text": "35.5 +0/-0.3 STEP"
+  }
+ ],
  "rev_marks": {
-  "B": 3
+  "B": 3,
+  "C": 4
  },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
@@ -111,12 +130,33 @@
   "rev_held": false,
   "by": "",
   "date": "",
-  "revlog_date": "2026-12-27",
+  "revlog_date": "2026-12-28",
   "problems": []
  },
  "note_flags": 0,
  "note_flag_problems": [],
- "accepted": [],
+ "accepted": [
+  {
+   "item": "tolerance beside a size: 36.5 +0/-0.3 TOP (sheet 1)",
+   "by": "DG",
+   "why": "Dan U1 a, 2026-12-28 (DECISIONS 'U1 a')"
+  },
+  {
+   "item": "tolerance beside a size: 35.5 +0/-0.3 STEP (sheet 2)",
+   "by": "DG",
+   "why": "Dan U1 a, 2026-12-28 (DECISIONS 'U1 a')"
+  },
+  {
+   "item": "tolerance beside a size: HEX POCKET 8.3 \u00b10.2 ACROSS FLATS (sheet 2)",
+   "by": "DG",
+   "why": "Dan U1 a, 2026-12-28 (DECISIONS 'U1 a')"
+  },
+  {
+   "item": "tolerance beside a size: SLOT 5.5 \u00b10.2 WIDE, OPEN AT THE LAND SIDE ROUND END R2.75 ON THE POCKET CENTRE (sheet 2)",
+   "by": "DG",
+   "why": "Dan U1 a, 2026-12-28 (DECISIONS 'U1 a')"
+  }
+ ],
  "checks_off": [],
  "typed_sizes_unused": [],
  "blank_materials": [],
@@ -189,12 +229,17 @@
   ]
  },
  "rev_record": {
-  "rev": "B.01",
+  "rev": "C",
   "material": "PA12 (HP MJF)",
   "finish": "",
   "tolerances": [
-   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B11.0\\N X.XX \\U00B10.76\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
-   [],
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.3\\N X.X \\U00B10.3\\N X.XX \\U00B10.3\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   [
+    "35.5 +0/-0.3 STEP",
+    "36.5 +0/-0.3 TOP",
+    "HEX POCKET 8.3 \u00b10.2 ACROSS FLATS",
+    "SLOT 5.5 \u00b10.2 WIDE, OPEN AT THE LAND SIDE ROUND END R2.75 ON THE POCKET CENTRE"
+   ],
    ""
   ],
   "threads": "",
@@ -203,7 +248,7 @@
  },
  "rev_previous": {
   "record": {
-   "rev": "B",
+   "rev": "B.01",
    "material": "PA12 (HP MJF)",
    "finish": "",
    "tolerances": [
@@ -217,14 +262,70 @@
   },
   "file": "ST185-FB-118.checks.json"
  },
- "rev_changes": [],
+ "rev_changes": [
+  {
+   "what": "tolerances",
+   "was": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B11.0\\N X.XX \\U00B10.76\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ],
+   "now": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.3\\N X.X \\U00B10.3\\N X.XX \\U00B10.3\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [
+     "35.5 +0/-0.3 STEP",
+     "36.5 +0/-0.3 TOP",
+     "HEX POCKET 8.3 \u00b10.2 ACROSS FLATS",
+     "SLOT 5.5 \u00b10.2 WIDE, OPEN AT THE LAND SIDE ROUND END R2.75 ON THE POCKET CENTRE"
+    ],
+    ""
+   ]
+  }
+ ],
  "rev_changes_accepted": [],
  "rev_change_problems": [],
  "covered_lines_unchecked": [],
  "build_warnings": [],
  "release_warnings": [],
  "open_items": [],
- "accepted_items": [],
+ "accepted_items": [
+  {
+   "rule": "58",
+   "key": "added_tolerances",
+   "text": "tolerance beside a size: 36.5 +0/-0.3 TOP (sheet 1)",
+   "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
+   "when": "review",
+   "by": "DG",
+   "why": "Dan U1 a, 2026-12-28 (DECISIONS 'U1 a')"
+  },
+  {
+   "rule": "58",
+   "key": "added_tolerances",
+   "text": "tolerance beside a size: SLOT 5.5 \u00b10.2 WIDE, OPEN AT THE LAND SIDE ROUND END R2.75 ON THE POCKET CENTRE (sheet 2)",
+   "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
+   "when": "review",
+   "by": "DG",
+   "why": "Dan U1 a, 2026-12-28 (DECISIONS 'U1 a')"
+  },
+  {
+   "rule": "58",
+   "key": "added_tolerances",
+   "text": "tolerance beside a size: HEX POCKET 8.3 \u00b10.2 ACROSS FLATS (sheet 2)",
+   "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
+   "when": "review",
+   "by": "DG",
+   "why": "Dan U1 a, 2026-12-28 (DECISIONS 'U1 a')"
+  },
+  {
+   "rule": "58",
+   "key": "added_tolerances",
+   "text": "tolerance beside a size: 35.5 +0/-0.3 STEP (sheet 2)",
+   "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
+   "when": "review",
+   "by": "DG",
+   "why": "Dan U1 a, 2026-12-28 (DECISIONS 'U1 a')"
+  }
+ ],
  "accept_notes": [],
  "ready": true,
  "release_ready": true

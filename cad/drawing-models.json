@@ -445,8 +445,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "9217a35fbce793f2"
    },
-   "rev": "B.01",
-   "pdf_sha": "89f262da4c49f888"
+   "rev": "C",
+   "pdf_sha": "3de21af3582e49ff"
   },
   "ST185-FB-119": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-119.pdf",

@@ -50,6 +50,8 @@ REG = CDC.register()                   # the current rev of every drawing (cad/D
 # Tolerance block (Dan 2026-12-22, card O2, replaces K9 a's printed ISO 2768 rows): every fuse box drawing prints the handbuilt-cad
 # template's one simple block for its process (DRAWING-RULES 58: TOLERANCES, X.X / X.XX rows, ANGLES, the ASME line). No block is
 # typed here: finish() drops any 'tol' a spec carries, so the engine fills it from the sheet's units and the part's process.
+# Two exceptions, each a block Dan gave himself for that one drawing (DECISIONS): ST185-FB-117 (O9 a, 2026-12-28; put back below) and
+# ST185-FB-118 (U1 a, 2026-12-28; specs_inspect._fb118 sets it after finish()).
 
 
 def finish(p):
@@ -90,7 +92,7 @@ for k in keys:
         sp = run_fb117.spec(mdl)
         tol = sp['tol']
         finish(sp)
-        sp['tol'] = tol         # the one exception to finish(): Dan's own block for this drawing (O9 a, 2026-12-28, DECISIONS)
+        sp['tol'] = tol         # an exception to finish(): Dan's own block for this drawing (O9 a, 2026-12-28, DECISIONS)
         part.make_part(sp, 'out/%s/%s.pdf' % (JOB, sp['pn']), None, 'previews/%s' % sp['pn'])
         print('OK', k, sp['pn'], sp['rev'], 'checks ok' if sp['_checks']['ok'] else 'CHECKS FAIL', flush=True)
         continue
