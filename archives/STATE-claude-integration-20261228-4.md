@@ -13,7 +13,7 @@ Updated: 2026-12-28 -- Claude, fuse box drawings thread
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box: five strap drawings merged. Dan on O9 (2026-12-28): changes needed, the +-2 row is too loose; the new value is asked by the main chat (DECISIONS "O9 b"), no redraw until then. Queued: U1, U2 (EFI lug), U3 to U9 (approvals, after the +-2 value); then FB-117 / 118 approvals (letter V).
+- [NEXT] Fuse box: five strap drawings merged. Dan on O9 (2026-12-28): changes needed, the +-2 row is too loose; the new value is asked by the main chat (DECISIONS "O9 b"), no redraw until then. Queued: U1, U2 (EFI lug), U3 to U9 (approvals, after the +-2 value); then FB-117 / 118 approvals.
 
 ## Pointers
 - Branch_States: generated
