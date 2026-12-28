@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-117",
- "pdf_sha": "d42fbc0cb0b70418",
+ "pdf_sha": "86ce8de35d2259bb",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -37,6 +37,7 @@
  "faceted_edges": [],
  "aux_views": [],
  "dims_made_ordinate": [],
+ "typed_hidden_warnings": [],
  "sizes_missing": [],
  "leaders_not_bent": [],
  "leader_crossings": [],
@@ -174,7 +175,13 @@
  },
  "note_flags": 0,
  "note_flag_problems": [],
- "accepted": [],
+ "accepted": [
+  {
+   "item": "tolerance beside a size: \u23005.0 +0.08/0 THRU (sheet 3)",
+   "by": "DG",
+   "why": "Dan V1 a, 2026-12-28: the stud maker's hole size for the press-in stud FHS-M5-10 (DECISIONS 'V1 a')"
+  }
+ ],
  "checks_off": [],
  "typed_sizes_unused": [],
  "blank_materials": [],
@@ -370,17 +377,19 @@
  "covered_lines_unchecked": [],
  "build_warnings": [],
  "release_warnings": [],
- "open_items": [
+ "open_items": [],
+ "accepted_items": [
   {
    "rule": "58",
    "key": "added_tolerances",
    "text": "tolerance beside a size: \u23005.0 +0.08/0 THRU (sheet 3)",
    "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
-   "when": "review"
+   "when": "review",
+   "by": "DG",
+   "why": "Dan V1 a, 2026-12-28: the stud maker's hole size for the press-in stud FHS-M5-10 (DECISIONS 'V1 a')"
   }
  ],
- "accepted_items": [],
  "accept_notes": [],
- "ready": false,
- "release_ready": false
+ "ready": true,
+ "release_ready": true
 }
