@@ -1,7 +1,7 @@
 # STATE (max 30 lines, overwrite only)
 Repo: st185-link-ecu-config
 Branch: claude/integration
-Last_Verified_SHA: 9b109350
+Last_Verified_SHA: cfaa16a1
 Updated: 2026-12-28 -- Claude, fuse box drawings thread
 
 ## Current Goal
