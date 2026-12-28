@@ -1825,3 +1825,13 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: guessing a value; redrawing FB-117 before the value is known.
   - Supersedes: nothing.
   - Reopen if: Dan's value arrives (then: FB-117 first, and the list above).
+- **O9 a (second card): the general tolerance block of ST185-FB-117 is Dan's own: X +-0.5, X.X +-0.25, X.XX +-0.15 (Dan, 2026-12-28)**
+  - Status: current. Answers "O9 b" (the +-2 row is too loose) for FB-117; row O9 is off `docs/NEEDS-DAN.md`.
+  - Context: the main chat's card asked "O9: What general tolerance should replace +-2 mm on the copper strap drawing?" Dan chose "a) +-0.5 / +-0.25 / +-0.15" (2026-12-28 09:46 ET); beside it the card said: "Whole, one and two decimal sizes. Realistic for hand-bent copper." The template's table gave this bent, sawn bar X +-2, X.X +-1.5, X.XX +-0.76.
+  - Decision: FB-117 carries Dan's block as the engineer's own block in its drawing spec (`cad/drawings/run_fb117.py`, spec `tol`; the template's rule 58: the engineer's own block wins): whole-number sizes +-0.5, one-decimal sizes +-0.25, two-decimal sizes +-0.15, angles as the template has them. No plugin change. The drawing is re-made as a drawing-only change (rev F.01) and goes to Dan for approval (V1).
+  - The sizes named in the first O9 proposal need nothing beside them now: the block gives web 19.4 and height 40.5 the proposed +-0.25, and web 15.75, 19.07, 69.29 and the flat pattern positions +-0.15 (the proposal: +-0.25 / +-0.15). Hole 5.5 takes the block (+-0.25; the proposal's +-0.1 is not given). The stud hole keeps its callout 5.0 +0.08 / 0, the stud maker's hole size for the press-in stud; under the template's rule 58 it counts as a tolerance beside a size, which only Dan accepts with his initials, so it is asked with the approval (V1) and not accepted by an agent.
+  - The other drawings that carry `X +-2` (list in "O9 b") are not changed by this answer: question T2 (main chat, 2026-12-28) asks where their new values go.
+  - Tests: `cad/fusebox/rev7/drawings/ST185-FB-117.checks.json` (`tol_block` holds the printed block; `added_tolerances` lists the stud hole until Dan accepts it) and `cad/check_drawings_current.py` (drawing fingerprint); no repo check compares the block's numbers with this entry.
+  - Rejected: a value picked by an agent; changing the plugin from this repo; putting the block on other drawings before T2 is answered.
+  - Supersedes: the O2 line "never a block typed in this repo" for this one drawing, on Dan's own values.
+  - Reopen if: Dan gives other values, or T2 moves the values into the template's table (then the spec's own block can go).
