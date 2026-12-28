@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-117",
- "pdf_sha": "01c64fb9051c8412",
+ "pdf_sha": "d42fbc0cb0b70418",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -12,10 +12,11 @@
   "MILL THE SLOTS AND DRILL THE HOLES ON THE FLAT BLANK. DO NOT REMOVE THE TIN.",
   "BEND B1 ON THE NECK ONLY: THE TWO LIPS STAY FLAT."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b11.5\n  X.XX  \u00b10.76\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.25\n  X.XX  \u00b10.15\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
  "process_kind": "bent",
+ "build_direction": null,
  "process_route": "bent",
  "process_confirmed": false,
  "tangent_lines_trimetric": 4,
@@ -145,10 +146,16 @@
  ],
  "shown_decimals_fewer": [],
  "typed_decimals_differ": [],
- "added_tolerances": [],
+ "added_tolerances": [
+  {
+   "sheet": 3,
+   "text": "\u23005.0 +0.08/0 THRU"
+  }
+ ],
  "rev_marks": {
   "E": 1,
-  "F": 4
+  "F": 4,
+  "G": 1
  },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
@@ -162,7 +169,7 @@
   "rev_held": false,
   "by": "",
   "date": "",
-  "revlog_date": "2026-12-27",
+  "revlog_date": "2026-12-28",
   "problems": []
  },
  "note_flags": 0,
@@ -311,28 +318,69 @@
   ]
  },
  "rev_record": {
-  "rev": "F",
+  "rev": "G",
   "material": "2.00 x 15.00 COPPER C110\nFLAT BAR, TINNED",
   "finish": "",
   "tolerances": [
-   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B11.5\\N X.XX \\U00B10.76\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
-   [],
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.15\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   [
+    "\u23005.0 +0.08/0 THRU"
+   ],
    ""
   ],
   "threads": "",
   "process": "saw, mill, press_brake",
   "welds": []
  },
- "rev_previous": null,
- "rev_changes": [],
+ "rev_previous": {
+  "record": {
+   "rev": "F",
+   "material": "2.00 x 15.00 COPPER C110\nFLAT BAR, TINNED",
+   "finish": "",
+   "tolerances": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B11.5\\N X.XX \\U00B10.76\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ],
+   "threads": "",
+   "process": "saw, mill, press_brake",
+   "welds": []
+  },
+  "file": "ST185-FB-117.checks.json"
+ },
+ "rev_changes": [
+  {
+   "what": "tolerances",
+   "was": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B11.5\\N X.XX \\U00B10.76\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ],
+   "now": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.15\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [
+     "\u23005.0 +0.08/0 THRU"
+    ],
+    ""
+   ]
+  }
+ ],
  "rev_changes_accepted": [],
  "rev_change_problems": [],
  "covered_lines_unchecked": [],
  "build_warnings": [],
  "release_warnings": [],
- "open_items": [],
+ "open_items": [
+  {
+   "rule": "58",
+   "key": "added_tolerances",
+   "text": "tolerance beside a size: \u23005.0 +0.08/0 THRU (sheet 3)",
+   "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
+   "when": "review"
+  }
+ ],
  "accepted_items": [],
  "accept_notes": [],
- "ready": true,
- "release_ready": true
+ "ready": false,
+ "release_ready": false
 }
