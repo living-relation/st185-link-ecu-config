@@ -1,7 +1,7 @@
 # STATE (max 30 lines, overwrite only)
 Repo: st185-link-ecu-config
 Branch: claude/integration
-Last_Verified_SHA: e75f8ac7
+Last_Verified_SHA: 572ab21d
 Updated: 2026-12-27 -- Claude, fuse box drawings thread
 
 ## Current Goal
@@ -13,7 +13,7 @@ Updated: 2026-12-27 -- Claude, fuse box drawings thread
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box: 2 mm strap in the model (hub file v7). Drawn: FB-117 rev F, FB-118 rev B.01, FB-101 rev AC; open questions O9 and U1 (tolerances), then their approval cards. Next drawings: FB-119, 100P; EFI lug question. Cards wait: FB-115, 116, 100B, 100L.
+- [NEXT] Fuse box: 2 mm strap in the model (hub file v7). Drawn: FB-117 rev F, FB-118 rev B.01, FB-101 rev AC, FB-119 rev B; open questions O9 and U1 (tolerances), then their approval cards. Next drawing: FB-100P; EFI lug question. Cards wait: FB-115, 116, 100B, 100L.
 - [NEXT] Side work, .tbh only: originals locked (.claude/rules/locked-originals.md); .tbh builds from its own copies. Shield fix merged in Harness Designer, 2026-12-22 installer and dated .tbh on DansPC; waits on Dan's review; daily watch reports new differences only.
 
 ## Pointers
