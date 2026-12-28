@@ -1814,3 +1814,14 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: typing a block in this repo (Dan O2, 2026-12-22); re-making every approved printed drawing today only for the block.
   - Supersedes: nothing.
   - Reopen if: Dan gives a build direction or other block numbers.
+- **O9 b: changes needed on the FB-117 tolerances; "2mm is too large of a tolerance" (Dan, 2026-12-28)**
+  - Status: open. The new value is not given yet; the main chat asks Dan for it. FB-117 rev F is not redrawn until then, and O9 stays in `docs/NEEDS-DAN.md`.
+  - Context: card O9 asked to accept the proposed tolerances for the copper strap drawing ST185-FB-117 rev F. Dan chose "b) Changes needed" (2026-12-28 09:35 ET) and wrote: "2mm is too large of a tolerance". Read (main chat and this thread, not confirmed by Dan) as the `X +-2` row of the drawing's general tolerance block, the value every whole-number size (5, 10, 15) takes.
+  - Where the row comes from: the drawing template's own table (handbuilt-cad `drawing/dwg.py` `TOL_STD`), by how the part is made. In millimetres every row of that table has `X +-2` (large weldments +-5); it is the twin of the inch block's `.X +-.1`. Nothing in this repo sets it: since O2 (2026-12-22) no block is typed here and `cad/drawings/run_fb_rev8.py` drops a spec's `tol`.
+  - Which fuse box drawings carry `X +-2` today: ST185-FB-101 rev AC, -114 rev B.06 (approved, O4), -115 and -116 rev E.04, -117 rev F, -118 rev B.01, -119 rev B, and the box assemblies -100P rev AK, -100L rev AA.02, -100B rev T.02. Not: -102, -103, -105 to -109, -111, -112 (ISO 2768-c, by size range: +-0.2 up to 3, +-0.3 to 6, +-0.5 to 30, +-0.8 to 120, +-1.2 to 400) and -113 (ISO 2768-m); they would take the template's block at their next redraw. FB-101 rev AB.05 was approved (N9 a) on ISO 2768-c, so rev AC's block is looser than what Dan approved; its approval question (U3) says so now.
+  - Can it be set per drawing without changing the template: for a part drawing yes, the template takes the engineer's own block text in the drawing's spec (`tol`; its rule 58: "The engineer's own block wins"), in the sheet's units. FB-117 has its own run script, which passes it on; for the other parts `run_fb_rev8.py` would have to stop dropping it and `.claude/rules/cad-part-drawings.md` (the O2 line) would change with Dan's word. For an assembly drawing no: the template ignores a spec `tol` there and always prints its generic block. A value changed in the template's table reaches every drawing at its next redraw.
+  - Decision: none yet beyond "the +-2 row is too loose". No drawing is changed on this entry.
+  - No test: an open answer; nothing to hold until Dan gives the value.
+  - Rejected: guessing a value; redrawing FB-117 before the value is known.
+  - Supersedes: nothing.
+  - Reopen if: Dan's value arrives (then: FB-117 first, and the list above).
