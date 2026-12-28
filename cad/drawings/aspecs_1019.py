@@ -142,7 +142,7 @@ _ORDER = ('machined', 'sr:FHS-', 'sr:NHX-', 'printed')     # strap, stud, top nu
 def fb_cstrap():
     """The model's Power_CStrap_Assy (build_fusion.cstrap_assembly): station 0's strap, nut holder, SR FHS stud and SR top nut, in the
     model's own frame (the IN row's first station; the C opens toward -sgn x). Items and quantities from the model BOM rows whose
-    parent is the subassembly; the step sheets follow FB-117 sheet 2 (stud and bend on the blank) and the holder note (FB-118)."""
+    parent is the subassembly; the stud's press step and its first-part test are here, not on FB-117 (rev F is the bare bent bar)."""
     ch = aspecs.load_children('src/st185_fusebox_rev8/%s.step' % CSTRAP)
     rows = [r for r in aspecs.bom_rows() if r.get('parent') == CSTRAP]
     n_of = next(r['qty'] for r in aspecs.bom_rows() if r['component'] == CSTRAP and r['kind'] == 'assembly')
@@ -163,21 +163,23 @@ def fb_cstrap():
                   or (k not in ('machined', 'printed') and i['pn'].startswith(k))) for k in ('machined', 'FHS-', 'NHX-', 'printed')}
     shapes_of = {k: next(i['shapes'] for i in items if i['item'] == n) for k, n in it.items()}
     sgn0 = -1 if S.AMI_SLOTS['IN'] else +1          # station 0: the first IN-row station (build_fusion ami order)
-    out = -sgn0 * 25.0                               # pulled out of the C's open side
+    out = -sgn0 * 34.0                               # pulled out of the C's open side, clear of the lug leg in the view
+    # the holder and its nut are put together apart, so that step comes first and the strap's own sequence starts at step 2 (template
+    # rule 31a: every step shows what the steps before it fitted); step 3 brings the two together
     stages = [[
-        dict(no=1, title='FHS STUD INTO THE STRAP, HEAD FLUSH ON THE INSIDE FACE',
-             subtitle='SHOWN BENT: PRESS IT ON THE FLAT BLANK, BEFORE THE BENDS (FB-117)', base=[it['machined']], move=[(it['FHS-'], (0, 0, 15))]),
-        # step 2 is done away from the strap, so it shows only the holder and the nut: the nut's dotted line drops straight into
-        # the pocket (its real path); the holder gets no line here, it goes into the C in step 3
-        dict(no=2, title='TOP NUT INTO THE HOLDER POCKET', subtitle='EXPLODED (NOT TO SCALE)', base=[],
+        # the nut's dotted line drops straight into the pocket (its real path); the holder gets no line here, it goes into the C in step 3
+        dict(no=1, title='TOP NUT INTO THE HOLDER POCKET', subtitle='EXPLODED (NOT TO SCALE)', base=[],
              custom=[(it['printed'], s, (0, 0, 0)) for s in shapes_of['printed']] + [(it['NHX-'], s, (0, 0, 15)) for s in shapes_of['NHX-']]),
+        dict(no=2, title='FHS STUD INTO THE STRAP, HEAD FLUSH ON THE INSIDE FACE', restart=True,
+             subtitle='SHOWN BENT: PRESS IT ON THE FLAT BLANK, BEFORE THE BENDS', base=[it['machined']], move=[(it['FHS-'], (0, 0, 15))]),
         dict(no=3, title='HOLDER, NUT IN ITS POCKET, INTO THE C FROM THE OPEN SIDE', subtitle='EXPLODED (NOT TO SCALE)',
              base=[it['machined'], it['FHS-']], move=[(it['printed'], (out, 0, 0)), (it['NHX-'], (out, 0, 0))]),
     ]]
     return dict(title='POWER OUTPUT C-STRAP - ASSEMBLY', pn='ST185-FB-119', items=items, stage_sheets=stages,
-                source='%s.step' % CSTRAP, revlog=os.path.join(aspecs.REV7, 'ST185-FB-119.REVLOG.md'), tol=TOL, rev='A',
+                file='src/st185_fusebox_rev8/%s.step' % CSTRAP, source='%s.step' % CSTRAP, revlog=os.path.join(aspecs.REV7, 'ST185-FB-119.REVLOG.md'), tol=TOL, rev='B',
                 notes=['%d PER CAR, BUILT BEFORE THE STRAP GOES INTO THE POWER BOX (ST185-FB-100P).' % n_of,
-                       'STUD: PRESS FROM THE INSIDE FACE WITH A FLAT PUNCH UNTIL THE HEAD IS FLUSH, ON THE FLAT BLANK BEFORE THE BENDS (FB-117).',
+                       'STUD: PRESS FROM THE INSIDE FACE WITH A FLAT PUNCH UNTIL THE HEAD IS FLUSH, ON THE FLAT BLANK BEFORE THE BENDS. '
+                       'FIRST PART: THE STUD MUST HOLD AN M5 NUT AT 6 N·m WITHOUT TURNING.',
                        'HOLDER: PUSH IT INTO THE C FROM THE OPEN SIDE WITH THE NUT IN ITS POCKET; THE WELL IN THE BASE KEEPS IT THERE.',
                        'THE AMI EAR SCREW THREADS INTO THE TOP NUT AT INSTALL (FB-100P).'])
 

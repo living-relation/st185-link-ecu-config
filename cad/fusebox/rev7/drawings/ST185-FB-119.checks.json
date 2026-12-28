@@ -1,17 +1,17 @@
 {
  "pn": "ST185-FB-119",
- "pdf_sha": "5e86e00edc0a2810",
- "engine_rules": "2026-12-22",
+ "pdf_sha": "ef0000c9c76c4046",
+ "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
  "notes": [
   "14 PER CAR, BUILT BEFORE THE STRAP GOES INTO THE POWER BOX (ST185-FB-100P).",
-  "STUD: PRESS FROM THE INSIDE FACE WITH A FLAT PUNCH UNTIL THE HEAD IS FLUSH, ON THE FLAT BLANK BEFORE THE BENDS (FB-117).",
+  "STUD: PRESS FROM THE INSIDE FACE WITH A FLAT PUNCH UNTIL THE HEAD IS FLUSH, ON THE FLAT BLANK BEFORE THE BENDS. FIRST PART: THE STUD MUST HOLD AN M5 NUT AT 6 N\u00b7m WITHOUT TURNING.",
   "HOLDER: PUSH IT INTO THE C FROM THE OPEN SIDE WITH THE NUT IN ITS POCKET; THE WELL IN THE BASE KEEPS IT THERE.",
   "THE AMI EAR SCREW THREADS INTO THE TOP NUT AT INSTALL (FB-100P)."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b10.3\n  X.XX  \u00b10.20\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b10.3\n  X.XX  \u00b10.13\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "balloon_views": [
   {
@@ -20,6 +20,7 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   },
   {
@@ -28,6 +29,7 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   },
   {
@@ -36,6 +38,7 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   }
  ],
@@ -67,11 +70,14 @@
   }
  ],
  "bom_sheets": [],
+ "bom_order_problems": [],
  "layout_overlaps": [],
+ "typed_scales": [],
+ "typed_scale_problems": [],
  "dim_crossings": [],
  "sheet_refs": [],
  "sheet_ref_problems": [],
- "units_source": "spec",
+ "units_source": "step",
  "units_warnings": [],
  "projection": "third",
  "view_modes": {
@@ -83,12 +89,143 @@
  "ortho_sheet": 1,
  "ortho_scale": "2:1",
  "ortho_warnings": [],
+ "leaders_not_bent": [],
+ "leader_crossings": [],
+ "callouts_on_part": [],
+ "no_tolerance_row": [],
+ "decimals_not_given": [],
+ "shown_decimals_fewer": [],
+ "typed_decimals_differ": [],
+ "added_tolerances": [],
+ "rev_record": {
+  "rev": "B",
+  "material": "",
+  "finish": "",
+  "tolerances": [
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B10.3\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   [],
+   ""
+  ],
+  "threads": "",
+  "process": "",
+  "welds": [],
+  "bom": [
+   {
+    "item": "1",
+    "pn": "ST185-FB-117",
+    "qty": "1",
+    "mfr": "",
+    "mat": "C110 Cu, TINNED"
+   },
+   {
+    "item": "2",
+    "pn": "FHS-M5-10",
+    "qty": "1",
+    "mfr": "",
+    "mat": "400-SERIES STAINLESS"
+   },
+   {
+    "item": "3",
+    "pn": "NHX-M5-0.8 18-8 SS",
+    "qty": "1",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "4",
+    "pn": "ST185-FB-118",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PA12, 3D PRINTED"
+   }
+  ]
+ },
+ "rev_previous": null,
+ "rev_changes": [],
+ "rev_changes_accepted": [],
+ "rev_change_problems": [],
  "asm_tol_ignored": false,
- "rev_marks": {},
+ "notes_refused": [],
+ "notes_trimmed": [],
+ "fastener_finish_warnings": [],
+ "accepted": [],
+ "checks_off": [],
+ "typed_sizes_unused": [],
+ "blank_materials": [],
+ "standards_not_read": [],
+ "typed_sheet_numbers": [],
+ "step_parts": [
+  {
+   "step": 1,
+   "fitted": [],
+   "new": [
+    4,
+    3
+   ],
+   "hidden": []
+  },
+  {
+   "step": 2,
+   "fitted": [
+    1
+   ],
+   "new": [
+    2
+   ],
+   "hidden": []
+  },
+  {
+   "step": 3,
+   "fitted": [
+    1,
+    2
+   ],
+   "new": [
+    4,
+    3
+   ],
+   "hidden": []
+  }
+ ],
+ "step_problems": [],
+ "explode_problems": [],
+ "bom_row_problems": [],
+ "bom_tree": "the assembly STEP has no sub-assemblies",
+ "circuit_boards": [],
+ "threads": [],
+ "thread_warnings": [],
+ "view_follow_warnings": [],
+ "mesh_body_warnings": [],
+ "drafting_warnings": [],
+ "sizes_missing": [],
+ "unclear_dims": [],
+ "repeated_views": {},
+ "rev_marks": {
+  "B": 5
+ },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
+ "rev_marks_grouped": [],
+ "rev_marks_in_table": [],
  "rev_marks_missing": [],
  "revlog_date_problems": [],
+ "approval": {
+  "approved": false,
+  "process": false,
+  "rev_held": false,
+  "by": "",
+  "date": "",
+  "revlog_date": "2026-12-27",
+  "problems": []
+ },
  "note_flags": 0,
- "note_flag_problems": []
+ "note_flag_problems": [],
+ "covered_lines_unchecked": [],
+ "build_warnings": [],
+ "release_warnings": [],
+ "open_items": [],
+ "accepted_items": [],
+ "accept_notes": [],
+ "ready": true,
+ "release_ready": true
 }

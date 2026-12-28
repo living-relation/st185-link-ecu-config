@@ -1,0 +1,30 @@
+{
+ "accumulate": true,
+ "marks": [
+  {
+   "rev": "B",
+   "view": "front",
+   "note_text": "2 mm strap (was 3), taller holder, 10 mm stud (was 12)"
+  },
+  {
+   "rev": "B",
+   "view": "top",
+   "note_text": "strap with two 2.5 slots and a 5.0 neck, holder 17.4 long"
+  },
+  {
+   "rev": "B",
+   "view": "right",
+   "note_text": "2 mm strap (was 3), taller holder, 10 mm stud (was 12)"
+  },
+  {
+   "rev": "B",
+   "bom": 2,
+   "note_text": "stud FHS-M5-10 (was FHS-M5-12)"
+  },
+  {
+   "rev": "B",
+   "note": 2,
+   "note_text": "first-part test of the stud added (was on FB-117 rev E)"
+  }
+ ]
+}
