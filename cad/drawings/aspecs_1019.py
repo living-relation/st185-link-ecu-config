@@ -62,8 +62,9 @@ import fb_labels as L
 _SKIP = ('ST185-FB-101', 'ST185-FB-102', 'ST185-FB-103')     # never the leader target of a label
 
 
-def _nearest(items, at, only=None):
-    """BOM item whose solid is nearest the point `at` (distance to the solid's bounding box), among items with shapes."""
+def _nearest(items, at, only=None, plan=False):
+    """BOM item whose solid is nearest the point `at` (distance to the solid's bounding box), among items with shapes.
+    plan: in plan view only (X, Y), for a point whose height is not the part's own."""
     p = np.array(at, float)
     best = (1e9, None)
     for it in items:
@@ -72,10 +73,24 @@ def _nearest(items, at, only=None):
         for s in it['shapes']:
             b = s.bounding_box()
             lo, hi = np.array(tuple(b.min)), np.array(tuple(b.max))
-            d = np.linalg.norm(np.maximum(0, np.maximum(lo - p, p - hi)))
+            d = np.linalg.norm(np.maximum(0, np.maximum(lo - p, p - hi))[:2 if plan else 3])
             if d < best[0]:
                 best = (d, it['item'])
     return best[1]
+
+
+def _box_step(prefix):
+    """One box's own assembly STEP, written to the work folder from the model's STEP (that one holds all three boxes, and the template's
+    check wants every sub-assembly in the file on this box's parts list). Left out: the other boxes, and the terminals drawn in
+    spare seats as a fit check (`_spare`: reference bodies, not bought, so on no parts list; .claude/rules/cad-part-info.md)."""
+    from build123d import Compound, export_step, import_step
+    root = import_step('src/st185_fusebox_rev8/ST185_fusebox_rev8_assembly.step')
+    while len(root.children) == 1:
+        root = root.children[0]
+    keep = [c for c in root.children if c.label.startswith(prefix) and not c.label.endswith('_spare')]
+    out = 'src/%sbox_only.step' % prefix
+    export_step(Compound(label=prefix + 'box', children=keep), out)
+    return out
 
 
 def fb_power():
@@ -93,7 +108,10 @@ def fb_power():
     top = [dict(w, item=_nearest(it, w['at'], ('6R8', '2R8', 'NSF-M8', 'NHX-M8', 'HHB-M8'))) for w in wires if w['side'] == 'top']
     bot = [w for w in wires if w['side'] == 'bottom']
     tif = _term_item_for(it, ('280756-4', '280755-4', '42281-1', '1-968849-1', '1-968851-1'), 'POWER')   # rev 8: no terminal bodies
-    term = [dict(w, item=_nearest(it, w['at'], ('28075', '42281', '9688')) or tif(w['at'][0], w['at'][1]))
+    # in plan: the small 85 / 86 terminals sit higher than the 30 / 87 ones, so by 3D distance their wires pointed at a 30 / 87 terminal.
+    # '+12 V' prints as '12 V': the drawing template reads a '+' before a number as a typed tolerance (its rule 58)
+    term = [dict(w, text=w['text'].replace('+12 V', '12 V'),
+                 item=_nearest(it, w['at'], ('28075', '42281', '9688'), plan=True) or tif(w['at'][0], w['at'][1]))
             for w in bot if not w['text'].startswith('AMI')]
     term = [w for w in term if w['item'] is not None]
     lugs = [dict(w, item=_nearest(it, w['at'], ('2R5', '3R5', '36161', 'NSF-M5', 'ST185-FB-119'))) for w in bot if w['text'].startswith('AMI')]
@@ -120,7 +138,21 @@ def fb_power():
     st = sp['stage_sheets'][0]          # steps 3 and 4 move 10+ parts each: each gets a full sheet so the balloons spread (R188)
     # step 4 balloons only the parts it adds (the top nut is inside the C-strap assembly now, Dan 2026-12-16)
     st[3]['balloon_base'] = []          # (with base balloons too, the crowded step had no room for the Nord-Lock and M5 nut balloons)
+    # step 5: each cover screw backs out along its own axis, away from the box side it sits in (template rule 25b), not straight up
+    screw = next(i for i in it if i['pn'].startswith('SSH-M3'))
+    b = base['shapes'][0].bounding_box()
+    mid = [(b.min.X + b.max.X) / 2, (b.min.Y + b.max.Y) / 2]
+    def _out(s, d=30.0):
+        q = s.bounding_box()
+        k = 0 if q.size.X > q.size.Y else 1           # the screw's long side is its axis
+        v = [0.0, 0.0, 0.0]
+        v[k] = d if tuple(s.center())[k] > mid[k] else -d
+        return tuple(v)
+    st[4]['move'] = [m for m in st[4]['move'] if m[0] != screw['item']]
+    st[4]['custom'] = [(screw['item'], s, _out(s)) for s in screw['shapes']]
     sp['stage_sheets'] = [st[:2], [st[2]], [st[3]], st[4:]]
+    sp['file'] = _box_step('Power_')      # the box's own tree, for the template's sub-assembly check (rule 102b)
+    sp['real_facets'] = True            # the flats of the base's hook slopes are the design, not a mesh (rule 16c; as FB-101)
     sp.update(tol=TOL, rev='Z.01')      # Z.01 clerical: step sheets split (Dispatch review 2026-10-19); run_fb_rev8.py sets the rev 8 letter
     return sp
 
