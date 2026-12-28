@@ -74,6 +74,9 @@ LISTS = [
     ("Switch panel pin map", "docs/enclosures/csb3-hd34-pinmap.csv", ("cavity",), "hand"),
     ("Fuse box parts list", "cad/fusebox/rev8/fusebox-parts-*.csv", ("group", "item", "part_number"), "hand"),
     ("Wire list per harness", "docs/harness/wirelists/*.csv", ("Wire", "From", "From Pin"), "built"),
+    # .tbh only, no original (Dan 2026-12-28): each is one "(whole file)" row of the log
+    ("Factory wires at the splice points", "factory-wires.csv", ("id",), "hand"),
+    ("Factory parts those wires reach", "factory-parts.csv", ("id",), "hand"),
     ("BOM and shopping list", "docs/sourcing/PROJECT-BOM.csv", ("section", "assembly", "part_number"), "built"),
 ]
 # views of the lists above (spreadsheet twins, the bundle map page): copied and rebuilt, not compared, their data is logged

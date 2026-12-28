@@ -1,0 +1,26 @@
+id,name,near,near_basis,source
+I13,Ignition switch I13,COLUMN,"nearest point of the new loom, approximate",1993 TIS EWD p.33
+C15,"Combination switch plug C15 (A): lights, horn",COLUMN,"nearest point of the new loom, approximate",1993 TIS EWD p.32
+H5,Hazard switch H5,PI,"nearest point of the new loom, approximate",1993 TIS EWD p.33
+RB2,"R/B No.2 (LH kick panel), 30 A POWER fuse",JB1,"nearest point of the new loom, approximate",1993 TIS EWD p.18
+JB3,J/B No.3 (behind the combination meter),CLUSTER,"nearest point of the new loom, approximate",1993 TIS EWD p.25
+J1,Junction connector J1,JB1,"nearest point of the new loom, approximate",1993 TIS EWD p.33
+J2,Junction connector J2,CLUSTER,"nearest point of the new loom, approximate",1993 TIS EWD p.33
+J3,Junction connector J3,CLUSTER,"nearest point of the new loom, approximate",1993 TIS EWD p.33
+J6,Junction connector J6 (for earth),JB1,"nearest point of the new loom, approximate",1993 TIS EWD p.33
+IF1,Cowl to floor wire plug IF1 (LH kick panel),JB1,"nearest point of the new loom, approximate",1993 TIS EWD p.42
+P2,Parking brake switch P2,CSB3,"nearest point of the new loom, approximate",1993 TIS EWD p.33
+A17,A/C control assembly plug A17 (A),PI,"nearest point of the new loom, approximate",1993 TIS EWD p.32
+A18,A/C control assembly plug A18 (B),PI,"nearest point of the new loom, approximate",1993 TIS EWD p.32
+A21,A/C room temp sensor A21,ACAMP32,"nearest point of the new loom, approximate",1993 TIS EWD p.32
+A25,A/C water temp sensor A25,ACAMP32,"nearest point of the new loom, approximate",1993 TIS EWD p.32
+A27,Air mix servo motor A27,ACAMP32,"nearest point of the new loom, approximate",1993 TIS EWD p.32
+IQ3,Cowl to A/C No.2 wire plug IQ3,ACAMP32,"nearest point of the new loom, approximate",1993 TIS EWD p.44
+I2 W,"Factory splice I2 (W, AM1)",BP_R8,"nearest point of the new loom, approximate",1993 TIS EWD p.44
+I2 R-Y,"Factory splice I2 (R-Y, light switch)",BP_R8,"nearest point of the new loom, approximate",1993 TIS EWD p.44
+I2 L,"Factory splice I2 (L, wiper +12 V)",BP_R8,"nearest point of the new loom, approximate",1993 TIS EWD p.44
+I5 Y,"Factory splice I5 (Y, charge lamp)",CLUSTER,"nearest point of the new loom, approximate",1993 TIS EWD p.44
+I8 Y,"Factory splice I8 (Y, A/C sensor common)",RHKICK,"nearest point of the new loom, approximate",1993 TIS EWD p.44
+I9 B-W,"Factory splice I9 (B-W, start)",RHKICK,"nearest point of the new loom, approximate",1993 TIS EWD p.44
+I9 V-R,"Factory splice I9 (V-R, A/C feed)",RHKICK,"nearest point of the new loom, approximate",1993 TIS EWD p.44
+I11 Y,"Factory splice I11 (Y, A/C sensor common)",ACAMP32,"nearest point of the new loom, approximate",1993 TIS EWD p.44
