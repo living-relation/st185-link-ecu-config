@@ -88,7 +88,9 @@ for k in keys:
         import run_fb117
         mdl, _stg = run_fb117.model_steps()
         sp = run_fb117.spec(mdl)
+        tol = sp['tol']
         finish(sp)
+        sp['tol'] = tol         # the one exception to finish(): Dan's own block for this drawing (O9 a, 2026-12-28, DECISIONS)
         part.make_part(sp, 'out/%s/%s.pdf' % (JOB, sp['pn']), None, 'previews/%s' % sp['pn'])
         print('OK', k, sp['pn'], sp['rev'], 'checks ok' if sp['_checks']['ok'] else 'CHECKS FAIL', flush=True)
         continue
