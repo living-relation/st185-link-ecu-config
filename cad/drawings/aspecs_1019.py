@@ -79,6 +79,19 @@ def _nearest(items, at, only=None, plan=False):
     return best[1]
 
 
+# Where on its own terminal or lug a wire label's arrow lands (model X, Y from the wire end), so that no two leaders cross (Dan: no
+# crossing leaders; the template orders a column of labels by the height of their tips). Never another part. Labels not listed: the wire end.
+_TIP = {'POWER box NEG bar, GND stud > ECU power ground splice': (7.26, -2.06),
+        'POWER box NEG bar, GND ID stud': (2.17, -7.33), 'POWER box NEG bar, GND IG stud': (1.62, -7.84),
+        'K-EFI 30': (3.18, -0.23), 'K-FAN 30': (3.18, -0.23), 'K-FAN2 30': (3.17, 1.40),
+        'K-EFI 86': (2.28, -0.40), 'K-FAN 86': (2.28, -0.40), 'K-FAN2 86': (2.29, 0.81)}
+
+
+def _tip(w):
+    d = _TIP.get(w['text']) or _TIP.get(w['text'].split(' > ')[0])
+    return dict(w, at=(w['at'][0] + d[0], w['at'][1] + d[1], *w['at'][2:])) if d else w
+
+
 def _box_step(prefix):
     """One box's own assembly STEP, written to the work folder from the model's STEP (that one holds all three boxes, and the template's
     check wants every sub-assembly in the file on this box's parts list). Left out: the other boxes, and the terminals drawn in
@@ -118,17 +131,17 @@ def fb_power():
     hide_under = [cover['item'], pan['item']]
     sp['label_views'] = [
         dict(title='WHAT EACH FUSE AND RELAY FEEDS (COVER OFF)', view='top', hide=[cover['item']], labels=fuses + relays),
-        dict(title='HARNESS WIRES AT THE BUS STUDS (COVER OFF)', view='top', hide=[cover['item']], text_h=1.8, wires=top),
+        dict(title='HARNESS WIRES AT THE BUS STUDS (COVER OFF)', view='top', hide=[cover['item']], text_h=1.8, wires=[_tip(w) for w in top]),
         # rev 8 (Dan A16 a): no ACPS fuse and no heater relay R1 (a spare; its R123 clip FB-104 is retired, A86 a), so no ACPS wires
         dict(title='HARNESS WIRES AT THE C-STRAP LUGS - SEEN FROM BELOW, BELLY PAN OFF', view='bottom',
              hide=hide_under, text_h=1.8, wires=lugs),
         dict(title='HARNESS WIRES AT THE RELAYS - SEEN FROM BELOW, BELLY PAN OFF', view='bottom',
-             hide=hide_under, text_h=1.8, wires=term),
+             hide=hide_under, text_h=1.8, wires=[_tip(w) for w in term]),
     ]
     for st in sp['stage_sheets'][0]:
         st['title'] = st['title'].replace(' (NOTE 4)', '')
         if st['title'].startswith('TERMINALS'):     # they go in from under the deck: show the step from below (as FB-100L)
-            st.update(view=UNDER, subtitle='EXPLODED, SEEN FROM BELOW (NOT TO SCALE)', balloon_base=[])
+            st.update(view=UNDER, subtitle='EXPLODED, SEEN FROM BELOW', balloon_base=[])
     sp['notes'] = ['SIZES IN BRACKETS ARE FOR REFERENCE. {sheets:label:1..label:4}: WHAT EACH FUSE AND RELAY FEEDS AND THE HARNESS WIRE AT EACH END.',
                    'NEG STUDS: HEX NUT ON A SPLIT WASHER. AMI EAR SCREWS: ON A NORD-LOCK PAIR. FASTENERS ARE SR FASTENERS PARTS.',
                    'M5 BOLTS AND NUTS: 4 N·m MAX (AMI FUSE SHEET).',
@@ -152,6 +165,7 @@ def fb_power():
     st[4]['custom'] = [(screw['item'], s, _out(s)) for s in screw['shapes']]
     sp['stage_sheets'] = [st[:2], [st[2]], [st[3]], st[4:]]
     sp['file'] = _box_step('Power_')      # the box's own tree, for the template's sub-assembly check (rule 102b)
+    sp['scale'] = sp['iso_scale'] = 0.2     # sheet 1 at 1:5: the template's own pick (1:10) was too small to read; at 1:4 the views nearly touch
     sp['real_facets'] = True            # the flats of the base's hook slopes are the design, not a mesh (rule 16c; as FB-101)
     sp.update(tol=TOL, rev='Z.01')      # Z.01 clerical: step sheets split (Dispatch review 2026-10-19); run_fb_rev8.py sets the rev 8 letter
     return sp

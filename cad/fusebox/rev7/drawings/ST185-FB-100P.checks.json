@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-100P",
- "pdf_sha": "a0640222fe9e129f",
+ "pdf_sha": "b44257492280fde0",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -243,31 +243,10 @@
   "iso": "hlr"
  },
  "ortho_sheet": 1,
- "ortho_scale": "1:10",
+ "ortho_scale": "1:5",
  "ortho_warnings": [],
  "leaders_not_bent": [],
- "leader_crossings": [
-  {
-   "sheet": 4,
-   "leader": "POWER box NEG bar, RADLOK- stud > Firewall battery -",
-   "over": "leader of POWER box NEG bar, BAT- stud > Battery - post (trunk)"
-  },
-  {
-   "sheet": 6,
-   "leader": "K-EFI 30 > LOGIC BUS2",
-   "over": "leader of K-EFI 86 > LOGIC BUS1-1"
-  },
-  {
-   "sheet": 6,
-   "leader": "K-FAN 30 > Radiator fan plug (+) 1",
-   "over": "leader of K-FAN 86 > Switched 12 V plug DT06-12SA (glove box) 4"
-  },
-  {
-   "sheet": 6,
-   "leader": "K-FAN2 87 > POWER AMI IN-5",
-   "over": "leader of K-FAN2 30 > Condenser fan plug (+) 1"
-  }
- ],
+ "leader_crossings": [],
  "callouts_on_part": [],
  "no_tolerance_row": [],
  "decimals_not_given": [],
