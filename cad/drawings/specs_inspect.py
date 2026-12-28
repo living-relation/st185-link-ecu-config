@@ -1381,10 +1381,19 @@ def _fb116(p):
 # from Z 4.0 to 28.0, full width. The top steps down 1.0 at X 5.05 (13.75 from the land face) to Z 35.5. From the top: a hex pocket
 # 8.3 across flats (flats facing +-X), centre X -1.45 (7.25 from the land face), Y 0, floor Z 32.35 (4.15 deep), far flat at X 2.7
 # (11.4); a slot 5.5 wide on Y 0, open at the -X face, round end R2.75 on the pocket centre (end at X 1.3 = 10.0), floor Z 28.7 (7.8 deep).
+# Tolerances (rev C): all Dan's own, U1 a, 2026-12-28 (DECISIONS "U1 a"): the general block FB118_TOL (every other line is the template's)
+# and four sizes with their own beside them. An ordinate carries one in its line's name (the template's rule 58), on the right of a view,
+# where the value prints before the name.
+FB118_TOL = ('DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     ±0.3\n  X.X   ±0.3\n  X.XX  ±0.3\n  ANGLES ±1°\n'
+             'INTERPRET PER ASME Y14.5-2018')
+# The four, accepted by Dan word for word as they print (the template's rules 58, 111); nothing else is accepted.
+FB118_ACCEPTED = [{'item': 'tolerance beside a size: ' + t, 'by': 'DG', 'why': "Dan U1 a, 2026-12-28 (DECISIONS 'U1 a')"} for t in (
+    '36.5 +0/-0.3 TOP (sheet 1)', '35.5 +0/-0.3 STEP (sheet 2)', 'HEX POCKET 8.3 ±0.2 ACROSS FLATS (sheet 2)',
+    'SLOT 5.5 ±0.2 WIDE, OPEN AT THE LAND SIDE ROUND END R2.75 ON THE POCKET CENTRE (sheet 2)')]
 FB118_LAYOUT = dict(scale=2)
 FB118_DISPLAY = [
     _o('front', 'u', 'below', (-8.7, -6.8, 4.0), [((8.7, -6.8, 0.0), 'SIDE')], origin_name='LAND'),
-    _o('front', 'v', 'left', (-7.9, -6.8, 0.0), [((-7.9, -6.8, 36.5), 'TOP')], origin_name='BOTTOM'),
+    _o('right', 'v', 'right', (8.7, 6.8, 0.0), [((5.05, 6.8, 36.5), '+0/-0.3 TOP')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (8.7, -6.8, 0.0), [((8.7, 6.8, 0.0), 'SIDE')], origin_name='SIDE'),
 ]
 # Sheet 2 (3:1): the top view (every step along X, the pocket centre, the pocket and slot callouts) over section A-A through the
@@ -1400,12 +1409,12 @@ FB118_SHEET2 = dict(
                                                      ((5.05, -6.8, 36.5), 'STEP')], origin_name='LAND'),
         _o('top', 'v', 'left', (-8.7, -6.8, 28.0), [((-1.45, 0.0, 32.35), 'CENTRE')],
            tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
-        note('top', (-0.74, 2.66, 28.7), 'SLOT 5.5 WIDE, OPEN AT THE LAND SIDE\nROUND END R2.75 ON THE POCKET CENTRE', -30, 24),
-        note('top', (0.62, 3.6, 36.5), 'HEX POCKET 8.3 ACROSS FLATS', 30, 14),
+        note('top', (-0.74, 2.66, 28.7), 'SLOT 5.5 ±0.2 WIDE, OPEN AT THE LAND SIDE\nROUND END R2.75 ON THE POCKET CENTRE', -30, 24),
+        note('top', (0.62, 3.6, 36.5), 'HEX POCKET 8.3 ±0.2 ACROSS FLATS', 30, 14),
         _o('front', 'v', 'left', (-7.9, 0.0, 0.0), [((-8.7, 0.0, 4.0), 'LAND'), ((-8.7, 0.0, 28.0), 'LAND'),
                                                     ((-7.9, 0.0, 28.7), 'SLOT'), ((1.3, 0.0, 32.35), 'POCKET')],
            origin_name='BOTTOM'),
-        _o('front', 'v', 'right', (8.7, 0.0, 0.0), [((8.7, 0.0, 35.5), 'STEP')], origin_name='BOTTOM'),
+        _o('front', 'v', 'right', (8.7, 0.0, 0.0), [((8.7, 0.0, 35.5), '+0/-0.3 STEP')], origin_name='BOTTOM'),
     ])
 
 
@@ -1418,6 +1427,8 @@ def _fb118(p):
     p['chamfers'] = False                            # as sheet 2: the part has no chamfers
     p['dims'] = list(FB118_DISPLAY)
     _mjf(p)
+    p['tol'] = FB118_TOL                             # after run_fb_rev8.finish() dropped the older spec's block
+    p['accepted'] = [dict(a) for a in FB118_ACCEPTED]
     # Notes name only this part (Dan 2026-12-17 / 2026-12-22): no nut, no strap, no assembly number.
     p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=2)]
     p['iso_at'] = (340, 175)

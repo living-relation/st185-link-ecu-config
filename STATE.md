@@ -1,8 +1,8 @@
 # STATE (max 30 lines, overwrite only)
 Repo: st185-link-ecu-config
 Branch: claude/integration
-Last_Verified_SHA: 85bfbd8
-Updated: 2026-12-28 -- Claude, thread "Add factory wires to TB harness"
+Last_Verified_SHA: cfaa16a1
+Updated: 2026-12-28 -- Claude, fuse box drawings thread
 
 ## Current Goal
 - Objective: F1 in GOAL.md (backlog G1), wiring sorted to build. Harness files are complete (Dan 2026-11-21); the live work is the fuse box closeout in Dan's order (DECISIONS "Fuse box closeout order").
@@ -13,7 +13,7 @@ Updated: 2026-12-28 -- Claude, thread "Add factory wires to TB harness"
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Fuse box: on the work PC, enter the stud hole acceptance on FB-117 rev G (approved, V1 a) and redraw FB-118 as rev C with Dan's tolerances (U1 a); then V2 (its approval). T2 a: HB changes the template's table, then redraw the +-2 drawings (FB-114 asked first). Held: U3 to U9. U2 asked.
+- [NEXT] Fuse box: FB-118 rev C drawn with Dan's tolerances (U1 a), V2 asks its approval. FB-117 rev G approved, acceptance entered. T2 a: wait for HB's template change, then redraw the +-2 drawings (FB-114 asked first). Held: U3 to U9. U2 asked (picture sent).
 - [NEXT] Side work, .tbh only: factory wires added at every factory splice point (148 wires, 2026-12-28); waits on Dan's look at it and on the shield review. Difference log: 54 open (2 new: the factory lists). Copy for DansPC not sent yet (PC calls few). Daily watch reports new differences only.
 
 ## Pointers

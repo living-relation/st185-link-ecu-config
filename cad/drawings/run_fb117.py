@@ -136,12 +136,15 @@ def model_steps():
 # General tolerance block: Dan's own values (O9 a, 2026-12-28, DECISIONS "O9 a (second card)"); every other line is the template's.
 TOL = ('DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     ±0.5\n  X.X   ±0.25\n  X.XX  ±0.15\n  ANGLES ±1°\n'
        'INTERPRET PER ASME Y14.5-2018')
+# Accepted by the engineer (the template's rules 58, 111; DECISIONS "V1 a"): the stud hole callout on the FLAT PATTERN sheet, word for word.
+ACCEPTED = [{'item': 'tolerance beside a size: ⌀5.0 +0.08/0 THRU (sheet 3)', 'by': 'DG',
+             'why': "Dan V1 a, 2026-12-28: the stud maker's hole size for the press-in stud FHS-M5-10 (DECISIONS 'V1 a')"}]
 
 
 def spec(mdl):
     """The bent-bar flow of the handbuilt-cad template (DRAWING-RULES 74 - 86b, flat bar stock). Feature names by this part's shape only
-    (Dan 2026-12-22). Hole, slot and lip sizes are on the FLAT PATTERN sheet only (rules 80, 81). No 'mode' and no 'accepted' here: the
-    template's bend checks have to pass on their own (rule 99)."""
+    (Dan 2026-12-22). Hole, slot and lip sizes are on the FLAT PATTERN sheet only (rules 80, 81). No 'mode' and no 'accepted' in
+    'sheet_metal': the template's bend checks have to pass on their own (rule 99). The one line the spec accepts is ACCEPTED, above."""
     from specs_inspect import _o
     x0 = -ST['top_in']
     xwo, xlip = ST['web'][1], ST['web'][1] + ST['lip']
@@ -159,7 +162,7 @@ def spec(mdl):
             _o('front', 'u', 'above', (x0, 0.0, ZT), [((xwo, 0.0, ZT - ro), 'WEB')], origin_name='LEG END'),
         ])
     return dict(project=specs.PROJECT_NAME, job=JOB, file=mdl, process='saw, mill, press_brake', offset=(0, 0, 0),
-                auto_align=False, pn='ST185-FB-117', rev='G', scale=2, units='mm', tol=TOL,
+                auto_align=False, pn='ST185-FB-117', rev='G', scale=2, units='mm', tol=TOL, accepted=ACCEPTED,
                 title='POWER OUTPUT C-STRAP 2 x 15',
                 ordinates=False, overall=False, max_hole_groups=0, hole_callouts=False, chamfers=False,
                 source='Power_Strap_Out_CuC110_15x2_C.step', hidden=False, revlog=os.path.join(REV7, 'ST185-FB-117.REVLOG.md'),

@@ -17,6 +17,31 @@
    "sheet": 2,
    "view": "front",
    "note_text": "land 4 / 28 (was 3.0 / 27.0), slot 28.7 (was 27.7), pocket 32.35 (was 30.35), step 35.5 (new)"
+  },
+  {
+   "rev": "C",
+   "view": "right",
+   "note_text": "height 36.5 +0/-0.3"
+  },
+  {
+   "rev": "C",
+   "page": [
+    160,
+    52
+   ],
+   "note_text": "general tolerance block: X 0.3, X.X 0.3, X.XX 0.3 (was 2 / 1.0 / 0.76)"
+  },
+  {
+   "rev": "C",
+   "sheet": 2,
+   "view": "top",
+   "note_text": "slot width 5.5 +-0.2, pocket 8.3 +-0.2"
+  },
+  {
+   "rev": "C",
+   "sheet": 2,
+   "view": "front",
+   "note_text": "step height 35.5 +0/-0.3"
   }
  ]
 }
