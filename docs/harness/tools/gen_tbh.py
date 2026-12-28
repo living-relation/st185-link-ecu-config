@@ -15,7 +15,10 @@ feeds them; nothing else reads the .tbh or its copies. A difference only warns; 
 
 What goes where (the fork's file format, its docs/file-format.md, schema 4):
   - connector end -> connector (pins = every pin the master names; spare rows = cavity plugs with their plug part)
-  - OEM end -> factory connector (left out of the BOM), split per layout point ("W1 (node)") when it sits at several
+  - OEM end -> a factory splice point: the new wire ends at a splice, and the factory wire (dashed, factory colours, never
+    in the wire BOM or cut list) runs from there to the factory plug and, where it stays live, on to the next factory part
+    (Dan 2026-12-28; the .tbh-only lists factory-wires.csv and factory-parts.csv). A part whose own plug takes the new
+    wire stays a factory connector, split per layout point ("W1 (node)") when it sits at several
   - splice end -> splice (ground / power symbol from its name); terminal end -> ring terminal or flying lead free end
   - resistor / diode end -> a 2-pin connector carrying the part (K3 a: the fork has no inline part)
   - cable screen end -> the cable's shield wire on a bare free end "<cable> screen"; shields take the cable's conductor
@@ -32,6 +35,7 @@ What goes where (the fork's file format, its docs/file-format.md, schema 4):
 import collections
 import csv
 import glob
+import heapq
 import io
 import json
 import math
@@ -104,6 +108,37 @@ NOT_PN = re.compile(r"^(TBD|INTEGRAL|none|solder|screw terminal|flying lead|crim
                     r"in kit|new-wire)", re.I)
 BOX = re.compile(r"^(LOGIC|POWER|BATT-RELAY-BLOCK)$|^K-")   # the fuse-box parts lists count these ends' extras
                                                              # (docs/sourcing/build_project_bom.py BOX)
+
+
+# The factory wires at the splice points (Dan 2026-12-28), .tbh only. factory-wires.csv: one row per factory wire; `from` /
+# `to` = pin:<connector>:<pin>, splice:<splice point>, joint:<factory splice>; `new_wires` join the row's splice point in
+# place of their master end `master_end` (<id>[:<pin>][@<tree point>]). kind `own plug` = no factory wire at that end.
+# factory-parts.csv: factory parts and splices the master does not name, each drawn near a point of the new loom.
+FACTORY = list(csv.DictReader(open(tbh_data.path("factory-wires.csv"), encoding="utf-8")))
+FACTORY_PARTS = {q["id"]: q for q in csv.DictReader(open(tbh_data.path("factory-parts.csv"), encoding="utf-8"))}
+CODES = {"B": "BLK", "W": "WHT", "R": "RED", "G": "GRN", "L": "BLU", "Y": "YEL", "O": "ORN", "V": "VIO", "P": "PNK",
+         "BR": "BRN", "GR": "GRY"}         # Toyota's colour letters (1993 TIS EWD, "wire colors")
+RUN_EXTRA = 100.0            # a factory run is drawn this much longer than the same way along the new loom, so no new wire
+                             # ever takes it as a short cut
+FACTORY_NOTE = ("Dashed = factory wires. The factory manual gives no wire sizes: ignore the size on them. "
+                "A ? after a splice point: read from a 1992 page, not confirmed for 1993.")
+BUTT = "GENERIC CRIMP BUTT SPLICE"
+GENERIC[BUTT] = ("generic", "SPLICE, BUTT, CRIMP, SIZED TO THE TWO WIRES, PART NOT CHOSEN, ADHESIVE HEATSHRINK OVER")
+JOINS = {}                   # (new wire, master end) -> (splice point, its row); None = into the part's own plug
+for _q in FACTORY:
+    _sp = next((_q[k] for k in ("to", "from") if _q[k].startswith("splice:")), None)
+    for _w in _q["new_wires"].split(";"):
+        if _w:
+            JOINS[(_w, _q["master_end"])] = (_sp.split(":", 1)[1], _q) if _q["kind"] != "own plug" else None
+
+
+def join_of(r, s):
+    """(True, splice point and row, or None for the part's own plug) when the factory list covers this master end"""
+    e = r[s + "_id"] + (":" + r[s + "_pin"] if r[s + "_pin"] else "")
+    for k in (e, "%s@%s" % (e, H.place(r, s))):
+        if (r["wire_id"], k) in JOINS:
+            return True, JOINS[(r["wire_id"], k)]
+    return False, None
 
 
 TERM_WIRES = collections.Counter(r[s + "_id"] for r in ROWS if r["wire_id"] for s in ("from", "to")
@@ -232,6 +267,12 @@ class Car:
         self.uses = collections.defaultdict(list)
         self.wires, self.cables = [], collections.OrderedDict()
         self.extras = collections.defaultdict(list)     # part number -> where (housing extras: locks, mates, flanges)
+        self.fwires = []             # the factory wires at the splice points: (wire, {"harness", "row"})
+        self.oem = {}                # factory connector -> its name in the master
+        self.oem_pin = {}            # (factory connector, pin) -> what the master says there
+        self.hang = {}               # factory connector -> (the splice points it hangs from, stub length mm)
+        self.far = {}                # factory part or splice off the new loom -> the tree point it is drawn near
+        self.point = {}              # splice point -> its first new wire's row
         self.oem_split = {i for (t, i), n in self._nodes().items() if t == "OEM" and len(n) > 1}
 
     def _nodes(self):
@@ -317,6 +358,11 @@ class Car:
 
     def end(self, r, s):
         t, i = r[s + "_type"], r[s + "_id"]
+        known, join = join_of(r, s)
+        if join:
+            return self.splice_point(r, s, *join)
+        if t == "OEM" and r["wire_id"] and not known:
+            raise SystemExit("%s %s: factory end %s:%s is not in factory-wires.csv" % (r["wire_id"], s, i, r[s + "_pin"]))
         if t in ("connector", "OEM") or t in INLINE:
             return self.connector(r, s, t)
         if t == "splice":
@@ -363,6 +409,115 @@ class Car:
             return {"type": "free", "freeEndId": k}
         raise SystemExit("unknown end type %r" % t)
 
+    def splice_point(self, r, s, name, row):
+        """the new wire's end at a factory splice point, in place of the factory pin the master names"""
+        if row["colour"] not in re.split(r"[ /()]+", r["oem_wire_colour"]):
+            raise SystemExit("%s: factory-wires.csv %s says %s, the master %s" % (r["wire_id"], row["id"], row["colour"],
+                                                                                 r["oem_wire_colour"]))
+        i = "FS-" + name
+        self.note_item(i, r, s)
+        tpn = r[s + "_terminal_pn"] + " " + r["oem_method"] if r[s + "_type"] == "terminal" else r[s + "_terminal_pn"]
+        pn = "GENERIC SOLDER SPLICE" if re.search("solder", tpn) else BUTT
+        sp = self.spl.setdefault(i, {"id": i, "label": "%s %s%s" % (name, row["colour"], "" if row["status"] ==
+                                                                      "verified" else " ?"), "partNumber": pn})   # short:
+        # the fork cuts a splice's name after about 14 letters
+        if sp["partNumber"] != pn:
+            sp["partNumber"] = BUTT
+        self.point.setdefault(i, r)
+        if r[s + "_type"] == "OEM":
+            self.oem.setdefault(r[s + "_id"], r[s + "_name"] or r[s + "_id"])
+            self.oem_pin.setdefault((r[s + "_id"], r[s + "_pin"]), (r[s + "_desc"], r[s + "_note"] or r["oem_method"]))
+        return {"type": "splice", "spliceId": i}
+
+    def factory_end(self, ref, harness):
+        """an end of a factory wire: a pin of a factory plug, a splice point of ours, or a splice of the factory's own"""
+        kind, name = ref.split(":", 1)
+        if kind == "pin":
+            i, p = name.split(":", 1)
+            c = self.conn.get(i)
+            if c is None:
+                q = FACTORY_PARTS.get(i)
+                if not q and i not in self.oem:
+                    raise SystemExit("factory-wires.csv: %s is not in the master or factory-parts.csv" % i)
+                note = ("Factory part, stays in the car. Drawn at the %s (%s)." % (q["near_basis"], q["source"]) if q else
+                        "Factory harness: the new wires splice onto this plug's factory leads. Master id %s." % i)
+                c = self.conn[i] = {"id": i, "label": q["name"] if q else self.oem[i], "partNumber": "", "manufacturer": "",
+                                    "description": "", "gender": "none", "notes": note, "backshellPartNumber": "",
+                                    "strainReliefPartNumber": "", "pins": {}, "_kind": "OEM", "factory": True}
+            text, note = self.oem_pin.get((i, p), ("", ""))
+            pin = c["pins"].setdefault(p, {"id": "%s:%s" % (i, p), "label": p, "circuitText": text, "terminalPartNumber": "",
+                                           "sealPartNumber": "", "isCavityPlug": False, "plugPartNumber": "", "notes": note})
+            end = {"type": "pin", "connectorId": i, "pinId": pin["id"]}
+        else:
+            i = "FS-" + name if kind == "splice" else name
+            if kind == "splice" and i not in self.spl:
+                raise SystemExit("factory-wires.csv: no new wire joins at %s" % ref)
+            self.spl.setdefault(i, {"id": i, "label": i, "partNumber": ""})
+            end = {"type": "splice", "spliceId": i}
+        if i in FACTORY_PARTS:
+            self.far[i] = FACTORY_PARTS[i]["near"]
+        if harness not in self.uses[i]:
+            self.uses[i].append(harness)
+        return end
+
+    def factory(self):
+        """the factory wires of factory-wires.csv, each on the sheet of the new wire it carries on from"""
+        rows = [q for q in FACTORY if q["from"]]
+        sheet = {}                                    # end -> the harness whose sheet shows it
+        for q in rows:
+            if q["new_wires"]:
+                h = self.point["FS-" + JOINS[(q["new_wires"].split(";")[0], q["master_end"])][0]]["harness"]
+                q["_sheet"] = h
+                for k in ("from", "to"):
+                    sheet.setdefault(q[k], h)
+        todo = [q for q in rows if not q["new_wires"]]
+        while todo:
+            left = []
+            for q in todo:
+                h = sheet.get(q["from"]) or sheet.get(q["to"])
+                if h:
+                    q["_sheet"] = h
+                    sheet.setdefault(q["from"], h)
+                    sheet.setdefault(q["to"], h)
+                else:
+                    left.append(q)
+            if len(left) == len(todo):
+                raise SystemExit("factory-wires.csv: no way to a splice point from %s" % ", ".join(q["id"] for q in left))
+            todo = left
+        for q in rows:
+            a, b = self.factory_end(q["from"], q["_sheet"]), self.factory_end(q["to"], q["_sheet"])
+            base, _, stripe = q["colour"].partition("-")
+            what = {"stub": "6 in stub", "tap": "tapped, wire stays whole", "cut": "cut here", "onward": "stays in the car",
+                    "lamp lead": "the lamp's own lead"}[q["kind"]]
+            self.fwires.append((
+                {"id": q["id"], "name": "Factory %s, %s (size not known)%s" % (
+                    q["colour"], what, "" if q["status"] == "verified" else " - NOT CONFIRMED FOR 1993"),
+                 "endA": a, "endB": b, "baseColor": CODES[base], "stripeColor": CODES[stripe] if stripe else "",
+                 "gauge": awg("20"), "wireTypeId": "", "routeSegmentIds": [], "circuitId": q["id"], "factory": True},
+                {"harness": q["_sheet"], "row": q}))
+
+    def group(self, find, lead):
+        """the splice points on one factory plug sit side by side at one layout point (sharedRefIds); the plug hangs from
+        there on its stubs"""
+        plug = {}
+        for w, x in self.fwires:
+            q = x["row"]
+            if q["length_mm"] == "":
+                continue
+            ids = [e.get("connectorId") or e.get("spliceId") for e in (w["endA"], w["endB"])]
+            ends = [i for i in ids if i in self.item_node]
+            con = [i for i in ids if i in self.conn]
+            for i in con:
+                ends += [plug.setdefault(i, ends[0])]
+                if self.hang.setdefault(i, [ends[0], float(q["length_mm"])])[1] != float(q["length_mm"]):
+                    raise SystemExit("factory-wires.csv: %s hangs at two lengths" % i)
+            if len({(self.item_node[i], self.item_drop[i]) for i in ends}) != 1:
+                raise SystemExit("factory-wires.csv %s: its splice points sit at different layout points" % q["id"])
+            for i in ends[1:]:
+                a, b = find(ends[0]), find(i)
+                if a != b:
+                    lead[max(a, b)] = min(a, b)
+
     def run(self):
         n = collections.Counter()
         for r in ROWS:
@@ -393,6 +548,7 @@ class Car:
                     c["shieldWireId"] = w["id"]
                 else:
                     c["wireIds"].append(w["id"])
+        self.factory()
         self.share()
 
     def share(self):
@@ -410,6 +566,7 @@ class Car:
 
         def item(e):
             return e.get("connectorId") or e.get("spliceId") or e.get("freeEndId")
+        self.group(find, lead)
         self.twisted = set()
         for c in self.cables.values():
             if "TWISTED" not in part(c["partNumber"])[1] or len(c["wireIds"]) < 2:
@@ -497,6 +654,11 @@ class Car:
         for i, ld in self.lead.items():
             if ld != i:
                 shared[ld].append(i)
+        for i, n in self.far.items():
+            at[find(n)].append(i)
+        plugs = collections.defaultdict(list)           # splice points -> the factory plug they hang from
+        for i, (sp, mm) in self.hang.items():
+            plugs[self.lead[sp]].append((i, mm))
         for n, items in at.items():
             x0, y0 = xy[n]
             vx = sum(xy[m][0] - x0 for m in adj[n])
@@ -510,18 +672,30 @@ class Car:
             # turned (least first) so the parts stay inside the car outline where they can (Dan 2026-12-22: nothing
             # hanging past the bumper)
             turns = [0.0] + [s * math.radians(d) for d in range(15, 181, 15) for s in (1, -1)]
-            score = lambda b: sum(in_body((x0 + r * math.cos(a), y0 + r * math.sin(a))) for a, r in fan(b))
+            order = sorted(items)
+            # (a factory plug hangs 80 further out than its splice points)
+            score = lambda b: sum(in_body((x0 + r * math.cos(a), y0 + r * math.sin(a))) for i, (a, r) in zip(order, fan(b))
+                                  for r in ([r, r + 80] if plugs[i] else [r]))
             base = base + max(turns, key=lambda t: (score(base + t), -abs(t)))
-            for j, (i, (ang, rad)) in enumerate(zip(sorted(items), fan(base))):
+            for j, (i, (ang, rad)) in enumerate(zip(order, fan(base))):
                 typ = ("connector" if i in self.conn else "splice" if i in self.spl else
                        "eyelet" if self.free[i]["kind"] in ("ringTerminal", "eyelet") else "flyingLead")
                 nodes.append({"id": "i:" + i, "type": typ, "refId": i,
                               "position": {"x": round(x0 + rad * math.cos(ang), 1), "y": round(y0 + rad * math.sin(ang), 1)}})
+                if i in self.far:                       # not on the new loom: its factory runs are added below
+                    continue
                 if shared[i]:
                     nodes[-1]["sharedRefIds"] = sorted(shared[i])
+                for c, mm in plugs[i]:
+                    nodes.append({"id": "i:" + c, "type": "connector", "refId": c,
+                                  "position": {"x": round(x0 + (rad + 80) * math.cos(ang), 1),
+                                               "y": round(y0 + (rad + 80) * math.sin(ang), 1)}})
+                    segs.append({"id": "p:" + c, "nodeA": "i:" + i, "nodeB": "i:" + c, "lengthMm": mm, "label": "",
+                                 "sleevingId": "", "sleevingCoverage": "full"})
                 segs.append({"id": "b:" + i, "nodeA": "t:" + n, "nodeB": "i:" + i,
                              "lengthMm": float(self.item_drop.get(i, L.get("end_allowance_mm", 100))),
                              "label": "", "sleevingId": "", "sleevingCoverage": "full"})
+        self.factory_runs(nodes, segs, find)
         x0, y0, fw, fh = outline.FRAME
         notes = [{"id": "ln-title", "position": {"x": x0, "y": y0 + fh + 40},
                   "text": "ST185 HARNESS SET - WHOLE CAR LAYOUT. Front of car to the RIGHT, driver side UP, drawn in car mm "
@@ -529,9 +703,35 @@ class Car:
                           "from the one layout tree (ST185-harness.layout.json); each part hangs on its own breakout, "
                           "the master end allowance (100 mm at plugs, terminals and studs, 25 mm at solder splices). "
                           "Sleeving: DR-25 sized from the bundle. Runs drawn where the formboard drawings have them "
-                          "(the approved wire corridors); the few points with no car-mm spot are placed roughly."}]
+                          "(the approved wire corridors); the few points with no car-mm spot are placed roughly. "
+                          "Faded = factory wires: 6 in stubs at the splice points, and the live factory wires drawn as "
+                          "straight links, their places and lengths approximate (the factory manual gives no lengths)."}]
         return {"nodes": nodes, "segments": segs, "notes": notes, "accessories": [],
                 "underlay": {"image": UNDERLAY, "x": x0, "y": y0, "width": fw, "opacity": 0.5}}
+
+    def factory_runs(self, nodes, segs, find):
+        """the live factory wires, one link per pair of parts, and every factory wire's own way (routeSegmentIds). A link is
+        longer than the way along the new loom between its ends, so no new wire takes it; the read-back checks that."""
+        node = {}
+        for n in nodes:
+            for i in [n["refId"]] + n.get("sharedRefIds", []):
+                node[i] = n["id"]
+        dist, link = distances(segs), {}
+        for w, x in self.fwires:
+            a, b = [e.get("connectorId") or e.get("spliceId") for e in (w["endA"], w["endB"])]
+            if node[a] == node[b]:
+                continue
+            if x["row"]["length_mm"] != "":
+                w["routeSegmentIds"] = ["p:" + (a if a in self.conn else b)]
+                continue
+            key = tuple(sorted((node[a], node[b])))
+            if key not in link:
+                spot = ["t:" + find(self.far[i]) if i in self.far else node[i] for i in (a, b)]
+                link[key] = "f:%s|%s" % (key[0][2:], key[1][2:])
+                segs.append({"id": link[key], "nodeA": key[0], "nodeB": key[1],
+                             "lengthMm": round(dist(*spot)) + RUN_EXTRA, "label": "", "sleevingId": "",
+                             "sleevingCoverage": "full"})
+            w["routeSegmentIds"] = [link[key]]
 
     # ------------------------------------------------------------------ schematic
     def schematic(self):
@@ -543,7 +743,7 @@ class Car:
         pos = collections.defaultdict(dict)
         notes = []
         links = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
-        for w, r in self.wires:
+        for w, r in self.wires + self.fwires:
             a, b = [e.get("connectorId") or e.get("spliceId") or e.get("freeEndId") for e in (w["endA"], w["endB"])]
             links[r["harness"]][a][b] += 1
             links[r["harness"]][b][a] += 1
@@ -560,7 +760,7 @@ class Car:
             return c["_kind"] in INLINE or i.startswith("BUS-")
 
         for h in ORDER:
-            items = [i for i in self.item_node if h in self.uses[i]]
+            items = [i for i in self.uses if h in self.uses[i]]
             if not items:
                 continue
             L_ = links[h]
@@ -655,6 +855,9 @@ class Car:
             notes.append({"id": "title-" + h, "position": {"x": xl, "y": 0}, "sheet": sid[h],
                           "text": "%s  -  %s\nST185 harness set, rev A, DG. Generated from the master wire list (MASTER-wirelist.csv); "
                                   "each wire is drawn on the sheet of the harness that owns it." % (h, title)})
+            if any(r["harness"] == h for w, r in self.fwires):
+                notes.append({"id": "factory-" + h, "position": {"x": xl + WIDTH + 220, "y": 0}, "sheet": sid[h],
+                              "text": FACTORY_NOTE})
         placements = {}
         for i, by in pos.items():
             hs = [h for h in ORDER if h in by]
@@ -663,7 +866,7 @@ class Car:
             if len(hs) > 1:
                 p["alsoOn"] = {sid[h]: {"x": by[h][0], "y": by[h][1]} for h in hs[1:]}
             placements[i] = p
-        for w, r in self.wires:
+        for w, r in self.wires + self.fwires:
             placements[w["id"] + "#sheet"] = {"sheet": sid[r["harness"]], "x": 0, "y": 0, "collapsed": False,
                                               "maxVisibleRows": 0}
         return {"sheets": sheets, "placements": placements, "notes": notes}
@@ -772,7 +975,8 @@ class Car:
                            "notes": ("%s %s: %s.%s Screen drain as in the master." % (
                                maker, c["partNumber"], desc, "" if c["id"] in self.twisted or "TWISTED" not in desc else
                                " Drawn untwisted: its conductors split to different parts inside the loom.")).strip()})
-        wires = [w for w, r in self.wires]
+        layout = self.layout()                          # (first: it gives the factory wires their way)
+        wires = [w for w, r in self.wires + self.fwires]
         harness = {"name": "ST185 harness set (whole car)", "partNumber": "ST185-HARNESS-SET", "revision": "A", "author": "DG",
                    "description": "Toyota Celica GT-Four ST185 (5S-GTE), Link G4X XtremeX: every harness of the car in one file, "
                                   "one schematic sheet per harness, one routed layout. Generated from the st185-link-ecu-config "
@@ -785,8 +989,32 @@ class Car:
         return {"manifest.json": {"appVersion": "0.1.1", "createdAt": STAMP, "modifiedAt": STAMP, "schemaVersion": 4},
                 "harness.json": harness, "connectors.json": conns, "wires.json": wires, "cables.json": cables,
                 "splices.json": list(self.spl.values()), "freeEnds.json": list(self.free.values()),
-                "layout.json": self.layout(), "schematic.json": self.schematic(), "library.json": self.library(),
+                "layout.json": layout, "schematic.json": self.schematic(), "library.json": self.library(),
                 "bom.json": {"extras": self.bom_extras()}, UNDERLAY: open(UNDERLAY_PNG, "rb").read()}
+
+
+def distances(segs, skip=()):
+    """dist(a, b): the shortest way between two layout points, as the fork finds it, without the segments in `skip`"""
+    adj = collections.defaultdict(list)
+    for s in segs:
+        if s["id"] not in skip:
+            adj[s["nodeA"]].append((s["nodeB"], s["lengthMm"]))
+            adj[s["nodeB"]].append((s["nodeA"], s["lengthMm"]))
+    known = {}
+
+    def dist(a, b):
+        if a not in known:
+            seen, todo = {}, [(0.0, a)]
+            while todo:
+                d, n = heapq.heappop(todo)
+                if n not in seen:
+                    seen[n] = d
+                    for m, mm in adj[n]:
+                        if m not in seen:
+                            heapq.heappush(todo, (d + mm, m))
+            known[a] = seen
+        return known[a].get(b)
+    return dist
 
 
 def pack(e):
@@ -810,25 +1038,14 @@ def read_back(e, car):
     bad = []
     wires = {w["id"]: w for w in e["wires.json"]}
     pins = {p["id"]: p for c in e["connectors.json"] for p in c["pins"]}
-    adj = collections.defaultdict(list)
     node_of = {}
     for n in e["layout.json"]["nodes"]:
         for i in [n["refId"]] + n.get("sharedRefIds", []):
             if i:
                 node_of[i] = n["id"]
-    for s in e["layout.json"]["segments"]:
-        adj[s["nodeA"]].append((s["nodeB"], s["lengthMm"]))
-        adj[s["nodeB"]].append((s["nodeA"], s["lengthMm"]))
-
-    def dist(a, b):
-        seen, todo = {a: 0.0}, [a]
-        while todo:
-            n = todo.pop()
-            for m, mm in adj[n]:
-                if m not in seen:
-                    seen[m] = seen[n] + mm
-                    todo.append(m)
-        return seen.get(b)
+    segs = {s["id"]: s for s in e["layout.json"]["segments"]}
+    dist = distances(segs.values())
+    loom = distances(segs.values(), {i for i in segs if i.startswith(("f:", "p:"))})    # without the factory's own wires
     for w, r in car.wires:
         f = wires.get(w["id"])
         if f is None:
@@ -839,16 +1056,43 @@ def read_back(e, car):
             x = f[k]
             i = x.get("connectorId") or x.get("spliceId") or x.get("freeEndId")
             ends.append(node_of.get(i))
+            join = join_of(r, s)[1]
+            if join and x.get("spliceId") != "FS-" + join[0]:
+                bad.append("%s %s is not at factory splice point %s" % (w["id"], s, join[0]))
             if x["type"] == "pin" and pins[x["pinId"]]["label"] != (r[s + "_pin"] or "1"):
                 bad.append("%s %s pin %s, master %s" % (w["id"], s, x["pinId"], r[s + "_pin"]))
         if f["gauge"] != gauge_of(r) and (r["gauge_awg"] or r["cable"]):
             bad.append("%s gauge" % w["id"])
         if not f.get("factory") and r["est_length_mm"]:
             got = dist(*ends)
+            if got != loom(*ends):
+                bad.append("%s takes a factory wire's way" % w["id"])
             if got is None or round(got) != round(float(r["est_length_mm"])):
                 bad.append("%s length %s, master %s" % (w["id"], got, r["est_length_mm"]))
-    if len(wires) != len(car.wires):
-        bad.append("%d wires in the file, %d in the master" % (len(wires), len(car.wires)))
+    for w, x in car.fwires:
+        q, f = x["row"], wires.get(w["id"])
+        if f is None or not f.get("factory"):
+            bad.append("factory wire %s: missing, or not marked factory" % w["id"])
+            continue
+        at = []
+        for k, ref in (("endA", q["from"]), ("endB", q["to"])):
+            i = f[k].get("connectorId") or f[k].get("spliceId")
+            at.append(node_of.get(i))
+            if (f[k].get("pinId") or i) != {"pin": "", "splice": "FS-", "joint": ""}[ref.split(":")[0]] + ref.split(":", 1)[1]:
+                bad.append("factory wire %s ends at %s, the list says %s" % (w["id"], f[k].get("pinId") or i, ref))
+        for i in f["routeSegmentIds"]:
+            ab = [segs[i]["nodeA"], segs[i]["nodeB"]]
+            at[0] = ab[1 - ab.index(at[0])] if at[0] in ab else None
+        if None in at or at[0] != at[1]:
+            bad.append("factory wire %s has no way on the layout" % w["id"])
+        if q["length_mm"] and sum(segs[i]["lengthMm"] for i in f["routeSegmentIds"]) != float(q["length_mm"]):
+            bad.append("factory wire %s length" % w["id"])
+    used = {(w["id"], q[1]["id"]) for w, r in car.wires for s in ("from", "to") for q in [join_of(r, s)[1]] if q}
+    for q in FACTORY:
+        if q["from"] and {i for i in q["new_wires"].split(";") if i} != {a for a, b in used if b == q["id"]}:
+            bad.append("factory-wires.csv %s: a new wire it names does not end there" % q["id"])
+    if len(wires) != len(car.wires) + len(car.fwires):
+        bad.append("%d wires in the file, %d in the master and %d factory wires" % (len(wires), len(car.wires), len(car.fwires)))
     for c in e["connectors.json"]:
         if not 1 <= len(c["pins"]) <= 999:
             bad.append("%s: %d pins (the fork takes 1-999)" % (c["id"], len(c["pins"])))
@@ -891,6 +1135,8 @@ def main(argv):
     if bad:
         print("gen_tbh: the file does not match the master:\n  " + "\n  ".join(bad[:40]))
         return 1
+    print("  %d factory wires at %d splice points, %d not confirmed for 1993" % (
+        len(car.fwires), len(car.point), sum(x["row"]["status"] != "verified" for w, x in car.fwires)))
     print("  read back: every master wire, end, pin and gauge matches, and every cut length on the file's own layout = the master")
     if ours:                                        # every save brings the one difference log up to date (Dan 2026-12-22)
         print("  difference log up to date: %d open, %d new or changed" % ((lambda d, n: (len(d), n))(*tbh_data.update_log(built=True))))

@@ -1862,3 +1862,13 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Rejected: b) the template's MJF block alone; a value picked by an agent; waiting for the template change.
   - Supersedes: nothing (the O2 line "never a block typed in this repo" keeps its exception for a block Dan gives himself, `.claude/rules/cad-part-drawings.md`).
   - Reopen if: a print shop cannot hold these, or Dan gives other values.
+- **The .tbh carries the factory wires at the factory splice points (Dan, 2026-12-28)**
+  - Status: current. Dan: "add factory wires to the full tb harness design next at the factory splice points."
+  - Context: in the .tbh every new wire that joins a factory lead ended straight on the factory plug's pin; the 6 in stub, the splice and the factory wire that goes on from there were not drawn.
+  - Decision: .tbh only. Each such end is now a splice point; a dashed factory wire in Toyota's colours runs from it to the plug (6 in stub, B9; at IE1 / IG2 on the old plug half, A4 a), and where the factory wire stays live it runs on to the next factory part or factory splice. Two new hand lists hold them, `docs/harness/tbh/data/factory-wires.csv` (one row per wire, with its page) and `factory-parts.csv`. Read from the 1993 TIS EWD page pictures; the cruise plug leads (C16, C17) from Mitchell 1993; IG2-4 and IG2-13 are only on a 1992 page and are marked `unverified` (a "?" on the sheet).
+  - Not known, so not claimed: factory wire sizes (the EWD prints none; the app needs a value, the sheets say to ignore it) and the lengths and exact places of the factory wires that stay (drawn approximate). Factory wires past the first live part (door switches, stop lamps, back-up lamps) are not drawn.
+  - The splices now count in the .tbh's own BOM (solder, or a butt crimp with no part chosen); the project BOM does not count them and is not changed.
+  - Tests: `gen_tbh.py` stops when a new wire's factory end is missing from the list or its colour differs from the master's, and its read-back checks every factory wire's ends and way, that no new wire takes a factory wire's way and that every cut length still equals the master; `tbh_data.py --gate` (in `tools/check_all.py`).
+  - Rejected: changing the master wire list or the harness.design files (locked); running the factory wires inside the new loom's branches (they would swell its sleeve sizes); an invented wire size.
+  - Supersedes: nothing.
+  - Reopen if: a 1993 page confirms IG2-4 / IG2-13, or Dan wants the factory wires followed further.
