@@ -143,7 +143,7 @@ def _mat(r):
     if g=='Assemblies': return 'ASSEMBLY'
     if g=='Printed': return 'PA12, 3D PRINTED'
     if g=='Copper': return 'C110 Cu, TINNED'
-    if pn.startswith('FHS-'): return '400-SERIES STAINLESS'     # PEM FHS flush-head stud (pemnet.com FHS-M5-12, Bulletin FH)
+    if pn.startswith('FHS-'): return '400-SERIES STAINLESS'     # PEM FHS flush-head stud (pemnet.com FHS-M5-10, Bulletin FH)
     if '18-8' in d: return '18-8 STAINLESS'
     if '254 smo' in d: return '254 SMO STAINLESS'
     if 'zinc' in m or w('zinc-plated'): return 'STEEL, ZINC'
