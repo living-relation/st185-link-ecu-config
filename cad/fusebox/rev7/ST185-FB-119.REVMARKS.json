@@ -25,6 +25,14 @@
    "rev": "B",
    "note": 2,
    "note_text": "first-part test of the stud added (was on FB-117 rev E)"
+  },
+  {
+   "rev": "C",
+   "page": [
+    160,
+    52
+   ],
+   "note_text": "general tolerance block: X 0.5, X.X 0.25, X.XX 0.13 (was 2 / 0.3 / 0.13); no view changed"
   }
  ]
 }
