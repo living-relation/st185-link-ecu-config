@@ -285,8 +285,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": "62589853cbe97d21"
    },
-   "rev": "E.04",
-   "pdf_sha": "b5fab7b4cd56e5bf"
+   "rev": "F",
+   "pdf_sha": "dc2ae60751c2ce1c"
   },
   "ST185-FB-116": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-116.pdf",
@@ -297,8 +297,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": "62589853cbe97d21"
    },
-   "rev": "E.04",
-   "pdf_sha": "d6143ceed99de5bb"
+   "rev": "F",
+   "pdf_sha": "739514c1d589c901"
   },
   "ST185-FB-117": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-117.pdf",
@@ -458,8 +458,8 @@
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x2_C": "ae8077b3a8781c11",
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "9217a35fbce793f2"
    },
-   "rev": "B",
-   "pdf_sha": "ef0000c9c76c4046"
+   "rev": "C",
+   "pdf_sha": "c9295ba706108b9f"
   }
  }
 }
