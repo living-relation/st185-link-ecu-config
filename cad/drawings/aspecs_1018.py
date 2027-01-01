@@ -43,6 +43,20 @@ def _screw_out(s, dist):
     return tuple(ax * dist * (1 if d @ ax >= 0 else -1))
 
 
+def _box_step(prefix):
+    """One box's own assembly STEP, written to the work folder from the model's STEP (that one holds all three boxes, and the template's
+    check wants every sub-assembly in the file on this box's parts list). Left out: the other boxes, and the terminals drawn in
+    spare seats as a fit check (`_spare`: reference bodies, not bought, so on no parts list; .claude/rules/cad-part-info.md)."""
+    from build123d import Compound, export_step, import_step
+    root = import_step('src/st185_fusebox_rev8/ST185_fusebox_rev8_assembly.step')
+    while len(root.children) == 1:
+        root = root.children[0]
+    keep = [c for c in root.children if c.label.startswith(prefix) and not c.label.endswith('_spare')]
+    out = 'src/%sbox_only.step' % prefix
+    export_step(Compound(label=prefix + 'box', children=keep), out)
+    return out
+
+
 def fuel_hanger():
     sp = aspecs.ASM['fuel_hanger']()
     it = sp['items']
@@ -176,6 +190,34 @@ def fb_logic():
     return sp
 
 
+def _br_steps(it):
+    """FB-100B install steps in the order the base allows (checked on the model, 2027-01-01): the pedestal is solid under the three stud bolts,
+    so they drop head first into its hex pockets from the top, before the copper; the two relay flange bolts go in from above, into M6
+    nuts held in hex pockets from below. The template's rule 25b lets a bolt back out on its head side only, which the three stud bolts cannot
+    do, so step 1 shows them seated and its title says how they go in."""
+    n = lambda pn: _by(it, pn=pn)['item']
+    sh = lambda i: _by(it, pn=next(x['pn'] for x in it if x['item'] == i))['shapes']
+    z = lambda s: s.center().Z
+    base, cover, bar, pad = (n('ST185-FB-%d' % k) for k in (108, 109, 111, 112))
+    fuse, relay, plug, lug6, lug5 = (n(p) for p in ('AMI-40', '1416010-1', '282080-1', '1R6', '2R5'))
+    m6b, m6n, m5n = n('HHB-M6-1 x 16 18-8 SS'), n('NHX-M6-1 18-8 SS'), n('NHX-M5-0.8 18-8 SS')
+    studs = [n('HHB-M5-0.8 x 12 18-8 SS'), n('HHB-M5-0.8 x 16 18-8 SS')]
+    lim_r, lim_e, screw = n('10S00052'), n('10S00056'), n('SSH-M3-0.5 x 10 18-8 SS')
+    fit1 = [base, lim_e, lim_r, *studs, m6b]
+    fit2 = fit1 + [m6n, relay, plug]
+    fit3 = fit2 + [bar, pad, fuse, lug6, lug5, m5n]
+    return [[
+        dict(no=1, title='STUD BOLTS DROPPED HEAD DOWN INTO THE HEX POCKETS; LIMITERS', base=[base], move=[(lim_e, (0, 0, -25)), (lim_r, (0, 0, 55))],
+             custom=[(b, s, (0, 0, 0)) for b in studs for s in sh(b)] + [(m6b, s, (0, 0, 0)) for s in sh(m6b) if z(s) > 20]),
+        dict(no=2, title='NUTS FROM BELOW, RELAY, FLANGE BOLTS, COIL PLUG', base=fit1, move=[(relay, (0, 0, 45)), (plug, (0, -30, 0))],
+             custom=[(m6n, s, (0, 0, -25)) for s in sh(m6n) if z(s) < 20] + [(m6b, s, (0, 0, 75)) for s in sh(m6b) if z(s) < 20], balloon_base=[]),
+    ], [
+        dict(no=3, title='BAR, PAD, FUSE, LUGS, NUTS', base=fit2, move=[(bar, (0, 0, 40)), (pad, (0, 0, 40)), (fuse, (0, 0, 55)), (lug6, (0, 0, 70)), (lug5, (0, 0, 70)), (m5n, (0, 0, 85))],
+             custom=[(m6n, s, (0, 0, 85)) for s in sh(m6n) if z(s) > 20], balloon_base=[]),
+        dict(no=4, title='COVER AND COVER SCREWS', base=fit3, move=[(cover, (0, 0, 115))], custom=[(screw, s, _screw_out(s, 30.0)) for s in sh(screw)], balloon_base=[]),
+    ]]
+
+
 def fb_br():
     sp = aspecs.ASM['fb_br']()
     it = sp['items']
@@ -191,11 +233,19 @@ def fb_br():
                                       dict(item=relay['item'], index=0, text='K-FP FUEL PUMP RELAY (HCR150)')],
                               wires=[dict(w, item=w['item'] if w['item'] == plug['item'] else _nearest_item(it, w['at'], ('1R6', '2R5')))
                                      for w in L.batt_wire_labels(0, plug['item'])])]
+    for w in sp['label_views'][0]['wires']:       # the FP 40A arrow lands on the rear edge of its own lug and the BATT + one on its lug's barrel, so the labels stack FP, BATT +, balloon 5 and no leaders cross
+        if w['text'].startswith('Trunk relay block FP 40A'):
+            w['at'] = (75.4, -139.5, w['at'][2])
+        elif w['text'].startswith('Trunk relay block BATT +'):
+            w['at'] = (3.0, -144.0, w['at'][2])
     sp['notes'] = ['OVERALL SIZES ARE FOR REFERENCE.',
                    'THE COIL PLUG IS DRAWN AS A STAND-IN BODY; ITS CONTACTS AND SEALS ARE INSIDE IT.',
                    'BAR AND PAD: PUSH EACH ONE DOWN PAST THE SNAP HOOKS UNTIL IT CLICKS, THEN BOLT IT.',
                    '{sheet:label:1}: WHAT THE FUSE AND RELAY FEED, AND THE HARNESS WIRE AT EACH CONNECTION, NAMED AS ON THE HARNESS DRAWINGS.',
                    'FASTENERS ARE SR FASTENERS PARTS; BOUGHT PARTS BY MAKER PART NUMBER.']
+    sp['stage_sheets'] = _br_steps(it)
+    sp['file'] = _box_step('BattRelay_')      # the box's own tree, for the template's sub-assembly check (rule 102b)
+    sp['iso_scale'] = 0.4       # the 3D views of sheet 1 at 1:2.5: at the sheet's 1:4 they came out too small to read
     sp.update(tol=TOL, rev=REV['ST185-FB-100B'])
     return sp
 

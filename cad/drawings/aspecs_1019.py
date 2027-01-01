@@ -4,7 +4,7 @@ Drawing-only on top of the merged models (R196): plain machinist notes (R191 / R
 socket note R185), primary-only balloons in the assembled views (R193), hidden screws ballooned in an exploded view (R186 / R194).
 Claude Code, 2026-10-19."""
 import aspecs
-from aspecs_1018 import _by, UNDER, _term_item_for
+from aspecs_1018 import _box_step, _by, UNDER, _term_item_for
 from specs_1018 import TOL
 
 REV = {'ST185-VRC-100': 'H', 'ST185-CSB3-100': 'G', 'ST185-DRB-100': 'D'}
@@ -90,20 +90,6 @@ _TIP = {'POWER box NEG bar, GND stud > ECU power ground splice': (7.26, -2.06),
 def _tip(w):
     d = _TIP.get(w['text']) or _TIP.get(w['text'].split(' > ')[0])
     return dict(w, at=(w['at'][0] + d[0], w['at'][1] + d[1], *w['at'][2:])) if d else w
-
-
-def _box_step(prefix):
-    """One box's own assembly STEP, written to the work folder from the model's STEP (that one holds all three boxes, and the template's
-    check wants every sub-assembly in the file on this box's parts list). Left out: the other boxes, and the terminals drawn in
-    spare seats as a fit check (`_spare`: reference bodies, not bought, so on no parts list; .claude/rules/cad-part-info.md)."""
-    from build123d import Compound, export_step, import_step
-    root = import_step('src/st185_fusebox_rev8/ST185_fusebox_rev8_assembly.step')
-    while len(root.children) == 1:
-        root = root.children[0]
-    keep = [c for c in root.children if c.label.startswith(prefix) and not c.label.endswith('_spare')]
-    out = 'src/%sbox_only.step' % prefix
-    export_step(Compound(label=prefix + 'box', children=keep), out)
-    return out
 
 
 def fb_power():
