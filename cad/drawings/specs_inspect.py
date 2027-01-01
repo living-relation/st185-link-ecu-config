@@ -1257,6 +1257,12 @@ def _fb114(p):
     p['extra_sheets'] = [FB114_SHEET2]
 
 
+def _strip_rim(x, y, d):
+    """Where a logic strip's hole leader ends: on the dia d edge itself (z 2.9, inside the 0.3 chamfer), 60 deg up and right of the
+    hole centre (x, y), so the leader's angled part points at the centre (the template's rules 63, 108a)."""
+    return (round(x + d / 4, 4), round(y + d / 4 * 3 ** 0.5, 4), 2.9)
+
+
 # ---------------------------------------------------------------------------------------------------------------- FB-115
 # Logic bus strip 1 (C110 copper, machined), solid 0 of the two-strip STEP. Drawn turned Y -90 then Z -90, so the strip lies flat
 # along X with the large hole at the left end and both hole rows nearest the lower side: X +-56.25 (112.5 long), Y +-12.7,
@@ -1265,30 +1271,29 @@ def _fb114(p):
 # on a 9.35 pitch from X -36.05 to 48.1 (20.2 to 104.35 from the left end), alternating Y -5.8 / -0.8 (6.9 / 11.9 from the lower
 # side); each hole a 0.3 x 45 deg chamfer both ends (dia 6.95 / 6.01; hole wall 2.6 long); every outside edge 0.3 x 45 deg.
 FB115_LAYOUT = dict(rotate=[('Y', -90), ('Z', -90)], scale=2)
-FB115_DISPLAY = [      # anchor points sit on real edges beside the 0.3 chamfers (a sharp corner point reads as hidden)
+FB115_DISPLAY = [      # anchor points sit on real edges, clear of the 0.3 chamfers' corners (beside one, the far side's corner edge reads as
+                       # a second line: the template's rule 49)
     _o('front', 'u', 'below', (-56.25, -12.4, 1.6), [((56.25, -12.4, 1.6), 'END')], origin_name='END'),
-    _o('front', 'v', 'left', (-55.95, -12.4, 0.0), [((-55.95, -12.4, 3.2), 'TOP')], origin_name='BOTTOM'),
+    _o('front', 'v', 'left', (-55.6, -12.4, 0.0), [((-55.6, -12.4, 3.2), 'TOP')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (55.95, -12.7, 1.6), [((55.95, 12.7, 1.6), 'SIDE')], origin_name='SIDE'),
 ]
 FB115_LOW_X = tuple(round(-36.05 + 18.7 * k, 2) for k in range(5))       # the row 6.9 from the lower side
 FB115_HIGH_X = tuple(round(-26.7 + 18.7 * k, 2) for k in range(5))       # the row 11.9 from the lower side
 # Sheet 2 (2:1): the top view (hole ordinates, callouts, chamfer note) over section A-A through the 11.9 row (Y -0.8); detail B
 # (10:1, the engine's largest at a 2:1 sheet): the outside edge chamfer. The 6.9 row is sized from the right end: on the left its
-# line would run through the large hole, 0.2 from that hole's own line.
+# line would run through the large hole, 0.2 from that hole's own line. The overall sizes (END, SIDE) are on sheet 1 only.
 FB115_SHEET2 = dict(
     FB115_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (175, 185), 'front': (175, 110)},
     chamfers=False,                 # the edge chamfer is sized once: the note on the top view and detail B
     section=dict(slot='front', origin=(0, -0.8, 0), label='A-A'),
     dims=[
-        _o('top', 'u', 'below', (-56.25, -12.4, 1.6), [((-49.15, -5.6, 3.2), 'LARGE HOLE')]
-           + sorted([((x, -5.8, 3.2), 'HOLE') for x in FB115_LOW_X] + [((x, -0.8, 3.2), 'HOLE') for x in FB115_HIGH_X])
-           + [((56.25, -12.4, 1.6), 'END')], origin_name='END'),
-        _o('top', 'v', 'left', (-55.95, -12.7, 1.6), [((-49.15, -5.6, 3.2), 'LARGE HOLE'), ((-26.7, -0.8, 3.2), 'HOLE'),
-                                                     ((-55.95, 12.7, 1.6), 'SIDE')],
+        _o('top', 'u', 'below', (-56.25, -12.14, 2.9), [((-49.15, -5.6, 3.2), 'LARGE HOLE')]
+           + sorted([((x, -5.8, 3.2), 'HOLE') for x in FB115_LOW_X] + [((x, -0.8, 3.2), 'HOLE') for x in FB115_HIGH_X]), origin_name='END'),
+        _o('top', 'v', 'left', (-55.69, -12.7, 2.9), [((-49.15, -5.6, 3.2), 'LARGE HOLE'), ((-26.7, -0.8, 3.2), 'HOLE')],
            tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
-        _o('top', 'v', 'right', (55.95, -12.7, 1.6), [((38.75, -5.8, 3.2), 'HOLE')], origin_name='SIDE'),
-        note('top', (-51.4, -3.35, 3.2), '%s6.35 +0.08/-0 THRU\n%s %s6.95 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 8, 45),
-        note('top', (8.79, 1.11, 3.2), '10X %s5.41 +0.08/-0 THRU\n%s %s6.01 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 10, 40),
+        _o('top', 'v', 'right', (55.69, -12.7, 2.9), [((38.75, -5.8, 3.2), 'HOLE')], origin_name='SIDE'),
+        note('top', _strip_rim(-49.15, -5.6, 6.35), '%s6.35 +0.08/-0 THRU\n%s %s6.95 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 30, 45),
+        note('top', _strip_rim(10.7, -0.8, 5.41), '10X %s5.41 +0.08/-0 THRU\n%s %s6.01 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 27, 40),
         note('top', (56.1, 12.55, 3.2), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, 12),
     ],
     details=[
@@ -1328,9 +1333,9 @@ def _fb115(p):
 # on a 9.35 pitch from X -25.9 to 48.9 (33.6 to 108.4 from the left end), alternating Y -0.8 / -5.8 (11.9 / 6.9 from the lower
 # side); each hole a 0.3 x 45 deg chamfer both ends (dia 6.95 / 6.01; hole wall 2.6 long); every outside edge 0.3 x 45 deg.
 FB116_LAYOUT = dict(rotate=[('Y', 90), ('Z', 90)], scale=2)
-FB116_DISPLAY = [      # anchor points sit on real edges beside the 0.3 chamfers (a sharp corner point reads as hidden)
+FB116_DISPLAY = [      # anchor points as FB115_DISPLAY
     _o('front', 'u', 'below', (-59.5, -12.4, 1.6), [((59.5, -12.4, 1.6), 'END')], origin_name='END'),
-    _o('front', 'v', 'left', (-59.2, -12.4, 0.0), [((-59.2, -12.4, 3.2), 'TOP')], origin_name='BOTTOM'),
+    _o('front', 'v', 'left', (-58.85, -12.4, 0.0), [((-58.85, -12.4, 3.2), 'TOP')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (59.2, -12.7, 1.6), [((59.2, 12.7, 1.6), 'SIDE')], origin_name='SIDE'),
 ]
 FB116_LOW_X = tuple(round(-16.55 + 18.7 * k, 2) for k in range(4))       # the row 6.9 from the lower side
@@ -1342,15 +1347,13 @@ FB116_SHEET2 = dict(
     chamfers=False,                 # the edge chamfer is sized once: the note on the top view and detail B
     section=dict(slot='front', origin=(0, -0.8, 0), label='A-A'),
     dims=[
-        _o('top', 'u', 'below', (-59.5, -12.4, 1.6), [((-52.4, -5.6, 3.2), 'LARGE HOLE')]
-           + sorted([((x, -5.8, 3.2), 'HOLE') for x in FB116_LOW_X] + [((x, -0.8, 3.2), 'HOLE') for x in FB116_HIGH_X])
-           + [((59.5, -12.4, 1.6), 'END')], origin_name='END'),
-        _o('top', 'v', 'left', (-59.2, -12.7, 1.6), [((-52.4, -5.6, 3.2), 'LARGE HOLE'), ((-25.9, -0.8, 3.2), 'HOLE'),
-                                                    ((-59.2, 12.7, 1.6), 'SIDE')],
+        _o('top', 'u', 'below', (-59.5, -12.14, 2.9), [((-52.4, -5.6, 3.2), 'LARGE HOLE')]
+           + sorted([((x, -5.8, 3.2), 'HOLE') for x in FB116_LOW_X] + [((x, -0.8, 3.2), 'HOLE') for x in FB116_HIGH_X]), origin_name='END'),
+        _o('top', 'v', 'left', (-58.94, -12.7, 2.9), [((-52.4, -5.6, 3.2), 'LARGE HOLE'), ((-25.9, -0.8, 3.2), 'HOLE')],
            tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
-        _o('top', 'v', 'right', (59.2, -12.7, 1.6), [((39.55, -5.8, 3.2), 'HOLE')], origin_name='SIDE'),
-        note('top', (-54.65, -3.35, 3.2), '%s6.35 +0.08/-0 THRU\n%s %s6.95 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 8, 45),
-        note('top', (9.59, 1.11, 3.2), '9X %s5.41 +0.08/-0 THRU\n%s %s6.01 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 10, 40),
+        _o('top', 'v', 'right', (58.94, -12.7, 2.9), [((39.55, -5.8, 3.2), 'HOLE')], origin_name='SIDE'),
+        note('top', _strip_rim(-52.4, -5.6, 6.35), '%s6.35 +0.08/-0 THRU\n%s %s6.95 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 30, 45),
+        note('top', _strip_rim(11.5, -0.8, 5.41), '9X %s5.41 +0.08/-0 THRU\n%s %s6.01 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 27, 40),
         note('top', (59.35, 12.55, 3.2), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, 12),
     ],
     details=[
