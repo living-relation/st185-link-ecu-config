@@ -115,12 +115,14 @@ FB101_SHEET2 = dict(
                       'G': 'SLOT 4.2 x 4.2, 16.0 DEEP', 'H': 'SLOT 4.7 x 4.84 THRU',
                       'R': 'SLOT GROUP: DETAIL D', 'R7': 'SLOT GROUP: DETAIL E'},
           'sizes': ['(X, Y: FEATURE CENTRE; R: GROUP DATUM = SLOT S2 LEFT EDGE, SLOT V BOTTOM EDGE)',
-                    'A: EARS 6.0 THICK.',
+                    'A: EARS 6.0 THICK, R8.5 CUT IN THE GUSSET ABOVE THE EAR.',
                     'C: AROUND THE HOOK POST: DETAIL F.  D, E: THRU THE TROUGH FLOOR.',
                     'F: AROUND THE 6.0 WIDE TAB: SECTION C-C.  R: 4 SLOTS THRU (R7: 5 SLOTS).',
-                    'L-WALL: 3.0 THICK, BOTH LEGS.']}),
+                    'L-WALL: 3.0 THICK, BOTH LEGS, FOOT R2 (LONG TROUGH SIDE R1.5).']}),
         note('top', (88.0, 60.0, 48.15), 'LONG TROUGH\n226.8 x 26.2,\n4.35 DEEP', 16, 44),
         note('top', (-83.5, -48.4, 48.15), 'SHORT TROUGH\n105.8 x 26.2,\n4.35 DEEP', 55, -42),
+        note('top', (119.49, -72.89, 52.5), '4X R11.3', 12, -9),            # skirt corners
+        note('top', (-150.57, 82.67, 6.0), '4X R10', -10, 5),               # ear ends
         note('top', (-110.0, 17.0, 54.2), 'POCKET\n6.1 DEEP', -30, -8),
         note('top', (-110.0, -25.4, 60.3), '3X WALL 2.2 WIDE,\nCENTRED ON\nG1, G2, G3', -30, -8),
     ])
@@ -138,6 +140,7 @@ FB101_SHEET3 = dict(
         _o('front', 'v', 'left', (-122.8, 88.9, 0.0), [((-40.1, 88.9, 6.0), 'LEG'), ((-35.9, 88.9, 10.0), 'LEDGE'),
                                                         ((-35.9, 88.9, 13.7), 'LEDGE')],
            origin_name='EAR BASE'),
+        note('front', (-42.31, 88.9, 53.09), '2X R2', 14, 22),              # foot of the two outer walls, outside
         note('front', (78.5, 88.9, 11.85), '14X POCKET 12.8 WIDE\nBETWEEN THE 1.0 LEDGES', 36, 5),
     ],
     details=[
@@ -243,18 +246,26 @@ FB101_SHEET7 = dict(
         _o('right', 'v', 'right', (122.8, 106.9, 0.0), [((119.95, 72.39, 60.3), 'POCKET WALL TOP')], origin_name='EAR BASE'),
     ])
 
+# Sheet 8 (sheet-1 frame): seen from below, the groove round the skirt's bottom edge and its corner radii (no other sheet shows them).
+FB101_SHEET8 = dict(
+    FB101_LAYOUT, notes=[], views=['front', 'top', 'right', 'bottom'], hide_views=['top', 'right'],
+    view_at={'front': (150, 225), 'bottom': (150, 130)},
+    dims=[note('bottom', (116.45, 100.55, 32.0), 'GROOVE, OUTER\nCORNERS 4X R7', 30, 12),
+          note('bottom', (114.05, -67.45, 32.0), 'GROOVE, INNER\nCORNERS 4X R3.6', 30, -12),
+          note('bottom', (116.8, 15.0, 32.0), 'GROOVE 3.4 WIDE,\n4.45 DEEP', 30, 8)])
+
 
 def _fb101(p):
     p.update(FB101_LAYOUT)
     _mjf(p)
     p['overall'] = False            # written out below as real sizes
-    p['max_hole_groups'] = 0        # holes in the sheet 2 hole table
+    p['hole_callouts'] = False      # sheet 1 shows overall sizes only: the holes are in the tables of sheets 2, 6, 7; radii on sheets 2-4, 8
     p['dims'] = list(FB101_DISPLAY)
-    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=7)]
+    p['notes'] = [PRINT_NOTE, INSPECT_NOTE.format(n=8)]
     p['hide_views'] = ['right']                      # the right view first shows on sheet 6, where it is dimensioned
     p['iso_at'] = (335, 138)                         # 1:2 trimetric, on the display sheet only (Dan 2026-12-17)
     p['view_at'] = {'top': (116.5, 184.2), 'front': (116.5, 100.8)}   # 6 lower than the placer: the ordinate text clears the border
-    p['extra_sheets'] = [FB101_SHEET2, FB101_SHEET3, FB101_SHEET4, FB101_SHEET5, FB101_SHEET6, FB101_SHEET7]
+    p['extra_sheets'] = [FB101_SHEET2, FB101_SHEET3, FB101_SHEET4, FB101_SHEET5, FB101_SHEET6, FB101_SHEET7, FB101_SHEET8]
 
 
 # ---------------------------------------------------------------------------------------------------------------- FB-102
