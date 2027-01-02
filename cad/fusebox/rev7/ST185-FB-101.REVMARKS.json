@@ -52,6 +52,32 @@
    "sheet": 4,
    "view": "front",
    "note_text": "section A-A: hooks 12.8 wide, 1.0 further out, 2.0 over the deck; back arm 3.4 thick with a 0.9 x 3.0 slope at its root"
+  },
+  {
+   "rev": "AD",
+   "page": [
+    160,
+    52
+   ],
+   "note_text": "general tolerance block: X 1, X.X 0.6, X.XX 0.42 (was 2 / 1.0 / 0.76)"
+  },
+  {
+   "rev": "AD",
+   "sheet": 2,
+   "view": "top",
+   "note_text": "radii called out: skirt corners R11.3, ear ends R10, gusset cut R8.5, L-wall foot R2 / R1.5"
+  },
+  {
+   "rev": "AD",
+   "sheet": 3,
+   "view": "front",
+   "note_text": "foot radius of the two outer walls called out: 2X R2"
+  },
+  {
+   "rev": "AD",
+   "sheet": 8,
+   "view": "bottom",
+   "note_text": "new sheet: the skirt's bottom groove 3.4 x 4.45 and its corner radii R7 / R3.6"
   }
  ]
 }
