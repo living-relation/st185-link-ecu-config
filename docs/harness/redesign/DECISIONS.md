@@ -1891,3 +1891,11 @@ From 2026-11-19 every new decision is appended here in the format in the header 
   - Tests: `cad/fusebox/rev7/drawings/ST185-FB-100B.checks.json` (ok and ready true, open_items empty) and `ST185-FB-100L.checks.json` (ok true; leader_crossings, layout_overlaps, explode_problems, step_problems 0; open_items exactly the six named above); `cad/check_drawings_current.py` (fingerprints).
   - Rejected: rewording "K-EPS-EN 30" or the part number to silence the checker; a `standards_read` entry for a standard that is not one; an `accepted` entry by an agent; typed sizes.
   - Reopen if: the checker fix lands (re-run, expect ready), or Dan wants the strips drawn apart in step 1.
+- **FB-100L rev AB re-run on the fixed checker: ready, nothing open; FB-100B rev U left as it is (2027-01-01)**
+  - Status: current. Follows "FB-100B rev U and FB-100L rev AB" (2027-01-01).
+  - The template's project fixed its checker (relay names no longer read as standards, a part number no longer read as a tolerance; every copy of a screw is now checked for its direction; a bolt dropped in head first carries `head_first` with a reason on its parts list row). ST185-FB-100L was run again with the spec unchanged: its check reads ready with no open items, and all 11 sheets are the same as the first rev AB issue (0 differing pixels at 200 dpi). The rev stays AB: no rev log row, only the checks file and the fingerprint moved.
+  - ST185-FB-100B rev U was run as a trial only and came back ready, every moving screw passing. Its three stud bolts (parts list items 13, 14 and one of item 15) are drawn already seated in step 1, whose title says they drop head down into their pockets, so the checker does not test them. Left so: drawing them lifted with a `head_first` reason would be a clerical re-issue (U.01) for no new information. Not done unless Dan asks for it at the approval (U8).
+  - Tests: `cad/fusebox/rev7/drawings/ST185-FB-100L.checks.json` (ok, ready and release_ready true; open_items, standards_not_read, added_tolerances, explode_problems, step_problems empty); `cad/check_drawings_current.py`.
+  - No test for the FB-100B studs: the checker skips parts that do not move in a step.
+  - Rejected: a new rev letter for an unchanged drawing; re-issuing FB-100B only to exercise the new check.
+  - Reopen if: Dan wants the studs shown lifted in FB-100B step 1.
