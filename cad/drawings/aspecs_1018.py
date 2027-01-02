@@ -99,6 +99,7 @@ def _term_item_for(items, pns, box='LOGIC'):
 
 UNDER = ((1, -1.55, -1.15), (0, 0, 1))
 RELAYS_L = ('4-1904124-2', '4-1904124-3', '5-1393292-8', '6-1419137-4')     # the LOGIC micro relays (TE), one item each (G8 a)      # trimetric from below: the parts that go in from under the deck face the viewer
+REAR_UNDER = ((1, 1.55, -1.15), (0, 0, 1))      # from the rear and below: the LOGIC strips come in from that end
 
 
 def _along_bolt(shapes, bolts, dist):
@@ -124,29 +125,42 @@ def _logic_steps(it):
     pan, cover, cscrew = n('ST185-FB-106'), n('ST185-FB-107'), n('SSH-M3-0.5 x 10 18-8 SS')
     sh = lambda i: next(x for x in it if x['item'] == i)['shapes']
     c = lambda i, d: [(i, s, v) for s, v in d]
-    def _away(s, ref, dist):   # along the nut's own axis, away from the strip it sits in (the side it is pressed in from)
-        v = np.array(_screw_out(s, 1.0))
-        c, r0 = np.array(tuple(s.center())), min((np.array(tuple(x.center())) for x in ref), key=lambda q: np.linalg.norm(q - np.array(tuple(s.center()))))
-        return tuple(v * dist * (1 if (c - r0) @ v >= 0 else -1))
-    nuts_out = [(i, s, _away(s, sh(strips), 18.0)) for i in (pem4, pem5) for s in sh(i)]
+    bus1, bus2 = sorted(sh(strips), key=lambda s: s.center().X)      # both strips take every nut on the face toward the other strip
+    near1 = lambda s: abs(s.center().X - bus1.center().X) < abs(s.center().X - bus2.center().X)
+    # both strips are one BOM row, so they stay together (rule 25a); only 9.2 is open between them, so a nut pulled straight out far enough to
+    # see would pass through the other strip: each one backs 2.2 off its own face, then up out of the gap, BUS1's nuts in the lower row
+    press = [(i, s, ((2.2, 0, 0), (0, 0, 34.0)) if near1(s) else ((-2.2, 0, 0), (0, 0, 54.0))) for i in (pem4, pem5) for s in sh(i)]
     feed = c(fbolt, _along_bolt(sh(fbolt), sh(fbolt), 40.0)) + c(flug, _along_bolt(sh(flug), sh(fbolt), 20.0))
     jump = (c(jbolt, _along_bolt(sh(jbolt), sh(jbolt), 45.0)) + c(jwash, _along_bolt(sh(jwash), sh(jbolt), 32.0))
             + [t for jl in jlugs for t in c(jl, _along_bolt(sh(jl), sh(jbolt), 20.0))] + [(jwire, s, (0, 0, -55.0)) for s in sh(jwire)])
     held = [base, strips, pem4, pem5, lim]
-    return [
-        dict(no=1, title='PRESS A PEM NUT INTO EVERY STRIP HOLE', base=[strips], custom=nuts_out),
-        dict(no=2, title='LIMITERS; STRIPS IN FROM THE REAR TILL THE HOOK CLICKS', base=[base],
-             move=[(lim, (0, 0, -25)), (strips, (0, 60, 0)), (pem4, (0, 60, 0)), (pem5, (0, 60, 0))], balloon_base=[base]),
-        dict(no=3, title='TERMINALS UP INTO THE CAVITIES', subtitle='EXPLODED, SEEN FROM BELOW (NOT TO SCALE)', base=held, move=[(t, (0, 0, -30)) for t in terms],
+    up = held + terms + [flug, fbolt, jwire, jwash, jbolt] + jlugs
+    return [[
+        dict(no=1, title='PRESS A PEM NUT INTO EVERY STRIP HOLE', subtitle='EXPLODED TRIMETRIC - NUTS GO IN FROM THE INSIDE FACES: BUS1 LOWER ROW, BUS2 UPPER ROW', base=[strips],
+             custom=press),
+    ], [
+        dict(no=2, title='LIMITERS; STRIPS IN FROM THE REAR TILL THE HOOK CLICKS', subtitle='EXPLODED, SEEN FROM THE REAR AND BELOW', base=[base], restart=True,
+             view=REAR_UNDER, move=[(lim, (0, 0, -25)), (strips, (0, 90, 0)), (pem4, (0, 90, 0)), (pem5, (0, 90, 0))], balloon_base=[base]),
+        dict(no=3, title='TERMINALS UP INTO THE CAVITIES', subtitle='EXPLODED, SEEN FROM BELOW', base=held, move=[(t, (0, 0, -30)) for t in terms],
              view=UNDER, balloon_base=[]),
-        dict(no=4, title='FEED LUGS ON THE M5 x 10 FEED BOLTS', subtitle='EXPLODED, SEEN FROM BELOW (NOT TO SCALE)', base=held + terms, custom=feed, view=UNDER, balloon_base=[]),
-        dict(no=5, title='JUMPERS: WIRE, LUG, WASHER, M4 x 8 BOLT', subtitle='EXPLODED, SEEN FROM BELOW (NOT TO SCALE)', base=held + terms + [flug, fbolt],
+    ], [
+        dict(no=4, title='FEED LUGS ON THE M5 x 10 FEED BOLTS', subtitle='EXPLODED, SEEN FROM BELOW', base=held + terms, custom=feed, view=UNDER, balloon_base=[]),
+        dict(no=5, title='JUMPERS: WIRE, LUG, WASHER, M4 x 8 BOLT', subtitle='EXPLODED, SEEN FROM BELOW', base=held + terms + [flug, fbolt],
              custom=jump, view=UNDER, balloon_base=[]),
-        dict(no=6, title='FUSES AND RELAYS IN FROM THE TOP', base=held + terms + [flug, fbolt, jwire, jwash, jbolt] + jlugs,
-             move=[(f, (0, 0, 45)) for f in fuses] + [(r, (0, 0, 55)) for r in relays], balloon_base=[]),
-        dict(no=7, title='BELLY PAN, COVER AND COVER SCREWS', base=held + terms + fuses + relays + [flug, fbolt, jwire, jwash, jbolt] + jlugs,
-             move=[(pan, (0, 0, -50)), (cover, (0, 0, 70)), (cscrew, (0, 0, 125))], balloon_base=[]),
-    ]
+    ], [
+        dict(no=6, title='FUSES AND RELAYS IN FROM THE TOP', base=up, move=[(f, (0, 0, 45)) for f in fuses] + [(r, (0, 0, 55)) for r in relays], balloon_base=[]),
+    ], [
+        dict(no=7, title='BELLY PAN, COVER AND COVER SCREWS', base=up + fuses + relays, move=[(pan, (0, 0, -50)), (cover, (0, 0, 105))],
+             custom=[(cscrew, s, _screw_out(s, 30.0)) for s in sh(cscrew)], balloon_base=[]),
+    ]]
+
+
+def _relay_tip(w):
+    """A relay wire label's arrow on its own terminal, seen from below: on the cavity point (a little below the terminal's lower end, so the
+    template sees it in the open), or 0.5 toward the front on the terminals whose leaders would otherwise touch the next one's."""
+    x, y, _ = w['at']
+    pin = w['text'].split(' > ')[0].split()[-1]
+    return dict(w, item=None, at=(x, y - (0.5 if pin == '87' or (pin == '86' and x > 80) else 0.0), 36.0))
 
 
 def fb_logic():
@@ -169,22 +183,25 @@ def fb_logic():
     tif = _term_item_for(it, ('1-968849-1', '1-968851-1', '42281-1', '280919-2'))
     hide_under = [cover['item'], pan['item']]
     sp['label_views'] = [
-        dict(title='WHAT EACH FUSE AND RELAY FEEDS (COVER OFF)', view='top', hide=[cover['item']], labels=fl + rl),
+        dict(title='WHAT EACH FUSE FEEDS (COVER OFF)', view='top', hide=[cover['item']], labels=fl, scale=1.0),        # fuses and relays on a sheet each: on
+        dict(title='WHAT EACH RELAY FEEDS (COVER OFF)', view='top', hide=[cover['item']], labels=rl, scale=1.0),       # one sheet their leaders crossed 14 times
         dict(title='HARNESS WIRES AT THE FUSES - SEEN FROM BELOW, BELLY PAN OFF', view='bottom', hide=hide_under, text_h=1.8,
              wires=[dict(w, item=w['item']) for w in L.logic_wire_labels(tif, kind='fuse')]),
         dict(title='HARNESS WIRES AT THE RELAYS - SEEN FROM BELOW, BELLY PAN OFF', view='bottom', hide=hide_under, text_h=1.8,
-             wires=[dict(w, item=w['item']) for w in L.logic_wire_labels(tif, kind='relay')]),
+             wires=[_relay_tip(w) for w in L.logic_wire_labels(tif, kind='relay')]),
     ]
     tails = [i['item'] for i in it if i.get('tails')]
     if tails:   # rev 8: the terminals are drawn as the harness wire tails; on the wire label sheets they are hidden and each label
-        for lv in sp['label_views'][1:]:      # points at its cavity point instead (the tails cross each other seen from below)
+        for lv in sp['label_views'][2:]:      # points at its cavity point instead (the tails cross each other seen from below)
             lv['hide'] = lv['hide'] + tails
             lv['wires'] = [dict(w, item=None) for w in lv['wires']]
-    sp['stage_sheets'] = [_logic_steps(it)]
+    sp['stage_sheets'] = _logic_steps(it)
+    sp['file'] = _box_step('Logic_')      # the box's own tree, for the template's sub-assembly check (rule 102b)
+    sp['scale'], sp['iso_scale'] = 0.2, 1 / 3      # sheet 1 at 1:5, its 3D views at 1:3: the template's own pick (1:10) was too small to read
     sp['notes'] = ['OVERALL SIZES ARE FOR REFERENCE.',
                    'THE JUMPER WIRES ARE ONE MODEL BODY, BALLOONED ON THE 14 AWG JUMPER WIRE ITEM.',
                    'USE THE M5 x 10 FEED BOLT, NOT A SHORTER ONE: ITS TIP GOES 1.7 INTO THE SPINE AND LOCKS THE STRIP.',
-                   '{sheet:label:1}: WHAT EACH FUSE AND RELAY FEEDS. {sheets:label:2..label:3}: THE HARNESS WIRE AT EACH TERMINAL, NAMED AS ON THE HARNESS '
+                   '{sheets:label:1..label:2}: WHAT EACH FUSE AND RELAY FEEDS. {sheets:label:3..label:4}: THE HARNESS WIRE AT EACH TERMINAL, NAMED AS ON THE HARNESS '
                    'DRAWINGS.'] + TERM_NOTES + ['FASTENERS ARE SR FASTENERS PARTS; BOUGHT PARTS BY MAKER PART NUMBER.']
     sp.update(tol=TOL, rev=REV['ST185-FB-100L'])
     return sp
