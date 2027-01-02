@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-119",
- "pdf_sha": "c9295ba706108b9f",
+ "pdf_sha": "276649a877729abc",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -11,7 +11,7 @@
   "HOLDER: PUSH IT INTO THE C FROM THE OPEN SIDE WITH THE NUT IN ITS POCKET; THE WELL IN THE BASE KEEPS IT THERE.",
   "THE AMI EAR SCREW THREADS INTO THE TOP NUT AT INSTALL (FB-100P)."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.25\n  X.XX  \u00b10.13\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.3\n  X.XX  \u00b10.30\n  OR \u00b10.3% OF SIZE IF LARGER\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "balloon_views": [
   {
@@ -98,11 +98,11 @@
  "typed_decimals_differ": [],
  "added_tolerances": [],
  "rev_record": {
-  "rev": "C",
+  "rev": "D",
   "material": "",
   "finish": "",
   "tolerances": [
-   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.3\\N X.XX \\U00B10.30\\N OR \\U00B10.3% OF SIZE IF LARGER\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
    [],
    ""
   ],
@@ -142,11 +142,11 @@
  },
  "rev_previous": {
   "record": {
-   "rev": "B",
+   "rev": "C",
    "material": "",
    "finish": "",
    "tolerances": [
-    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B10.3\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
     [],
     ""
    ],
@@ -190,12 +190,12 @@
   {
    "what": "tolerances",
    "was": [
-    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B10.3\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
     [],
     ""
    ],
    "now": [
-    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.3\\N X.XX \\U00B10.30\\N OR \\U00B10.3% OF SIZE IF LARGER\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
     [],
     ""
    ]
@@ -204,6 +204,7 @@
  "rev_changes_accepted": [],
  "rev_change_problems": [],
  "asm_tol_ignored": false,
+ "asm_process_missing": [],
  "notes_refused": [],
  "notes_trimmed": [],
  "fastener_finish_warnings": [],
@@ -248,6 +249,8 @@
  ],
  "step_problems": [],
  "explode_problems": [],
+ "head_first_screws": [],
+ "seated_screw_problems": [],
  "bom_row_problems": [],
  "bom_tree": "the assembly STEP has no sub-assemblies",
  "circuit_boards": [],
@@ -261,7 +264,8 @@
  "repeated_views": {},
  "rev_marks": {
   "B": 5,
-  "C": 1
+  "C": 1,
+  "D": 1
  },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
@@ -275,7 +279,7 @@
   "rev_held": false,
   "by": "",
   "date": "",
-  "revlog_date": "2027-01-01",
+  "revlog_date": "2027-01-02",
   "problems": []
  },
  "note_flags": 0,

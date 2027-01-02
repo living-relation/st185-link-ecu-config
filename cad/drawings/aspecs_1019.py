@@ -209,7 +209,7 @@ def fb_cstrap():
     ]]
     return dict(title='POWER OUTPUT C-STRAP - ASSEMBLY', pn='ST185-FB-119', items=items, stage_sheets=stages,
                 file='src/st185_fusebox_rev8/%s.step' % CSTRAP, source='%s.step' % CSTRAP, revlog=os.path.join(aspecs.REV7, 'ST185-FB-119.REVLOG.md'), tol=TOL, rev='B',
-                iso_scale=2,     # the trimetric at the sheet's 2:1, as rev B: the rev log grew a row and the template's own pick went down to 1.5:1
+                scale=2, iso_scale=2,     # every view at 2:1, as rev B: the rev log grows a row a rev and the template's own pick goes down to 1.5:1
                 notes=['%d PER CAR, BUILT BEFORE THE STRAP GOES INTO THE POWER BOX (ST185-FB-100P).' % n_of,
                        'STUD: PRESS FROM THE INSIDE FACE WITH A FLAT PUNCH UNTIL THE HEAD IS FLUSH, ON THE FLAT BLANK BEFORE THE BENDS. '
                        'FIRST PART: THE STUD MUST HOLD AN M5 NUT AT 6 N·m WITHOUT TURNING.',

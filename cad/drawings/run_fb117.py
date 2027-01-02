@@ -133,6 +133,7 @@ def model_steps():
     return frm, stg
 
 
+PROCESS = 'saw, mill, press_brake'     # also read by run_fb_rev8.how_made() for the parts list of an assembly
 # General tolerance block: Dan's own values (O9 a, 2026-12-28, DECISIONS "O9 a (second card)"); every other line is the template's.
 TOL = ('DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     ±0.5\n  X.X   ±0.25\n  X.XX  ±0.15\n  ANGLES ±1°\n'
        'INTERPRET PER ASME Y14.5-2018')
@@ -161,7 +162,7 @@ def spec(mdl):
             _o('front', 'u', 'below', (xbl0, 0.0, 0.0), [((xwo, 0.0, ro), 'WEB')], origin_name='LEG END'),
             _o('front', 'u', 'above', (x0, 0.0, ZT), [((xwo, 0.0, ZT - ro), 'WEB')], origin_name='LEG END'),
         ])
-    return dict(project=specs.PROJECT_NAME, job=JOB, file=mdl, process='saw, mill, press_brake', offset=(0, 0, 0),
+    return dict(project=specs.PROJECT_NAME, job=JOB, file=mdl, process=PROCESS, offset=(0, 0, 0),
                 auto_align=False, pn='ST185-FB-117', rev='G', scale=2, units='mm', tol=TOL, accepted=ACCEPTED,
                 title='POWER OUTPUT C-STRAP 2 x 15',
                 ordinates=False, overall=False, max_hole_groups=0, hole_callouts=False, chamfers=False,

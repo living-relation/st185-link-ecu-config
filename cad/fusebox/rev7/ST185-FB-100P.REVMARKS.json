@@ -58,6 +58,39 @@
    "item": 1,
    "sheet": "step:2",
    "note_text": "C-strap assembly FB-119 rev B: 2 mm strap, FHS-M5-10 stud"
+  },
+  {
+   "rev": "AM",
+   "page": [
+    172,
+    52
+   ],
+   "note_text": "general tolerance block: X 0.5, X.X 0.4, X.XX 0.30, or 0.3% of size (was 2 / 0.3 / 0.13); no view changed"
+  },
+  {
+   "rev": "AM",
+   "bom": 15,
+   "note_text": "maker's part number added in MFR P/N"
+  },
+  {
+   "rev": "AM",
+   "bom": 16,
+   "note_text": "maker's part number added in MFR P/N"
+  },
+  {
+   "rev": "AM",
+   "bom": 18,
+   "note_text": "maker's part number added in MFR P/N"
+  },
+  {
+   "rev": "AM",
+   "bom": 19,
+   "note_text": "maker's part number added in MFR P/N"
+  },
+  {
+   "rev": "AM",
+   "bom": 30,
+   "note_text": "maker's part number added in MFR P/N"
   }
  ],
  "renumbered": "2026-12-16: AH marks follow the BOM renumbering when FB-119 became item 1 (base 1->2, pan 2->3, 2R8 17->16, HHB-M5x12 23->21, NHX-M8 27->24, NL5ss 28->25, WSL-M8 32->29)"

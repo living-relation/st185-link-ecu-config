@@ -66,6 +66,42 @@ def finish(p):
     p['source'] = os.path.basename(str(p.get('source', '')).replace('\\', '/').split(' ')[0]) or os.path.basename(p['file'])
 
 
+def how_made(items):
+    """An assembly's tolerance block is never tighter than a part in it (drawing template rule 58e): every row of a part made for this car
+    says how it is made ('process'), and carries the part's own block ('tol') where Dan gave it one (ST185-FB-117 and -118). Nothing is
+    typed here. Copper parts: the process their own set-up names. Printed parts: MJF, from the fuse box's part info (part_info.PRINTED_MAT,
+    rule cad-part-info; Dan: "Enclosure is mjf nylon"); some set-ups still say only 'printed'. A made part nobody gave a process stays
+    without one, and the template's check holds it open. Fasteners and bought parts get nothing. Call it after the assembly is built:
+    run_fb117 puts the shared spec module on rev 8 when it loads.
+    The C-strap assembly's row in the POWER box: the template has a sub-assembly's row name every process in it, which would count
+    FB-117 and FB-118 by their process and not by Dan's own blocks. So that row also carries the block its own drawing ST185-FB-119
+    prints (read from that drawing's check report), which is what the C-strap assembly has to hold."""
+    import json
+    import run_fb117
+    sys.path.insert(0, os.path.join(CDC.CAD, 'fusebox', 'src'))
+    import part_info
+    made = {PARTS[k]['pn']: {f: PARTS[k].get(f) for f in ('process', 'tol')} for k in KEYS}
+    made['ST185-FB-117'] = dict(process=run_fb117.PROCESS, tol=run_fb117.TOL)
+    for name in part_info.FAB:
+        i = part_info.info(name)
+        if i['kind'] == 'printed':
+            assert 'Multi Jet Fusion' in i['material'], i
+            made[i['pn']]['process'] = 'mjf'
+    if any(it['pn'] == 'ST185-FB-119' for it in items):
+        with open(os.path.join(CDC.CAD, 'fusebox', 'rev7', 'drawings', 'ST185-FB-119.checks.json'), encoding='utf-8') as f:
+            made['ST185-FB-119'] = dict(process=[made['ST185-FB-117']['process'], made['ST185-FB-118']['process']], tol=json.load(f)['tol_block'])
+    for it in items:
+        pns = it['pn'].split('/')           # 'ST185-FB-115/-116' is one row for both bus strips
+        pns = [pns[0]] + [pns[0][:-len(x)] + x for x in pns[1:]]
+        for p in (made[n] for n in pns if n in made):
+            for f in ('process', 'tol'):
+                if p.get(f):
+                    assert it.get(f, p[f]) == p[f], '%s: its parts differ in %s' % (it['pn'], f)
+                    it[f] = p[f]
+        if it['pn'].startswith('ST185-'):
+            print('how made: item %s %s: %s%s' % (it['item'], it['pn'], it.get('process'), ', own block' if it.get('tol') else ''))
+
+
 for k in KEYS:
     p = PARTS[k]
     f = os.path.basename(p['file'])
@@ -82,6 +118,7 @@ for k in keys:
         import asm
         sp = (aspecs_1019.ASM if k[4:] in ('fb_power', 'fb_cstrap') else aspecs_1018.ASM)[k[4:]]()    # the live specs: aspecs.py + the 1018 / 1019 sheets
         finish(sp)
+        how_made(sp['items'])
         r = asm.make_assembly(sp, 'out/%s/%s.pdf' % (JOB, sp['pn']), 'previews/%s' % sp['pn'])
         print('OK', k, sp['pn'], sp.get('rev'), 'checks ok' if r['ok'] else 'CHECKS FAIL', flush=True)
         continue
