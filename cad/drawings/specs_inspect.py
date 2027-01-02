@@ -1314,6 +1314,12 @@ FB115_SHEET2 = dict(
     ])
 
 
+# The two hole limits, accepted by Dan word for word as they print (the template's rules 58, 111); nothing else is accepted.
+FB115_ACCEPTED = [{'item': 'tolerance beside a size: ' + t, 'by': 'DG', 'why': "Dan U6 a, 2027-01-01 (DECISIONS 'U6 a and U7 a')"} for t in (
+    '\u23006.35 +0.08/-0 THRU \u2335 \u23006.95 X 90\u00b0, BOTH SIDES (sheet 2)',
+    '10X \u23005.41 +0.08/-0 THRU \u2335 \u23006.01 X 90\u00b0, BOTH SIDES (sheet 2)')]
+
+
 def _strip_notes(n):
     """A logic strip's notes, naming only this part (Dan 2026-12-17 / 2026-12-22): no other strip, no nut or stud, no box; the
     hole sizes and their limits are on the sheet 2 callouts."""
@@ -1333,6 +1339,7 @@ def _fb115(p):
     p['iso_scale'] = 1
     p['dims'] = list(FB115_DISPLAY)
     p['notes'] = _strip_notes(p['notes'])
+    p['accepted'] = [dict(a) for a in FB115_ACCEPTED]
     p['extra_sheets'] = [FB115_SHEET2]
 
 
@@ -1374,6 +1381,12 @@ FB116_SHEET2 = dict(
     ])
 
 
+# The two hole limits, accepted by Dan word for word as they print (the template's rules 58, 111); nothing else is accepted.
+FB116_ACCEPTED = [{'item': 'tolerance beside a size: ' + t, 'by': 'DG', 'why': "Dan U7 a, 2027-01-01 (DECISIONS 'U6 a and U7 a')"} for t in (
+    '\u23006.35 +0.08/-0 THRU \u2335 \u23006.95 X 90\u00b0, BOTH SIDES (sheet 2)',
+    '9X \u23005.41 +0.08/-0 THRU \u2335 \u23006.01 X 90\u00b0, BOTH SIDES (sheet 2)')]
+
+
 def _fb116(p):
     p.update(FB116_LAYOUT)
     p['overall'] = False
@@ -1386,6 +1399,7 @@ def _fb116(p):
     p['iso_scale'] = 1
     p['dims'] = list(FB116_DISPLAY)
     p['notes'] = _strip_notes(p['notes'])
+    p['accepted'] = [dict(a) for a in FB116_ACCEPTED]
     p['extra_sheets'] = [FB116_SHEET2]
 
 
