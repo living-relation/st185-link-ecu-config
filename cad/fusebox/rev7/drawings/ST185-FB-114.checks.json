@@ -1,7 +1,7 @@
 {
  "pn": "ST185-FB-114",
- "pdf_sha": "0a0afdf39b3e3906",
- "engine_rules": "2026-12-22",
+ "pdf_sha": "cb86f72cd0353cf4",
+ "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
@@ -10,148 +10,24 @@
   "SAW TO LENGTH, DRILL. DO NOT REMOVE THE TIN FROM THE TOP AND BOTTOM FACES.",
   "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-2 (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b10.3\n  X.XX  \u00b10.20\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.25\n  X.XX  \u00b10.13\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
  "process_kind": "machined",
+ "die_notes_missing": [],
+ "build_direction": null,
  "process_route": "machined",
  "process_confirmed": false,
  "tangent_lines_trimetric": 0,
  "layout_overlaps": [],
  "detail_scale_changed": [],
+ "typed_scales": [],
+ "typed_scale_problems": [],
  "htable_problems": [],
  "naming_warnings": [],
- "unclear_dims": [
-  {
-   "view": "front",
-   "dim": "END",
-   "kind": "ord",
-   "value": "0.0",
-   "problem": "behind",
-   "point": [
-    -113.0,
-    -12.4,
-    3.2
-   ],
-   "gap_mm": 0.3,
-   "depth_mm": 25.1,
-   "fix": "another edge 0.30 mm away on the page, 25.1 mm behind: dimension each where it can be told apart",
-   "sheet": 1
-  },
-  {
-   "view": "front",
-   "dim": "BOTTOM",
-   "kind": "ord",
-   "value": "0.0",
-   "problem": "behind",
-   "point": [
-    -112.7,
-    -12.4,
-    0.0
-   ],
-   "gap_mm": 0.3,
-   "depth_mm": 25.1,
-   "fix": "another edge 0.30 mm away on the page, 25.1 mm behind: dimension each where it can be told apart",
-   "sheet": 1
-  },
-  {
-   "view": "right",
-   "dim": "SIDE",
-   "kind": "ord",
-   "value": "0.0",
-   "problem": "behind",
-   "point": [
-    112.7,
-    -12.7,
-    3.2
-   ],
-   "gap_mm": 0.3,
-   "depth_mm": 225.7,
-   "fix": "another edge 0.30 mm away on the page, 225.7 mm behind: dimension each where it can be told apart",
-   "sheet": 1
-  },
-  {
-   "view": "right",
-   "dim": "SIDE",
-   "kind": "ord",
-   "value": "25.4",
-   "problem": "behind",
-   "point": [
-    112.7,
-    12.7,
-    3.2
-   ],
-   "gap_mm": 0.3,
-   "depth_mm": 225.7,
-   "fix": "another edge 0.30 mm away on the page, 225.7 mm behind: dimension each where it can be told apart",
-   "sheet": 1
-  },
-  {
-   "view": "top",
-   "dim": "END",
-   "kind": "ord",
-   "value": "0.0",
-   "problem": "behind",
-   "point": [
-    -113.0,
-    -12.4,
-    3.2
-   ],
-   "gap_mm": 0.3,
-   "depth_mm": 3.2,
-   "fix": "another edge 0.30 mm away on the page, 3.2 mm behind: dimension each where it can be told apart",
-   "sheet": 2
-  },
-  {
-   "view": "top",
-   "dim": "END",
-   "kind": "ord",
-   "value": "226.0",
-   "problem": "behind",
-   "point": [
-    113.0,
-    -12.4,
-    3.2
-   ],
-   "gap_mm": 0.3,
-   "depth_mm": 3.15,
-   "fix": "another edge 0.30 mm away on the page, 3.1 mm in front: dimension each where it can be told apart",
-   "sheet": 2
-  },
-  {
-   "view": "top",
-   "dim": "SIDE",
-   "kind": "ord",
-   "value": "0.0",
-   "problem": "behind",
-   "point": [
-    -112.7,
-    -12.7,
-    3.2
-   ],
-   "gap_mm": 0.3,
-   "depth_mm": 3.2,
-   "fix": "another edge 0.30 mm away on the page, 3.2 mm behind: dimension each where it can be told apart",
-   "sheet": 2
-  },
-  {
-   "view": "top",
-   "dim": "SIDE",
-   "kind": "ord",
-   "value": "25.4",
-   "problem": "behind",
-   "point": [
-    -112.7,
-    12.7,
-    3.2
-   ],
-   "gap_mm": 0.3,
-   "depth_mm": 3.2,
-   "fix": "another edge 0.30 mm away on the page, 3.2 mm behind: dimension each where it can be told apart",
-   "sheet": 2
-  }
- ],
+ "unclear_dims": [],
  "dim_crossings": [],
+ "drafting_warnings": [],
  "notes_refused": [
   "DEBURR EVERY HOLE AND EDGE."
  ],
@@ -165,16 +41,212 @@
   }
  ],
  "radii_not_shown": [],
+ "radius_leaders_over_part": [],
  "chamfers": [],
+ "faceted_edges": [],
+ "aux_views": [],
  "dims_made_ordinate": [],
+ "typed_hidden_warnings": [],
  "sizes_missing": [],
- "rev_marks": {},
+ "leaders_not_bent": [],
+ "leader_crossings": [],
+ "callouts_on_part": [],
+ "no_tolerance_row": [],
+ "decimals_not_given": [
+  {
+   "sheet": 1,
+   "size": "226"
+  },
+  {
+   "sheet": 1,
+   "size": "25.4"
+  },
+  {
+   "sheet": 1,
+   "size": "6.35"
+  },
+  {
+   "sheet": 2,
+   "size": "0.3"
+  },
+  {
+   "sheet": 2,
+   "size": "10"
+  },
+  {
+   "sheet": 2,
+   "size": "103"
+  },
+  {
+   "sheet": 2,
+   "size": "12.7"
+  },
+  {
+   "sheet": 2,
+   "size": "121"
+  },
+  {
+   "sheet": 2,
+   "size": "139"
+  },
+  {
+   "sheet": 2,
+   "size": "157"
+  },
+  {
+   "sheet": 2,
+   "size": "175"
+  },
+  {
+   "sheet": 2,
+   "size": "18.95"
+  },
+  {
+   "sheet": 2,
+   "size": "193"
+  },
+  {
+   "sheet": 2,
+   "size": "34"
+  },
+  {
+   "sheet": 2,
+   "size": "5.5"
+  },
+  {
+   "sheet": 2,
+   "size": "58"
+  },
+  {
+   "sheet": 2,
+   "size": "6.1"
+  },
+  {
+   "sheet": 2,
+   "size": "6.45"
+  },
+  {
+   "sheet": 2,
+   "size": "85"
+  },
+  {
+   "sheet": 2,
+   "size": "9.6"
+  }
+ ],
+ "shown_decimals_fewer": [],
+ "typed_decimals_differ": [],
+ "added_tolerances": [],
+ "rev_marks": {
+  "C": 3
+ },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
+ "rev_marks_grouped": [],
+ "rev_marks_in_table": [],
  "rev_marks_missing": [],
  "revlog_date_problems": [],
+ "approval": {
+  "approved": false,
+  "process": false,
+  "rev_held": false,
+  "by": "",
+  "date": "",
+  "revlog_date": "2027-01-01",
+  "problems": []
+ },
  "note_flags": 0,
  "note_flag_problems": [],
+ "accepted": [],
+ "checks_off": [],
+ "typed_sizes_unused": [],
+ "blank_materials": [],
+ "standards_not_read": [],
+ "typed_sheet_numbers": [],
+ "model": {
+  "file": "Power_Bar_Power_CuC110_25x6p35_POS_bus_L226.step",
+  "solids": 1,
+  "volume_mm3": 33050.9,
+  "face_areas_mm2": [
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   0.08,
+   2.44,
+   2.44,
+   2.44,
+   2.44,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   7.73,
+   10.52,
+   10.52,
+   10.52,
+   10.52,
+   12.4,
+   12.4,
+   12.4,
+   12.4,
+   12.4,
+   12.4,
+   95.63,
+   95.63,
+   95.63,
+   95.63,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   99.35,
+   142.6,
+   142.6,
+   162.58,
+   162.58,
+   162.58,
+   1296.05,
+   1296.05,
+   4963.63,
+   4963.63
+  ]
+ },
  "company_row": {
   "owner": "personal",
   "company": "DAN GRIPPIN",
@@ -186,6 +258,11 @@
  "sheets": 2,
  "units_source": "step",
  "units_warnings": [],
+ "material_from": "typed",
+ "model_material": null,
+ "material_notes": [
+  "MATERIAL 'C110 COPPER, TINNED' was typed; the model names no material: set it on the part in the model"
+ ],
  "projection": "third",
  "view_modes": {
   "front": "hlr",
@@ -193,6 +270,12 @@
   "right": "hlr",
   "iso": "hlr"
  },
+ "engraved_text": [],
+ "engraved_text_problems": [],
+ "threads": [],
+ "thread_warnings": [],
+ "mesh_body_warnings": [],
+ "view_follow_warnings": [],
  "repeated_views": {
   "front": [
    1,
@@ -202,5 +285,30 @@
    1,
    2
   ]
- }
+ },
+ "rev_record": {
+  "rev": "C",
+  "material": "C110 COPPER, TINNED",
+  "finish": "",
+  "tolerances": [
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   [],
+   ""
+  ],
+  "threads": "",
+  "process": "machined",
+  "welds": []
+ },
+ "rev_previous": null,
+ "rev_changes": [],
+ "rev_changes_accepted": [],
+ "rev_change_problems": [],
+ "covered_lines_unchecked": [],
+ "build_warnings": [],
+ "release_warnings": [],
+ "open_items": [],
+ "accepted_items": [],
+ "accept_notes": [],
+ "ready": true,
+ "release_ready": true
 }
