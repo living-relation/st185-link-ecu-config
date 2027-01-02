@@ -85,8 +85,8 @@
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Bar_Power_CuC110_25x6p35": "fa3969d8f63fc4a5",
     "report:fusebox/rev8/fusebox_report.json#mass_g#BattRelay_Pad_Out_CuC110_25p4x3p2": "80b8062fef2cf5ac"
    },
-   "rev": "U",
-   "pdf_sha": "b504e67a1ffebead"
+   "rev": "V",
+   "pdf_sha": "002d5ab20fa98a48"
   },
   "ST185-FB-100L": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-100L.pdf",

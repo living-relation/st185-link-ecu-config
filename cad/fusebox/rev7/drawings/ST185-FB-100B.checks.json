@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-100B",
- "pdf_sha": "b504e67a1ffebead",
+ "pdf_sha": "002d5ab20fa98a48",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -12,7 +12,7 @@
   "SHEET 2: WHAT THE FUSE AND RELAY FEED, AND THE HARNESS WIRE AT EACH CONNECTION, NAMED AS ON THE HARNESS DRAWINGS.",
   "FASTENERS ARE SR FASTENERS PARTS; BOUGHT PARTS BY MAKER PART NUMBER."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.25\n  X.XX  \u00b10.13\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.4\n  X.XX  \u00b10.30\n  OR \u00b10.3% OF SIZE IF LARGER\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "balloon_views": [
   {
@@ -146,11 +146,11 @@
  "typed_decimals_differ": [],
  "added_tolerances": [],
  "rev_record": {
-  "rev": "U",
+  "rev": "V",
   "material": "",
   "finish": "",
   "tolerances": [
-   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.4\\N X.XX \\U00B10.30\\N OR \\U00B10.3% OF SIZE IF LARGER\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
    [],
    ""
   ],
@@ -225,14 +225,14 @@
     "item": "10",
     "pn": "1R6",
     "qty": "3",
-    "mfr": "",
+    "mfr": "1R6",
     "mat": "Cu, TINNED"
    },
    {
     "item": "11",
     "pn": "2R5",
     "qty": "1",
-    "mfr": "",
+    "mfr": "2R5",
     "mat": "Cu, TINNED"
    },
    {
@@ -288,14 +288,14 @@
     "item": "19",
     "pn": "10S00052",
     "qty": "2",
-    "mfr": "",
+    "mfr": "10S00052",
     "mat": "STEEL, ZINC"
    },
    {
     "item": "20",
     "pn": "10S00056",
     "qty": "2",
-    "mfr": "",
+    "mfr": "10S00056",
     "mat": "STEEL, ZINC"
    },
    {
@@ -309,7 +309,7 @@
  },
  "rev_previous": {
   "record": {
-   "rev": "T.02",
+   "rev": "U",
    "material": "",
    "finish": "",
    "tolerances": [
@@ -472,10 +472,49 @@
   },
   "file": "ST185-FB-100B.checks.json"
  },
- "rev_changes": [],
+ "rev_changes": [
+  {
+   "what": "tolerances",
+   "was": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ],
+   "now": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.4\\N X.XX \\U00B10.30\\N OR \\U00B10.3% OF SIZE IF LARGER\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ]
+  },
+  {
+   "what": "maker's part number",
+   "item": "10",
+   "was": "",
+   "now": "1R6"
+  },
+  {
+   "what": "maker's part number",
+   "item": "11",
+   "was": "",
+   "now": "2R5"
+  },
+  {
+   "what": "maker's part number",
+   "item": "19",
+   "was": "",
+   "now": "10S00052"
+  },
+  {
+   "what": "maker's part number",
+   "item": "20",
+   "was": "",
+   "now": "10S00056"
+  }
+ ],
  "rev_changes_accepted": [],
  "rev_change_problems": [],
  "asm_tol_ignored": false,
+ "asm_process_missing": [],
  "notes_refused": [],
  "notes_trimmed": [],
  "fastener_finish_warnings": [],
@@ -609,7 +648,8 @@
  },
  "rev_marks": {
   "T": 1,
-  "U": 5
+  "U": 5,
+  "V": 2
  },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
@@ -617,6 +657,11 @@
   {
    "rev": "T",
    "marks": 2,
+   "where": "parts list"
+  },
+  {
+   "rev": "V",
+   "marks": 4,
    "where": "parts list"
   }
  ],
@@ -629,7 +674,7 @@
   "rev_held": false,
   "by": "",
   "date": "",
-  "revlog_date": "2027-01-01",
+  "revlog_date": "2027-01-02",
   "problems": []
  },
  "note_flags": 0,

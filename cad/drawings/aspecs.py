@@ -292,7 +292,7 @@ def fb_br():
           ('COVER',[('ST185-FB-109',(0,0,70)),('SSH-M3',(0,0,125))])]
     st=_stages(items,plan); base=[it['item'] for it in items if it['pn']=='ST185-FB-108']
     for s in st: s['base']=base+s['base']
-    return dict(title='BATT RELAY BOX - ASSEMBLY',pn='ST185-FB-100B',items=items,stage_sheets=[st],bom_h=1.9,bom_cols=(8,8,44,70,18,30),     # 44: the longest SR part number on one line
+    return dict(title='BATT RELAY BOX - ASSEMBLY',pn='ST185-FB-100B',items=items,stage_sheets=[st],bom_h=1.7,bom_cols=(8,8,44,70,18,30),     # 44: the longest SR part number on one line
       revlog=os.path.join(REV7,'ST185-FB-100B.REVLOG.md'),
       source=SRC+FB+'ST185_fusebox_rev8_assembly.step',open_hide=[i['item'] for i in items if i['pn'] in ('ST185-FB-109',)],open_label='TRIMETRIC - COVER REMOVED',
       notes=['OVERALL DIMENSIONS ONLY (REFERENCE). ITEMS MARKED (NOT SHOWN) ARE NOT MODELED; WIRES OMITTED FOR CLARITY.',
