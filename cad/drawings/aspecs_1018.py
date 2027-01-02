@@ -243,6 +243,10 @@ def fb_br():
         i['primary'] = True
     relay, fuse = _by(it, pn='1416010-1'), _by(it, pn='AMI-40')
     plug = _by(it, pn='282080-1')
+    why = 'HEAD SITS IN A HEX POCKET OF THE BASE THAT IS CLOSED BELOW AND OPEN ONLY AT THE TOP, SO THE BOLT DROPS IN HEAD FIRST FROM ABOVE'
+    for pn in ('HHB-M5-0.8 x 12 18-8 SS', 'HHB-M5-0.8 x 16 18-8 SS'):
+        _by(it, pn=pn)['head_first'] = why
+    _by(it, pn='HHB-M6-1 x 16 18-8 SS')['head_first'] = dict(why=why, at=[(20, -144)])      # the stud only; the two relay flange bolts of this row go in point first
     sp['iso_balloons'] = {'open': [base['item'], relay['item']]}
     sp['label_views'] = [dict(title='WHAT THE FUSE AND RELAY FEED, AND THE HARNESS WIRE AT EACH CONNECTION (COVER OFF)', view='top',
                               hide=[cover['item']], text_h=1.8,

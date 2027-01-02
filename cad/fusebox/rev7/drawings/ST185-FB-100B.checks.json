@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-100B",
- "pdf_sha": "3546b9a7234bb8ae",
+ "pdf_sha": "b504e67a1ffebead",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -570,6 +570,27 @@
  ],
  "step_problems": [],
  "explode_problems": [],
+ "head_first_screws": [
+  {
+   "item": 13,
+   "why": "HEAD SITS IN A HEX POCKET OF THE BASE THAT IS CLOSED BELOW AND OPEN ONLY AT THE TOP, SO THE BOLT DROPS IN HEAD FIRST FROM ABOVE"
+  },
+  {
+   "item": 14,
+   "why": "HEAD SITS IN A HEX POCKET OF THE BASE THAT IS CLOSED BELOW AND OPEN ONLY AT THE TOP, SO THE BOLT DROPS IN HEAD FIRST FROM ABOVE"
+  },
+  {
+   "item": 15,
+   "why": "HEAD SITS IN A HEX POCKET OF THE BASE THAT IS CLOSED BELOW AND OPEN ONLY AT THE TOP, SO THE BOLT DROPS IN HEAD FIRST FROM ABOVE",
+   "at": [
+    [
+     20.0,
+     -144.0
+    ]
+   ]
+  }
+ ],
+ "seated_screw_problems": [],
  "bom_row_problems": [],
  "bom_tree": "checked",
  "circuit_boards": [],
