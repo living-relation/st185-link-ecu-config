@@ -1,7 +1,7 @@
 {
  "pn": "ST185-FB-100L",
- "pdf_sha": "60a95270ecef50e8",
- "engine_rules": "2026-12-22",
+ "pdf_sha": "6b9915759840e505",
+ "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
@@ -9,12 +9,12 @@
   "OVERALL SIZES ARE FOR REFERENCE.",
   "THE JUMPER WIRES ARE ONE MODEL BODY, BALLOONED ON THE 14 AWG JUMPER WIRE ITEM.",
   "USE THE M5 x 10 FEED BOLT, NOT A SHORTER ONE: ITS TIP GOES 1.7 INTO THE SPINE AND LOCKS THE STRIP.",
-  "SHEET 3: WHAT EACH FUSE AND RELAY FEEDS. SHEETS 4-5: THE HARNESS WIRE AT EACH TERMINAL, NAMED AS ON THE HARNESS DRAWINGS.",
+  "SHEETS 3-4: WHAT EACH FUSE AND RELAY FEEDS. SHEETS 5-6: THE HARNESS WIRE AT EACH TERMINAL, NAMED AS ON THE HARNESS DRAWINGS.",
   "TERMINALS GO IN FROM UNDER THE DECK, CONTACT BOX FIRST, UNTIL THE LANCE CLICKS. PULL THE WIRE BACK GENTLY TO CHECK IT HOLDS (TE 114-2025 3.6, 114-20021 3.7).",
   "KEEP HARNESS TIES AT LEAST 38 mm BELOW THE DECK, AND DO NOT BEND THE WIRES HARD TO ONE SIDE AT THE DECK (TE 114-20021 3.7 C).",
   "FASTENERS ARE SR FASTENERS PARTS; BOUGHT PARTS BY MAKER PART NUMBER."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b10.3\n  X.XX  \u00b10.20\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.25\n  X.XX  \u00b10.13\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "balloon_views": [
   {
@@ -23,27 +23,30 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": [
     4
    ]
   },
   {
    "view": "LABELS 1",
-   "placed": 29,
+   "placed": 20,
    "overlaps": 0,
    "crowded": 0,
-   "crossings": 9,
+   "crossings": 0,
+   "leaders_over": 0,
    "hidden": [],
    "labels": 0
   },
   {
    "view": "LABELS 2",
-   "placed": 0,
+   "placed": 9,
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": [],
-   "labels": 21
+   "labels": 0
   },
   {
    "view": "LABELS 3",
@@ -51,6 +54,17 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
+   "hidden": [],
+   "labels": 21
+  },
+  {
+   "view": "LABELS 4",
+   "placed": 0,
+   "overlaps": 0,
+   "crowded": 0,
+   "crossings": 0,
+   "leaders_over": 0,
    "hidden": [],
    "labels": 36
   },
@@ -60,17 +74,17 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   },
   {
    "view": "STEP 2",
-   "placed": 2,
+   "placed": 4,
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": [
-    4,
-    25,
     26
    ]
   },
@@ -80,6 +94,7 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   },
   {
@@ -88,6 +103,7 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   },
   {
@@ -96,6 +112,7 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   },
   {
@@ -104,6 +121,7 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   },
   {
@@ -112,6 +130,7 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   }
  ],
@@ -125,7 +144,7 @@
   "problems": [],
   "personal_from": "/mnt/c/Users/Administrator/Projects/active/st185-link-ecu-config/handbuilt-cad.toml"
  },
- "sheets": 7,
+ "sheets": 11,
  "sheet_order": [
   {
    "sheet": 1,
@@ -153,22 +172,48 @@
   },
   {
    "sheet": 6,
-   "kind": "install",
-   "k": 1,
-   "steps": [
-    1,
-    2,
-    3,
-    4
-   ]
+   "kind": "label",
+   "k": 4
   },
   {
    "sheet": 7,
    "kind": "install",
+   "k": 1,
+   "steps": [
+    1
+   ]
+  },
+  {
+   "sheet": 8,
+   "kind": "install",
    "k": 2,
    "steps": [
-    5,
-    6,
+    2,
+    3
+   ]
+  },
+  {
+   "sheet": 9,
+   "kind": "install",
+   "k": 3,
+   "steps": [
+    4,
+    5
+   ]
+  },
+  {
+   "sheet": 10,
+   "kind": "install",
+   "k": 4,
+   "steps": [
+    6
+   ]
+  },
+  {
+   "sheet": 11,
+   "kind": "install",
+   "k": 5,
+   "steps": [
     7
    ]
   }
@@ -176,13 +221,16 @@
  "bom_sheets": [
   2
  ],
+ "bom_order_problems": [],
  "layout_overlaps": [],
+ "typed_scales": [],
+ "typed_scale_problems": [],
  "dim_crossings": [],
  "sheet_refs": [
   {
    "where": "notes[4]",
-   "text": "{sheet:label:1}: WHAT EACH FUSE AND RELAY FEEDS. {sheets:label:2..label:3}: THE HARNESS WIRE AT EACH TERMINAL, NAMED AS ON THE HARNESS DRAWINGS.",
-   "resolved": "SHEET 3: WHAT EACH FUSE AND RELAY FEEDS. SHEETS 4-5: THE HARNESS WIRE AT EACH TERMINAL, NAMED AS ON THE HARNESS DRAWINGS."
+   "text": "{sheets:label:1..label:2}: WHAT EACH FUSE AND RELAY FEEDS. {sheets:label:3..label:4}: THE HARNESS WIRE AT EACH TERMINAL, NAMED AS ON THE HARNESS DRAWINGS.",
+   "resolved": "SHEETS 3-4: WHAT EACH FUSE AND RELAY FEEDS. SHEETS 5-6: THE HARNESS WIRE AT EACH TERMINAL, NAMED AS ON THE HARNESS DRAWINGS."
   },
   {
    "where": "engine",
@@ -196,7 +244,7 @@
   }
  ],
  "sheet_ref_problems": [],
- "units_source": "spec",
+ "units_source": "step",
  "units_warnings": [],
  "projection": "third",
  "view_modes": {
@@ -206,17 +254,616 @@
   "iso": "hlr"
  },
  "ortho_sheet": 1,
- "ortho_scale": "1:10",
+ "ortho_scale": "1:5",
  "ortho_warnings": [],
+ "leaders_not_bent": [],
+ "leader_crossings": [],
+ "callouts_on_part": [],
+ "no_tolerance_row": [],
+ "decimals_not_given": [],
+ "shown_decimals_fewer": [],
+ "typed_decimals_differ": [],
+ "added_tolerances": [
+  {
+   "sheet": 1,
+   "text": "ST185-FB-115/-116"
+  }
+ ],
+ "rev_record": {
+  "rev": "AB",
+  "material": "",
+  "finish": "",
+  "tolerances": [
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   [
+    "ST185-FB-115/-116"
+   ],
+   ""
+  ],
+  "threads": "",
+  "process": "",
+  "welds": [],
+  "bom": [
+   {
+    "item": "1",
+    "pn": "ST185-FB-105",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PA12, 3D PRINTED"
+   },
+   {
+    "item": "2",
+    "pn": "ST185-FB-106",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PA12, 3D PRINTED"
+   },
+   {
+    "item": "3",
+    "pn": "ST185-FB-107",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PA12, 3D PRINTED"
+   },
+   {
+    "item": "4",
+    "pn": "ST185-FB-115/-116",
+    "qty": "2",
+    "mfr": "",
+    "mat": "C110 Cu, TINNED"
+   },
+   {
+    "item": "5",
+    "pn": "ATM-10",
+    "qty": "3",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "6",
+    "pn": "ATM-15",
+    "qty": "3",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "7",
+    "pn": "ATM-2",
+    "qty": "4",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "8",
+    "pn": "ATM-20",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "9",
+    "pn": "ATM-5",
+    "qty": "6",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "10",
+    "pn": "ATM-7-1/2",
+    "qty": "3",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "11",
+    "pn": "4-1904124-2",
+    "qty": "2",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "12",
+    "pn": "4-1904124-3",
+    "qty": "2",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "13",
+    "pn": "5-1393292-8",
+    "qty": "2",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "14",
+    "pn": "6-1419137-4",
+    "qty": "3",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "15",
+    "pn": "1-968849-1",
+    "qty": "25",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "16",
+    "pn": "1-968851-1",
+    "qty": "15",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "17",
+    "pn": "280919-2",
+    "qty": "18",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "18",
+    "pn": "42281-1",
+    "qty": "18",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "19",
+    "pn": "2R5",
+    "qty": "2",
+    "mfr": "",
+    "mat": "Cu, TINNED"
+   },
+   {
+    "item": "20",
+    "pn": "320554",
+    "qty": "15",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "21",
+    "pn": "53941-1",
+    "qty": "4",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "22",
+    "pn": "94459A140",
+    "qty": "4",
+    "mfr": "94459A140",
+    "mat": "BRASS"
+   },
+   {
+    "item": "23",
+    "pn": "HHB-M4-0.7 x 8 18-8 SS",
+    "qty": "19",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "24",
+    "pn": "HHB-M5-0.8 x 10 18-8 SS",
+    "qty": "2",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "25",
+    "pn": "S-M4-2ZI",
+    "qty": "19",
+    "mfr": "",
+    "mat": "STEEL, ZINC"
+   },
+   {
+    "item": "26",
+    "pn": "SS-M5-2ZI",
+    "qty": "2",
+    "mfr": "",
+    "mat": "STEEL, ZINC"
+   },
+   {
+    "item": "27",
+    "pn": "SSH-M3-0.5 x 10 18-8 SS",
+    "qty": "4",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "28",
+    "pn": "WSL-M4 x 7.6 18-8 SS",
+    "qty": "19",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "29",
+    "pn": "10S00056",
+    "qty": "4",
+    "mfr": "",
+    "mat": "STEEL, ZINC"
+   },
+   {
+    "item": "30",
+    "pn": "ATUM-6/2-0-STK",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "31",
+    "pn": "J1128-TXL-10-RED",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "32",
+    "pn": "J1128-TXL-14-RED",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "33",
+    "pn": "J1128-TXL-16-RED",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "34",
+    "pn": "J1128-TXL-18-RED",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "35",
+    "pn": "J1128-TXL-8-RED",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "36",
+    "pn": "M22759/16-14-2",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "37",
+    "pn": "M22759/16-16-2",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "38",
+    "pn": "M22759/16-18-2",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "39",
+    "pn": "M22759/16-20-2",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "40",
+    "pn": "RNF-100-1/8-0-STK",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "41",
+    "pn": "RNF-100-3/32-0-STK",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   }
+  ]
+ },
+ "rev_previous": null,
+ "rev_changes": [],
+ "rev_changes_accepted": [],
+ "rev_change_problems": [],
  "asm_tol_ignored": false,
+ "notes_refused": [],
+ "notes_trimmed": [],
+ "fastener_finish_warnings": [],
+ "accepted": [],
+ "checks_off": [],
+ "typed_sizes_unused": [],
+ "blank_materials": [],
+ "standards_not_read": [
+  {
+   "where": "label_views[3].wires[19].text",
+   "standard": "EN 30"
+  },
+  {
+   "where": "label_views[4].wires[1].text",
+   "standard": "EN 87"
+  },
+  {
+   "where": "label_views[4].wires[3].text",
+   "standard": "EN 85"
+  },
+  {
+   "where": "label_views[4].wires[5].text",
+   "standard": "EN 86"
+  },
+  {
+   "where": "label_views[4].wires[31].text",
+   "standard": "EN 30"
+  }
+ ],
+ "typed_sheet_numbers": [],
+ "step_parts": [
+  {
+   "step": 1,
+   "fitted": [
+    4
+   ],
+   "new": [
+    25,
+    26
+   ],
+   "hidden": []
+  },
+  {
+   "step": 2,
+   "fitted": [
+    1
+   ],
+   "new": [
+    29,
+    4,
+    25,
+    26
+   ],
+   "hidden": []
+  },
+  {
+   "step": 3,
+   "fitted": [
+    1,
+    4,
+    25,
+    26,
+    29
+   ],
+   "new": [
+    17,
+    18,
+    15,
+    16
+   ],
+   "hidden": []
+  },
+  {
+   "step": 4,
+   "fitted": [
+    1,
+    4,
+    25,
+    26,
+    29,
+    17,
+    18,
+    15,
+    16
+   ],
+   "new": [
+    24,
+    19
+   ],
+   "hidden": []
+  },
+  {
+   "step": 5,
+   "fitted": [
+    1,
+    4,
+    25,
+    26,
+    29,
+    17,
+    18,
+    15,
+    16,
+    19,
+    24
+   ],
+   "new": [
+    23,
+    28,
+    20,
+    21,
+    36
+   ],
+   "hidden": []
+  },
+  {
+   "step": 6,
+   "fitted": [
+    1,
+    4,
+    25,
+    26,
+    29,
+    17,
+    18,
+    15,
+    16,
+    19,
+    24,
+    36,
+    28,
+    23,
+    20,
+    21
+   ],
+   "new": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "hidden": []
+  },
+  {
+   "step": 7,
+   "fitted": [
+    1,
+    4,
+    25,
+    26,
+    29,
+    17,
+    18,
+    15,
+    16,
+    19,
+    24,
+    36,
+    28,
+    23,
+    20,
+    21,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "new": [
+    2,
+    3,
+    27
+   ],
+   "hidden": []
+  }
+ ],
+ "step_problems": [],
+ "explode_problems": [],
+ "bom_row_problems": [],
+ "bom_tree": "checked",
+ "circuit_boards": [],
+ "threads": [],
+ "thread_warnings": [],
+ "view_follow_warnings": [],
+ "mesh_body_warnings": [],
+ "drafting_warnings": [],
+ "sizes_missing": [],
+ "unclear_dims": [],
+ "repeated_views": {
+  "top": [
+   1,
+   3,
+   4
+  ],
+  "bottom": [
+   5,
+   6
+  ]
+ },
  "rev_marks": {
-  "AA": 2
+  "AA": 1,
+  "AB": 6
  },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
+ "rev_marks_grouped": [
+  {
+   "rev": "AA",
+   "marks": 2,
+   "where": "parts list"
+  }
+ ],
  "rev_marks_in_table": [],
  "rev_marks_missing": [],
  "revlog_date_problems": [],
+ "approval": {
+  "approved": false,
+  "process": false,
+  "rev_held": false,
+  "by": "",
+  "date": "",
+  "revlog_date": "2027-01-01",
+  "problems": []
+ },
  "note_flags": 0,
- "note_flag_problems": []
+ "note_flag_problems": [],
+ "covered_lines_unchecked": [],
+ "build_warnings": [],
+ "release_warnings": [],
+ "open_items": [
+  {
+   "rule": "58",
+   "key": "added_tolerances",
+   "text": "tolerance beside a size: ST185-FB-115/-116 (sheet 1)",
+   "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
+   "when": "review"
+  },
+  {
+   "rule": "110",
+   "key": "standards_not_read",
+   "text": "names a standard nobody has read: where label_views[3].wires[19].text, standard EN 30",
+   "fix": "read it and give its link in spec 'standards_read', or take the name off",
+   "when": "review"
+  },
+  {
+   "rule": "110",
+   "key": "standards_not_read",
+   "text": "names a standard nobody has read: where label_views[4].wires[1].text, standard EN 87",
+   "fix": "read it and give its link in spec 'standards_read', or take the name off",
+   "when": "review"
+  },
+  {
+   "rule": "110",
+   "key": "standards_not_read",
+   "text": "names a standard nobody has read: where label_views[4].wires[3].text, standard EN 85",
+   "fix": "read it and give its link in spec 'standards_read', or take the name off",
+   "when": "review"
+  },
+  {
+   "rule": "110",
+   "key": "standards_not_read",
+   "text": "names a standard nobody has read: where label_views[4].wires[5].text, standard EN 86",
+   "fix": "read it and give its link in spec 'standards_read', or take the name off",
+   "when": "review"
+  },
+  {
+   "rule": "110",
+   "key": "standards_not_read",
+   "text": "names a standard nobody has read: where label_views[4].wires[31].text, standard EN 30",
+   "fix": "read it and give its link in spec 'standards_read', or take the name off",
+   "when": "review"
+  }
+ ],
+ "accepted_items": [],
+ "accept_notes": [],
+ "ready": false,
+ "release_ready": false
 }

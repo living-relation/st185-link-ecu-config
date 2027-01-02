@@ -1,7 +1,7 @@
 {
  "pn": "ST185-FB-100B",
- "pdf_sha": "9c6bff84bedbfff6",
- "engine_rules": "2026-12-22",
+ "pdf_sha": "3546b9a7234bb8ae",
+ "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
@@ -12,7 +12,7 @@
   "SHEET 2: WHAT THE FUSE AND RELAY FEED, AND THE HARNESS WIRE AT EACH CONNECTION, NAMED AS ON THE HARNESS DRAWINGS.",
   "FASTENERS ARE SR FASTENERS PARTS; BOUGHT PARTS BY MAKER PART NUMBER."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b10.3\n  X.XX  \u00b10.20\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.25\n  X.XX  \u00b10.13\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "balloon_views": [
   {
@@ -21,6 +21,7 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   },
   {
@@ -29,34 +30,44 @@
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": [],
    "labels": 6
   },
   {
    "view": "STEP 1",
-   "placed": 5,
+   "placed": 6,
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   },
   {
    "view": "STEP 2",
-   "placed": 8,
-   "overlaps": 0,
-   "crowded": 0,
-   "crossings": 0,
-   "hidden": [
-    13,
-    14
-   ]
-  },
-  {
-   "view": "STEP 3",
    "placed": 4,
    "overlaps": 0,
    "crowded": 0,
    "crossings": 0,
+   "leaders_over": 0,
+   "hidden": []
+  },
+  {
+   "view": "STEP 3",
+   "placed": 7,
+   "overlaps": 0,
+   "crowded": 0,
+   "crossings": 0,
+   "leaders_over": 0,
+   "hidden": []
+  },
+  {
+   "view": "STEP 4",
+   "placed": 2,
+   "overlaps": 0,
+   "crowded": 0,
+   "crossings": 0,
+   "leaders_over": 0,
    "hidden": []
   }
  ],
@@ -70,7 +81,7 @@
   "problems": [],
   "personal_from": "/mnt/c/Users/Administrator/Projects/active/st185-link-ecu-config/handbuilt-cad.toml"
  },
- "sheets": 3,
+ "sheets": 4,
  "sheet_order": [
   {
    "sheet": 1,
@@ -87,13 +98,24 @@
    "k": 1,
    "steps": [
     1,
-    2,
-    3
+    2
+   ]
+  },
+  {
+   "sheet": 4,
+   "kind": "install",
+   "k": 2,
+   "steps": [
+    3,
+    4
    ]
   }
  ],
  "bom_sheets": [],
+ "bom_order_problems": [],
  "layout_overlaps": [],
+ "typed_scales": [],
+ "typed_scale_problems": [],
  "dim_crossings": [],
  "sheet_refs": [
   {
@@ -103,7 +125,7 @@
   }
  ],
  "sheet_ref_problems": [],
- "units_source": "spec",
+ "units_source": "step",
  "units_warnings": [],
  "projection": "third",
  "view_modes": {
@@ -115,15 +137,488 @@
  "ortho_sheet": 1,
  "ortho_scale": "1:4",
  "ortho_warnings": [],
+ "leaders_not_bent": [],
+ "leader_crossings": [],
+ "callouts_on_part": [],
+ "no_tolerance_row": [],
+ "decimals_not_given": [],
+ "shown_decimals_fewer": [],
+ "typed_decimals_differ": [],
+ "added_tolerances": [],
+ "rev_record": {
+  "rev": "U",
+  "material": "",
+  "finish": "",
+  "tolerances": [
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   [],
+   ""
+  ],
+  "threads": "",
+  "process": "",
+  "welds": [],
+  "bom": [
+   {
+    "item": "1",
+    "pn": "ST185-FB-108",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PA12, 3D PRINTED"
+   },
+   {
+    "item": "2",
+    "pn": "ST185-FB-109",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PA12, 3D PRINTED"
+   },
+   {
+    "item": "3",
+    "pn": "ST185-FB-111",
+    "qty": "1",
+    "mfr": "",
+    "mat": "C110 Cu, TINNED"
+   },
+   {
+    "item": "4",
+    "pn": "ST185-FB-112",
+    "qty": "1",
+    "mfr": "",
+    "mat": "C110 Cu, TINNED"
+   },
+   {
+    "item": "5",
+    "pn": "AMI-40",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "6",
+    "pn": "1416010-1",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "7",
+    "pn": "282080-1",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "8",
+    "pn": "281934-2",
+    "qty": "2",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "9",
+    "pn": "282110-1",
+    "qty": "2",
+    "mfr": "",
+    "mat": "PURCHASED"
+   },
+   {
+    "item": "10",
+    "pn": "1R6",
+    "qty": "3",
+    "mfr": "",
+    "mat": "Cu, TINNED"
+   },
+   {
+    "item": "11",
+    "pn": "2R5",
+    "qty": "1",
+    "mfr": "",
+    "mat": "Cu, TINNED"
+   },
+   {
+    "item": "12",
+    "pn": "94459A140",
+    "qty": "3",
+    "mfr": "94459A140",
+    "mat": "BRASS"
+   },
+   {
+    "item": "13",
+    "pn": "HHB-M5-0.8 x 12 18-8 SS",
+    "qty": "1",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "14",
+    "pn": "HHB-M5-0.8 x 16 18-8 SS",
+    "qty": "1",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "15",
+    "pn": "HHB-M6-1 x 16 18-8 SS",
+    "qty": "3",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "16",
+    "pn": "NHX-M5-0.8 18-8 SS",
+    "qty": "2",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "17",
+    "pn": "NHX-M6-1 18-8 SS",
+    "qty": "3",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "18",
+    "pn": "SSH-M3-0.5 x 10 18-8 SS",
+    "qty": "3",
+    "mfr": "",
+    "mat": "18-8 STAINLESS"
+   },
+   {
+    "item": "19",
+    "pn": "10S00052",
+    "qty": "2",
+    "mfr": "",
+    "mat": "STEEL, ZINC"
+   },
+   {
+    "item": "20",
+    "pn": "10S00056",
+    "qty": "2",
+    "mfr": "",
+    "mat": "STEEL, ZINC"
+   },
+   {
+    "item": "21",
+    "pn": "J1128-TXL-10-RED",
+    "qty": "1",
+    "mfr": "",
+    "mat": "PURCHASED"
+   }
+  ]
+ },
+ "rev_previous": {
+  "record": {
+   "rev": "T.02",
+   "material": "",
+   "finish": "",
+   "tolerances": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ],
+   "threads": "",
+   "process": "",
+   "welds": [],
+   "bom": [
+    {
+     "item": "1",
+     "pn": "ST185-FB-108",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PA12, 3D PRINTED"
+    },
+    {
+     "item": "2",
+     "pn": "ST185-FB-109",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PA12, 3D PRINTED"
+    },
+    {
+     "item": "3",
+     "pn": "ST185-FB-111",
+     "qty": "1",
+     "mfr": "",
+     "mat": "C110 Cu, TINNED"
+    },
+    {
+     "item": "4",
+     "pn": "ST185-FB-112",
+     "qty": "1",
+     "mfr": "",
+     "mat": "C110 Cu, TINNED"
+    },
+    {
+     "item": "5",
+     "pn": "AMI-40",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "6",
+     "pn": "1416010-1",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "7",
+     "pn": "282080-1",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "8",
+     "pn": "281934-2",
+     "qty": "2",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "9",
+     "pn": "282110-1",
+     "qty": "2",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "10",
+     "pn": "1R6",
+     "qty": "3",
+     "mfr": "",
+     "mat": "Cu, TINNED"
+    },
+    {
+     "item": "11",
+     "pn": "2R5",
+     "qty": "1",
+     "mfr": "",
+     "mat": "Cu, TINNED"
+    },
+    {
+     "item": "12",
+     "pn": "94459A140",
+     "qty": "3",
+     "mfr": "94459A140",
+     "mat": "BRASS"
+    },
+    {
+     "item": "13",
+     "pn": "HHB-M5-0.8 x 12 18-8 SS",
+     "qty": "1",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "14",
+     "pn": "HHB-M5-0.8 x 16 18-8 SS",
+     "qty": "1",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "15",
+     "pn": "HHB-M6-1 x 16 18-8 SS",
+     "qty": "3",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "16",
+     "pn": "NHX-M5-0.8 18-8 SS",
+     "qty": "2",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "17",
+     "pn": "NHX-M6-1 18-8 SS",
+     "qty": "3",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "18",
+     "pn": "SSH-M3-0.5 x 10 18-8 SS",
+     "qty": "3",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "19",
+     "pn": "10S00052",
+     "qty": "2",
+     "mfr": "",
+     "mat": "STEEL, ZINC"
+    },
+    {
+     "item": "20",
+     "pn": "10S00056",
+     "qty": "2",
+     "mfr": "",
+     "mat": "STEEL, ZINC"
+    },
+    {
+     "item": "21",
+     "pn": "J1128-TXL-10-RED",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    }
+   ]
+  },
+  "file": "ST185-FB-100B.checks.json"
+ },
+ "rev_changes": [],
+ "rev_changes_accepted": [],
+ "rev_change_problems": [],
  "asm_tol_ignored": false,
+ "notes_refused": [],
+ "notes_trimmed": [],
+ "fastener_finish_warnings": [],
+ "accepted": [],
+ "checks_off": [],
+ "typed_sizes_unused": [],
+ "blank_materials": [],
+ "standards_not_read": [],
+ "typed_sheet_numbers": [],
+ "step_parts": [
+  {
+   "step": 1,
+   "fitted": [
+    1
+   ],
+   "new": [
+    20,
+    19,
+    13,
+    14,
+    15
+   ],
+   "hidden": []
+  },
+  {
+   "step": 2,
+   "fitted": [
+    1,
+    20,
+    19,
+    13,
+    14,
+    15
+   ],
+   "new": [
+    6,
+    7,
+    17,
+    15
+   ],
+   "hidden": []
+  },
+  {
+   "step": 3,
+   "fitted": [
+    1,
+    20,
+    19,
+    13,
+    14,
+    15,
+    17,
+    6,
+    7
+   ],
+   "new": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    16,
+    17
+   ],
+   "hidden": []
+  },
+  {
+   "step": 4,
+   "fitted": [
+    1,
+    20,
+    19,
+    13,
+    14,
+    15,
+    17,
+    6,
+    7,
+    3,
+    4,
+    5,
+    10,
+    11,
+    16
+   ],
+   "new": [
+    2,
+    18
+   ],
+   "hidden": []
+  }
+ ],
+ "step_problems": [],
+ "explode_problems": [],
+ "bom_row_problems": [],
+ "bom_tree": "checked",
+ "circuit_boards": [],
+ "threads": [],
+ "thread_warnings": [],
+ "view_follow_warnings": [],
+ "mesh_body_warnings": [],
+ "drafting_warnings": [],
+ "sizes_missing": [],
+ "unclear_dims": [],
+ "repeated_views": {
+  "top": [
+   1,
+   2
+  ]
+ },
  "rev_marks": {
-  "T": 2
+  "T": 1,
+  "U": 5
  },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
+ "rev_marks_grouped": [
+  {
+   "rev": "T",
+   "marks": 2,
+   "where": "parts list"
+  }
+ ],
  "rev_marks_in_table": [],
  "rev_marks_missing": [],
  "revlog_date_problems": [],
+ "approval": {
+  "approved": false,
+  "process": false,
+  "rev_held": false,
+  "by": "",
+  "date": "",
+  "revlog_date": "2027-01-01",
+  "problems": []
+ },
  "note_flags": 0,
- "note_flag_problems": []
+ "note_flag_problems": [],
+ "covered_lines_unchecked": [],
+ "build_warnings": [],
+ "release_warnings": [],
+ "open_items": [],
+ "accepted_items": [],
+ "accept_notes": [],
+ "ready": true,
+ "release_ready": true
 }

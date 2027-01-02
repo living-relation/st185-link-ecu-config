@@ -10,6 +10,38 @@
    "rev": "T",
    "bom": 9,
    "note_text": "coil plug contact, new line"
+  },
+  {
+   "rev": "U",
+   "page": [
+    160,
+    52
+   ],
+   "note_text": "general tolerance block: X 0.5, X.X 0.25, X.XX 0.13 (was 2 / 0.3 / 0.20)"
+  },
+  {
+   "rev": "U",
+   "item": 14,
+   "sheet": "step:1",
+   "note_text": "stud bolts and relay limiters drop in from the top, before the copper"
+  },
+  {
+   "rev": "U",
+   "item": 17,
+   "sheet": "step:2",
+   "note_text": "flange bolts from above, into nuts held from below"
+  },
+  {
+   "rev": "U",
+   "item": 16,
+   "sheet": "step:3",
+   "note_text": "lugs under their nuts"
+  },
+  {
+   "rev": "U",
+   "item": 18,
+   "sheet": "step:4",
+   "note_text": "cover screws out along their own axes"
   }
  ]
 }
