@@ -218,8 +218,12 @@ def fusebox(box):
         # words, not hardware); the bought ones SR Fasteners does not offer are maker parts, with the maker's number in MFR P/N
         it['fastener']=r['group']=='Fasteners'
         if pn in MAKER_FASTENERS: it.update(fastener_source='maker',mfr=pn)
+        # the ring lugs (Klauke) and compression limiters (EFC) are bought by the maker's number; their material words do not say so, and the
+        # template counts a row that is neither bought nor given a process as a part made here (DRAWING-RULES 58e, 102)
+        if r['group'] in BOUGHT_GROUPS and it['mat']!='PURCHASED': it['mfr']=pn
         items.append(it)
     return items
+BOUGHT_GROUPS=('Lugs','Mounting')
 MAKER_FASTENERS=('94459A140','NL5ss-254')      # McMaster M3 heat-set insert, Nord-Lock M5 washer pair
 # Rev 8 parts lists from the model BOM (G8 a, Dan 2026-12-15; cad/fusebox/rev8/fusebox-parts-*.csv). Each list line finds its model bodies
 # by part number: printed, copper and bought parts through the build report's model BOM (component names), SR Fasteners parts by their
