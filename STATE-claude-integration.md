@@ -1,7 +1,7 @@
 # STATE (max 30 lines, overwrite only)
 Repo: st185-link-ecu-config
 Branch: claude/integration
-Last_Verified_SHA: bed6410f
+Last_Verified_SHA: ad19d2a8
 Updated: 2027-01-02 -- Claude, work PC drawing session
 
 ## Current Goal
@@ -13,7 +13,7 @@ Updated: 2027-01-02 -- Claude, work PC drawing session
 - Detail: none
 
 ## Next Single Step
-- [NEXT] FB-100L rev AC: check the run in `_scratch/asmtol/100L.log`, look at every sheet in `_scratch/asmtol/previews/`, then file, gates, commit. Remaining steps and commands: TASK.md.
+- [NEXT] Fuse box drawings: FB-119 D, 100B V and 100L AC are ready for Dan's review. FB-100P AM and FB-101 AE are not ready; redraw each once the drawing template fixes its revision triangle (100P) and its count of table and groove sizes (101).
 
 ## Pointers
 - Branch_States: none
