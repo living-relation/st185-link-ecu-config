@@ -78,6 +78,14 @@
    "sheet": 8,
    "view": "bottom",
    "note_text": "new sheet: the skirt's bottom groove 3.4 x 4.45 and its corner radii R7 / R3.6"
+  },
+  {
+   "rev": "AE",
+   "page": [
+    172,
+    52
+   ],
+   "note_text": "general tolerance block: X 0.5, X.X 0.4, X.XX 0.30, or 0.3% of size (was 1 / 0.6 / 0.42); no view changed"
   }
  ]
 }

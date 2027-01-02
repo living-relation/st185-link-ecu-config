@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-101",
- "pdf_sha": "4607bb2317a419cf",
+ "pdf_sha": "ddf0b3c9796a3069",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -9,10 +9,11 @@
   "PA12, POWDER-BED PRINTED (HP MJF). PRINT FROM THE STEP MODEL.",
   "INSPECT THE FINISHED PART TO THE DIMENSIONS ON SHEETS 1-8 (TOLERANCES: SEE THE TOLERANCE BLOCK, UNLESS SHOWN). FEATURES WITHOUT A DIMENSION ARE DEFINED BY THE 3D MODEL: CHECK THEM BY 3D SCAN."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b11\n  X.X   \u00b10.6\n  X.XX  \u00b10.42\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.4\n  X.XX  \u00b10.30\n  OR \u00b10.3% OF SIZE IF LARGER\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "ok": true,
  "process_kind": "printed",
+ "die_notes_missing": [],
  "build_direction": null,
  "process_route": "printed",
  "process_confirmed": true,
@@ -3558,7 +3559,8 @@
  "rev_marks": {
   "AB": 3,
   "AC": 3,
-  "AD": 4
+  "AD": 4,
+  "AE": 1
  },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
@@ -3572,7 +3574,7 @@
   "rev_held": false,
   "by": "",
   "date": "",
-  "revlog_date": "2027-01-01",
+  "revlog_date": "2027-01-02",
   "problems": []
  },
  "note_flags": 0,
@@ -5215,11 +5217,11 @@
   ]
  },
  "rev_record": {
-  "rev": "AD",
+  "rev": "AE",
   "material": "PA12 (HP MJF)",
   "finish": "",
   "tolerances": [
-   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B11\\N X.X \\U00B10.6\\N X.XX \\U00B10.42\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.4\\N X.XX \\U00B10.30\\N OR \\U00B10.3% OF SIZE IF LARGER\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
    [],
    ""
   ],
@@ -5229,11 +5231,11 @@
  },
  "rev_previous": {
   "record": {
-   "rev": "AC",
+   "rev": "AD",
    "material": "PA12 (HP MJF)",
    "finish": "",
    "tolerances": [
-    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B11.0\\N X.XX \\U00B10.76\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B11\\N X.X \\U00B10.6\\N X.XX \\U00B10.42\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
     [],
     ""
    ],
@@ -5247,12 +5249,12 @@
   {
    "what": "tolerances",
    "was": [
-    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B11.0\\N X.XX \\U00B10.76\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B11\\N X.X \\U00B10.6\\N X.XX \\U00B10.42\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
     [],
     ""
    ],
    "now": [
-    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B11\\N X.X \\U00B10.6\\N X.XX \\U00B10.42\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.4\\N X.XX \\U00B10.30\\N OR \\U00B10.3% OF SIZE IF LARGER\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
     [],
     ""
    ]
