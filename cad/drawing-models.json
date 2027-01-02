@@ -273,8 +273,8 @@
    "ci": {
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Bar_Power_CuC110_25x6p35_POS_bus_L226": "32d258988577cf3d"
    },
-   "rev": "B.06",
-   "pdf_sha": "0a0afdf39b3e3906"
+   "rev": "C",
+   "pdf_sha": "cb86f72cd0353cf4"
   },
   "ST185-FB-115": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-115.pdf",
@@ -286,7 +286,7 @@
     "report:fusebox/rev8/fusebox_report.json#mass_g#Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": "62589853cbe97d21"
    },
    "rev": "F",
-   "pdf_sha": "dc2ae60751c2ce1c"
+   "pdf_sha": "42fd1ee394686fe2"
   },
   "ST185-FB-116": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-116.pdf",
@@ -298,7 +298,7 @@
     "report:fusebox/rev8/fusebox_report.json#mass_g#Logic_Strip_Logic_CuC110_25p4x3p2_on_edge": "62589853cbe97d21"
    },
    "rev": "F",
-   "pdf_sha": "739514c1d589c901"
+   "pdf_sha": "3d6ffc5ecc9bc02d"
   },
   "ST185-FB-117": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-117.pdf",

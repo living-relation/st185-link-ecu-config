@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-116",
- "pdf_sha": "739514c1d589c901",
+ "pdf_sha": "3d6ffc5ecc9bc02d",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -166,7 +166,18 @@
  },
  "note_flags": 0,
  "note_flag_problems": [],
- "accepted": [],
+ "accepted": [
+  {
+   "item": "tolerance beside a size: \u23006.35 +0.08/-0 THRU \u2335 \u23006.95 X 90\u00b0, BOTH SIDES (sheet 2)",
+   "by": "DG",
+   "why": "Dan U7 a, 2027-01-01 (DECISIONS 'U6 a and U7 a')"
+  },
+  {
+   "item": "tolerance beside a size: 9X \u23005.41 +0.08/-0 THRU \u2335 \u23006.01 X 90\u00b0, BOTH SIDES (sheet 2)",
+   "by": "DG",
+   "why": "Dan U7 a, 2027-01-01 (DECISIONS 'U6 a and U7 a')"
+  }
+ ],
  "checks_off": [],
  "typed_sizes_unused": [],
  "blank_materials": [],
@@ -297,24 +308,28 @@
  "covered_lines_unchecked": [],
  "build_warnings": [],
  "release_warnings": [],
- "open_items": [
+ "open_items": [],
+ "accepted_items": [
   {
    "rule": "58",
    "key": "added_tolerances",
    "text": "tolerance beside a size: \u23006.35 +0.08/-0 THRU \u2335 \u23006.95 X 90\u00b0, BOTH SIDES (sheet 2)",
    "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
-   "when": "review"
+   "when": "review",
+   "by": "DG",
+   "why": "Dan U7 a, 2027-01-01 (DECISIONS 'U6 a and U7 a')"
   },
   {
    "rule": "58",
    "key": "added_tolerances",
    "text": "tolerance beside a size: 9X \u23005.41 +0.08/-0 THRU \u2335 \u23006.01 X 90\u00b0, BOTH SIDES (sheet 2)",
    "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
-   "when": "review"
+   "when": "review",
+   "by": "DG",
+   "why": "Dan U7 a, 2027-01-01 (DECISIONS 'U6 a and U7 a')"
   }
  ],
- "accepted_items": [],
  "accept_notes": [],
- "ready": false,
- "release_ready": false
+ "ready": true,
+ "release_ready": true
 }

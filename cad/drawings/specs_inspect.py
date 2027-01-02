@@ -1215,6 +1215,13 @@ def _fb113(p):
     p['extra_sheets'] = [FB113_SHEET2]
 
 
+def _strip_rim(x, y, d, z=2.9):
+    """Where a copper bar's hole leader ends: on the dia d edge itself (z 2.9 on a logic strip, 6.05 on the FB-114 bar: inside the
+    0.3 chamfer), 60 deg up and right of the hole centre (x, y), so the leader's angled part points at the centre (the template's
+    rules 63, 108a)."""
+    return (round(x + d / 4, 4), round(y + d / 4 * 3 ** 0.5, 4), z)
+
+
 # ---------------------------------------------------------------------------------------------------------------- FB-114
 # Power positive bus bar (C110 copper, machined). The STEP runs along Y (226 long); drawn turned Z 90 so the part frame is
 # X +-113, Y +-12.7, Z 0 - 6.35. Values from the rev 8 STEP B-rep (feat114 scratch, 2026-12-22; no model change since the models
@@ -1222,27 +1229,28 @@ def _fb113(p):
 # in two rows at Y -6.25 / 6.25 (6.45 / 18.95 from the lower side), X -28 to 80 on an 18 pitch (85 to 193 from the left end);
 # each hole a 0.3 x 45 deg chamfer both ends (dia 9.6 / 6.1; hole wall 5.75 long); every outside edge 0.3 x 45 deg.
 FB114_LAYOUT = dict(rotate=[('Z', 90)], scale=1)
-FB114_DISPLAY = [      # anchor points sit on real edges beside the 0.3 chamfers (a sharp corner point reads as hidden at 1:1)
+FB114_DISPLAY = [      # anchor points sit on real edges, clear of the 0.3 chamfers' corners (as FB115_DISPLAY; twice as far at 1:1)
     _o('front', 'u', 'below', (-113.0, -12.4, 3.2), [((113.0, -12.4, 3.2), 'END')], origin_name='END'),
-    _o('front', 'v', 'left', (-112.7, -12.4, 0.0), [((-112.7, -12.4, 6.35), 'TOP')], origin_name='BOTTOM'),
+    _o('front', 'v', 'left', (-111.7, -12.4, 0.0), [((-111.7, -12.4, 6.35), 'TOP')], origin_name='BOTTOM'),
     _o('right', 'u', 'below', (112.7, -12.7, 3.2), [((112.7, 12.7, 3.2), 'SIDE')], origin_name='SIDE'),
 ]
 FB114_BIG_X = (-103.0, -79.0, -55.0)
 FB114_SMALL_X = tuple(-28.0 + 18 * k for k in range(7))
 # Sheet 2 (1:1): the top view (hole ordinates, callouts, chamfer note) over section A-A through the 9.0 holes (Y 0); detail B
-# (5:1, the engine's largest at a 1:1 sheet): a hole rim chamfer.
+# (5:1, the engine's largest at a 1:1 sheet): the outside edge chamfer. The overall sizes (END, SIDE) are on sheet 1 only.
 FB114_SHEET2 = dict(
     FB114_LAYOUT, notes=[], hide_views=['right'], view_at={'top': (175, 185), 'front': (175, 110)},
     chamfers=False,                 # the edge chamfer is sized once: the note on the top view and detail B
     section=dict(slot='front', origin=(0, 0.0, 0), label='A-A'),
     dims=[
-        _o('top', 'u', 'below', (-113.0, -12.4, 3.2), [((x, 0.0, 6.35), 'HOLE') for x in FB114_BIG_X]
-           + [((x, -6.25, 6.35), 'HOLE') for x in FB114_SMALL_X] + [((113.0, -12.4, 3.2), 'END')], origin_name='END'),
-        _o('top', 'v', 'left', (-112.7, -12.7, 3.2), [((-28.0, -6.25, 6.35), 'HOLE'), ((-103.0, 0.0, 6.35), 'HOLE'),
-                                                     ((-28.0, 6.25, 6.35), 'HOLE'), ((-112.7, 12.7, 3.2), 'SIDE')],
+        # both 0 points sit over 3 from the corner: at 1:1, nearer, the far side's chamfer edge reads as a second line (rule 49)
+        _o('top', 'u', 'below', (-113.0, -9.0, 6.05), [((x, 0.0, 6.35), 'HOLE') for x in FB114_BIG_X]
+           + [((x, -6.25, 6.35), 'HOLE') for x in FB114_SMALL_X], origin_name='END'),
+        _o('top', 'v', 'left', (-109.3, -12.7, 6.05), [((-28.0, -6.25, 6.35), 'HOLE'), ((-103.0, 0.0, 6.35), 'HOLE'),
+                                                       ((-28.0, 6.25, 6.35), 'HOLE')],
            tier=2, origin_name='SIDE'),                 # tier 2: the labels clear the end of the A-A cut line
-        note('top', (-106.18, 3.18, 6.35), '3X %s9.0 THRU\n%s %s9.6 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 10, 25),
-        note('top', (81.94, 8.19, 6.35), '14X %s5.5 THRU\n%s %s6.1 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 35, 15),
+        note('top', _strip_rim(-103.0, 0.0, 9.0, 6.05), '3X %s9.0 THRU\n%s %s9.6 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 16, 25),
+        note('top', _strip_rim(80.0, 6.25, 5.5, 6.05), '14X %s5.5 THRU\n%s %s6.1 X 90%s, BOTH SIDES' % (U, CSK, U, '\u00b0'), 12, 19),
         note('top', (112.85, -12.55, 6.35), '0.3 x 45%s CHAMFER ON EVERY\nOUTSIDE EDGE' % '\u00b0', 15, -15),
     ],
     details=[
@@ -1266,12 +1274,6 @@ def _fb114(p):
     # Notes name only this part (Dan 2026-12-17 / 2026-12-22): faces by their place, not their use.
     p['notes'] = [_part_only(n) for n in p['notes']] + [INSPECT_NOTE_M.format(n=2)]
     p['extra_sheets'] = [FB114_SHEET2]
-
-
-def _strip_rim(x, y, d):
-    """Where a logic strip's hole leader ends: on the dia d edge itself (z 2.9, inside the 0.3 chamfer), 60 deg up and right of the
-    hole centre (x, y), so the leader's angled part points at the centre (the template's rules 63, 108a)."""
-    return (round(x + d / 4, 4), round(y + d / 4 * 3 ** 0.5, 4), 2.9)
 
 
 # ---------------------------------------------------------------------------------------------------------------- FB-115
@@ -1314,6 +1316,12 @@ FB115_SHEET2 = dict(
     ])
 
 
+# The two hole limits, accepted by Dan word for word as they print (the template's rules 58, 111); nothing else is accepted.
+FB115_ACCEPTED = [{'item': 'tolerance beside a size: ' + t, 'by': 'DG', 'why': "Dan U6 a, 2027-01-01 (DECISIONS 'U6 a and U7 a')"} for t in (
+    '\u23006.35 +0.08/-0 THRU \u2335 \u23006.95 X 90\u00b0, BOTH SIDES (sheet 2)',
+    '10X \u23005.41 +0.08/-0 THRU \u2335 \u23006.01 X 90\u00b0, BOTH SIDES (sheet 2)')]
+
+
 def _strip_notes(n):
     """A logic strip's notes, naming only this part (Dan 2026-12-17 / 2026-12-22): no other strip, no nut or stud, no box; the
     hole sizes and their limits are on the sheet 2 callouts."""
@@ -1333,6 +1341,7 @@ def _fb115(p):
     p['iso_scale'] = 1
     p['dims'] = list(FB115_DISPLAY)
     p['notes'] = _strip_notes(p['notes'])
+    p['accepted'] = [dict(a) for a in FB115_ACCEPTED]
     p['extra_sheets'] = [FB115_SHEET2]
 
 
@@ -1374,6 +1383,12 @@ FB116_SHEET2 = dict(
     ])
 
 
+# The two hole limits, accepted by Dan word for word as they print (the template's rules 58, 111); nothing else is accepted.
+FB116_ACCEPTED = [{'item': 'tolerance beside a size: ' + t, 'by': 'DG', 'why': "Dan U7 a, 2027-01-01 (DECISIONS 'U6 a and U7 a')"} for t in (
+    '\u23006.35 +0.08/-0 THRU \u2335 \u23006.95 X 90\u00b0, BOTH SIDES (sheet 2)',
+    '9X \u23005.41 +0.08/-0 THRU \u2335 \u23006.01 X 90\u00b0, BOTH SIDES (sheet 2)')]
+
+
 def _fb116(p):
     p.update(FB116_LAYOUT)
     p['overall'] = False
@@ -1386,6 +1401,7 @@ def _fb116(p):
     p['iso_scale'] = 1
     p['dims'] = list(FB116_DISPLAY)
     p['notes'] = _strip_notes(p['notes'])
+    p['accepted'] = [dict(a) for a in FB116_ACCEPTED]
     p['extra_sheets'] = [FB116_SHEET2]
 
 
