@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-100L",
- "pdf_sha": "6b9915759840e505",
+ "pdf_sha": "7d12f22ec8e78c4d",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -263,21 +263,14 @@
  "decimals_not_given": [],
  "shown_decimals_fewer": [],
  "typed_decimals_differ": [],
- "added_tolerances": [
-  {
-   "sheet": 1,
-   "text": "ST185-FB-115/-116"
-  }
- ],
+ "added_tolerances": [],
  "rev_record": {
   "rev": "AB",
   "material": "",
   "finish": "",
   "tolerances": [
    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.25\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
-   [
-    "ST185-FB-115/-116"
-   ],
+   [],
    ""
   ],
   "threads": "",
@@ -585,28 +578,7 @@
  "checks_off": [],
  "typed_sizes_unused": [],
  "blank_materials": [],
- "standards_not_read": [
-  {
-   "where": "label_views[3].wires[19].text",
-   "standard": "EN 30"
-  },
-  {
-   "where": "label_views[4].wires[1].text",
-   "standard": "EN 87"
-  },
-  {
-   "where": "label_views[4].wires[3].text",
-   "standard": "EN 85"
-  },
-  {
-   "where": "label_views[4].wires[5].text",
-   "standard": "EN 86"
-  },
-  {
-   "where": "label_views[4].wires[31].text",
-   "standard": "EN 30"
-  }
- ],
+ "standards_not_read": [],
  "typed_sheet_numbers": [],
  "step_parts": [
   {
@@ -767,6 +739,7 @@
  ],
  "step_problems": [],
  "explode_problems": [],
+ "head_first_screws": [],
  "bom_row_problems": [],
  "bom_tree": "checked",
  "circuit_boards": [],
@@ -818,52 +791,9 @@
  "covered_lines_unchecked": [],
  "build_warnings": [],
  "release_warnings": [],
- "open_items": [
-  {
-   "rule": "58",
-   "key": "added_tolerances",
-   "text": "tolerance beside a size: ST185-FB-115/-116 (sheet 1)",
-   "fix": "only the engineer gives one: take it off, or accept it with the initials of the engineer who gave it",
-   "when": "review"
-  },
-  {
-   "rule": "110",
-   "key": "standards_not_read",
-   "text": "names a standard nobody has read: where label_views[3].wires[19].text, standard EN 30",
-   "fix": "read it and give its link in spec 'standards_read', or take the name off",
-   "when": "review"
-  },
-  {
-   "rule": "110",
-   "key": "standards_not_read",
-   "text": "names a standard nobody has read: where label_views[4].wires[1].text, standard EN 87",
-   "fix": "read it and give its link in spec 'standards_read', or take the name off",
-   "when": "review"
-  },
-  {
-   "rule": "110",
-   "key": "standards_not_read",
-   "text": "names a standard nobody has read: where label_views[4].wires[3].text, standard EN 85",
-   "fix": "read it and give its link in spec 'standards_read', or take the name off",
-   "when": "review"
-  },
-  {
-   "rule": "110",
-   "key": "standards_not_read",
-   "text": "names a standard nobody has read: where label_views[4].wires[5].text, standard EN 86",
-   "fix": "read it and give its link in spec 'standards_read', or take the name off",
-   "when": "review"
-  },
-  {
-   "rule": "110",
-   "key": "standards_not_read",
-   "text": "names a standard nobody has read: where label_views[4].wires[31].text, standard EN 30",
-   "fix": "read it and give its link in spec 'standards_read', or take the name off",
-   "when": "review"
-  }
- ],
+ "open_items": [],
  "accepted_items": [],
  "accept_notes": [],
- "ready": false,
- "release_ready": false
+ "ready": true,
+ "release_ready": true
 }
