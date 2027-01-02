@@ -1,6 +1,6 @@
 {
  "pn": "ST185-FB-100P",
- "pdf_sha": "b44257492280fde0",
+ "pdf_sha": "0191ae25e9fed450",
  "engine_rules": "2026-12-26",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
@@ -13,7 +13,7 @@
   "TERMINALS GO UP FROM UNDER THE DECK UNTIL THE LANCE CLICKS; TUG THE WIRE TO CHECK (TE 114-2025 3.6, 114-20021 3.7).",
   "TIE THE HARNESS NO CLOSER THAN 38 mm UNDER THE DECK; NO SHARP BENDS AT THE DECK (TE 114-20021 3.7 C)."
  ],
- "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b12\n  X.X   \u00b10.3\n  X.XX  \u00b10.13\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
+ "tol_block": "DIMENSIONS ARE IN MILLIMETERS\nTOLERANCES:\n  X     \u00b10.5\n  X.X   \u00b10.4\n  X.XX  \u00b10.30\n  OR \u00b10.3% OF SIZE IF LARGER\n  ANGLES \u00b11\u00b0\nINTERPRET PER ASME Y14.5-2018",
  "units": "mm",
  "balloon_views": [
   {
@@ -254,11 +254,11 @@
  "typed_decimals_differ": [],
  "added_tolerances": [],
  "rev_record": {
-  "rev": "AK",
+  "rev": "AM",
   "material": "",
   "finish": "",
   "tolerances": [
-   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B10.3\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+   "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.4\\N X.XX \\U00B10.30\\N OR \\U00B10.3% OF SIZE IF LARGER\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
    [],
    ""
   ],
@@ -368,14 +368,14 @@
     "item": "15",
     "pn": "2R5",
     "qty": "8",
-    "mfr": "",
+    "mfr": "2R5",
     "mat": "Cu, TINNED"
    },
    {
     "item": "16",
     "pn": "2R8",
     "qty": "1",
-    "mfr": "",
+    "mfr": "2R8",
     "mat": "Cu, TINNED"
    },
    {
@@ -389,14 +389,14 @@
     "item": "18",
     "pn": "3R5",
     "qty": "1",
-    "mfr": "",
+    "mfr": "3R5",
     "mat": "Cu, TINNED"
    },
    {
     "item": "19",
     "pn": "6R8",
     "qty": "6",
-    "mfr": "",
+    "mfr": "6R8",
     "mat": "Cu, TINNED"
    },
    {
@@ -473,7 +473,7 @@
     "item": "30",
     "pn": "10S00056",
     "qty": "4",
-    "mfr": "",
+    "mfr": "10S00056",
     "mat": "STEEL, ZINC"
    },
    {
@@ -513,11 +513,318 @@
    }
   ]
  },
- "rev_previous": null,
- "rev_changes": [],
+ "rev_previous": {
+  "record": {
+   "rev": "AK",
+   "material": "",
+   "finish": "",
+   "tolerances": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B10.3\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ],
+   "threads": "",
+   "process": "",
+   "welds": [],
+   "bom": [
+    {
+     "item": "1",
+     "pn": "ST185-FB-119",
+     "qty": "14",
+     "mfr": "",
+     "mat": "ASSEMBLY"
+    },
+    {
+     "item": "2",
+     "pn": "ST185-FB-101",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PA12, 3D PRINTED"
+    },
+    {
+     "item": "3",
+     "pn": "ST185-FB-102",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PA12, 3D PRINTED"
+    },
+    {
+     "item": "4",
+     "pn": "ST185-FB-103",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PA12, 3D PRINTED"
+    },
+    {
+     "item": "5",
+     "pn": "ST185-FB-113",
+     "qty": "1",
+     "mfr": "",
+     "mat": "C110 Cu, TINNED"
+    },
+    {
+     "item": "6",
+     "pn": "ST185-FB-114",
+     "qty": "1",
+     "mfr": "",
+     "mat": "C110 Cu, TINNED"
+    },
+    {
+     "item": "7",
+     "pn": "AMI-30",
+     "qty": "5",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "8",
+     "pn": "AMI-40",
+     "qty": "2",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "9",
+     "pn": "AMI-50",
+     "qty": "2",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "10",
+     "pn": "AMI-60",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "11",
+     "pn": "1-1414147-0",
+     "qty": "2",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "12",
+     "pn": "1-1414286-0",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "13",
+     "pn": "280756-4",
+     "qty": "6",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "14",
+     "pn": "42281-1",
+     "qty": "6",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "15",
+     "pn": "2R5",
+     "qty": "8",
+     "mfr": "",
+     "mat": "Cu, TINNED"
+    },
+    {
+     "item": "16",
+     "pn": "2R8",
+     "qty": "1",
+     "mfr": "",
+     "mat": "Cu, TINNED"
+    },
+    {
+     "item": "17",
+     "pn": "36161",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "18",
+     "pn": "3R5",
+     "qty": "1",
+     "mfr": "",
+     "mat": "Cu, TINNED"
+    },
+    {
+     "item": "19",
+     "pn": "6R8",
+     "qty": "6",
+     "mfr": "",
+     "mat": "Cu, TINNED"
+    },
+    {
+     "item": "20",
+     "pn": "94459A140",
+     "qty": "7",
+     "mfr": "94459A140",
+     "mat": "BRASS"
+    },
+    {
+     "item": "21",
+     "pn": "HHB-M5-0.8 x 12 18-8 SS",
+     "qty": "10",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "22",
+     "pn": "HHB-M5-0.8 x 16 18-8 SS",
+     "qty": "14",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "23",
+     "pn": "HHB-M8-1.25 x 25 18-8 SS",
+     "qty": "8",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "24",
+     "pn": "NHX-M8-1.25 18-8 SS",
+     "qty": "5",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "25",
+     "pn": "NL5ss-254",
+     "qty": "10",
+     "mfr": "NL5ss-254",
+     "mat": "254 SMO STAINLESS"
+    },
+    {
+     "item": "26",
+     "pn": "NSF-M5-0.8 18-8 SS",
+     "qty": "20",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "27",
+     "pn": "NSF-M8-1.25 18-8 SS",
+     "qty": "3",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "28",
+     "pn": "SSH-M3-0.5 x 10 18-8 SS",
+     "qty": "7",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "29",
+     "pn": "WSL-M8 x 14.8 18-8 SS",
+     "qty": "5",
+     "mfr": "",
+     "mat": "18-8 STAINLESS"
+    },
+    {
+     "item": "30",
+     "pn": "10S00056",
+     "qty": "4",
+     "mfr": "",
+     "mat": "STEEL, ZINC"
+    },
+    {
+     "item": "31",
+     "pn": "J1128-TXL-10-RED",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "32",
+     "pn": "J1128-TXL-18-RED",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "33",
+     "pn": "J1128-TXL-8-RED",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "34",
+     "pn": "RNF-100-1/8-0-STK",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    },
+    {
+     "item": "35",
+     "pn": "RNF-100-3/32-0-STK",
+     "qty": "1",
+     "mfr": "",
+     "mat": "PURCHASED"
+    }
+   ]
+  },
+  "file": "ST185-FB-100P.checks.json"
+ },
+ "rev_changes": [
+  {
+   "what": "tolerances",
+   "was": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B12\\N X.X \\U00B10.3\\N X.XX \\U00B10.13\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ],
+   "now": [
+    "\"DIMENSIONS ARE IN MILLIMETERS\\NTOLERANCES:\\N X \\U00B10.5\\N X.X \\U00B10.4\\N X.XX \\U00B10.30\\N OR \\U00B10.3% OF SIZE IF LARGER\\N ANGLES \\U00B11\\U00B0\\NINTERPRET PER ASME Y14.5-2018\"",
+    [],
+    ""
+   ]
+  },
+  {
+   "what": "maker's part number",
+   "item": "15",
+   "was": "",
+   "now": "2R5"
+  },
+  {
+   "what": "maker's part number",
+   "item": "16",
+   "was": "",
+   "now": "2R8"
+  },
+  {
+   "what": "maker's part number",
+   "item": "18",
+   "was": "",
+   "now": "3R5"
+  },
+  {
+   "what": "maker's part number",
+   "item": "19",
+   "was": "",
+   "now": "6R8"
+  },
+  {
+   "what": "maker's part number",
+   "item": "30",
+   "was": "",
+   "now": "10S00056"
+  }
+ ],
  "rev_changes_accepted": [],
  "rev_change_problems": [],
  "asm_tol_ignored": false,
+ "asm_process_missing": [],
  "notes_refused": [],
  "notes_trimmed": [],
  "fastener_finish_warnings": [],
@@ -649,6 +956,8 @@
  ],
  "step_problems": [],
  "explode_problems": [],
+ "head_first_screws": [],
+ "seated_screw_problems": [],
  "bom_row_problems": [],
  "bom_tree": "checked",
  "circuit_boards": [],
@@ -656,7 +965,33 @@
  "thread_warnings": [],
  "view_follow_warnings": [],
  "mesh_body_warnings": [],
- "drafting_warnings": [],
+ "drafting_warnings": [
+  {
+   "rule": "13a",
+   "problem": "line_over_text",
+   "view": null,
+   "dim": "AM",
+   "fix": "move the text clear, or give the crowded features a larger view or a detail",
+   "count": 2,
+   "items": [
+    "AM",
+    "AM"
+   ],
+   "sheet": 1
+  },
+  {
+   "rule": "13a",
+   "problem": "line_over_text",
+   "view": null,
+   "dim": "AM",
+   "fix": "move the text clear, or give the crowded features a larger view or a detail",
+   "count": 1,
+   "items": [
+    "AM"
+   ],
+   "sheet": 2
+  }
+ ],
  "sizes_missing": [],
  "unclear_dims": [],
  "repeated_views": {
@@ -671,16 +1006,22 @@
   ]
  },
  "rev_marks": {
-  "AH": 3,
+  "AH": 4,
   "AJ": 2,
-  "AK": 2
+  "AK": 2,
+  "AM": 3
  },
  "rev_marks_unplaced": [],
  "rev_marks_accumulate": true,
  "rev_marks_grouped": [
   {
    "rev": "AH",
-   "marks": 5,
+   "marks": 4,
+   "where": "parts list"
+  },
+  {
+   "rev": "AM",
+   "marks": 4,
    "where": "parts list"
   }
  ],
@@ -693,7 +1034,7 @@
   "rev_held": false,
   "by": "",
   "date": "",
-  "revlog_date": "2026-12-27",
+  "revlog_date": "2027-01-02",
   "problems": []
  },
  "note_flags": 0,
@@ -701,9 +1042,24 @@
  "covered_lines_unchecked": [],
  "build_warnings": [],
  "release_warnings": [],
- "open_items": [],
+ "open_items": [
+  {
+   "rule": "13a",
+   "key": "drafting_warnings",
+   "text": "line over text (dim AM, count 2, items ['AM', 'AM'], sheet 1)",
+   "fix": "move the text clear, or give the crowded features a larger view or a detail",
+   "when": "review"
+  },
+  {
+   "rule": "13a",
+   "key": "drafting_warnings",
+   "text": "line over text (dim AM, count 1, items ['AM'], sheet 2)",
+   "fix": "move the text clear, or give the crowded features a larger view or a detail",
+   "when": "review"
+  }
+ ],
  "accepted_items": [],
  "accept_notes": [],
- "ready": true,
- "release_ready": true
+ "ready": false,
+ "release_ready": false
 }

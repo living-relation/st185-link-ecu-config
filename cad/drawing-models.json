@@ -129,8 +129,8 @@
     "report:fusebox/rev8/fusebox_report.json#mass_g#Power_Strap_Out_CuC110_15x2_C": "ae8077b3a8781c11",
     "report:fusebox/rev8/fusebox_report.json#printed_parts#Power_NutHolder_PA12_printed": "9217a35fbce793f2"
    },
-   "rev": "AK",
-   "pdf_sha": "b44257492280fde0"
+   "rev": "AM",
+   "pdf_sha": "0191ae25e9fed450"
   },
   "ST185-FB-101": {
    "pdf": "fusebox/rev7/drawings/ST185-FB-101.pdf",
