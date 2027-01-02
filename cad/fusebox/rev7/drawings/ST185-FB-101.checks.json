@@ -1,7 +1,7 @@
 {
  "pn": "ST185-FB-101",
- "pdf_sha": "ddf0b3c9796a3069",
- "engine_rules": "2026-12-26",
+ "pdf_sha": "f3821a200eb535a2",
+ "engine_rules": "2027-01-02",
  "tangent_edges_in_pictorial": true,
  "tangent_edges_all_views": true,
  "dotted_explode_lines": true,
@@ -29,14 +29,7 @@
  "drafting_warnings": [],
  "notes_refused": [],
  "notes_trimmed": [],
- "radii_not_shown": [],
- "radius_leaders_over_part": [],
- "chamfers": [],
- "faceted_edges": [],
- "aux_views": [],
- "dims_made_ordinate": [],
- "typed_hidden_warnings": [],
- "sizes_missing": [
+ "not_printed": [
   {
    "axis": "X",
    "position_mm": -139.5,
@@ -57,21 +50,9 @@
   },
   {
    "axis": "X",
-   "position_mm": -112.5,
-   "from_low_side": "41",
-   "text": "face at X = 41 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": -111.5,
    "from_low_side": "42",
    "text": "face at X = 42 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -111.4,
-   "from_low_side": "42.1",
-   "text": "face at X = 42.1 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -87,12 +68,6 @@
   },
   {
    "axis": "X",
-   "position_mm": -100.8,
-   "from_low_side": "52.7",
-   "text": "face at X = 52.7 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": -99.8,
    "from_low_side": "53.7",
    "text": "face at X = 53.7 from the low side has no dimension"
@@ -105,45 +80,15 @@
   },
   {
    "axis": "X",
-   "position_mm": -97.6,
-   "from_low_side": "55.9",
-   "text": "face at X = 55.9 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": -94.2,
    "from_low_side": "59.3",
    "text": "face at X = 59.3 from the low side has no dimension"
   },
   {
    "axis": "X",
-   "position_mm": -90.4,
-   "from_low_side": "63.1",
-   "text": "face at X = 63.1 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -87.4,
-   "from_low_side": "66.1",
-   "text": "face at X = 66.1 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": -81.5,
    "from_low_side": "72",
    "text": "face at X = 72 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -76.6,
-   "from_low_side": "76.9",
-   "text": "face at X = 76.9 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -73.6,
-   "from_low_side": "79.9",
-   "text": "face at X = 79.9 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -171,39 +116,9 @@
   },
   {
    "axis": "X",
-   "position_mm": -66.2,
-   "from_low_side": "87.3",
-   "text": "face at X = 87.3 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -63.4,
-   "from_low_side": "90.1",
-   "text": "face at X = 90.1 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": -59.0,
    "from_low_side": "94.5",
    "text": "face at X = 94.5 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -49.6,
-   "from_low_side": "103.9",
-   "text": "face at X = 103.9 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -46.5,
-   "from_low_side": "107",
-   "text": "face at X = 107 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -46.3,
-   "from_low_side": "107.2",
-   "text": "face at X = 107.2 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -249,18 +164,6 @@
   },
   {
    "axis": "X",
-   "position_mm": -38.5,
-   "from_low_side": "115",
-   "text": "face at X = 115 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -38.3,
-   "from_low_side": "115.2",
-   "text": "face at X = 115.2 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": -37.225,
    "from_low_side": "116.275",
    "text": "face at X = 116.275 from the low side has no dimension"
@@ -294,12 +197,6 @@
    "position_mm": -34.44,
    "from_low_side": "119.06",
    "text": "face at X = 119.06 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -33.9,
-   "from_low_side": "119.6",
-   "text": "face at X = 119.6 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -342,12 +239,6 @@
    "position_mm": -27.365,
    "from_low_side": "126.135",
    "text": "face at X = 126.135 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -25.1,
-   "from_low_side": "128.4",
-   "text": "face at X = 128.4 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -477,12 +368,6 @@
   },
   {
    "axis": "X",
-   "position_mm": -15.9,
-   "from_low_side": "137.6",
-   "text": "face at X = 137.6 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": -15.145,
    "from_low_side": "138.355",
    "text": "face at X = 138.355 from the low side has no dimension"
@@ -522,18 +407,6 @@
    "position_mm": -9.365,
    "from_low_side": "144.135",
    "text": "face at X = 144.135 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -9.0,
-   "from_low_side": "144.5",
-   "text": "face at X = 144.5 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": -7.1,
-   "from_low_side": "146.4",
-   "text": "face at X = 146.4 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -663,18 +536,6 @@
   },
   {
    "axis": "X",
-   "position_mm": 1.65,
-   "from_low_side": "155.15",
-   "text": "face at X = 155.15 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 2.1,
-   "from_low_side": "155.6",
-   "text": "face at X = 155.6 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 2.855,
    "from_low_side": "156.355",
    "text": "face at X = 156.355 from the low side has no dimension"
@@ -684,12 +545,6 @@
    "position_mm": 3.65,
    "from_low_side": "157.15",
    "text": "face at X = 157.15 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 4.0,
-   "from_low_side": "157.5",
-   "text": "face at X = 157.5 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -732,18 +587,6 @@
    "position_mm": 9.35,
    "from_low_side": "162.85",
    "text": "face at X = 162.85 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 10.9,
-   "from_low_side": "164.4",
-   "text": "face at X = 164.4 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 11.35,
-   "from_low_side": "164.85",
-   "text": "face at X = 164.85 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -873,18 +716,6 @@
   },
   {
    "axis": "X",
-   "position_mm": 19.65,
-   "from_low_side": "173.15",
-   "text": "face at X = 173.15 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 20.1,
-   "from_low_side": "173.6",
-   "text": "face at X = 173.6 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 20.855,
    "from_low_side": "174.355",
    "text": "face at X = 174.355 from the low side has no dimension"
@@ -936,18 +767,6 @@
    "position_mm": 27.35,
    "from_low_side": "180.85",
    "text": "face at X = 180.85 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 28.9,
-   "from_low_side": "182.4",
-   "text": "face at X = 182.4 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 29.35,
-   "from_low_side": "182.85",
-   "text": "face at X = 182.85 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -1077,12 +896,6 @@
   },
   {
    "axis": "X",
-   "position_mm": 38.1,
-   "from_low_side": "191.6",
-   "text": "face at X = 191.6 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 38.855,
    "from_low_side": "192.355",
    "text": "face at X = 192.355 from the low side has no dimension"
@@ -1122,12 +935,6 @@
    "position_mm": 44.635,
    "from_low_side": "198.135",
    "text": "face at X = 198.135 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 46.9,
-   "from_low_side": "200.4",
-   "text": "face at X = 200.4 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -1257,18 +1064,6 @@
   },
   {
    "axis": "X",
-   "position_mm": 55.65,
-   "from_low_side": "209.15",
-   "text": "face at X = 209.15 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 56.1,
-   "from_low_side": "209.6",
-   "text": "face at X = 209.6 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 56.855,
    "from_low_side": "210.355",
    "text": "face at X = 210.355 from the low side has no dimension"
@@ -1317,27 +1112,9 @@
   },
   {
    "axis": "X",
-   "position_mm": 63.0,
-   "from_low_side": "216.5",
-   "text": "face at X = 216.5 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 63.35,
    "from_low_side": "216.85",
    "text": "face at X = 216.85 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 64.9,
-   "from_low_side": "218.4",
-   "text": "face at X = 218.4 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 65.35,
-   "from_low_side": "218.85",
-   "text": "face at X = 218.85 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -1437,21 +1214,9 @@
   },
   {
    "axis": "X",
-   "position_mm": 72.1,
-   "from_low_side": "225.6",
-   "text": "face at X = 225.6 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 73.61,
    "from_low_side": "227.11",
    "text": "face at X = 227.11 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 74.1,
-   "from_low_side": "227.6",
-   "text": "face at X = 227.6 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -1482,12 +1247,6 @@
    "position_mm": 75.94,
    "from_low_side": "229.44",
    "text": "face at X = 229.44 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 76.0,
-   "from_low_side": "229.5",
-   "text": "face at X = 229.5 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -1533,12 +1292,6 @@
   },
   {
    "axis": "X",
-   "position_mm": 81.95,
-   "from_low_side": "235.45",
-   "text": "face at X = 235.45 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 82.0,
    "from_low_side": "235.5",
    "text": "face at X = 235.5 from the low side has no dimension"
@@ -1557,12 +1310,6 @@
   },
   {
    "axis": "X",
-   "position_mm": 82.9,
-   "from_low_side": "236.4",
-   "text": "face at X = 236.4 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 83.39,
    "from_low_side": "236.89",
    "text": "face at X = 236.89 from the low side has no dimension"
@@ -1575,27 +1322,9 @@
   },
   {
    "axis": "X",
-   "position_mm": 84.15,
-   "from_low_side": "237.65",
-   "text": "face at X = 237.65 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 84.55,
    "from_low_side": "238.05",
    "text": "face at X = 238.05 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 84.9,
-   "from_low_side": "238.4",
-   "text": "face at X = 238.4 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 84.92,
-   "from_low_side": "238.42",
-   "text": "face at X = 238.42 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -1659,12 +1388,6 @@
   },
   {
    "axis": "X",
-   "position_mm": 88.85,
-   "from_low_side": "242.35",
-   "text": "face at X = 242.35 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 89.33,
    "from_low_side": "242.83",
    "text": "face at X = 242.83 from the low side has no dimension"
@@ -1686,12 +1409,6 @@
    "position_mm": 95.0,
    "from_low_side": "248.5",
    "text": "face at X = 248.5 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 95.5,
-   "from_low_side": "249",
-   "text": "face at X = 249 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -1719,18 +1436,6 @@
   },
   {
    "axis": "X",
-   "position_mm": 111.89,
-   "from_low_side": "265.39",
-   "text": "face at X = 265.39 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 111.9,
-   "from_low_side": "265.4",
-   "text": "face at X = 265.4 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
    "position_mm": 112.9,
    "from_low_side": "266.4",
    "text": "face at X = 266.4 from the low side has no dimension"
@@ -1740,12 +1445,6 @@
    "position_mm": 115.1,
    "from_low_side": "268.6",
    "text": "face at X = 268.6 from the low side has no dimension"
-  },
-  {
-   "axis": "X",
-   "position_mm": 116.1,
-   "from_low_side": "269.6",
-   "text": "face at X = 269.6 from the low side has no dimension"
   },
   {
    "axis": "X",
@@ -1773,18 +1472,6 @@
   },
   {
    "axis": "Y",
-   "position_mm": -70.2,
-   "from_low_side": "36.7",
-   "text": "face at Y = 36.7 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -69.9,
-   "from_low_side": "37",
-   "text": "face at Y = 37 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -68.9,
    "from_low_side": "38",
    "text": "face at Y = 38 from the low side has no dimension"
@@ -1803,24 +1490,6 @@
   },
   {
    "axis": "Y",
-   "position_mm": -64.87,
-   "from_low_side": "42.03",
-   "text": "face at Y = 42.03 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -64.83,
-   "from_low_side": "42.07",
-   "text": "face at Y = 42.07 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -64.81,
-   "from_low_side": "42.09",
-   "text": "face at Y = 42.09 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -64.45,
    "from_low_side": "42.45",
    "text": "face at Y = 42.45 from the low side has no dimension"
@@ -1836,12 +1505,6 @@
    "position_mm": -62.9,
    "from_low_side": "44",
    "text": "face at Y = 44 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -61.9,
-   "from_low_side": "45",
-   "text": "face at Y = 45 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -1875,39 +1538,9 @@
   },
   {
    "axis": "Y",
-   "position_mm": -60.09,
-   "from_low_side": "46.81",
-   "text": "face at Y = 46.81 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -60.05,
-   "from_low_side": "46.85",
-   "text": "face at Y = 46.85 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -60.03,
-   "from_low_side": "46.87",
-   "text": "face at Y = 46.87 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -57.845,
    "from_low_side": "49.055",
    "text": "face at Y = 49.055 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -56.77,
-   "from_low_side": "50.13",
-   "text": "face at Y = 50.13 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -56.71,
-   "from_low_side": "50.19",
-   "text": "face at Y = 50.19 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -1959,39 +1592,15 @@
   },
   {
    "axis": "Y",
-   "position_mm": -52.4,
-   "from_low_side": "54.5",
-   "text": "face at Y = 54.5 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -52.35,
    "from_low_side": "54.55",
    "text": "face at Y = 54.55 from the low side has no dimension"
   },
   {
    "axis": "Y",
-   "position_mm": -51.99,
-   "from_low_side": "54.91",
-   "text": "face at Y = 54.91 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -51.93,
-   "from_low_side": "54.97",
-   "text": "face at Y = 54.97 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -51.4,
    "from_low_side": "55.5",
    "text": "face at Y = 55.5 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -50.5,
-   "from_low_side": "56.4",
-   "text": "face at Y = 56.4 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2025,12 +1634,6 @@
   },
   {
    "axis": "Y",
-   "position_mm": -46.3,
-   "from_low_side": "60.6",
-   "text": "face at Y = 60.6 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -46.015,
    "from_low_side": "60.885",
    "text": "face at Y = 60.885 from the low side has no dimension"
@@ -2040,18 +1643,6 @@
    "position_mm": -45.4,
    "from_low_side": "61.5",
    "text": "face at Y = 61.5 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -44.505,
-   "from_low_side": "62.395",
-   "text": "face at Y = 62.395 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -44.4,
-   "from_low_side": "62.5",
-   "text": "face at Y = 62.5 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2205,21 +1796,9 @@
   },
   {
    "axis": "Y",
-   "position_mm": -27.5,
-   "from_low_side": "79.4",
-   "text": "face at Y = 79.4 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -26.775,
    "from_low_side": "80.125",
    "text": "face at Y = 80.125 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -26.5,
-   "from_low_side": "80.4",
-   "text": "face at Y = 80.4 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2259,12 +1838,6 @@
   },
   {
    "axis": "Y",
-   "position_mm": -24.3,
-   "from_low_side": "82.6",
-   "text": "face at Y = 82.6 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -24.05,
    "from_low_side": "82.85",
    "text": "face at Y = 82.85 from the low side has no dimension"
@@ -2280,18 +1853,6 @@
    "position_mm": -23.43,
    "from_low_side": "83.47",
    "text": "face at Y = 83.47 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -23.3,
-   "from_low_side": "83.6",
-   "text": "face at Y = 83.6 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -23.275,
-   "from_low_side": "83.625",
-   "text": "face at Y = 83.625 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2397,33 +1958,15 @@
   },
   {
    "axis": "Y",
-   "position_mm": -6.4,
-   "from_low_side": "100.5",
-   "text": "face at Y = 100.5 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -5.4,
    "from_low_side": "101.5",
    "text": "face at Y = 101.5 from the low side has no dimension"
   },
   {
    "axis": "Y",
-   "position_mm": -4.5,
-   "from_low_side": "102.4",
-   "text": "face at Y = 102.4 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": -3.5,
    "from_low_side": "103.4",
    "text": "face at Y = 103.4 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": -2.9,
-   "from_low_side": "104",
-   "text": "face at Y = 104 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2445,21 +1988,9 @@
   },
   {
    "axis": "Y",
-   "position_mm": -0.3,
-   "from_low_side": "106.6",
-   "text": "face at Y = 106.6 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": 0.6,
    "from_low_side": "107.5",
    "text": "face at Y = 107.5 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": 1.6,
-   "from_low_side": "108.5",
-   "text": "face at Y = 108.5 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2469,21 +2000,9 @@
   },
   {
    "axis": "Y",
-   "position_mm": 4.2,
-   "from_low_side": "111.1",
-   "text": "face at Y = 111.1 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": 7.6,
    "from_low_side": "114.5",
    "text": "face at Y = 114.5 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": 7.8,
-   "from_low_side": "114.7",
-   "text": "face at Y = 114.7 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2517,12 +2036,6 @@
   },
   {
    "axis": "Y",
-   "position_mm": 27.8,
-   "from_low_side": "134.7",
-   "text": "face at Y = 134.7 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": 28.8,
    "from_low_side": "135.7",
    "text": "face at Y = 135.7 from the low side has no dimension"
@@ -2553,12 +2066,6 @@
   },
   {
    "axis": "Y",
-   "position_mm": 36.3,
-   "from_low_side": "143.2",
-   "text": "face at Y = 143.2 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": 37.3,
    "from_low_side": "144.2",
    "text": "face at Y = 144.2 from the low side has no dimension"
@@ -2571,18 +2078,6 @@
   },
   {
    "axis": "Y",
-   "position_mm": 40.5,
-   "from_low_side": "147.4",
-   "text": "face at Y = 147.4 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": 40.51,
-   "from_low_side": "147.41",
-   "text": "face at Y = 147.41 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": 42.6,
    "from_low_side": "149.5",
    "text": "face at Y = 149.5 from the low side has no dimension"
@@ -2592,12 +2087,6 @@
    "position_mm": 42.9,
    "from_low_side": "149.8",
    "text": "face at Y = 149.8 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": 49.6,
-   "from_low_side": "156.5",
-   "text": "face at Y = 156.5 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2622,12 +2111,6 @@
    "position_mm": 56.6,
    "from_low_side": "163.5",
    "text": "face at Y = 163.5 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": 57.6,
-   "from_low_side": "164.5",
-   "text": "face at Y = 164.5 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2661,12 +2144,6 @@
   },
   {
    "axis": "Y",
-   "position_mm": 70.9,
-   "from_low_side": "177.8",
-   "text": "face at Y = 177.8 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
    "position_mm": 72.5,
    "from_low_side": "179.4",
    "text": "face at Y = 179.4 from the low side has no dimension"
@@ -2682,12 +2159,6 @@
    "position_mm": 78.6,
    "from_low_side": "185.5",
    "text": "face at Y = 185.5 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": 79.4,
-   "from_low_side": "186.3",
-   "text": "face at Y = 186.3 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2712,12 +2183,6 @@
    "position_mm": 99.2,
    "from_low_side": "206.1",
    "text": "face at Y = 206.1 from the low side has no dimension"
-  },
-  {
-   "axis": "Y",
-   "position_mm": 99.4,
-   "from_low_side": "206.3",
-   "text": "face at Y = 206.3 from the low side has no dimension"
   },
   {
    "axis": "Y",
@@ -2757,27 +2222,9 @@
   },
   {
    "axis": "Z",
-   "position_mm": 35.0,
-   "from_low_side": "35",
-   "text": "face at Z = 35 from the low side has no dimension"
-  },
-  {
-   "axis": "Z",
    "position_mm": 35.5,
    "from_low_side": "35.5",
    "text": "face at Z = 35.5 from the low side has no dimension"
-  },
-  {
-   "axis": "Z",
-   "position_mm": 36.45,
-   "from_low_side": "36.45",
-   "text": "face at Z = 36.45 from the low side has no dimension"
-  },
-  {
-   "axis": "Z",
-   "position_mm": 36.5,
-   "from_low_side": "36.5",
-   "text": "face at Z = 36.5 from the low side has no dimension"
   },
   {
    "axis": "Z",
@@ -2822,18 +2269,28 @@
    "text": "face at Z = 54.5 from the low side has no dimension"
   },
   {
-   "axis": "Y",
-   "position_mm": 33.6,
-   "from_low_side": "140.5",
-   "text": "centre of the R2 open bore at Y = 140.5 from the low side has no dimension"
+   "view": "right",
+   "radius": "18.82",
+   "count": 6,
+   "sheet": 1,
+   "why": "spec 'hole_callouts': False"
   },
   {
-   "axis": "Z",
-   "position_mm": 54.5,
-   "from_low_side": "54.5",
-   "text": "centre of the R2 open bore at Z = 54.5 from the low side has no dimension"
+   "view": "top",
+   "radius": "5.1",
+   "count": 4,
+   "sheet": 1,
+   "why": "spec 'hole_callouts': False"
   }
  ],
+ "radii_not_shown": [],
+ "radius_leaders_over_part": [],
+ "chamfers": [],
+ "faceted_edges": [],
+ "aux_views": [],
+ "dims_made_ordinate": [],
+ "typed_hidden_warnings": [],
+ "sizes_missing": [],
  "leaders_not_bent": [],
  "leader_crossings": [],
  "callouts_on_part": [],
@@ -2955,6 +2412,10 @@
   {
    "sheet": 2,
    "size": "106"
+  },
+  {
+   "sheet": 2,
+   "size": "11.3"
   },
   {
    "sheet": 2,
@@ -3167,6 +2628,10 @@
   {
    "sheet": 2,
    "size": "63"
+  },
+  {
+   "sheet": 2,
+   "size": "7"
   },
   {
    "sheet": 2,
@@ -3410,6 +2875,10 @@
   },
   {
    "sheet": 4,
+   "size": "15.8"
+  },
+  {
+   "sheet": 4,
    "size": "27.85"
   },
   {
@@ -3447,6 +2916,10 @@
   {
    "sheet": 5,
    "size": "6.35"
+  },
+  {
+   "sheet": 6,
+   "size": "1.3"
   },
   {
    "sheet": 6,
@@ -3514,6 +2987,10 @@
   },
   {
    "sheet": 7,
+   "size": "1.3"
+  },
+  {
+   "sheet": 7,
    "size": "21.3"
   },
   {
@@ -3551,6 +3028,14 @@
   {
    "sheet": 8,
    "size": "3.4"
+  },
+  {
+   "sheet": 8,
+   "size": "3.6"
+  },
+  {
+   "sheet": 8,
+   "size": "7"
   }
  ],
  "shown_decimals_fewer": [],
@@ -5190,6 +4675,7 @@
  },
  "engraved_text": [],
  "engraved_text_problems": [],
+ "asked_for": {},
  "threads": [],
  "thread_warnings": [],
  "mesh_body_warnings": [],
@@ -5265,3272 +4751,9 @@
  "covered_lines_unchecked": [],
  "build_warnings": [],
  "release_warnings": [],
- "open_items": [
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 14 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 38.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 41 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 42 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 42.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 42.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 48 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 52.7 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 53.7 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 55.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 55.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 59.3 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 63.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 66.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 72 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 76.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 79.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 80.7 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 83.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 84.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 86.3 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 87.3 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 90.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 94.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 103.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 107 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 107.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 108 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 108.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 113.12 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 113.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 114 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 114.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 114.825 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 115 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 115.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 116.275 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 117.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 117.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 118.035 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 118.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 119.06 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 119.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 120.355 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 121.865 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 122.78 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 123.075 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 124.925 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 125.22 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 126.135 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 128.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 128.94 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 129.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 129.965 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 130.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 130.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 130.65 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 131.12 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 131.725 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 131.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 132.825 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 133.175 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 134.25 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 134.275 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 134.88 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 135.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 135.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 135.54 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 135.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 136.035 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 136.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 137.06 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 137.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 138.355 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 139.865 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 140.78 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 141.075 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 142.925 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 143.22 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 144.135 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 144.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 146.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 146.94 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 147.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 147.965 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 148.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 148.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 148.65 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 149.12 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 149.725 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 149.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 150.825 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 151.175 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 152.25 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 152.275 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 152.88 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 153.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 153.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 153.54 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 153.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 154.035 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 154.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 155.06 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 155.15 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 155.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 156.355 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 157.15 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 157.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 157.865 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 158.78 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 159.075 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 160.925 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 161.22 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 162.135 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 162.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 164.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 164.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 164.94 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 165.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 165.965 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 166.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 166.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 166.65 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 167.12 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 167.725 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 167.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 168.825 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 169.175 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 170.25 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 170.275 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 170.88 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 171.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 171.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 171.54 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 171.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 172.035 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 172.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 173.06 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 173.15 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 173.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 174.355 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 175.15 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 175.865 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 176.78 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 177.075 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 178.925 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 179.22 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 180.135 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 180.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 182.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 182.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 182.94 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 183.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 183.965 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 184.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 184.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 184.65 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 185.12 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 185.725 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 185.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 186.825 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 187.175 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 188.25 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 188.275 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 188.88 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 189.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 189.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 189.54 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 189.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 190.035 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 190.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 191.06 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 191.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 192.355 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 193.865 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 194.78 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 195.075 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 196.925 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 197.22 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 198.135 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 200.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 200.94 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 201.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 201.965 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 202.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 202.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 202.65 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 203.12 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 203.725 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 203.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 204.825 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 205.175 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 206.25 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 206.275 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 206.88 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 207.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 207.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 207.54 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 207.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 208.035 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 208.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 209.06 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 209.15 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 209.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 210.355 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 211.15 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 211.865 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 212.78 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 213.075 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 214.925 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 215.22 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 216.135 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 216.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 216.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 218.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 218.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 218.94 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 219.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 219.965 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 220.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 220.65 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 221.17 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 221.725 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 221.8 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 222.875 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 223.175 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 224.25 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 224.325 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 224.88 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 225.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 225.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 225.54 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 225.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 227.11 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 227.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 227.695 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 227.88 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 228.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 228.93 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 229.44 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 229.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 230.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 230.705 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 230.71 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 231.275 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 232.725 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 233.29 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 233.93 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 235.45 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 235.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 236.12 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 236.305 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 236.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 236.89 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 237.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 237.65 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 238.05 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 238.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 238.42 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 238.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 238.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 238.94 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 239.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 239.675 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 240.8 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 241.06 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 241.125 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 241.58 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 242.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 242.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 242.83 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 243.49 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 243.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 248.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 249 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 250 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 256 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 261.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 263 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 265.39 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 265.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 266.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 268.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 269.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 272 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at X = 293 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 14 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 35.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 36.7 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 37 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 38 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 38.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 39.63 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 42.03 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 42.07 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 42.09 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 42.45 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 42.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 44 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 45 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 45.95 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 46.15 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 46.23 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 46.45 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 46.67 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 46.81 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 46.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 46.87 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 49.055 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 50.13 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 50.19 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 50.33 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 50.55 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 50.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 51.645 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 52 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 53.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 54.25 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 54.47 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 54.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 54.55 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 54.91 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 54.97 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 55.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 56.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 56.615 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 57.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 59.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 59.675 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 59.675 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 60.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 60.885 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 61.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 62.395 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 62.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 64.645 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 64.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 65.545 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 66.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 68.56 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 68.63 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 70.625 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 71.07 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 71.14 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 72 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 73.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 73.97 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 74.95 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 75.23 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 75.72 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 75.73 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 75.815 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 75.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 75.89 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 76.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 77.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 78.055 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 78.055 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 78.555 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 78.675 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 79.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 80.125 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 80.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 80.645 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 80.645 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 81.145 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 81.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 81.83 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 82.49 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 82.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 82.85 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 83.35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 83.47 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 83.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 83.625 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 83.97 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 84.3 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 85.615 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 85.615 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 85.82 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 86.825 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 87.025 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 88.475 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 88.675 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 88.675 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 89.55 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 89.885 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 90.31 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 90.82 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 91.395 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 91.395 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 93.645 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 100.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 101.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 102.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 103.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 104 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 104.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 105.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 105.8 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 106.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 107.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 108.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 110.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 111.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 114.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 114.7 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 115.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 126 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 127 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 128.75 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 133 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 134.7 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 135.7 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 141.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 142.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 142.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 142.51 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 143.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 144.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 146.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 147.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 147.41 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 149.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 149.8 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 156.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 157.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 160.875 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 162.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 163.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 164.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 171.2 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 172.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 173.875 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 174.6 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 176.8 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 177.8 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 179.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 185.3 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 185.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 186.3 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 192.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 198.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 205.9 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 206.1 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 206.3 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 206.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 209.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 209.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Y = 210.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 28.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 33.25 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 35 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 35.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 36.45 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 36.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 38.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 40.7 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 44.4 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 44.7 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 51.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 53.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: face at Z = 54.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: centre of the R2 open bore at Y = 140.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  },
-  {
-   "rule": "50b",
-   "key": "sizes_missing",
-   "text": "step or overall size has no dimension: centre of the R2 open bore at Z = 54.5 from the low side has no dimension",
-   "fix": "dimension it",
-   "when": "review"
-  }
- ],
+ "open_items": [],
  "accepted_items": [],
  "accept_notes": [],
- "ready": false,
- "release_ready": false
+ "ready": true,
+ "release_ready": true
 }
